@@ -2470,8 +2470,9 @@ function renderWorld(){
    case "core":
     draw(core,p,rot(0,0,time*.7),1.33,board*.42,100,hit);
     break;
-   case " draw(capital,p,rot(.035,sin(e.age*.31)*.13,.055),1.05,0,100,hit);
-    break;
+   case "cruiser":
+   draw(capital,p,rot(.035,sin(e.age*.31)*.13,.055),1.05,0,100,hit);
+   break;
    case "turret":
     draw(capital,p,rot(.1,0,0),.48,0,100,hit);
     break;
