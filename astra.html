@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>RIFT VECTOR III — CELESTIAL REBIRTH</title>
+<title>RIFT VECTOR IV — HYPERION</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -1756,13 +1756,13 @@ function background(){
   bg.globalCompositeOperation="lighter";
   const x=W*.5,y=H*.405;
   glow(bg,x,y,H*.58,theme.glow,strength*.64);
-  for(let i=0;i<9;i++){
+  for(let i=0;i<0;i++){
    const p=(i/35+stageTime*1.05)%1;
    const r=H*(.035+p*p*.95);
    const a=strength*(1-p)*.14;
    circle(bg,x,y,r,i%3?"#76dcff":"#d79dff",1.1+2*p,a);
   }
-  for(let i=0;i<47;i++){
+  for(let i=0;i<24;i++){
    const a=i*2.39996+stageTime*.18;
    const p=(i*.618+stageTime*.95)%1;
    const r=H*(.05+p*p*.97);
@@ -2047,7 +2047,7 @@ function damage(e,n,point=null,chain=true){
   }
  }
  e.hp-=n;
- if(P.over<=0)P.meter=min(100,P.meter+.49);
+ if(P.over<=0)P.meter=min(100,P.meter+.11);
 
  if(chain&&stats.arc>0&&Math.random()<min(.74,.19+.11*stats.arc)){
   const candidates=enemies.filter(x=>x!==e&&!x.dead&&dist(x.p,e.p)<9);
@@ -2065,7 +2065,7 @@ function damage(e,n,point=null,chain=true){
  explode(e.p,elite?2.05:e.type==="mine"?.69:1.04,elite);
  scoreAdd(elite?850:e.type==="mine"?75:e.type==="rock"?115:175);
  combo=min(19.9,combo+.23);
- if(P.over<=0)P.meter=min(100,P.meter+(elite?17:4));
+ if(P.over<=0)P.meter=min(100,P.meter+(elite?10:2.5));
  if(e.type!=="mine"||Math.random()<.4)
   orbs.push({p:[...e.p],age:0,v:[rnd(-1,1),rnd(-1,1),4]});
  /* Upgrade triggers managed by wave/sector */
@@ -2150,7 +2150,7 @@ function launchMissiles(targets,count,counter=false){
    p:shipPoint([s*1.08,.1,.27]),
    v:counter?[cos(a)*13,sin(a)*11,-4]:[s*(5+i*.34),rnd(1,4),-10],
    target,age:-i*.035,trail:[],phase:i*2.41,
-   damage:(counter?30:39)*(1+.13*stats.rack),
+   damage:(counter?85:115)*(1+.18*stats.rack),
    dead:false
   });
  }
@@ -2275,12 +2275,11 @@ function updatePlayer(d){
  if(locking){
   charge=min(1.8,charge+d);lockTime-=d;
   if(lockTime<=0&&locks.length<6+stats.rack*2){
-   lockTime=.125;
+   lockTime=.045;
    const list=enemies.filter(e=>
     !e.dead&&!locks.includes(e)&&e.p[2]<P.p[2]-1);
    list.sort((a,b)=>dist(a.p,P.p)-dist(b.p,P.p));
-   const e=list.find(e=>abs(e.p[0]-P.p[0])<4.4+charge*4&&
-    abs(e.p[1]-P.p[1])<3.6+charge*2);
+   const e=list.find(e=>abs(e.p[0]-P.p[0])<11&&abs(e.p[1]-P.p[1])<7);
    if(e){locks.push(e);sound("lock",locks.length)}
   }
  }
@@ -2404,6 +2403,8 @@ function updateEntities(d){
    a.v=lerp(a.v,desired,1-exp(-8.8*d));
    if(len(diff)<a.target.r+.61){
     damage(a.target,a.damage,a.p,true,"missile");
+    for(const q of enemies){if(!q.dead&&q!==a.target&&dist(q.p,a.p)<4.8)damage(q,a.damage*.48,q.p,false,"missile");}
+    shake=max(shake,2.8);
     explode(a.p,.58);a.dead=true;
    }
   }
@@ -3653,8 +3654,8 @@ function renderCosmos(){
   const p=planetPosition(),R=combine(rot(.19,0,-.39),rot(0,t*.022,0));
   draw(geo.sphere,p,R,30*k,0,100,0,1,0,0);
   draw(geo.planetRing,p,R,30*k,0,100,0,1,0,0);
-  draw(geo.orbital,[18,11,-89],rot(.43,-.4,-.28+t*.012),33*k);
-  draw(geo.orbital,[-19,-7,-62],rot(.71,.22,.14),23*k);
+  draw(geo.orbital,[26,18,-118],rot(.43,-.4,-.28+t*.012),34*k);
+  draw(geo.orbital,[-28,-14,-98],rot(.71,.22,.14),24*k);
  }else if(themeIndex===1){
   for(let i=0;i<7;i++){
    const side=i%2?1:-1,z=-128+((CE.motion*.48+i*22)%145);
@@ -4361,6 +4362,265 @@ function engineFrame(now){
  requestAnimationFrame(engineFrame);
 }
 requestAnimationFrame(engineFrame);
+
+
+
+
+/* === V4 HYPERION PATCH === */
+
+
+/* ---------------- 1. 彻底重做纯重力投影陀螺仪 (零偏航漂移) ---------------- */
+function makeGyroBase(g){
+ const x0=g[0],y0=g[1],z0=g[2];
+ let ex=[1-x0*x0,-x0*y0,-x0*z0];
+ if(len(ex)<.15)ex=cross([0,1,0],g);
+ ex=norm(ex);
+ const ey=norm(cross(ex,g));
+ return {g0:g,ex,ey};
+}
+calibrate=function(silent=false){
+ if(!gyroEnabled){if(!silent)toast("请先开启 GYRO 体感驾驶");return}
+ gyroBase=gyroCurrent?makeGyroBase(gyroCurrent):null;
+ gx=gy=gdx=gdy=0;
+ if(!silent)toast("◎ 已以当前舒适握持角度回中",1400);
+};
+readOrientation=function(e){
+ if(!gyroEnabled||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+ const b=e.beta*PI/180,g=e.gamma*PI/180,q=screenAngle();
+ const dx0=cos(b)*sin(g),dy0=-sin(b),dz0=-cos(b)*cos(g);
+ const gScr=norm([dx0*cos(q)-dy0*sin(q),dx0*sin(q)+dy0*cos(q),dz0]);
+ gyroCurrent=gScr;
+ gyroLast=performance.now();
+ if(!gyroBase){
+  gyroBase=makeGyroBase(gScr);
+  gyroReady=true;clearTimeout(sensorTimeout);
+  $("gyro").classList.add("active");$("gyro").textContent="GYRO";
+  toast("GYRO 已连接 · 轻倾手腕即可驾驶",1600);
+ }
+ let x=atan2(dot(gScr,gyroBase.ex),dot(gScr,gyroBase.g0));
+ let y=atan2(dot(gScr,gyroBase.ey),dot(gScr,gyroBase.g0));
+ const r=CE.gyroRotation;
+ if(r===1)[x,y]=[-y,x];
+ if(r===2)[x,y]=[-x,-y];
+ if(r===3)[x,y]=[y,-x];
+ const dead=.45*PI/180,limit=CE.sensitivity*PI/180;
+ const resp=v=>Math.sign(v)*pow(clamp((abs(v)-dead)/(limit-dead)),1.02);
+ gdx=resp(x)*CE.invertX;
+ gdy=resp(y)*CE.invertY;
+ gyroReady=true;
+};
+CE.sensitivity=8;
+if(typeof refreshAxis==="function")refreshAxis();
+
+/* ---------------- 2. 丝滑气态行星球面 & 真实 3D 导弹网格 ---------------- */
+geo.sphere=(()=>{
+ const m=new Mesh(),N=64,M=36;
+ const pt=(i,j)=>{const a=i*T/N,b=j*PI/M;return [sin(b)*cos(a),cos(b),sin(b)*sin(a)]};
+ const stri=(a,b,q,ca,cb,cc)=>m.a.push(...a,...a,...ca,1,0,0,...b,...b,...cb,0,1,0,...q,...q,...cc,0,0,1);
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+  const a=pt(i,j),b=pt(i+1,j),d=pt(i+1,j+1),e=pt(i,j+1);
+  const b1=.5+.32*sin(j*.62+sin(i*.22)*.33)+.16*sin(j*1.75);
+  const b2=.5+.32*sin((j+1)*.62+sin(i*.22)*.33)+.16*sin((j+1)*1.75);
+  const c1=[.18+.30*b1,.20+.33*b1,.39+.37*b1,1],c2=[.18+.30*b2,.20+.33*b2,.39+.37*b2,1];
+  stri(a,b,d,c1,c1,c2);stri(a,d,e,c1,c2,c2);
+ }
+ return m.finish();
+})();
+geo.missile3d=(()=>{
+ const m=new Mesh();
+ m.tube(0,0,-.38,.09,.12,.68,WHITE,10);
+ m.tube(0,0,-.62,.01,.09,.24,AMBER,10);
+ m.disc(0,0,.31,.11,CYAN,10);
+ for(const s of [-1,1])m.plate([[0,.05],[s*.28,.25],[s*.28,.33],[0,.15]],-.02,.04,GOLD,.005);
+ return m.finish();
+})();
+
+/* ---------------- 3. 三技能深度重塑：真·激光大招 + 残影闪避 + 暴轰导弹 ---------------- */
+CE.afterimages=[];CE.dashX=0;CE.lastDash=1;CE.beamDmgTick=0;
+
+const v3Awaken=awaken;
+awaken=function(){
+ if(!active()||selection||P.over>0||P.meter<100||mode==="tunnel")return;
+ v3Awaken();
+ bullets.forEach(a=>a.dead=true);
+ freeze=.065;shake=4.4;flash=.22;
+ for(const e of enemies){
+  if(!e.dead&&e.arrival<=0)damage(e,45,e.p,false,"rail");
+ }
+};
+
+dash=function(sign=0){
+ if(!active()||selection||mode==="tunnel"||P.energy<34||P.roll>0)return;
+ const danger=bullets.some(a=>{
+  if(a.dead)return false;
+  const q=sub(a.p,P.p);
+  return len(q)<2.2+a.r&&dot(q,a.v)<.35;
+ });
+ P.energy-=34;P.roll=.52;P.inv=.68;
+ P.sign=sign||(abs(P.vx)>.55?Math.sign(P.vx):abs(gx)>.12?Math.sign(gx):(CE.lastDash*=-1));
+ CE.dashX=clamp(CE.dashX+P.sign*3.05,-4.5,4.5);
+ P.x=clamp(P.x+P.sign*2.8,-8.3,8.3);
+ P.vx+=P.sign*24;P.boost=.96;P.ripple=1.15;
+ shake=max(shake,2.2);
+ for(let i=0;i<4;i++)CE.afterimages.push({p:[...P.p],R:shipRotation(),age:-i*.032,life:.34});
+ addRing(P.p,4.2,.46,"#7ceaff");sound("dash");
+ if(stats.shock>0){
+  const radius=6.4+stats.shock*1.6;
+  addRing(P.p,radius,.62,"#b1eaff");
+  for(const a of bullets)if(dist(a.p,P.p)<radius)a.dead=true;
+  for(const e of enemies.slice())if(!e.dead&&dist(e.p,P.p)<radius)damage(e,35+stats.shock*18,e.p,false);
+ }
+ if(danger){
+  slow=.52;P.energy=100;P.inv=.96;
+  P.meter=min(100,P.meter+22);
+  sound("perfect");addRing(P.p,7.2,.6,"#c9aaff");
+  bullets.forEach(a=>{if(dist(a.p,P.p)<4.2)a.dead=true});
+  launchMissiles(enemies.filter(e=>!e.dead),min(14,8+stats.rack*2),true);
+  announce("极限擦弹  /  PERFECT EVADE",1.25);
+ }
+};
+
+releaseLock=function(){
+ if(!locking)return;
+ locking=false;
+ let targets=locks.filter(e=>!e.dead&&e.arrival<=0);
+ if(!targets.length){
+  targets=enemies.filter(e=>!e.dead&&e.arrival<=0&&e.p[2]<P.p[2]-1)
+   .sort((a,b)=>dist(a.p,P.p)-dist(b.p,P.p)).slice(0,4+stats.rack);
+ }
+ if(targets.length){
+  const cap=8+stats.rack*2;
+  const count=min(cap,max(targets.length,4+floor(charge*cap/1.2)));
+  launchMissiles(targets,count);
+ }
+ locks=[];charge=0;
+};
+
+/* ---------------- 4. 美化虫洞、激光主炮与等离子弹幕 ---------------- */
+renderTunnel3D=function(){
+ /* 关闭原版穿模平片多边形，改由极细弧形星流绘制 */
+};
+
+renderProjectiles3D=function(){
+ for(const a of missiles){
+  if(a.age<0||a.dead||!visibleWorld(a.p,1))continue;
+  draw(geo.missile3d,a.p,projectileRotation(a.v,CE.visual*8+a.phase),1.25,0,100,0,1,.45);
+ }
+ for(const o of orbs){
+  if(!visibleWorld(o.p,1))continue;
+  draw(geo.capsule,o.p,rot(CE.visual*2.2,CE.visual*2.8,CE.visual*.9),.56,0,100,0,1,.35);
+ }
+};
+
+projectileTrails=function(){
+ c.save();c.globalCompositeOperation="lighter";
+ for(const a of bullets){
+  if(a.dead)continue;
+  const q=project(a.p);if(!q||q[3]<1.1)continue;
+  if(q[0]<-35||q[0]>W+35||q[1]<-35||q[1]>H+35)continue;
+  const isBlade=a.style===1,col=isBlade?"#ff2a6d":"#ff5533";
+  const r=clamp(q[2]*(isBlade?.26:.21),2.5,11);
+  const tail=sub(a.p,mul(a.v,isBlade?.095:.072));
+  worldLine(c,a.p,tail,col,r*1.3,.32);
+  worldLine(c,a.p,tail,"#ff9a76",r*.55,.85);
+  worldLine(c,a.p,tail,"#fff6eb",max(.9,r*.24),.95);
+  glow(c,q[0],q[1],r*3.6,col,.75);
+  glow(c,q[0],q[1],r*1.15,"#fff7ec",.98);
+  if(dist(a.p,P.p)<2.5&&!selection)circle(c,q[0],q[1],r*2.2,"#ffe4b5",1.2,.85);
+ }
+ for(const o of orbs){
+  const q=project(o.p);if(!q||q[3]<1.2)continue;
+  const r=clamp(q[2]*.48,5,24);
+  glow(c,q[0],q[1],r*2.5,"#42f5ff",.62);
+  glow(c,q[0],q[1],r*.9,"#ffffff",.95);
+  for(let i=0;i<2;i++){
+   c.save();c.translate(q[0],q[1]);
+   c.rotate(CE.visual*(i?3.1:-2.4)+i*1.1);
+   c.strokeStyle=i?"#88ffff":"#ffd088";c.lineWidth=1.1;c.globalAlpha=.72;
+   c.beginPath();c.ellipse(0,0,r*1.35,r*.42,0,0,T);c.stroke();
+   c.restore();
+  }
+ }
+ c.restore();
+};
+
+riftEntrance=function(){
+ if(mode!=="tunnel")return;
+ const t=stageTime,k=smooth(t/.7)*(1-smooth((t-3.8)/.7));
+ if(k<=.01)return;
+ c.save();c.globalCompositeOperation="lighter";
+ const cx=W*.5,cy=H*.44;
+ glow(c,cx,cy,min(W,H)*.48,"#8578ff",.34*k);
+ glow(c,cx,cy,min(W,H)*.18,"#d4faff",.52*k);
+ for(let i=0;i<56;i++){
+  const ang=i*2.39996+t*.85,p1=(i*.17+t*1.15)%1,p2=min(1,p1+.12);
+  const r1=mix(14,max(W,H)*.72,pow(p1,1.9)),r2=mix(14,max(W,H)*.72,pow(p2,1.9));
+  const a=k*sin(p1*PI)*.72;
+  line(c,cx+cos(ang)*r1,cy+sin(ang)*r1,cx+cos(ang+.08)*r2,cy+sin(ang+.08)*r2,
+   i%3?"#6eeeff":"#c48bff",1.1+p1*2.4,a);
+ }
+ c.restore();
+};
+
+const v3Effects=renderEffects;
+renderEffects=function(){
+ v3Effects();
+ c.save();c.globalCompositeOperation="lighter";
+ for(const a of CE.afterimages){
+  if(a.age<0)continue;
+  const k=1-a.age/a.life;
+  const nose=project(add(a.p,transform(a.R,[0,.1,-2.8])));
+  const lw=project(add(a.p,transform(a.R,[-2.8,.1,.5])));
+  const rw=project(add(a.p,transform(a.R,[2.8,.1,.5])));
+  const tail=project(add(a.p,transform(a.R,[0,.1,1.9])));
+  if(nose&&lw&&rw&&tail){
+   c.globalAlpha=k*.62;c.strokeStyle="#6ceeff";c.lineWidth=1.8;
+   c.beginPath();c.moveTo(nose[0],nose[1]);c.lineTo(lw[0],lw[1]);
+   c.lineTo(tail[0],tail[1]);c.lineTo(rw[0],rw[1]);c.closePath();c.stroke();
+  }
+ }
+ if(P.over>0&&mode!=="tunnel"&&mode!=="dead"&&!selection){
+  const pulse=.78+.22*sin(CE.visual*28);
+  for(const s of [-1,1]){
+   const p0=shipPoint([s*1.13,.13,-1.45]),p1=shipPoint([s*1.13,.13,-58]);
+   worldLine(c,p0,p1,"#8c4dff",16*pulse,.35);
+   worldLine(c,p0,p1,"#5ce6ff",6*pulse,.85);
+   worldLine(c,p0,p1,"#ffffff",2.1,.95);
+   worldGlow(p0,1.25,"#c8a6ff",.9);
+  }
+ }
+ c.restore();
+};
+
+const v3Realtime=updateRealtime;
+updateRealtime=function(dt){
+ v3Realtime(dt);
+ if(mode==="pause")return;
+ CE.dashX*=exp(-7.5*dt);
+ for(const a of CE.afterimages)a.age+=dt;
+ CE.afterimages=CE.afterimages.filter(a=>a.age<a.life);
+};
+
+const v3Update=update;
+update=function(dt){
+ v3Update(dt);
+ if(mode==="pause"||mode==="ready"||mode==="dead"||selection)return;
+ if(abs(CE.dashX)>.01)P.p[0]=clamp(P.p[0]+CE.dashX*dt*4.5,-8.5,8.5);
+ if(P.over>0&&mode!=="tunnel"){
+  CE.beamDmgTick-=dt;
+  if(CE.beamDmgTick<=0){
+   CE.beamDmgTick=.07;
+   for(const s of [-1,1]){
+    const bx=shipPoint([s*1.13,.13,-1.4])[0];
+    for(const e of enemies){
+     if(!e.dead&&e.arrival<=0&&e.p[2]<P.p[2]-1&&abs(e.p[0]-bx)<e.r+1.15){
+      damage(e,8.5,e.p,false,"rail");
+     }
+    }
+   }
+  }
+ }
+};
 
 
 
