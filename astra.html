@@ -260,7 +260,7 @@ attribute vec4 color;
 uniform mat3 R;
 uniform vec3 P,scale,eye,right,up,forward;
 uniform vec2 focal,offset;
-uniform float flat,range;
+uniform float uFlat,range;
 varying vec3 world,N,B,local;
 varying vec4 col;
 void main(){
@@ -270,8 +270,8 @@ void main(){
  B=bary;col=color;
  vec3 d=world-eye;
  float z=dot(d,forward);
- float w=mix(z,range,flat);
- float zz=mix(1.0012*z-.22,(z-range)*.42,flat);
+ float w=mix(z,range,uFlat);
+ float zz=mix(1.0012*z-.22,(z-range)*.42,uFlat);
  gl_Position=vec4(dot(d,right)*focal.x+w*offset.x,
  dot(d,up)*focal.y+w*offset.y,zz,w);
 }`;
@@ -348,6 +348,7 @@ gl.useProgram(program);
 const U={};
 for(const k of ["R","P","scale","eye","right","up","forward","focal","offset","flat","range","ambient","sun","clock","wire","scan","hit","power","fog","mirror","lamp[0]","lampColor[0]"])
  U[k]=gl.getUniformLocation(program,k);
+ U.flat=gl.getUniformLocation(program,"uFlat");
 const attrs=["pos","nor","color","bary"].map(k=>gl.getAttribLocation(program,k));
 attrs.forEach(a=>gl.enableVertexAttribArray(a));
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
