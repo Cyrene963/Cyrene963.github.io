@@ -4,2091 +4,3881 @@
 <meta charset="UTF-8">
 <meta name="viewport"
  content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RIFT VECTOR V4 — SILENT TIDES</title>
+<meta name="theme-color" content="#07101b">
+<title>RIFT VECTOR V5 · LOCAL BUILDER</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;
- background:radial-gradient(ellipse at 20% 12%,#142b3b,#050b15 55%,#02050b);
- color:#c8dce7;font:15px -apple-system,"PingFang SC",sans-serif
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 75% 12%,#183144 0,transparent 48%),
+ linear-gradient(145deg,#0a1724,#040a12);
+ color:#c9dde5;
+ font:15px/1.7 system-ui,"PingFang SC",sans-serif
 }
 main{
- width:min(92vw,690px);padding:clamp(20px,5vw,32px);
- background:#0b1724e8;border:1px solid #53798b55;
- border-radius:14px;box-shadow:0 25px 90px #0005
+ width:min(850px,92vw);
+ margin:auto;
+ padding:7vh 0 12vh
 }
-h1{font-size:30px;letter-spacing:4px;font-weight:400;margin:12px 0}
-small{color:#84aabb;letter-spacing:3px}
-p{color:#a2b9c7;line-height:1.8}
-input,button,a{
- display:block;width:100%;padding:15px;margin:11px 0;
- border:1px solid #4b7488;background:#122b3c;
- color:#c8e4ee;font:inherit;border-radius:6px;
- text-align:center;text-decoration:none
+header{
+ border-left:2px solid #91b9c9;
+ padding-left:20px;
+ margin-bottom:30px
 }
-button,a{cursor:pointer}
-button:active,a:active{background:#28506a}
-#fetchBuild{background:#1b4f62;border-color:#6bc6db;font-weight:600}
-#copyBtn{display:none;background:#294a72;border-color:#8cbfff;font-weight:600}
+h1{
+ font-size:clamp(27px,5vw,43px);
+ font-weight:350;
+ letter-spacing:4px;
+ margin:8px 0
+}
+small{
+ color:#8caabd;
+ font-size:11px;
+ letter-spacing:3px
+}
+p{color:#95b0bf}
+.panel{
+ padding:23px;
+ margin:16px 0;
+ border:1px solid #294151;
+ background:#0b1825d9;
+ border-radius:5px
+}
+input,textarea,button{
+ font:inherit;
+ color:inherit
+}
+input{
+ display:block;
+ width:100%;
+ padding:15px;
+ border:1px dashed #456579;
+ background:#07131f;
+ margin:12px 0
+}
+textarea{
+ display:block;
+ width:100%;
+ min-height:150px;
+ resize:vertical;
+ margin-top:14px;
+ padding:14px;
+ border:1px solid #304c60;
+ background:#06111b;
+ font:12px/1.5 monospace
+}
+button,a.download{
+ display:inline-block;
+ border:1px solid #54788b;
+ background:linear-gradient(125deg,#224658,#122937);
+ padding:13px 22px;
+ margin:5px 8px 5px 0;
+ text-decoration:none;
+ border-radius:3px;
+ color:#dceef4;
+ cursor:pointer
+}
+button:disabled{opacity:.35;cursor:default}
+button:active{transform:translateY(1px)}
+#download{
+ display:none;
+ border-color:#639e91;
+ background:#173b37
+}
 #log{
- padding:16px;white-space:pre-wrap;line-height:1.8;
- background:#050e18;color:#90c5c5;font:12px/1.8 monospace;
- border-radius:5px;min-height:100px;max-height:320px;overflow:auto
+ min-height:135px;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+ font:12px/1.8 ui-monospace,monospace;
+ color:#97b9c9
 }
-#download{display:none;background:#214d50;border-color:#6fc9b5}
+.ok{color:#9bdac2}
+.warn{color:#e1bd89}
+.err{color:#e89e91}
+.track{
+ height:3px;
+ background:#21394b;
+ margin-top:16px
+}
+#progress{
+ width:0;
+ height:100%;
+ background:#9acbd2;
+ transition:width .28s
+}
+.tag{
+ display:inline-block;
+ border:1px solid #304d5e;
+ color:#8daebe;
+ padding:3px 9px;
+ margin:3px;
+ font-size:11px
+}
+summary{cursor:pointer;color:#a5c3d2}
 </style>
 </head>
 <body>
 <main>
-<small>FOLDING LIGHT / SOURCE UPGRADE</small>
-<h1>RIFT VECTOR V4</h1>
+<header>
+<small>LOCAL SOURCE TRANSCODER / RV5.0</small>
+<h1>RIFT VECTOR V5</h1>
+<small>THE LAST SIGNAL · 最后的信号</small>
+</header>
+
+<div>
+<span class="tag">LOCAL ONLY</span>
+<span class="tag">GYRO CHARACTER LOCK</span>
+<span class="tag">GLSL VALIDATION</span>
+<span class="tag">SAVE MIGRATION</span>
+</div>
+
+<section class="panel">
+<small>01 / SOURCE</small>
+<h3>加载 V4 原始 HTML</h3>
+<input type="file" id="file" accept=".html,.htm,text/html">
+<details>
+<summary>或者直接粘贴完整 V4 源码</summary>
+<textarea id="source"
+ placeholder="从 DOCTYPE 到 HTML 结束标签的完整源码"></textarea>
+</details>
+<p id="info">等待输入原始文件。</p>
+</section>
+
+<section class="panel">
+<small>02 / BUILD</small>
+<h3>本地构建与完整性验证</h3>
+<button id="build">构建 V5</button>
+<a class="download" id="download">下载 V5 HTML</a>
+<button id="copy" disabled>复制构建源码</button>
+<div class="track"><div id="progress"></div></div>
+</section>
+
+<section class="panel">
+<small>03 / BUILD REPORT</small>
+<div id="log">RV5 BUILDER READY</div>
+</section>
+
+<section class="panel">
+<details>
+<summary>查看生成的完整 HTML 源码</summary>
+<textarea id="output" readonly></textarea>
+</details>
 <p>
- SILENT TIDES · 寂静潮汐<br>
- 点击下方按钮直接拉取同目录的 <code>./astra.html</code> 升级为 V4；或手动选择本地 V3 文件构建。
+所有转换均在当前浏览器本地完成。
+原始文件不会被修改。
+若检测到源码结构差异，将停止关键补丁写入。
 </p>
-<button id="fetchBuild">一键拉取本站 ./astra.html 并构建 V4</button>
-<input id="file" type="file" accept=".html,.htm,text/html">
-<button id="build">从已选本地 V3 文件构建</button>
-<button id="copyBtn">一键复制 V4 完整代码（粘回 GitHub astra.html）</button>
-<a id="download" download="RIFT_VECTOR_V4.html">下载独立 RIFT_VECTOR_V4.html</a>
-<pre id="log">等待载入 V3 源码……</pre>
+</section>
 </main>
 
 <script>
 "use strict";
 
 const el=id=>document.getElementById(id);
-let outputURL=null,compiledText="";
 
-function report(s){
- el("log").textContent+=s+"\n";
+let original="";
+let generated="";
+let objectURL=null;
+
+function log(message,kind=""){
+ const d=document.createElement("div");
+ d.className=kind;
+ d.textContent=message;
+ el("log").appendChild(d);
 }
 
-function runUpgrade(rawSrc){
- el("log").textContent="";
- el("download").style.display="none";
- el("copyBtn").style.display="none";
- compiledText="";
+function progress(n){
+ el("progress").style.width=n+"%";
+}
 
+function assert(ok,message){
+ if(!ok)throw new Error(message);
+}
+
+function between(text,a,b){
+ const i=text.indexOf(a);
+ const j=text.indexOf(b,i+a.length);
+ assert(i>=0&&j>i,"找不到源码边界："+a+" → "+b);
+ return text.slice(i,j);
+}
+
+function occurrences(text,part){
+ return text.split(part).length-1;
+}
+
+async function digest(text){
+ if(!globalThis.crypto||!crypto.subtle)return null;
  try{
-  let src=rawSrc.replace(/\r\n?/g,"\n");
-
-  if(
-   !src.includes("RIFT VECTOR V3")||
-   !src.includes("function gravityInput(d)")||
-   !src.includes("function renderWorld()")
-  )throw Error("未识别指定版本的 FOLDING LIGHT V3 完整源码。");
-
-  report("✓ 已识别原始 FOLDING LIGHT V3");
-
-  const gyroBegin="let gyro=false,pending=false";
-  const gyroEnd="let eye=V(),right=V()";
-
-  function extract(a,b){
-   const i=src.indexOf(a);
-   const j=src.indexOf(b,i+a.length);
-   if(i<0||j<0)throw Error("找不到源码边界："+a);
-   return src.slice(i,j);
-  }
-
-  const gyroOriginal=extract(gyroBegin,gyroEnd);
-
-  function once(a,b){
-   const i=src.indexOf(a);
-   if(i<0)throw Error("找不到升级位置："+a.slice(0,75));
-   src=src.slice(0,i)+b+src.slice(i+a.length);
-  }
-
-  function replaceBlock(a,b,text){
-   const i=src.indexOf(a);
-   const j=src.indexOf(b,i+a.length);
-   if(i<0||j<0)throw Error("无法替换模块："+a);
-   src=src.slice(0,i)+text+"\n"+src.slice(j);
-  }
-
-  function before(a,b){
-   once(a,b+"\n"+a);
-  }
-
-  src=src.replaceAll("RIFT VECTOR V3","RIFT VECTOR V4");
-  once('vec("V3",','vec("V4",');
-  once('vec("FOLDING LIGHT",','vec("SILENT TIDES",');
-  once('txt("裂 隙 航 迹  ·  二 向 折 光",','txt("裂 隙 航 迹  ·  寂 静 潮 汐",');
-
-  report("✓ V4 版本标识");
-
-  /* SAVE MIGRATION */
-  once('const KEY="RV3.FOLDING.LIGHT.1";','const KEY="RV4.SILENT.TIDES.1";');
-  once(
-   'const a=JSON.parse(localStorage.getItem(KEY)||"null");',
-   `const a=JSON.parse(
-    localStorage.getItem(KEY)||
-    localStorage.getItem("RV3.FOLDING.LIGHT.1")||
-    "null"
-   );`
+  const a=await crypto.subtle.digest(
+   "SHA-256",new TextEncoder().encode(text)
   );
-
-  /* PROCEDURAL UNIVERSE */
-  replaceBlock(
-   "const themes=[",
-   "const dust=Array.from",
-   String.raw`
-let voyageSeed=0,sectorCache=new Map();
-let resonance=0,coreHarvest=0,grazeCount=0;
-let directorClock=0,formationSerial=0;
-let domainUsed=false,foldCooldown=0;
-let horizonPoint=[0,0,-26],horizonSide=1;
-let horizonAnchor=[0,0],horizonWorld=[0,0,-26];
-let cinematicAge=0;
-
-const themes=[];
-
-function hash32(x){
- x=(x^61)^(x>>>16);
- x=Math.imul(x,9);
- x=x^(x>>>4);
- x=Math.imul(x,0x27d4eb2d);
- return (x^(x>>>15))>>>0;
+  return Array.from(new Uint8Array(a))
+   .map(n=>n.toString(16).padStart(2,"0")).join("");
+ }catch(e){return null}
 }
 
-function randomStream(n){
- let x=n>>>0;
- return ()=>{
-  x=(x+0x6d2b79f5)>>>0;
-  let t=x;
-  t=Math.imul(t^(t>>>15),t|1);
-  t^=t+Math.imul(t^(t>>>7),t|61);
-  return ((t^(t>>>14))>>>0)/4294967296;
+function getGameScript(html){
+ const scripts=Array.from(
+  html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)
+ );
+ const game=scripts.find(x=>x[1].includes("function makeShip()"));
+ assert(game,"未能识别游戏主脚本");
+ return game[1];
+}
+
+function shaderSource(js,name){
+ const start=js.indexOf("const "+name+"=");
+ assert(start>=0,"找不到着色器："+name);
+ const a=js.indexOf("`",start);
+ const b=js.indexOf("`",a+1);
+ assert(a>=0&&b>a,"无法提取着色器："+name);
+ return js.slice(a+1,b);
+}
+
+function validateShaders(js){
+ const cv=document.createElement("canvas");
+ const gl=cv.getContext("webgl",{
+  alpha:false,
+  antialias:false
+ });
+ assert(gl,"当前浏览器无法建立 WebGL 校验环境");
+
+ function compile(type,source,label){
+  const clean=source
+   .replace(/\/\*[\s\S]*?\*\//g,"")
+   .replace(/\/\/[^\n]*/g,"");
+
+  assert(
+   !/\b(flat|smooth|noperspective|centroid|layout|invariantly)\b/
+    .test(clean),
+   label+"：检测到不兼容的保留标识符"
+  );
+
+  const s=gl.createShader(type);
+  gl.shaderSource(s,source);
+  gl.compileShader(s);
+
+  assert(
+   gl.getShaderParameter(s,gl.COMPILE_STATUS),
+   label+" 编译失败\n"+gl.getShaderInfoLog(s)
+  );
+
+  log("✓ "+label+" / COMPILE","ok");
+  return s;
+ }
+
+ function pair(v,f){
+  const vs=compile(
+   gl.VERTEX_SHADER,shaderSource(js,v),v
+  );
+  const fs=compile(
+   gl.FRAGMENT_SHADER,shaderSource(js,f),f
+  );
+
+  const p=gl.createProgram();
+  gl.attachShader(p,vs);
+  gl.attachShader(p,fs);
+  gl.linkProgram(p);
+
+  assert(
+   gl.getProgramParameter(p,gl.LINK_STATUS),
+   v+" / "+f+" 链接失败\n"+gl.getProgramInfoLog(p)
+  );
+
+  log("✓ "+v+" + "+f+" / LINK","ok");
+
+  gl.deleteProgram(p);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+ }
+
+ pair("meshVS","meshFS");
+ pair("skyVS","skyFS");
+
+ const lose=gl.getExtension("WEBGL_lose_context");
+ if(lose)lose.loseContext();
+}
+
+/* ==========================================================
+   V5 PROJECT STYLES
+   ========================================================== */
+
+const STYLE5=String.raw`
+:root{
+ --rv5ice:#9ac6d1;
+ --rv5gold:#d6b78c;
+ --rv5ink:#081520
+}
+button,.glass{
+ border-radius:0;
+ transition:
+  background-color .18s,
+  color .18s,
+  opacity .18s,
+  box-shadow .22s;
+}
+button:focus-visible{
+ outline:1px solid #a8ced8;
+ outline-offset:3px
+}
+#skills button{
+ overflow:hidden;
+ isolation:isolate;
+ transition:transform .12s,opacity .2s,background .25s
+}
+#skills button::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(
+  115deg,
+  transparent 24%,
+  #c6dce510 46%,
+  transparent 68%
+ );
+ transform:translateX(-110%);
+ opacity:0
+}
+#skills button.ready::after{
+ animation:rv5Sweep 4.8s ease-in-out infinite
+}
+@keyframes rv5Sweep{
+ 0%,65%{transform:translateX(-110%);opacity:0}
+ 72%{opacity:.8}
+ 95%,100%{transform:translateX(110%);opacity:0}
+}
+#skills button:active{
+ transform:translateY(1px) scale(.94)
+}
+#skills button i{
+ transition:transform .08s linear
+}
+.card{
+ background:
+ linear-gradient(118deg,#1c3345ed,#091621ed);
+ transition:box-shadow .24s,background-color .2s
+}
+.card:hover{
+ box-shadow:inset 0 0 0 1px #a1c3d18a
+}
+.card:after{
+ content:"";
+ position:absolute;
+ right:10px;
+ top:10px;
+ width:8px;
+ height:8px;
+ border-right:1px solid var(--t);
+ border-top:1px solid var(--t);
+ opacity:.62
+}
+#rv5Radio{
+ position:fixed;
+ z-index:8;
+ left:max(20px,env(safe-area-inset-left));
+ top:26%;
+ width:min(370px,40vw);
+ pointer-events:none;
+ opacity:0;
+ padding:10px 14px;
+ border-left:1px solid #91b8c89c;
+ background:linear-gradient(
+  90deg,#06121dc7,#07121c68,transparent
+ );
+ color:#c4d8df;
+ font-size:15px;
+ line-height:1.65;
+ text-shadow:0 1px 4px #000;
+ letter-spacing:.6px
+}
+#rv5Radio small{
+ display:block;
+ font:9px Arial;
+ color:#90b7c6;
+ letter-spacing:2px;
+ margin-bottom:5px
+}
+#rv5Radio b{
+ display:block;
+ font-weight:400
+}
+#rv5Edition{
+ position:fixed;
+ bottom:max(12px,env(safe-area-inset-bottom));
+ left:max(14px,env(safe-area-inset-left));
+ pointer-events:none;
+ font:9px Arial;
+ letter-spacing:2px;
+ color:#7b9eae;
+ opacity:.7
+}
+@media(max-width:650px){
+ #rv5Radio{
+  top:29%;
+  left:12px;
+  width:66vw;
+  font-size:13px;
+  padding:7px 9px
+ }
+ #rv5Radio small{
+  font-size:8px;
+  letter-spacing:1px
+ }
+ #rv5Edition{display:none}
+}
+@media(max-height:500px){
+ #rv5Radio{
+  top:30%;
+  font-size:12px;
+  width:36vw
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #skills button.ready::after{animation:none}
+}
+`;
+
+/* ==========================================================
+   V5 RUNTIME
+   Inserted inside original game closure.
+   ========================================================== */
+
+function RV5_RUNTIME(){
+
+ const V5={
+  version:5,
+  title:"THE LAST SIGNAL",
+  radio:[],
+  message:null,
+  messageAge:0,
+  impacts:[],
+  rings:[],
+  mines:[],
+  timeKick:0,
+  hitGate:0,
+  soundGate:0,
+  bank:0,
+  tier:0,
+  entry:false,
+  storyKey:"",
+  introClock:0,
+  tutorial:{},
+  trail:[],
+  nextThreat:0,
+  lastSector:0,
+  pulse:0,
+  defense:0,
+  silhouette:0
  };
-}
 
-function newVoyageSeed(){
- let n=Date.now()>>>0;
- try{
-  const x=new Uint32Array(1);
-  crypto.getRandomValues(x);
-  n=x[0];
- }catch(e){}
- return n||391873;
-}
-
-function sectorTheme(n){
- if(sectorCache.has(n))return sectorCache.get(n);
-
- const seed0=hash32(voyageSeed^Math.imul(n,0x9e3779b1));
- const r=randomStream(seed0);
-
- const choose=a=>a[floor(r()*a.length)];
- const rr=(a,b)=>mix(a,b,r());
-
- const palettes=[
-  [[.22,.48,.64],[1,.73,.49]],
-  [[.28,.37,.67],[.71,.85,1]],
-  [[.34,.54,.58],[.98,.81,.61]],
-  [[.43,.34,.59],[.91,.62,.49]],
-  [[.26,.49,.56],[.64,.92,.91]],
-  [[.32,.42,.53],[1,.60,.35]],
-  [[.39,.45,.64],[.83,.79,1]],
-  [[.35,.51,.63],[1,.90,.72]]
+ const V5_ERAS=[
+  ["失联纪元",187,"PROTOTYPE","原型机"],
+  ["漂流纪元",246,"SILVERWING","银翼型"],
+  ["黑域纪元",361,"DEEP SPACE","深空型"],
+  ["降维纪元",514,"ECLIPTIC","星蚀型"],
+  ["无光纪元",729,"ZERO POINT","归零型"],
+  ["最后广播纪元",1103,"VOYAGER","远航型"]
  ];
 
- const pal=choose(palettes);
- const side=r()<.5?-1:1;
-
- const first=[
-  "沉默","余晖","失落","苍白","寒潮","远古","寂静","漫长",
-  "逆光","无声","幽蓝","迟暮","永夜","深冬","琥珀","灰烬",
-  "黎明","低语","潮汐","落日","孤独","星尘","暗涌","归零"
+ const V5_BOSSES=[
+  ["ECLIPSE","日蚀王座"],
+  ["GEMINI","双生守望"],
+  ["ABBEY","寂静修道院"],
+  ["LOOM","维度织机"],
+  ["ARK","归零方舟"],
+  ["SIGNAL","最后信号"]
  ];
 
- const last=[
-  "群岛","回廊","遗迹","裂谷","星港","王座","边境","冰海",
-  "花园","钟摆","潮间带","穹顶","航道","荒原","礼赞","灯塔",
-  "纱幕","列车","长城","深渊","森林","余烬","群峰","信标"
+ const V5_STORY=[
+  [
+   "地球联合舰队",
+   "不要回应任何呼叫。即使它使用的是地球的语言。",
+   "中继站已经失联一百八十七年。它仍在发送昨日的天气。",
+   "前方巨舰维持着曲率封锁。摧毁锚点，我们只有一次逃离机会。"
+  ],
+  [
+   "远航舰队 / 残缺记录",
+   "我们正在离开太阳。可太阳的光，还在追赶我们。",
+   "镜像猎手学会了我们的规避动作。",
+   "两座引力锚互相守望。它们从未等到换防的舰队。"
+  ],
+  [
+   "黑域监听阵列",
+   "我们第一次追上了自己六十年前发出的光。",
+   "在这里，连死亡的消息都需要漫长的时间才能抵达。",
+   "他们没有制造星际监狱。他们只是降低了逃离的可能。"
+  ],
+  [
+   "空间观测记录",
+   "那颗恒星并没有熄灭。它只是失去了厚度。",
+   "一整座城市被压进了一张比尘埃更薄的平面。",
+   "请记住三维世界的样子。我们不知道还能保留它多久。"
+  ],
+  [
+   "最后一座人类中继站",
+   "如果你收到了这条消息，说明我们已经不需要你回来了。",
+   "文明的寿命，也许只是两次被发现之间的间隔。",
+   "归零方舟保存着一份星图。上面所有的家园都已划去。"
+  ],
+  [
+   "未知广播 / 人类语言",
+   "在最后一个人死去以后，地球的歌声仍将飞行数百万年。",
+   "我们花了一千年学会沉默，却只用一秒钟想起了故乡。",
+   "不要为我们复仇。带着这颗星球曾经存在过的证据，继续飞。"
+  ]
  ];
 
- const latin=[
-  "AURELIA","VESPER","NEREID","ORISON","LYRA","SABLE",
-  "CAELUM","LACUNA","NIVALIS","MERIDIAN","EIDOLON","HALCYON",
-  "NOCTIS","VELUM","SOLACE","THALASSA","AETHER","ARGENT"
- ];
-
- const t={
-  seed:seed0,
-  cn:choose(first)+choose(last),
-  name:choose(latin)+"-"+pad(seed0%1000,3),
-  amb:pal[0].map(v=>v*rr(.91,1.09)),
-  sun:pal[1].map(v=>v*rr(.94,1.04)),
-  planet:[side*rr(26,52),rr(-6,11),-125],
-  side,
-  radius:rr(.105,.226),
-  tilt:rr(-.61,.61),
-  rings:r()<.68?rr(.55,1):0,
-  ringShape:rr(3.1,8.7),
-  moon:r()<.72?rr(.18,.35):0,
-  moonAngle:rr(-1.1,1.1),
-  gas:rr(.18,1),
-  aurora:r()<.58?rr(.25,.86):0,
-  sunX:-side*rr(.09,.48),
-  sunY:rr(-.01,.19),
-  binary:r()<.31?1:0,
-  nebula:rr(0,1),
-  nebulaTilt:rr(-.5,.5),
-  cloudScale:rr(.72,1.48),
-  structure:floor(r()*5),
-  structureAngle:rr(-.68,.68),
-  colorShift:rr(.01,.95),
-  jetAngle:rr(-1.05,1.05),
-  dust:rr(.3,.8)
- };
-
- sectorCache.set(n,t);
- themes[n-1]=t;
-
- if(sectorCache.size>8){
-  const oldest=sectorCache.keys().next().value;
-  sectorCache.delete(oldest);
-  delete themes[oldest-1];
+ function rvEra(n=sector){
+  return V5_ERAS[clamp(n-1,0,5)];
  }
 
- return t;
-}
-
-function activeTheme(){
- return sectorTheme(
-  sector+(mode==="tunnel"&&stage>=4.35?1:0)
- );
-}
-
-function difficulty(){
- return min(8,(sector-1)*.82+(wave-1)*.47);
-}
-
-function propagation(){
- return 1-.62*smooth(min(blackTime,1));
-}
-
-function mobility(){
- return 1-.24*smooth(min(blackTime,1));
-}
-
-function beamReach(){
- return 95*(1-.54*smooth(min(blackTime,1)));
-}
-
-function folded(){
- return !!F&&F.state==="run";
-}
-
-function horizonProgress(){
- return mode==="tunnel"?clamp(stage/7.3):0;
-}
-
-function horizonPresence(){
- if(mode==="collapse")return .24*smooth(stage/3.15);
- if(mode!=="tunnel")return 0;
- return (.24+.76*smooth(stage/3.1))*
-  (1-smooth((stage-4.35)/2.95));
-}
-
-function horizonRadius(){
- if(mode==="collapse")return .008+.027*smooth(stage/3.15);
- if(mode!=="tunnel")return 0;
- const a=smooth(stage/4.35);
- return .035+.84*a*a;
-}
-
-function horizonCenter(){
- const t=mode==="tunnel"?smooth(stage/4.25):0;
- return [
-  mix(horizonAnchor[0],0,t)+horizonSide*.055*sin(t*PI),
-  mix(horizonAnchor[1],.055,t)+.045*sin(t*PI)
- ];
-}
-`
-  );
-
-  once(
-   'function themeId(){return (sector-1+(mode==="tunnel"&&stage>3.4?1:0))%4}',
-   `function themeId(){
-    activeTheme();
-    return sector-1+(mode==="tunnel"&&stage>=4.35?1:0);
-   }`
-  );
-
-  once(
-   "const t=themes[(sector-1)%4];",
-   "const t=sectorTheme(sector);"
-  );
-
-  once(
-   "db.run={sector,wave,score,phase,next,record:",
-   `db.run={sector,wave,score,phase,next,
-    voyageSeed,resonance,coreHarvest,grazeCount,
-    version:4,record:`
-  );
-
-  once(
-   'mode="ready";paused=choosing=false;sector=1;wave=0;',
-   `mode="ready";paused=choosing=false;sector=1;wave=0;
-    voyageSeed=newVoyageSeed();
-    sectorCache.clear();themes.length=0;
-    resonance=coreHarvest=grazeCount=0;
-    directorClock=formationSerial=0;
-    domainUsed=false;foldCooldown=0;
-    cinematicAge=0;
-    sectorTheme(1);`
-  );
-
-  once(
-   "sector=max(1,a.sector|0);wave=clamp(a.wave|0,1,4);",
-   `voyageSeed=(a.voyageSeed>>>0)||newVoyageSeed();
-    sectorCache.clear();themes.length=0;
-    resonance=clamp(a.resonance||0,0,8);
-    coreHarvest=a.coreHarvest||0;
-    grazeCount=a.grazeCount||0;
-    sector=max(1,a.sector|0);wave=clamp(a.wave|0,1,4);
-    sectorTheme(sector);`
-  );
-
-  report("✓ 组合式宇宙种子与 V3 存档迁移");
-
-  /* SKY SHADER */
-  replaceBlock(
-   "const skyFS=",
-   "const mp=program(",
-   "const skyFS=`"+String.raw`
-precision highp float;
-
-varying vec2 vScreen;
-
-uniform sampler2D uSpace;
-uniform vec3 uRight,uUp,uForward,uEye,uPlanet,uSun,uAmbient;
-uniform vec2 uFocal,uOffset;
-uniform float uTime,uTheme,uWarp,uDark,uMap,uAspect;
-
-uniform vec4 uPlanetStyle;
-uniform vec4 uOrbitStyle;
-uniform vec4 uStarStyle;
-uniform vec4 uCloudStyle;
-uniform vec4 uDetailStyle;
-uniform vec4 uHorizon;
-
-const float RVPI=3.14159265359;
-
-vec2 rvUV(vec3 d){
- return vec2(
-  atan(d.z,d.x)/(2.*RVPI)+.5,
-  asin(clamp(d.y,-1.,1.))/RVPI+.5
- );
-}
-
-float rvNoise(vec2 p){
- return texture2D(uSpace,fract(p)).a;
-}
-
-vec2 rvTurn(vec2 p,float a){
- float c=cos(a),s=sin(a);
- return vec2(c*p.x-s*p.y,s*p.x+c*p.y);
-}
-
-float rvCloud(vec2 p){
- float a=rvNoise(p);
- float b=rvNoise(rvTurn(p*2.11,.72)+.21);
- float d=rvNoise(rvTurn(p*4.31,-.53)+.61);
- return a*.55+b*.30+d*.15;
-}
-
-vec3 rvStar(vec3 ray,vec3 axis,vec3 color,float k){
- float d=max(0.,1.-dot(ray,axis));
- float a=.068*exp(-d*31.)
-        +.142*exp(-d*260.)
-        +.37*exp(-d*4700.)
-        +.92*exp(-d*118000.);
- return color*a*k;
-}
-
-void main(){
- vec2 horizonUV=vec2(
-  (vScreen.x-uHorizon.x)*uAspect,
-  vScreen.y-uHorizon.y
- );
-
- float rH=length(horizonUV);
- float radiusH=max(.0001,uHorizon.z);
-
- vec2 uvScreen=(vScreen-uOffset)/uFocal;
-
- float lens=uWarp*.095*radiusH/
-  (rH*rH+radiusH*.23+.008);
-
- uvScreen+=horizonUV*lens;
-
- vec3 ray=normalize(
-  uForward+uRight*uvScreen.x+uUp*uvScreen.y
- );
-
- vec2 uv=rvUV(ray);
-
- float rotateSky=uCloudStyle.y;
-
- vec2 spaceUV=vec2(
-  fract(uv.x+uCloudStyle.x*.72),
-  clamp(uv.y+.035*sin(uv.x*6.283+rotateSky),.01,.99)
- );
-
- vec3 baseSky=texture2D(uSpace,spaceUV).rgb;
-
- vec3 rgb=baseSky*mix(
-  vec3(.78,.91,1.),
-  uAmbient*1.45,.48
- );
-
- vec2 clouds=rvTurn(
-  vec2(ray.x,ray.y)*uCloudStyle.z,
-  rotateSky
- );
-
- clouds+=vec2(uCloudStyle.x*.63,uDetailStyle.w*.31);
-
- float f=rvCloud(clouds*.38);
- float g=rvCloud(clouds*.85+f*.23);
-
- float rift=exp(
-  -abs(clouds.y-.31+sin(clouds.x*2.4)*.13
-  +.36*(f-.5))*8.
- );
-
- float veil=pow(max(0.,g-.25),2.)*rift;
-
- vec3 cloudColor=mix(uAmbient,uSun,.17+.22*f);
-
- rgb+=cloudColor*veil*uCloudStyle.w*.58;
-
- float shadowLane=exp(
-  -abs(clouds.y-.33+sin(clouds.x*2.4)*.13
-  +.36*(f-.5))*39.
- );
-
- rgb*=1.-shadowLane*.32;
-
- vec3 sunAxis=normalize(
-  vec3(uStarStyle.x,uStarStyle.y,-1.)
- );
-
- rgb+=rvStar(ray,sunAxis,uSun,1.);
-
- if(uStarStyle.z>.5){
-  vec3 other=normalize(
-   sunAxis+vec3(.041,.022,.006)
-  );
-
-  rgb+=rvStar(ray,other,mix(uSun,uAmbient,.62),.71);
+ function rvBoss(n=sector){
+  return V5_BOSSES[clamp(n-1,0,5)];
  }
 
- vec3 worldCenter=uPlanet-uEye*.085;
- vec3 pd=normalize(worldCenter);
-
- float radiusP=uPlanetStyle.x;
-
- float cA=dot(ray,pd);
-
- vec3 delta=ray-pd*cA;
-
- vec3 px=normalize(cross(pd,vec3(0.,1.,0.)));
- vec3 py=normalize(cross(px,pd));
-
- vec2 sphereUV=vec2(
-  dot(delta,px),dot(delta,py)
- )/radiusP;
-
- sphereUV=rvTurn(sphereUV,uPlanetStyle.y);
-
- float rr=length(sphereUV);
-
- if(cA>0.){
-  float ringD=length(
-   vec2(sphereUV.x,sphereUV.y*uPlanetStyle.w)
-  );
-
-  float ringMask=smoothstep(1.19,1.27,ringD)*
-   (1.-smoothstep(1.71,1.83,ringD));
-
-  float gap=1.-.88*exp(-abs(ringD-1.51)*180.);
-
-  ringMask*=gap*uPlanetStyle.z*
-   (.066+.031*sin(ringD*203.)+
-    .018*sin(ringD*89.));
-
-  vec3 ringCol=mix(uAmbient,uSun,.48)*ringMask;
-
-  if(rr>1.||sphereUV.y<0.)rgb+=ringCol;
-
-  if(rr<1.){
-   float z=sqrt(max(0.,1.-rr*rr));
-
-   vec3 n=normalize(vec3(sphereUV,z));
-
-   vec2 lightXY=rvTurn(vec2(
-    dot(sunAxis,px),dot(sunAxis,py)
-   ),uPlanetStyle.y);
-
-   vec3 light=normalize(
-    vec3(lightXY*2.2,-.19)
-   );
-
-   float illum=max(0.,dot(n,light));
-
-   float ns=rvNoise(
-    vec2(sphereUV.x*.16,sphereUV.y*.71)
-    +vec2(uDetailStyle.w,.28)
-   );
-
-   float lat=sphereUV.y+
-    .023*sin(sphereUV.x*4.+ns*5.)+.022*ns;
-
-   float gas=.5+.16*sin(lat*63.+ns*4.)
-    +.084*sin(lat*151.+ns*7.)
-    +.039*sin(lat*297.);
-
-   float rock=rvCloud(
-    sphereUV*.31+vec2(uDetailStyle.w,.32)
-   );
-
-   float textureMix=mix(rock,gas,uOrbitStyle.z);
-
-   vec3 material=mix(
-    uAmbient*.31,uSun*.57,
-    clamp(textureMix,0.,1.)
-   );
-
-   vec3 body=vec3(.009,.019,.036)
-    +material*(.084+.91*illum);
-
-   float rim=pow(max(0.,1.-z),3.6);
-
-   body+=mix(uAmbient,uSun,.27)*
-    rim*(.16+.8*illum);
-
-   float aurora=exp(-abs(
-    abs(sphereUV.y)-.75-.04*sin(sphereUV.x*13.+ns)
-   )*56.);
-
-   body+=vec3(.11,.45,.38)*
-    aurora*uOrbitStyle.w*(.22+.78*illum);
-
-   if(sphereUV.y<0.)body+=ringCol*.73;
-
-   rgb=mix(rgb,body,1.-smoothstep(.991,1.,rr));
-  }
-
-  rgb+=uAmbient*exp(-abs(rr-1.)*107.)*.078;
-
-  if(uOrbitStyle.x>.001){
-   vec2 moonCenter=vec2(
-    cos(uOrbitStyle.y)*1.68,
-    sin(uOrbitStyle.y)*1.68
-   );
-
-   vec2 m=(sphereUV-moonCenter)/uOrbitStyle.x;
-
-   float ml=length(m);
-
-   if(ml<1.){
-    vec3 mn=normalize(vec3(
-     m,sqrt(max(0.,1.-ml*ml))
-    ));
-
-    float lit=max(0.,dot(
-     mn,normalize(vec3(-.72,.32,-.1))
-    ));
-
-    float stone=.42+.43*rvNoise(m*.17+.33);
-
-    vec3 moonColor=vec3(.024,.038,.057)
-     +mix(uAmbient,uSun,.43)*lit*stone;
-
-    rgb=mix(rgb,moonColor,1.-smoothstep(.97,1.,ml));
-   }
-  }
- }
-
- if(uDetailStyle.x>1.5&&uDetailStyle.x<2.5){
-  vec3 pulse=normalize(vec3(
-   -.41*sign(uPlanet.x),.09,-1.
-  ));
-
-  vec3 jet=vec3(
-   cos(uDetailStyle.y),sin(uDetailStyle.y),0.
-  );
-
-  jet=normalize(jet-pulse*dot(jet,pulse));
-
-  vec3 ort=normalize(cross(jet,pulse));
-
-  float along=dot(ray,jet);
-  float across=abs(dot(ray,ort));
-  float reach=max(0.,dot(ray,pulse));
-
-  rgb+=mix(uAmbient,vec3(.56,.72,1.),.55)*
-   exp(-across/(.0019+abs(along)*.036))*
-   pow(reach,13.)*.34;
-
-  rgb+=vec3(.55,.71,.92)*pow(reach,4200.)*.86;
- }
-
- if(uDark>.001){
-  float edge=smoothstep(.12,1.22,length(vScreen));
-
-  rgb=mix(
-   rgb,
-   rgb*vec3(.29,.41,.57),
-   uDark*(.38+.56*edge)
-  );
-
-  rgb+=vec3(.017,.028,.046)*
-   uDark*exp(-abs(length(vScreen)-.91)*9.);
- }
-
- if(uWarp>.001){
-  float h=rH/radiusH;
-
-  vec2 diskUV=rvTurn(horizonUV,.092);
-
-  float diskD=length(
-   vec2(diskUV.x,diskUV.y*4.9)
-  )/radiusH;
-
-  float photon=exp(-abs(h-1.)*86.);
-  float glow=exp(-abs(h-1.075)*13.);
-
-  float disk=exp(-abs(diskD-1.86)*3.9);
-
-  float grain=rvNoise(
-   vec2(
-    atan(diskUV.y,diskUV.x)/6.283+.5,
-    diskD*.21+uTime*.004
+ function rvLevel(){
+  const investments=Object.values(stats)
+   .reduce((a,b)=>a+(Number(b)||0),0);
+  return min(
+   5,
+   max(
+    min(5,sector-1),
+    floor(investments/5)
    )
   );
-
-  vec3 warm=mix(
-   vec3(.86,.64,.43),
-   vec3(.61,.76,.85),
-   clamp((diskD-1.)*.48,0.,1.)
-  );
-
-  rgb+=warm*uWarp*(
-   photon*.83+glow*.22+
-   disk*(.14+.25*grain)
-  );
-
-  float voidMask=1.-smoothstep(.955,1.012,h);
-
-  rgb=mix(rgb,vec3(.002,.005,.011),
-   voidMask*uWarp*.995);
  }
 
- rgb*=1.-.145*dot(vScreen,vScreen);
-
- rgb=mix(
-  rgb,vec3(.012,.025,.041)+rgb*.21,
-  uMap*.92
- );
-
- gl_FragColor=vec4(max(rgb,vec3(0.)),1.);
-}
-`+"`;"
-  );
-
-  once(
-   'uTime uTheme uWarp uDark uMap uAspect");',
-   'uTime uTheme uWarp uDark uMap uAspect uPlanetStyle uOrbitStyle uStarStyle uCloudStyle uDetailStyle uHorizon");'
-  );
-
-  once(
-   'gl.uniform1f(SU.uWarp,mode==="tunnel"?sin(clamp(stage/4.6)*PI):0);',
-   `gl.uniform1f(SU.uWarp,horizonPresence());
-
-    gl.uniform4f(
-     SU.uPlanetStyle,t.radius,t.tilt,t.rings,t.ringShape
-    );
-
-    gl.uniform4f(
-     SU.uOrbitStyle,t.moon,t.moonAngle,t.gas,t.aurora
-    );
-
-    gl.uniform4f(
-     SU.uStarStyle,t.sunX,t.sunY,t.binary,0
-    );
-
-    gl.uniform4f(
-     SU.uCloudStyle,t.nebula,t.nebulaTilt,t.cloudScale,t.dust
-    );
-
-    gl.uniform4f(
-     SU.uDetailStyle,t.structure,t.jetAngle,0,t.colorShift
-    );
-
-    const hc=horizonCenter();
-
-    gl.uniform4f(
-     SU.uHorizon,hc[0],hc[1],horizonRadius(),horizonProgress()
-    );`
-  );
-
-  report("✓ 恒星、星环、伴星、极光、星云裂谷");
-  report("✓ 无时间滚转的引力透镜着色器");
-
-  /* DISTANT MEGASTRUCTURES */
-  before(
-   "let ac=null,bus,filter",
-   String.raw`
-const dysonRemnant=(()=>{
- const m=new Mesh();
-
- for(let i=0;i<112;i++){
-  const phase=i*T/112;
-  const end=(i+1)*T/112;
-
-  if(
-   i%23===0||
-   (i>12&&i<20)||
-   (i>51&&i<65)||
-   (i>89&&i<95)
-  )continue;
-
-  const p=(a,r,z)=>[cos(a)*r,sin(a)*r,z];
-  const a=p(phase,21,0),b=p(end,21,0);
-
-  m.beam(a,b,.31,i%5?DARK:MET,5);
-  m.beam(p(phase,21.88,.08),p(end,21.88,.08),.12,EDGE,4);
-  if(i%3===0)m.beam(p(phase,20.21,0),p(phase,22.36,.1),.095,MET,4);
-  if(i%11===0)m.beam(p(phase,21.91,.11),p(end,21.91,.11),.075,AMBER,4);
+ function rvRadio(label,text,duration=5.4){
+  if(!text)return;
+  V5.radio.push({label,text,duration});
+  if(V5.radio.length>5)V5.radio.shift();
  }
 
- return m.finish();
-})();
+ function rvStory(slot){
+  const i=clamp(sector-1,0,5);
+  const item=V5_STORY[i];
+  const era=rvEra();
 
-function distantUniverse(){
- const t=activeTheme();
- if(dimension>.97)return;
+  const key=sector+"/"+slot;
 
- const side=-t.side;
- const fall=1-dimension;
- const scale=fall*(mode==="tunnel"?1-smooth(stage/3.65):1);
- if(scale<.02)return;
+  if(V5.storyKey===key)return;
+  V5.storyKey=key;
 
- if(t.structure===0){
-  draw(dysonRemnant,[side*35,6,-103],rot(.29,t.structureAngle,.3+t.structureAngle),scale*1.39,0,100,0,1,1);
+  if(sector>6&&slot===1){
+   rvRadio(
+    "DEEP TIME / "+(1103+(sector-6)*173),
+    "我们已无法知道，这片星空是否还属于原来的宇宙。"
+   );
+   return;
+  }
+
+  rvRadio(
+   era[0]+" "+era[1]+" / "+item[0],
+   item[slot]
+  );
  }
- if(t.structure===1){
-  draw(station,[side*26,5,-83],rot(.14,-.43,t.structureAngle),1.24*scale,0,100,0,1,1);
- }
- if(t.structure===3){
-  const r=randomStream(t.seed^8931);
-  for(let i=0;i<17;i++){
-   const x=side*(18+i*1.82),y=-4+sin(i*.51)*7+r()*3;
-   draw(crystal,[x,y,-78-r()*34],rot(r()*.71,i*.9,t.structureAngle),
-    [scale*(.54+r()*.71),scale*(1.3+r()*5.9),scale*(.54+r()*.71)],0,100,0,1,1);
+
+ function rvRadioFrame(d){
+  const el=$("rv5Radio");
+
+  $("rv5Edition").style.display=
+   mode==="ready"?"block":"none";
+
+  if(paused||choosing||calibrating||
+    mode==="ready"||mode==="dead"||F){
+   el.style.opacity=0;
+   return;
+  }
+
+  if(!V5.message&&V5.radio.length){
+   V5.message=V5.radio.shift();
+   V5.messageAge=0;
+   el.querySelector("small").textContent=V5.message.label;
+   el.querySelector("b").textContent=V5.message.text;
+  }
+
+  if(!V5.message){
+   el.style.opacity=0;
+   return;
+  }
+
+  V5.messageAge+=d;
+  const t=V5.messageAge;
+  const a=
+   smooth(t/.58)*
+   smooth((V5.message.duration-t)/.72);
+
+  el.style.opacity=a*.94;
+  el.style.transform=
+   "translateX("+(-9*(1-a))+"px)";
+
+  if(t>=V5.message.duration){
+   V5.message=null;
+   el.style.opacity=0;
   }
  }
- if(t.structure===4){
-  for(let i=0;i<3;i++){
-   draw(station,[side*(22+i*6),4-i*3,-105-i*9],rot(.25+i*.08,-.58,t.structureAngle+i*.19),scale*(.51+i*.14),0,100,0,1,1);
+
+ function rvReset(){
+  V5.radio.length=0;
+  V5.message=null;
+  V5.messageAge=0;
+  V5.impacts.length=0;
+  V5.rings.length=0;
+  V5.mines.length=0;
+  V5.trail.length=0;
+  V5.hitGate=0;
+  V5.soundGate=0;
+  V5.timeKick=0;
+  V5.tier=0;
+  V5.storyKey="";
+  V5.nextThreat=0;
+  V5.pulse=0;
+  V5.defense=0;
+  V5.bank=0;
+  V5.tutorial={};
+  V5.lastSector=0;
+
+  $("rv5Radio").style.opacity=0;
+ }
+
+ function rvBeginWave(){
+  V5.mines.length=0;
+  V5.trail.length=0;
+  V5.introClock=0;
+  V5.tier=rvLevel();
+
+  if(V5.lastSector!==sector){
+   V5.lastSector=sector;
+   rvStory(1);
+  }else if(wave===2){
+   rvStory(2);
+  }
+
+  if(sector===1&&wave===1){
+   teach(
+    "rv5Drive",
+    "拖动屏幕驾驶 · 主炮已自动接管",
+    4.1
+   );
+  }
+
+  if(sector===1&&wave===2){
+   teach(
+    "rv5Lock",
+    "长按导弹锁定多艘敌舰 · 松开发射",
+    4.2
+   );
+  }
+
+  if(sector===2&&wave===1){
+   rvRadio(
+    "AIRFRAME / SILVERWING",
+    "银翼组件已展开。新的强化分支已接入战机。",
+    4.3
+   );
+  }
+
+  if(sector===3&&wave===1){
+   rvRadio(
+    "AIRFRAME / DEEP SPACE",
+    "深空外挂安装完成。注意带有收缩刻度的静默雷区。",
+    4.8
+   );
+  }
+
+  if(sector===4&&wave===1){
+   rvRadio(
+    "AIRFRAME / ECLIPTIC",
+    "维度编织者正在改写局部空间。离开它们标记的交线。",
+    4.8
+   );
   }
  }
-}
-`
-  );
 
-  replaceBlock(
-   "  if(themeId()===1)draw(station,",
-   " }\n for(const a of wrecks){",
-   "  distantUniverse();"
-  );
+ /* ---------- restrained impulse synthesis ---------- */
 
-  report("✓ 戴森残环、星港、晶体遗迹");
+ function rvSound(kind,power=1){
+  if(!ac||muted)return;
 
-  /* ROGUELITE BALANCE */
-  before(
-   "function themeId(){",
-   String.raw`
-const moduleLimits={
- spread:3,rail:3,drone:3,arc:3,
- shock:3,rack:3,armor:5,reactor:3,
- ion:3,duration:2,echo:3,singularity:1
-};
-
-function sanitizeProgress(){
- for(const key in moduleLimits){
-  stats[key]=clamp(Number(stats[key])||0,0,moduleLimits[key]);
- }
- P.maxShield=clamp(P.maxShield||100,100,180);
- P.shield=clamp(P.shield,0,P.maxShield);
- P.ammo=clamp(P.ammo,0,6+stats.rack*2);
-}
-
-function lv(key){
- const n=stats[key]||0;
- return n/(1+.18*max(0,n-1));
-}
-`
-  );
-
-  once(
-   'const pool=modules.filter(m=>{',
-   `const pool=modules.filter(m=>{
-    if(stats[m[0]]>=moduleLimits[m[0]])return false;`
-  );
-
-  once(
-   " cardList=saved||[];",
-   ` const service=[
-    ["repair","FIELD REPAIR","战地修复","机体恢复 35 点","#a8d9cb"],
-    ["charge","CAPACITOR","电容补充","获得 32% 觉醒能量","#c3b7e8"],
-    ["reload","SUPPLY","紧急补给","导弹装满，护盾恢复 28 点","#d8b78f"]
-   ];
-   if(pool.length<3)pool.push(...service);
-   cardList=saved||[];`
-  );
-
-  once('stats[m[0]]+1','(stats[m[0]]||0)+1');
-
-  once(
-   " stats[m[0]]++;",
-   ` if(m[0]==="repair")P.hp=min(100,P.hp+35);
-    else if(m[0]==="charge")P.meter=min(100,P.meter+32);
-    else if(m[0]==="reload"){
-     P.ammo=6+stats.rack*2;
-     P.shield=min(P.maxShield,P.shield+28);
-    }
-    else stats[m[0]]++;`
-  );
-
-  once(
-   'if(m[0]==="armor"){P.maxShield+=20;P.hp=min(100,P.hp+38)}',
-   `if(m[0]==="armor"){
-     P.maxShield=min(180,P.maxShield+16);
-     P.hp=min(100,P.hp+32)
-    }`
-  );
-
-  once(
-   'announce(m[2]+"  /  LV "+stats[m[0]],2.1);',
-   'announce(m[2]+(stats[m[0]]?"  /  LV "+stats[m[0]]:""),2.1);'
-  );
-
-  once(
-   'dimension=0;setSector();P.hp=max(1,P.hp);P.inv=2;',
-   'sanitizeProgress();\n    dimension=0;setSector();P.hp=max(1,P.hp);P.inv=2;'
-  );
-
-  once('觉醒伤害提高 28%，光流截面增宽','提高光流伤害与截面宽度，后续等级收益递减');
-  once('觉醒延长 1.5 秒，充能周期缩短 1 秒','觉醒延长 0.8 秒，充能周期略微缩短');
-  once('function overDuration(){return 7+1.5*stats.duration}','function overDuration(){return 4.8+.8*stats.duration}');
-
-  report("✓ 肉鸽等级上限及后期补给池");
-
-  /* WAVE DIRECTOR */
-  once(
-   "boss=null;dimension=0;F=null;P.inv=max(P.inv,1.3);clearInput();",
-   `boss=null;dimension=0;F=null;
-    directorClock=0;domainUsed=false;foldCooldown=0;
-    blackTime=0;foldCount=0;
-    P.inv=max(P.inv,1.3);clearInput();`
-  );
-
-  once(
-   'boss.hp=boss.max=2950*(1+.32*(sector-1));',
-   `boss.hp=boss.max=2250*(1+.155*min(9,sector-1));
-    directorClock=0;domainUsed=false;
-    blackTime=foldCooldown=0;
-    boss.reinforce=7.2;boss.phaseIndex=0;`
-  );
-
-  once(
-   'hp:hp*(1+.2*(sector-1)),max:hp*(1+.2*(sector-1)),',
-   'hp:hp*(1+.075*min(10,sector-1)),\n    max:hp*(1+.075*min(10,sector-1)),'
-  );
-
-  once(
-   'deflect:0,ramHit:new Set()};',
-   `deflect:0,ramHit:new Set(),
-    scale:1,role:"line",escort:null,
-    flank:sign(x)||1,coreFlash:0,
-    planarClock:rnd(.8,2.3),foldY:y,
-    stun:0,burst:0,burstClock:0,
-    shadowClock:rnd(2.4,5.1),
-    foldCore:0,coreBroken:false,
-    aimLocked:false,retreat:false};`
-  );
-
-  replaceBlock(
-   "function group(){",
-   "function targets(){",
-   String.raw`
-function group(){
- const i=groupIndex++;
- const d=difficulty(),early=sector===1&&wave<=2,side=i%2?1:-1,x=rnd(-2,2),y=rnd(-1.35,1.35);
- const n=min(7,early?2+wave:3+floor(d*.55)+wave%2);
- const formation=formationSerial++%4;
-
- for(let j=0;j<n;j++){
-  const wing=j%2?1:-1,slot=floor(j/2);
-  const q=spawn("swarm",formation===0?clamp(x+(j-(n-1)/2)*2.66,-8,8):wing*(4.1+.86*slot),
-   clamp(y+sin(j*1.8)*1.45,-3.1,3.1),-72-j*3.7,j*.16);
-  q.role=early&&i===0?"line":j%3===0?"hunter":"flank";
-  q.flank=wing;q.fire=rnd(.48,1.38)+j*.13;
- }
-
- if((wave>=2||sector>1)&&i%2===1){
-  const sniper=spawn("sniper",side*3.8,rnd(-1.2,1.3),-88,.36);
-  sniper.role="artillery";sniper.laser=rnd(1.05,1.85);
-  const guard=spawn("guard",side*4.7,rnd(-1,1),-78,.12);
-  guard.role="escort";guard.escort=sniper.id;
-  if(d>2.1&&i%3===1){
-   const second=spawn("sniper",-side*5.1,rnd(-1.8,1.8),-94,.91);
-   second.laser=2.32;second.role="artillery";
+  if(kind==="hit"){
+   if(V5.soundGate>0)return;
+   V5.soundGate=.048;
+   tone(780,205,.057,.024*power,"triangle");
+   tone(145,72,.083,.032*power);
+   return;
   }
- }else if(i%2===0){
-  const guard=spawn("guard",side*5.2,rnd(-1.6,1.6),-79,.31);
-  guard.role="vanguard";
- }
 
- if(i===1)spawn("cargo",-side*6.2,rnd(-1.6,1.6),-81,.53);
- if(i%2===0||wave===3)spawn("crystal",rnd(-4.1,4.1),rnd(-2,2),-72,.21);
- if((wave>=2&&i===1)||(d>2.3&&i===3)){
-  const drop=spawn("drop",side*6.4,1.3,-87,.76);
-  drop.fire=1.6;
- }
- if(d>3&&i%3===2){
-  const q=spawn("swarm",-side*7.3,0,-84,.4);
-  q.role="shadow";q.fire=.7;
- }
-}
+  if(kind==="break"){
+   tone(1240,320,.19,.085,"triangle");
+   tone(175,43,.29,.14);
+   tone(93,39,.37,.095,"sine",.035);
+   hiss(.12,.068,3100);
+   return;
+  }
 
-function activeHostiles(){
- return enemies.filter(e=>!e.dead&&e.type!=="cargo"&&e.type!=="crystal").length;
-}
+  if(kind==="core"){
+   tone(165,51,.26,.14);
+   tone(1050,620,.18,.064,"triangle");
+   tone(660,990,.23,.053,"sine",.036);
+   return;
+  }
 
-function pressure(){
- const count=activeHostiles();
- const threatened=bullets.filter(b=>!b.dead&&dist(P.p,b.p)<12).length;
- return count*.085+threatened*.032+(P.hp<30?.31:0);
-}
+  if(kind==="impact"){
+   tone(116,35,.23,.16*power);
+   tone(63,29,.32,.11*power);
+   hiss(.11,.085*power,1100);
+   return;
+  }
 
-function startDomain(seconds){
- if(blackTime>0)return;
- blackTime=seconds;domainUsed=true;sound("fold");
- announce("低光速黑域 · 敌我弹道与机动同时受限",3.4);
-}
-`
-  );
+  if(kind==="anchor"){
+   tone(82,31,2.45,.23);
+   tone(41,22,3.4,.16,"triangle");
+   tone(246,123,2.8,.058,"sine",.26);
+   return;
+  }
 
-  report("✓ 战斗导演与多舰种协同编队");
-
-  /* TARGETING AND CORE LOGIC */
-  replaceBlock(
-   "function targets(){",
-   "function spark(",
-   String.raw`
-function targets(){
- return enemies.filter(e=>!e.dead&&e.age>.65&&(folded()||e.p[2]<P.p[2]-.35));
-}
-
-function corePoint(e){
- if(!folded()||e.coreBroken)return e.p;
- const r=e.type==="boss"?2.65:e.type==="sniper"?1.12:e.r*.43;
- const a=e.a+world*(e.type==="boss"?.83:1.32);
- return add(e.p,[cos(a)*r,0,sin(a)*r*.73]);
-}
-
-function coreRadius(e){
- return e.type==="boss"?1.03:e.type==="sniper"?.77:.52;
-}
-
-function nearest(radius=4.4,origin=P.p){
- let best=null,cost=Infinity;
- for(const e of enemies){
-  if(e.dead||e.age<.65)continue;
-  if(!folded()&&e.p[2]>origin[2]-.4)continue;
-  const v=sub(e.p,origin),r=folded()?hypot(v[0],v[2]):hypot(v[0],v[1]);
-  let k=folded()?r:r+.026*abs(v[2]);
-  if(e.type==="crystal"&&activeHostiles()>4)k-=.85;
-  if(e.type==="sniper"&&e.warn>0)k-=.62;
-  if(e.type==="drop"&&e.attack>0)k+=1.1;
-  if(r<(folded()?42:radius+e.r)&&k<cost){cost=k;best=e}
- }
- return best;
-}
-
-function guardOf(e){
- if(folded())return null;
- return enemies.find(q=>!q.dead&&q.type==="guard"&&q.shield>0&&q.escort===e.id&&q.age>1.2&&dist(q.p,e.p)<10);
-}
-
-function harvestCore(e){
- if(e.coreBroken)return;
- e.coreBroken=true;
- coreHarvest++;
- if(F)F.harvest++;
- const p=corePoint(e);
-
- P.meter=min(100,P.meter+5);
- P.shield=min(P.maxShield,P.shield+3);
- score+=e.type==="boss"?1050:230;
- spark(p,13,"#dfc58f",.76);
- sound("node",1.12);
-}
-`
-  );
-
-  once(
-   'if(!e||e.dead||e.age<.48)return;\n if(e.shield>0',
-   `if(!e||e.dead||e.age<.48)return;
-    const guardian=guardOf(e);
-    if(guardian&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<4.6){
-     guardian.shield=max(0,guardian.shield-n*.52);
-     guardian.deflect=.17;
-     if(Math.random()<.2)bolt(guardian.p,e.p);
-     if(guardian.shield<=0){
-      spark(guardian.p,16,"#9bc9d6",1.2);sound("shield");
-      announce("护卫屏障瓦解 · 重型舰暴露",1.8);
-     }else{
-      teach("escortV4","护卫舰正在拦截火力 · 优先击破护盾或使用导弹",3.8);
-     }
-     return;
-    }
-    if(folded()){
-     if(kind==="core"){
-      n*=e.type==="boss"?2.35:3.15;
-      e.coreFlash=.16;
-      if(!e.coreBroken){
-       e.foldCore+=n;
-       const threshold=e.type==="boss"?min(390,e.max*.135):min(105,e.max*.65);
-       if(e.foldCore>=threshold)harvestCore(e);
-      }
-     }else if(kind==="gun")n*=.28;
-     else if(kind==="beam")n*=.56;
-    }
-    if(!folded()&&e.shield>0`
-  );
-
-  once('if(e.type==="drop"&&kind==="gun"){','if(!folded()&&e.type==="drop"&&kind==="gun"){');
-  once('n*=e.attack>0?.12:.31;','n*=e.attack>0?.16:.42;');
-  once(
-   'if(chain&&stats.arc&&kind==="gun"&&Math.random()<min(.62,.14+stats.arc*.09)){',
-   'if(chain&&stats.arc&&(kind==="gun"||kind==="core")&&Math.random()<min(.35,.105+lv("arc")*.074)){'
-  );
-  once('damage(f,9+4*stats.arc,"arc",e.p,false)','damage(f,8+3.2*lv("arc"),"arc",e.p,false)');
-  once(
-   'bolt(e.p,f.p);damage(f,115,"arc",e.p,false);',
-   `bolt(e.p,f.p);
-    const blastDistance=dist(e.p,f.p);
-    damage(f,(f.type==="boss"?155:178)*(.58+.42*clamp(1-blastDistance/26)),"arc",e.p,false);
-    f.stun=max(f.stun||0,.42);`
-  );
-  once('bullets=bullets.filter(b=>dist(e.p,b.p)>20);','bullets=bullets.filter(b=>dist(e.p,b.p)>19);\n    P.meter=min(100,P.meter+7);');
-  once('mode="collapse";stage=0;bullets=[];lasers=[];clearInput();P.inv=4;F=null;ui();return;','beginCollapse(e);\n    return;');
-  once('const p=corePoint(e);\n\n P.meter=min(100,P.meter+5);','const p=e.lastCorePoint||e.p;\n\n    P.meter=min(100,P.meter+5);');
-
-  report("✓ 护卫屏障、晶体共振与二维核心伤害");
-
-  /* PLAYER FIREPOWER */
-  once('const speed=stats.rail?95:74;','const speed=stats.rail?90:76;');
-  once(
-   'power:(8.6+stats.rail*2.4)*k*(P.amp>0?1.23:1),age:0,hit:new Set(),pierce:stats.rail,dead:false',
-   'power:(8.05+lv("rail")*1.48)*k*(P.amp>0?1.13:1),age:0,hit:new Set(),pierce:min(5,stats.rail+floor(resonance/3)),dead:false'
-  );
-
-  replaceBlock(
-   "function shoot(){",
-   "function overDuration(){",
-   String.raw`
-function planarAim(e,p){
- const target=corePoint(e),delta=sub(target,p);
- const flight=min(.36,len(delta)/max(12,76*propagation()));
- if(!e.coreBroken){
-  const radius=e.type==="boss"?2.65:e.type==="sniper"?1.12:e.r*.43;
-  const speed=e.type==="boss"?.83:1.32,angle=e.a+(world+flight)*speed;
-  return add(e.p,[cos(angle)*radius,0,sin(angle)*radius*.73]);
- }
- return target;
-}
-
-function shoot(){
- const plane=folded(),t=nearest(plane?42:P.amp>0?5.5:4.25);
- for(const s of [-1,1]){
-  const p=point([s*1.13,.13,-1.43]);
-  if(plane)p[1]=0;
-  let q=norm([-s*.047,0,-1]);
-  if(t){const target=plane?planarAim(t,p):t.p;q=norm(sub(target,p))}
-  gun(p,q);
-  if(stats.spread){
-   const side=plane?[q[2]*s*.15,0,-q[0]*s*.15]:[s*.138,0,0];
-   gun(p,norm(add(q,side)),.24+lv("spread")*.073);
+  if(kind==="arrival"){
+   [110,164.81,220,329.63].forEach((f,i)=>{
+    tone(f,f*1.004,2.1,.062,"sine",i*.13);
+   });
+   return;
   }
  }
- if(fireSound<=0){sound("gun");fireSound=.094}
- P.fire=max(.095,.137-lv("reactor")*.009);P.heat=.068;
-}
-`
-  );
 
-  once(
-   'P.perfect=true;P.cool=0;slow=.5;P.inv=.9;record.perfect++;',
-   'P.perfect=true;P.cool=.32;slow=.32;P.inv=.73;record.perfect++;\n    grazeCount++;P.meter=min(100,P.meter+10+resonance*.55);'
-  );
-  once(
-   'launchMissiles(targets(),min(10,6+stats.rack),true);',
-   `if(!folded()){launchMissiles(targets(),min(5,3+stats.rack),true)}
-    else{for(const e of enemies){if(e.dead||dist(e.p,P.p)>7)continue;damage(e,29,"shock",P.p,false)}}`
-  );
-  once('sound("perfect");announce("极限擦弹 · 反击齐射",1.45);','sound("perfect");announce(folded()?"极限擦弹 · 平面震荡":"极限擦弹 · 回能反击",1.45);');
-  once(
-   'if(F){const t=foldTarget();dx=t.x-P.x;dy=t.y-P.y}',
-   'if(F){const t=nearest(42);if(t){dx=t.p[0]-P.x;dy=-t.p[2]-P.y}else{[dx,dy]=lastDir}}'
-  );
-  once('P.dx=dx*(F?7.2:9.1);P.dy=dy*(F?7.2:5.4);','P.dx=dx*(F?7.2:9.1)*mobility();\n    P.dy=dy*(F?7.2:5.4)*mobility();');
-  once('if(!F){\n  for(const b of bullets)if(dist(P.p,b.p)<1.65)','if(!F||folded()){\n     for(const b of bullets)if(dist(P.p,b.p)<1.65)');
-  once('damage(e,38+stats.shock*16,"shock")','damage(e,30+lv("shock")*12,"shock")');
+ function rvImpact(p,col="#b6d6dc",power=1,kind="hit"){
+  if(V5.impacts.length>68)V5.impacts.shift();
 
-  once('const bx=map?13:8.6,by=map?11:4.7;','const bx=map?13:8.6,by=map?11:4.7;\n    const spatialD=d*mobility();');
-  once('P.tx+=dx*d*(map?15:13);P.ty+=dy*d*(map?15:9.8)','P.tx+=dx*spatialD*(map?15:13);P.ty+=dy*spatialD*(map?15:9.8)');
-  once('P.tx+=gx*d*(map?18:16.7);P.ty+=gy*d*(map?18:10.8)','P.tx+=gx*spatialD*(map?18:16.7);P.ty+=gy*spatialD*(map?18:10.8)');
-  once('P.x=damp(P.x,P.tx,map?17:14,d);P.y=damp(P.y,P.ty,map?17:14,d);','P.x=damp(P.x,P.tx,map?17:14,spatialD);P.y=damp(P.y,P.ty,map?17:14,spatialD);');
-  once('const a=beamStart(s),b=add(a,mul(beamAim,95));','const a=beamStart(s);const b=add(a,mul(beamAim,beamReach()));');
-  once('damage(f,(210+stats.ion*59)*d,"beam",P.p,false);','damage(f,(156+lv("ion")*31)*d*(stats.singularity?.83:1),"beam",P.p,false);');
-  once('if(stats.echo&&Math.random()<.42){','if(stats.echo&&Math.random()<.24){');
-  once('damage(q,15+stats.echo*5,"arc",f.p,false)','damage(q,10+lv("echo")*3.7,"arc",f.p,false)');
-  once('P.meter=min(100,P.meter+100*d/max(22,27.5-stats.duration));','P.meter=min(100,P.meter+100*d/max(24,29-stats.duration*.75)*(1+resonance*.035));');
-  once('P.drone=.37;','P.drone=.46;');
-  once('if(e)gun(p,sub(e.p,p),.68+stats.drone*.062);','if(e)gun(p,sub(e.p,p),.57+lv("drone")*.044);');
-  once('const distZ=i*5.8,waveOff=','const distZ=i*beamReach()/14,waveOff=');
-
-  report("✓ 主炮、磁轨、导弹、觉醒与冲刺平衡");
-  report("✓ 双向低光速传播及机动限制");
-
-  /* PLANAR WARFARE */
-  replaceBlock(
-   "function startFold(){",
-   "function updateEnemy(e,d){",
-   String.raw`
-function planarPosition(p){return [p[0],0,p[2]+8]}
-
-function moveToPlane(){
- for(const e of enemies){
-  e.foldY=e.p[1];e.p=planarPosition(e.p);
-  e.coreBroken=false;e.foldCore=0;e.coreFlash=0;
-  e.planarClock=rnd(.85,2.1);e.planarAngle=e.a;e.planarDistance=dist(e.p,P.p);
-  e.warn=0;e.trail=[];
-  if(e.type==="drop"){e.attack=0;e.phase=0;e.fire=1.3;e.ramHit.clear()}
+  V5.impacts.push({
+   p:[...p],
+   col,power,kind,
+   age:0,
+   phase:rnd(0,T),
+   life:
+    kind==="shield"?.49:
+    kind==="core"?.4:.23
+  });
  }
- for(const list of [shots,bullets,missiles,drops]){
-  for(const a of list){
-   a.foldY=a.p[1];a.p=planarPosition(a.p);
-   if(a.v){
-    const speed=len(a.v);a.foldVY=a.v[1];
-    const n=norm([a.v[0],0,a.v[2]]);
-    a.v=mul(len(n)>.01?n:[0,0,-1],speed);
+
+ function rvRing(p,col,k=1,life=.54){
+  if(V5.rings.length>28)V5.rings.shift();
+  V5.rings.push({
+   p:[...p],col,k,age:0,life,phase:rnd(0,T)
+  });
+ }
+
+ function rvHit(e,n,kind,source){
+  if(!battle()||e.dead)return;
+
+  const special=kind==="core";
+  const beam=kind==="beam";
+
+  if(beam&&V5.hitGate>0)return;
+
+  if(!special&&V5.hitGate>0&&Math.random()>.24)return;
+
+  V5.hitGate=.036;
+
+  const toward=norm(sub(source,e.p));
+
+  let p=add(
+   e.p,
+   mul(toward,min(2.5,e.r*.76))
+  );
+
+  if(special&&e.lastCorePoint)p=e.lastCorePoint;
+
+  p=add(p,[
+   rnd(-.18,.18),
+   rnd(-.13,.13),
+   rnd(-.18,.18)
+  ]);
+
+  rvImpact(
+   p,
+   special?"#ebcc96":"#b5d2d8",
+   special?1.38:.74,
+   special?"core":"hit"
+  );
+
+  if(special){
+   V5.pulse=max(V5.pulse,.12);
+   if(V5.soundGate<=0){
+    rvSound("core");
+    V5.soundGate=.115;
    }
-   if(a.source)a.source=planarPosition(a.source);
-   if(a.trail)a.trail=[];
-  }
- }
- for(const a of lasers){a.a=planarPosition(a.a);a.b=planarPosition(a.b)}
-}
-
-function restoreSpace(){
- for(const e of enemies){
-  if(e.dead)continue;
-  e.p=[clamp(e.p[0],-11,11),clamp(e.foldY??e.y,-4.5,4.5),min(-3.2,e.p[2]-8)];
-  e.warn=0;e.trail=[];e.fire=max(.7,e.fire);e.laser=max(1.2,e.laser);
-  if(e.type==="drop"){e.attack=0;e.phase=0;e.ramHit.clear();e.fire=1.65}
-  e.x=clamp(e.p[0],-7.5,7.5);
- }
- for(const list of [shots,bullets,missiles,drops]){
-  for(const a of list){
-   a.p=[a.p[0],a.foldY??0,a.p[2]-8];
-   if(a.v){
-    const speed=len(a.v),v=[a.v[0],a.foldVY??0,a.v[2]];
-    a.v=mul(norm(v),speed);
-   }
-   if(a.source)a.source=[a.source[0],0,a.source[2]-8];
-   if(a.trail)a.trail=[];
-  }
- }
- for(const a of lasers){a.a[2]-=8;a.b[2]-=8}
-}
-
-function startFold(){
- if(F||!battle()||P.over>0||foldCooldown>0)return false;
- const duration=mode==="boss"?13.8:11.8;
- F={state:"in",time:0,elapsed:0,duration,harvest:0,old:[P.x,P.y],oldP:[...P.p],
-  source:mode,cuts:[],cutClock:2.1,lastPos:[P.x,-8],entered:false};
- foldCount++;foldCooldown=duration+9;clearInput();
- P.dash=P.boost=0;P.inv=max(P.inv,1.25);silence=.14;sound("fold");
- announce("二向箔展开 · 三维装甲正在失效",2.65);ui();return true;
-}
-
-function addPlanarCut(origin,angle,delay=0){
- if(!F||!folded())return;
- const v=[cos(angle),0,sin(angle)],center=[clamp(origin[0],-11,11),0,clamp(origin[2],-10,10)];
- F.cuts.push({a:sub(center,mul(v,32)),b:add(center,mul(v,32)),age:-delay,warn:1.32,life:1.72,hit:false,victims:new Set()});
-}
-
-function geometricVolley(e){
- if(!folded())return;
- const base=atan2(P.p[2]-e.p[2],P.p[0]-e.p[0]);
- const target=[clamp(P.p[0]+P.vx*.17,-11,11),0,clamp(P.p[2]-P.vy*.17,-10,10)];
- addPlanarCut(target,base+PI*.5);
- if(e.type==="boss"){
-  addPlanarCut([target[0]+2.8*sin(world),0,target[2]+2.6*cos(world)],base+.64,.45);
-  if(e.hp<e.max*.42)addPlanarCut(target,base-.67,.92);
- }
- tone(320,650,.42,.045,"triangle");
-}
-
-function updateCuts(d){
- if(!folded())return;
- const f=F;
- for(const a of f.cuts){
-  a.age+=d;if(a.age<a.warn||a.age>a.life)continue;
-  if(!a.hit&&segment(a.a,a.b,P.p)<.57){
-   a.hit=true;if(P.dash>0)perfect();else hurt(19);if(!battle())return;
-  }
-  for(const e of enemies){
-   if(e.dead||e.age<.55||a.victims.has(e.id))continue;
-   if(segment(a.a,a.b,e.p)<e.r*.72+.28){
-    a.victims.add(e.id);
-    damage(e,e.type==="boss"?78:e.type==="sniper"?112:93,"cut",a.a,false);
-    spark(e.p,7,"#d8a783",.73);if(!battle())return;
-   }
-  }
-  for(const b of bullets)if(!b.dead&&segment(a.a,a.b,b.p)<.24)b.dead=true;
-  for(const b of shots)if(!b.dead&&segment(a.a,a.b,b.p)<.24)b.dead=true;
- }
- f.cuts=f.cuts.filter(a=>a.age<a.life);
-}
-
-function finishFold(){
- if(!folded())return;
- const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];
- P.dash=0;P.inv=max(P.inv,1.65);record.folds++;
- const before=resonance;resonance=min(8,resonance+min(4,f.harvest));
- const gain=resonance-before;
- score+=420+f.harvest*190;P.meter=min(100,P.meter+f.harvest*3);
- clearInput();sound("door");
- announce(gain>0?"三维重构 · 维度残响 +"+gain:"三维重构 · 未捕获核心",2.8);
-}
-
-function updateFold(d){
- if(!F)return;
- const f=F;f.time+=d;
- if(f.state==="in"){
-  dimension=smooth(f.time/1.72);
-  P.p=lerp(f.oldP,[f.old[0],0,8],dimension);
-  if(f.time>=1.72){
-   f.state="run";f.time=0;f.entered=true;
-   P.x=P.tx=f.old[0];P.y=P.ty=-8;P.p=[P.x,0,8];P.vx=P.vy=0;
-   moveToPlane();P.cool=0;P.inv=1;dimension=1;clearInput();
-   announce("二维剖面战争 · 追击金色核心，避开切割线",3.4);ui();
-  }
-  return;
- }
- if(f.state==="out"){
-  dimension=1-smooth(f.time/1.82);
-  const destination=[clamp(f.exit[0],-8.6,8.6),f.old[1],0];
-  P.p=lerp(destination,f.exit,dimension);
-  if(f.time>=1.82){
-   restoreSpace();
-   P.x=P.tx=destination[0];P.y=P.ty=destination[1];P.p=[P.x,P.y,0];
-   P.vx=P.vy=0;P.inv=1.15;F=null;dimension=0;clearInput();ui();
-  }
-  return;
- }
- f.elapsed+=d;f.cutClock-=d;
- if(f.cutClock<=0){
-  f.cutClock=mode==="boss"?3.8:rnd(3.3,4.45);
-  addPlanarCut([clamp(P.x+rnd(-2.2,2.2),-11,11),0,clamp(-P.y+rnd(-2,2),-10,10)],rnd(-1.19,1.19));
- }
- updateCuts(d);
- if(!F||!battle())return;
- if(f.elapsed>=f.duration)finishFold();
-}
-`
-  );
-
-  report("✓ 二维剖面战争 / PLANAR WARFARE");
-
-  /* TACTICAL ENEMY AI */
-  replaceBlock(
-   "function updateEnemy(e,d){",
-   "function entities(d){",
-   String.raw`
-function predictedPlayer(seconds){
- const k=clamp(seconds,0,.46);
- return folded()?
-  [clamp(P.x+P.vx*k,-13,13),0,clamp(-P.y-P.vy*k,-11,11)]:
-  [clamp(P.x+P.vx*k,-8.6,8.6),clamp(P.y+P.vy*k,-4.7,4.7),P.p[2]];
-}
-
-function enemyBurst(e,plane=false){
- const d=difficulty(),big=e.type==="boss",heavy=e.type==="sniper";
- const target=predictedPlayer(big?.18:e.role==="hunter"?.29:.095);
- const direction=norm(sub(target,e.p)),speed=(plane?9.3:11.1)+min(4.9,d*.68),base=mul(direction,speed);
-
- if(big){
-  e.pattern=(e.pattern||0)+1;
-  const low=e.hp<e.max*.42,count=plane?(low?11:8):(low?9:7);
-  if(e.pattern%3===0&&plane){
-   for(let i=0;i<count;i++){const a=i*T/count+world*.36;hostile(e.p,[cos(a)*speed*.87,0,sin(a)*speed*.87])}
   }else{
-   const tangentVector=plane?norm([direction[2],0,-direction[0]]):[1,0,0];
-   for(let i=0;i<count;i++){
-    const j=i-(count-1)/2;let v=add(base,mul(tangentVector,j*(plane?1.68:1.27)));
-    if(!plane)v[1]+=sin(j*.8+world)*1.27;
-    hostile(e.p,v);
+   rvSound("hit",beam?.63:.89);
+  }
+ }
+
+ function rvShield(p,broken=false){
+  rvImpact(
+   p,
+   broken?"#d5b18c":"#a9d3df",
+   broken?1.48:1,
+   "shield"
+  );
+
+  rvRing(
+   p,
+   broken?"#d8b58a":"#92bac9",
+   broken?1.45:.94
+  );
+
+  if(broken){
+   rvSound("break");
+   V5.timeKick=max(V5.timeKick,.047);
+   V5.pulse=max(V5.pulse,.17);
+  }
+ }
+
+ function rvKill(e){
+  const big=e.type==="boss";
+  const heavy=big||e.type==="sniper";
+
+  if(heavy){
+   V5.timeKick=max(V5.timeKick,big?.125:.068);
+   V5.pulse=max(V5.pulse,big?.34:.21);
+   rvRing(e.p,"#d6af83",big?3.7:2.1,big?1.1:.73);
+   rvSound("impact",big?1.28:.86);
+  }else{
+   rvRing(e.p,"#c39e7d",.72,.36);
+  }
+
+  if(stats.reclaim&&folded()){
+   P.shield=min(
+    P.maxShield,
+    P.shield+1.1*stats.reclaim
+   );
+  }
+ }
+
+ /* ---------- progression ---------- */
+
+ const RV5_MODULES=[
+  [
+   "phase",
+   "PHASE WAKE",
+   "相位余震",
+   "冲刺结束后产生一次近距离相位脉冲",
+   "#a8cbd4"
+  ],
+  [
+   "reclaim",
+   "DIMENSION HARVEST",
+   "维度回收",
+   "二维击毁恢复护盾，核心回收提高充能",
+   "#b5d1bf"
+  ],
+  [
+   "curvature",
+   "CURVATURE CELL",
+   "曲率蓄能",
+   "极限闪避后获得短时主炮增压与额外充能",
+   "#d0b8e4"
+  ],
+  [
+   "counter",
+   "ENTANGLED RETURN",
+   "纠缠反击",
+   "护盾承受冲击时释放近距离反击电弧",
+   "#c8c7e5"
+  ],
+  [
+   "archive",
+   "CIVILIZATION ARK",
+   "文明方舟",
+   "每个星域一次，致命损伤时启动紧急重构",
+   "#e1c495"
+  ]
+ ];
+
+ modules.push(...RV5_MODULES);
+
+ Object.assign(moduleLimits,{
+  phase:3,
+  reclaim:3,
+  curvature:2,
+  counter:2,
+  archive:1
+ });
+
+ const RV5_UNLOCK={
+  spread:1,
+  rail:1,
+  drone:1,
+  arc:2,
+  shock:1,
+  rack:1,
+  armor:1,
+  reactor:1,
+  ion:1,
+  duration:2,
+  echo:3,
+  singularity:4,
+  phase:2,
+  reclaim:3,
+  curvature:4,
+  counter:5,
+  archive:6
+ };
+
+ function rvUnlocked(key){
+  return sector>=(RV5_UNLOCK[key]||1);
+ }
+
+ function rvFilterCards(m){
+  return rvUnlocked(m[0]);
+ }
+
+ function rvCardEntry(){
+  V5.tier=rvLevel();
+  V5.mines.length=0;
+  V5.trail.length=0;
+ }
+
+ function rvChosen(m){
+  const previous=V5.tier;
+  V5.tier=rvLevel();
+
+  if(previous!==V5.tier){
+   const era=V5_ERAS[V5.tier];
+   rvRadio(
+    "AIRFRAME / "+era[2],
+    "机体完成重构 · "+era[3],
+    4.2
+   );
+  }
+
+  V5.pulse=.2;
+ }
+
+ function rvPerfect(){
+  if(stats.curvature){
+   P.amp=max(P.amp,1.8+stats.curvature*.65);
+   P.meter=min(100,P.meter+stats.curvature*3);
+  }
+
+  V5.timeKick=max(V5.timeKick,.054);
+  V5.pulse=.22;
+
+  rvRing(P.p,"#a8d0d8",1.28,.62);
+  rvSound("core");
+
+  teach(
+   "rv5Perfect",
+   "极限闪避成功 · 冲刺冷却缩短，自动反击",
+   2.6
+  );
+ }
+
+ function rvDashEnd(){
+  if(!stats.phase||!battle())return;
+
+  const radius=4.6+stats.phase*.7;
+  rvRing(P.p,"#a4c7d3",radius*.32,.43);
+
+  for(const e of enemies.slice()){
+   if(e.dead||dist(e.p,P.p)>radius)continue;
+   damage(
+    e,
+    13+stats.phase*7,
+    "phase",
+    P.p,
+    false
+   );
+   if(!battle())return;
+  }
+
+  bullets=bullets.filter(
+   b=>dist(b.p,P.p)>2.1+stats.phase*.38
+  );
+ }
+
+ function rvDamageResponse(){
+  rvShield(P.p,P.shield<=0);
+
+  if(stats.counter&&V5.defense<=0&&P.hp>0){
+   V5.defense=2.6;
+
+   const list=enemies
+    .filter(e=>!e.dead&&e.age>.6)
+    .sort((a,b)=>dist(P.p,a.p)-dist(P.p,b.p))
+    .slice(0,1+stats.counter);
+
+   for(const e of list){
+    if(dist(P.p,e.p)>22)continue;
+    bolt(P.p,e.p);
+    damage(e,14+stats.counter*7,"counter",P.p,false);
+    if(!battle())return;
    }
   }
-  e.fire=max(.79,1.43-d*.059-(low?.16:0));return;
  }
- const count=e.type==="guard"?3:e.role==="hunter"&&d>2?2:1;
- for(let i=0;i<count;i++){
-  const k=i-(count-1)/2;
-  const offset=plane?[direction[2]*k*1.72,0,-direction[0]*k*1.72]:[k*1.69+rnd(-.18,.18),rnd(-.23,.23),0];
-  hostile(e.p,add(base,offset));
- }
- e.fire=heavy?rnd(2.65,3.55):rnd(1.95,2.83)/min(1.58,1+d*.084);
- if(plane)e.fire*=1.19;
-}
 
-function updateDroplet(e,d){
- const plane=folded(),move=mobility();
- if(e.attack<=0){
-  e.fire-=d;
-  if(e.fire<=0){
-   e.attack=2.46;e.phase=0;e.aim=predictedPlayer(.16);e.aimLocked=false;
-   e.ramHit.clear();e.trail=[];sound("alert");announce("水滴锁定 · 红线凝固后横向脱离",2.3);
-  }
-  return false;
- }
- e.attack-=d;
- if(e.attack>1.64){e.aim=lerp(e.aim,predictedPlayer(.16),1-exp(-5.8*d));return true}
- if(e.attack>1.15){
-  if(!e.aimLocked){e.aimLocked=true;e.v=mul(norm(sub(e.aim,e.p)),plane?37:47);tone(790,1020,.18,.063)}
+ function rvRescue(){
+  if(!stats.archive||V5.entry)return false;
+
+  V5.entry=true;
+  P.hp=32;
+  P.shield=min(P.maxShield,47);
+  P.inv=3.2;
+  P.meter=min(100,P.meter+28);
+  V5.pulse=.38;
+
+  bullets=bullets.filter(
+   b=>dist(b.p,P.p)>13
+  );
+
+  rvRing(P.p,"#dfc397",2.3,1.1);
+  rvSound("arrival");
+
+  announce("文明方舟 · 紧急重构完成",3.2);
   return true;
  }
- if(e.phase===0){e.phase=1;sound("laser")}
- const old=[...e.p];
- if(e.phase===1){
-  e.p=add(e.p,mul(e.v,d*move));
-  if(e.attack<.38||(!plane&&e.p[2]>7)||(plane&&(abs(e.p[0])>20||abs(e.p[2])>19)))e.phase=2;
- }else{
-  const destination=plane?[e.flank*9,0,-7]:[e.flank*7.1,1.2,-20];
-  e.v=mul(norm(sub(destination,e.p)),39);
-  const step=min(dist(destination,e.p),39*d*move);
-  e.p=add(e.p,mul(norm(e.v),step));
+
+ /* ---------- modular fighter geometry ---------- */
+
+ const RV5_PAINT=[.59,.70,.74,1];
+ const RV5_CARBON=[.079,.115,.16,0];
+ const RV5_BRONZE=[.61,.38,.18,1];
+ const RV5_CERAMIC=[.77,.82,.82,1];
+ const RV5_INLAY=[.18,.47,.57,3];
+
+ const RV5_PARTS=[];
+
+ function rvBuildParts(){
+  for(let level=1;level<=5;level++){
+   const m=new Mesh();
+
+   for(const s of [-1,1]){
+    const plate=(a,y,h,col,b=.026)=>{
+     m.plate(
+      a.map(v=>[v[0]*s,v[1]]),
+      y,h,col,b
+     );
+    };
+
+    if(level===1){
+     plate([
+      [1.18,-.36],
+      [2.66,-1.03],
+      [2.45,-.61],
+      [1.54,-.12]
+     ],.318,.029,RV5_CERAMIC,.012);
+
+     plate([
+      [.42,-1.94],
+      [.59,-2.36],
+      [.68,-1.36],
+      [.53,-.96]
+     ],.473,.023,RV5_PAINT,.012);
+
+     m.beam(
+      [s*1.46,.36,-.17],
+      [s*2.51,.36,-.73],
+      .017,RV5_BRONZE
+     );
+    }
+
+    if(level===2){
+     plate([
+      [2.15,-.28],
+      [2.91,-1.42],
+      [3.18,-1.66],
+      [3.04,-.57],
+      [2.59,.44],
+      [2.08,.66]
+     ],-.11,.28,RV5_CARBON,.057);
+
+     plate([
+      [2.53,.13],
+      [3.13,-1.5],
+      [3.01,-.56],
+      [2.69,.23]
+     ],.171,.042,RV5_PAINT);
+
+     m.beam(
+      [s*2.72,.231,-.18],
+      [s*3.07,.231,-1.25],
+      .017,CYAN
+     );
+
+     m.box(
+      s*1.58,-.21,.13,
+      .29,.26,1.3,DARK
+     );
+
+     m.tube(
+      s*1.58,-.09,-.71,
+      .09,.095,.36,EDGE,8
+     );
+    }
+
+    if(level===3){
+     plate([
+      [.82,.23],
+      [1.12,.48],
+      [1.59,1.18],
+      [1.37,2.07],
+      [.95,1.71]
+     ],.14,.24,MET);
+
+     plate([
+      [1.17,.82],
+      [1.47,1.19],
+      [1.35,1.89],
+      [1.2,1.62]
+     ],.389,.042,RV5_BRONZE);
+
+     m.beam(
+      [s*.91,.4,.42],
+      [s*1.31,1.19,1.7],
+      .06,RV5_PAINT
+     );
+
+     m.beam(
+      [s*1.31,1.19,1.7],
+      [s*1.39,1.12,1.96],
+      .026,RV5_INLAY
+     );
+    }
+
+    if(level===4){
+     plate([
+      [2.25,.46],
+      [2.67,.4],
+      [3.29,-.48],
+      [3.56,-.85],
+      [3.39,.24],
+      [2.78,1.15],
+      [2.27,1.31]
+     ],.05,.17,RV5_CARBON);
+
+     plate([
+      [2.68,.54],
+      [3.48,-.74],
+      [3.26,.28],
+      [2.76,.98]
+     ],.23,.055,RV5_PAINT);
+
+     m.beam(
+      [s*2.45,.29,1.02],
+      [s*3.24,.29,.09],
+      .018,RV5_BRONZE
+     );
+    }
+
+    if(level===5){
+     plate([
+      [.16,.37],
+      [.42,.61],
+      [.47,1.23],
+      [.28,2.02],
+      [.12,1.71]
+     ],.529,.16,RV5_CERAMIC);
+
+     m.box(
+      s*.18,.694,1.19,
+      .023,.025,1.02,RV5_INLAY,.003
+     );
+
+     plate([
+      [2.86,-1.13],
+      [3.23,-1.83],
+      [3.41,-2.03],
+      [3.33,-.91],
+      [3.15,-.41]
+     ],.16,.19,RV5_CARBON);
+
+     m.beam(
+      [s*3.17,.37,-.68],
+      [s*3.35,.37,-1.81],
+      .019,ICE
+     );
+
+     for(let j=0;j<5;j++){
+      m.box(
+       s*(1.5+j*.115),
+       .353,-.3-j*.052,
+       .039,.016,.063,
+       j===2?ICE:RV5_BRONZE,
+       .003
+      );
+     }
+    }
+   }
+   RV5_PARTS.push(m.finish());
+  }
  }
- e.trail.unshift([...e.p]);if(e.trail.length>20)e.trail.pop();
- if(e.phase===1){
-  if(segment(old,e.p,P.p)<1.02){if(P.dash>0)perfect();else hurt(27);if(!battle())return true}
-  for(const f of enemies){
-   if(f===e||f.dead||f.age<.48||e.ramHit.has(f.id))continue;
-   if(segment(old,e.p,f.p)<f.r+e.r+.37){
-    e.ramHit.add(f.id);damage(f,f.type==="boss"?320:385,"ram",e.p,false);
-    spark(f.p,13,"#c2dce9",1.32);score+=120;teach("ramV4","借刀杀人 · 水滴贯穿敌军",2.6);
-    if(!battle())return true;
+
+ rvBuildParts();
+
+ function rvRenderParts(r,sc,blue,scan){
+  const tier=rvLevel();
+  if(tier<=0)return;
+
+  const scale=[
+   sc,
+   sc*max(.12,1-dimension*.82),
+   sc
+  ];
+
+  for(let i=0;i<tier;i++){
+   draw(
+    RV5_PARTS[i],
+    playerPos(),
+    r,
+    scale,
+    blue,
+    scan,
+    P.inv>0?.033:0,
+    .87+P.boost*.22
+   );
+  }
+ }
+
+ /* ---------- propulsion: curved cross sections ---------- */
+
+ function rvPlume(s){
+  const sc=shipScale();
+
+  const power=
+   .68+
+   clamp(P.boost)*.87+
+   (P.over>0?.24:0)+
+   (mode==="launch"?smooth(stage/3.8)*.41:0);
+
+  const length=
+   (1.27+power*.85+
+    .083*sin(visual*37+s*.72))*
+   (mode==="tunnel"?1.44:1);
+
+  const origin=point([s*.61,.02,1.89]);
+  const q=project(origin);
+
+  if(!q)return;
+
+  const cold=P.over>0;
+
+  const center=t=>{
+   const sway=
+    .046*sin(visual*13+s*1.9+t*7)*t+
+    .027*sin(visual*24+t*11)*t;
+
+   const p=point([
+    s*.61+sway,
+    .02+.03*sin(visual*17+t*5)*t,
+    1.89+t*length
+   ]);
+
+   p[0]-=P.bank*.41*t*t*sc;
+   p[1]-=P.pitch*.37*t*t*sc;
+   return project(p);
+  };
+
+  const count=quality<.78?9:14;
+  const path=[];
+
+  for(let i=0;i<=count;i++){
+   const a=center(i/count);
+   if(!a)break;
+   path.push(a);
+  }
+
+  if(path.length<3)return;
+
+  function plumeLayer(width,alpha,colorA,colorB,end){
+   const left=[],rightSide=[];
+   const n=max(3,floor((path.length-1)*end));
+
+   for(let i=0;i<=n;i++){
+    const p=path[i];
+    if(!p)break;
+
+    const prev=path[max(0,i-1)];
+    const next=path[min(path.length-1,i+1)];
+
+    let dx=next[0]-prev[0];
+    let dy=next[1]-prev[1];
+
+    const l=hypot(dx,dy)||1;
+    dx/=l;
+    dy/=l;
+
+    const t=i/n;
+
+    const wave=
+     1+.105*sin(t*17-visual*17+s)*sin(t*PI);
+
+    const envelope=
+     pow(max(.001,1-t),.64)*
+     (1+.21*sin(t*PI));
+
+    const radius=clamp(
+     p[2]*.216*sc*width*envelope*wave,
+     .01,19
+    );
+
+    left.push([
+     p[0]-dy*radius,
+     p[1]+dx*radius
+    ]);
+
+    rightSide.push([
+     p[0]+dy*radius,
+     p[1]-dx*radius
+    ]);
+   }
+
+   if(left.length<3)return;
+
+   const a=path[0];
+   const b=path[min(n,path.length-1)];
+
+   const g=c.createLinearGradient(
+    a[0],a[1],b[0],b[1]
+   );
+
+   g.addColorStop(0,colorA);
+   g.addColorStop(.24,colorB);
+   g.addColorStop(1,cold?"#8b86c000":"#638fb900");
+
+   c.save();
+   c.globalAlpha=alpha*(1-dimension*.44);
+   c.fillStyle=g;
+
+   c.beginPath();
+   c.moveTo(left[0][0],left[0][1]);
+
+   for(let i=1;i<left.length;i++){
+    const p=left[i];
+    const prev=left[i-1];
+    c.quadraticCurveTo(
+     prev[0],prev[1],
+     (prev[0]+p[0])*.5,
+     (prev[1]+p[1])*.5
+    );
+   }
+
+   for(let i=rightSide.length-1;i>=0;i--){
+    const p=rightSide[i];
+    c.lineTo(p[0],p[1]);
+   }
+
+   c.closePath();
+   c.fill();
+   c.restore();
+  }
+
+  plumeLayer(
+   1.22,.37,
+   cold?"#b6a4e2":"#91c5da",
+   cold?"#8d86bf":"#588cb0",
+   1
+  );
+
+  plumeLayer(
+   .77,.67,
+   cold?"#e4ddf2":"#c1e2e8",
+   cold?"#b2a3da":"#84b7d0",
+   .83
+  );
+
+  plumeLayer(
+   .38,.82,
+   "#e0edf0",
+   cold?"#d2c7e7":"#b8dbe1",
+   .55
+  );
+
+  for(let j=0;j<3;j++){
+   const t=.12+j*.165+
+    .021*sin(visual*12+j);
+
+   const p=center(t);
+   const a=center(t+.061);
+   if(!p||!a)continue;
+
+   line(
+    p[0],p[1],a[0],a[1],
+    cold?"#ddd3ed":"#d3e8eb",
+    max(.55,p[2]*.025*sc),
+    .41-j*.075
+   );
+  }
+
+  if(dimension<.65){
+   haze(
+    q[0],q[1],
+    clamp(q[2]*.27*sc,1,13),
+    cold?"#b1a4ce":"#92bdce",
+    .17+.065*power
+   );
+  }
+
+  for(let j=0;j<2;j++){
+   let lastP=null;
+
+   for(let i=0;i<=14;i++){
+    const t=i/14;
+    const p=point([
+     s*(.61+(j?1:-1)*(.095+.046*t))+
+     .034*sin(visual*14+t*9+j)*t,
+     .01+.032*sin(visual*6+t*8+j)*t,
+     1.94+t*length*1.26
+    ]);
+
+    p[0]-=P.bank*.51*t*t*sc;
+
+    if(lastP){
+     wline(
+      lastP,p,
+      cold?"#c1b4df":"#a6cbd8",
+      .54,
+      (1-t)*(.21+P.boost*.24)
+     );
+    }
+
+    lastP=p;
    }
   }
  }
- if(e.attack<=0){
-  e.phase=0;e.attack=0;e.fire=rnd(2.55,3.45);e.aimLocked=false;e.ramHit.clear();e.trail=[];
-  e.x=clamp(e.p[0],-7,7);e.y=clamp(e.p[1],-3,3);
- }
- return true;
-}
 
-function updatePlanarEnemy(e,d){
- const big=e.type==="boss",heavy=e.type==="sniper",passive=e.type==="cargo"||e.type==="crystal",md=d*mobility();
- e.p[1]=0;
- if(e.type==="drop"&&updateDroplet(e,d))return;
- const a=e.a+world*(big?.36:heavy?.43:.67);let x,z;
- if(big){x=sin(a)*6.1;z=-8.3+cos(a*.61)*1.5}
- else if(passive){x=clamp(e.x,-10,10);z=clamp(-4.6+sin(a)*4.5,-9,8)}
- else if(heavy){x=e.flank*8.8+sin(a)*2.1;z=-6.7+cos(a)*2.4}
- else if(e.type==="guard"){x=clamp(P.x+cos(a)*7.2,-11,11);z=clamp(-P.y+sin(a)*6.8,-10,10)}
- else{const radius=e.role==="hunter"?4.65:6.5;x=clamp(P.x+cos(a)*radius,-12,12);z=clamp(-P.y+sin(a)*radius,-10.5,10.5)}
- const k=big?1.27:heavy?1.72:2.4;
- e.p[0]=damp(e.p[0],x,k,md);e.p[2]=damp(e.p[2],z,k,md);
- if(passive||e.type==="drop")return;
- if(dist(e.p,P.p)<e.r*.63+.39){
-  if(P.dash>0){
-   if(!e.planarRam){
-    e.planarRam=.72;const cp=corePoint(e);
-    if(dist(cp,P.p)<coreRadius(e)+.84){e.lastCorePoint=[...cp];damage(e,42,"core",P.p,false)}
-    else damage(e,18,"shock",P.p,false);
-   }
-  }else hurt(big?25:14);
-  if(!battle())return;
- }
- e.fire-=d;e.planarClock-=d;
- if(e.fire<=0)enemyBurst(e,true);
- if((big||heavy)&&e.planarClock<=0){e.planarClock=big?rnd(3.2,4.3):rnd(4.7,6.2);geometricVolley(e)}
-}
+ function rvWingWake(){
+  if(mode==="dead")return;
 
-function updateEnemy(e,d){
- const md=d*mobility();
- e.age+=md;e.hit=max(0,e.hit-d);e.deflect=max(0,e.deflect-d);
- e.coreFlash=max(0,(e.coreFlash||0)-d);e.planarRam=max(0,(e.planarRam||0)-d);
- if(e.age<0||e.dead)return;
- e.scale=1;
- if(e.stun>0){e.stun=max(0,e.stun-d);return}
- if(folded()){updatePlanarEnemy(e,d);return}
- const big=e.type==="boss",heavy=e.type==="sniper";
- if(e.type==="drop"&&e.age>=1.55&&e.attack>0){updateDroplet(e,d);return}
- const k=smooth(e.age/1.65);
- let stop=big?-25:heavy?-23:e.type==="guard"?-16:e.type==="crystal"?-18:e.type==="drop"?-21:-14.4;
- const t=sin(e.age*(big?.43:.83)+e.a);
- let x=e.x+t*(big?3.4:heavy?1.8:1.34),y=e.y+cos(e.age*.84+e.a)*(big?.85:1.12);
- const difficultyNow=difficulty();
- if(e.age>=1.65){
-  if(e.role==="escort"&&e.escort){
-   const protectedShip=enemies.find(f=>f.id===e.escort&&!f.dead);
-   if(protectedShip){x=protectedShip.p[0]+e.flank*(1.82+.42*sin(world));y=protectedShip.p[1]+.6*cos(world*1.3+e.a);stop=protectedShip.p[2]+4.5}
-   else{e.role="vanguard";e.escort=null}
-  }
-  if(e.type==="swarm"){
-   const attackTime=e.age-1.65;
-   if(e.role==="flank"){
-    const closing=smooth((attackTime-1.15)/3.1),prediction=predictedPlayer(.28);
-    x=mix(e.flank*(8.2+sin(e.a+world)*1.4),clamp(prediction[0]+e.flank*(2.35+sin(world*1.1+e.a)*1.42),-9.5,9.5),closing);
-    y=mix(e.y,prediction[1]+sin(world*1.23+e.a)*2.22,.57*closing);
-    stop=mix(-18.2,-7.4+sin(world+e.a)*2.3,closing);
+  const tier=rvLevel();
+  const sc=shipScale();
+
+  for(const s of [-1,1]){
+   let lastP=null;
+
+   const span=
+    tier>=5?3.3:tier>=4?3.36:tier>=2?3.03:2.66;
+
+   for(let i=0;i<17;i++){
+    const t=i/16;
+
+    const p=point([
+     s*(span+.12*t)+
+      .075*sin(visual*3+t*5+s)*t,
+     .19+.13*sin(visual*2+t*4)*t,
+     -.44+t*(3.2+P.boost*2.1)
+    ]);
+
+    p[0]-=P.bank*t*t*1.43*sc;
+
+    if(lastP){
+     wline(
+      lastP,p,
+      "#94b8c8",
+      .68,
+      (1-t)*
+       (.14+abs(P.bank)*.35+P.boost*.26+view*.18)
+     );
+    }
+
+    lastP=p;
    }
-   if(e.role==="hunter"){
-    const prediction=predictedPlayer(.34);
-    x=mix(e.x,prediction[0]+sin(e.a+world*1.4)*2.85,.66);
-    y=mix(e.y,prediction[1]+cos(e.a+world)*1.35,.63);
-    stop=-9.4+sin(world*.86+e.a)*2.9;
-   }
-   if(e.role==="shadow"){
-    e.shadowClock-=d;
-    if(blackTime>0){
-     x=P.x+e.flank*(2.6+1.7*sin(world+e.a));y=P.y+cos(world*1.6+e.a)*1.54;stop=-6.5;
-     if(e.shadowClock<=0){e.shadowClock=3.2;e.flank*=-1;e.fire=min(e.fire,.17)}
+
+   if(P.heat>0&&battle()&&!F){
+    const muzzle=point([s*1.13,.13,-1.45]);
+    const q=project(muzzle);
+    const k=clamp(P.heat/.068);
+
+    if(q){
+     const r=clamp(q[2]*.17,1.5,9);
+     haze(q[0],q[1],r*1.6,"#a7d5df",k*.29);
+
+     line(
+      q[0]-r,q[1],q[0]+r,q[1],
+      "#d9ebec",.75,k*.71
+     );
     }
    }
   }
  }
- x=clamp(x,-10.2,10.2);y=clamp(y,-4.75,4.75);
- if(e.age<1.65){e.p=[mix(e.from,x,k)+sin(k*PI)*3.6,mix(e.y+5.5,y,k),mix(e.z,stop,k)]}
- else{
-  const response=e.role==="hunter"?3.82:e.role==="flank"?3.17:2.67;
-  e.p[0]=damp(e.p[0],x,response,md);e.p[1]=damp(e.p[1],y,3.77,md);
-  if(!big&&!heavy&&e.type!=="drop"&&e.age>16.5)e.retreat=true;
-  if(e.retreat)e.p[2]+=md*8.2;else e.p[2]=damp(e.p[2],stop+sin(e.age*.7+e.a)*1.08,2.3,md);
- }
- if(e.p[2]>9){e.dead=true;return}
- if(!big&&e.type!=="crystal"&&e.type!=="cargo"&&dist(e.p,P.p)<e.r+.48){
-  if(P.dash>0)damage(e,48,"shock",P.p,false);else hurt(18);
-  if(!battle())return;
-  if(!heavy&&e.type!=="drop"&&!e.dead){e.dead=true;boom(e.p,.81)}
-  return;
- }
- if(e.age<1.55||e.type==="crystal"||e.type==="cargo")return;
- if(e.type==="drop"){updateDroplet(e,d);return}
- e.fire-=d;e.laser-=d;
- if(e.fire<=0&&e.p[2]<P.p[2]-1.7&&!e.retreat)enemyBurst(e);
- if((heavy||big)&&e.laser<=0&&e.warn<=0){
-  e.warn=big?1.52:1.37;e.aim=predictedPlayer(.12);
-  e.laser=big?max(3.32,4.95-difficultyNow*.17):max(3.85,5.87-difficultyNow*.18);
-  tone(410,755,.64,.06,"triangle");
- }
- if(e.warn>0){
-  e.warn-=d;if(e.warn>.61)e.aim=lerp(e.aim,predictedPlayer(.16),1-exp(-5.6*d));
-  if(e.warn<=0){
-   const lengthLimit=45*beamReach()/95,end=add(e.p,mul(norm(sub(e.aim,e.p)),lengthLimit));
-   lasers.push({a:[...e.p],b:end,life:.24});
-   if(segment(e.p,end,P.p)<.66){if(P.dash>0)perfect();else hurt(big?29:23)}
-   sound("laser");
+
+ function rvShot(a){
+  const rail=!!stats.rail;
+  const end=sub(a.p,mul(a.v,rail?.061:.043));
+  const mid=lerp(a.p,end,.51);
+
+  const q=project(a.p);
+
+  if(!q)return;
+
+  const width=clamp(
+   q[2]*(rail?.047:.036),
+   rail?1.05:.86,
+   rail?3.2:2.4
+  );
+
+  wline(
+   a.p,end,
+   rail?"#778abe":"#5a98ae",
+   width*2.15,.19
+  );
+
+  wline(
+   a.p,lerp(a.p,end,.86),
+   rail?"#a1b6dc":"#8fc3ce",
+   width,.83
+  );
+
+  wline(
+   a.p,mid,
+   "#d4e9ec",
+   max(.6,width*.45),.91
+  );
+
+  if(q[2]>9&&quality>.72){
+   const r=clamp(width*.58,.63,1.65);
+   rect(
+    q[0]-r*.5,q[1]-r*.5,
+    r,r,
+    "#e2edef",.8
+   );
   }
  }
-}
-`
-  );
 
-  report("✓ 蜂群预测包抄、暗影突进与水滴穿刺");
+ /* ---------- hit fragments and shield geometry ---------- */
 
-  /* UNIFIED SPATIAL PHYSICS */
-  replaceBlock(
-   "function entities(d){",
-   "function effects(d){",
-   String.raw`
-function entities(d){
- const space=propagation(),flight=d*space,plane=folded();
- for(const e of enemies.slice()){updateEnemy(e,d);if(!battle())return}
- for(const a of shots){
-  if(a.dead)continue;
-  const old=[...a.p];a.p=add(a.p,mul(a.v,flight));a.age+=flight;
-  if(plane)a.p[1]=0;
-  const hits=[];
-  for(const e of enemies){
-   if(e.dead||e.age<.48||a.hit.has(e.id))continue;
-   let coreHit=false;
-   if(plane&&!e.coreBroken){
-    const cp=corePoint(e);
-    if(segment(old,a.p,cp)<coreRadius(e)){coreHit=true;e.lastCorePoint=[...cp]}
-   }
-   const radius=plane?
-    e.r*.73+.12:
-    e.r+.22;
-   if(coreHit||segment(old,a.p,e.p)<radius)hits.push({e,coreHit,distance:dist(old,e.p)});
-  }
-  hits.sort((a,b)=>a.distance-b.distance);
-  for(const hit of hits){
-   const e=hit.e;if(e.dead)continue;
-   a.hit.add(e.id);damage(e,a.power,hit.coreHit?"core":"gun",a.source);
-   if(!battle())return;
-   if(a.pierce--<=0){a.dead=true;break}
-  }
- }
- shots=shots.filter(a=>!a.dead&&a.age<1.58&&(!plane||(abs(a.p[0])<35&&abs(a.p[2])<40)));
- for(const m of missiles){
-  if(m.dead)continue;
-  m.age+=m.age<0?d:flight;if(m.age<0)continue;
-  if(!m.target||m.target.dead)m.target=nearest(32,m.p);
-  if(m.target){
-   const e=m.target,target=plane?corePoint(e):e.p,q=sub(target,m.p),l=len(q),desired=mul(norm(q),39),bend=max(0,1-m.age*1.7);
-   desired[0]+=cos(m.phase+m.age*9)*6*bend;desired[1]+=sin(m.phase+m.age*9)*5*bend*(plane?0:1);
-   m.v=lerp(m.v,desired,1-exp(-8.7*flight));if(plane)m.v[1]=0;
-   if(l<(plane?.8:e.r+.49)){
-    m.dead=true;const power=71+lv("rack")*10;
-    for(const f of enemies.slice()){
-     if(f.dead)continue;const r=dist(e.p,f.p);
-     if(r<5.5+f.r){damage(f,power*(f===e?1:.61*clamp(1-r/7)),"missile",P.p,false);if(!battle())return}
-    }
-    boom(m.p,1.05);continue;
-   }
-  }
-  m.trail.unshift([...m.p]);if(m.trail.length>27)m.trail.pop();
-  m.p=add(m.p,mul(m.v,flight));if(plane)m.p[1]=0;
- }
- missiles=missiles.filter(m=>!m.dead&&m.age<4.1);
- for(const b of bullets){
-  if(b.dead)continue;
-  const old=[...b.p];b.age+=flight;b.p=add(b.p,mul(b.v,flight));
-  if(plane)b.p[1]=0;
-  if(blackTime>0){b.trail.unshift([...b.p]);if(b.trail.length>10)b.trail.pop()}
-  else if(b.trail.length)b.trail.length=0;
-  const r=segment(old,b.p,P.p);
-  if(P.dash>0&&r<1.38){perfect();b.dead=true}
-  else if(r<(plane?.39:.58)){hurt(plane?11+min(4,sector):11+min(6,sector));b.dead=true;if(!battle())return}
-  else if(!b.grazed&&r<(plane?.89:1.07)&&P.inv<=0){
-   b.grazed=true;grazeCount++;P.meter=min(100,P.meter+1.35+resonance*.085);score+=19;
-   if(grazeCount%6===0)tone(710,840,.087,.024);
-  }
- }
- bullets=bullets.filter(b=>!b.dead&&b.age<9.2&&b.p[2]<(plane?23:11)&&b.p[2]>-105&&abs(b.p[0])<(plane?26:48));
- enemies=enemies.filter(e=>!e.dead);
- for(const o of drops){
-  o.age+=d;const q=sub(P.p,o.p),r=len(q);
-  if(o.age>.61||r<12){
-   o.v=lerp(o.v,mul(norm(q),min(32,8+o.age*11)),1-exp(-7*d));
-   o.trail.unshift([...o.p]);if(o.trail.length>17)o.trail.pop();
-  }
-  o.p=add(o.p,mul(o.v,d*mobility()));if(plane)o.p[1]=0;
-  if(r<1.12){
-   o.dead=true;score+=o.rare?115:45;
-   P.shield=min(P.maxShield,P.shield+(o.rare?7:3)+lv("reactor")*.67);
-   P.amp=min(5,P.amp+.38);P.ammo=min(6+stats.rack*2,P.ammo+(o.rare?.42:.106));
-   P.meter=min(100,P.meter+(o.rare?1.45:.48)*(1+resonance*.052));
-   if(Math.random()<.44)tone(670,1050,.12,.033);
-  }
- }
- drops=drops.filter(o=>!o.dead&&o.age<8);
-}
-`
-  );
+ function rvArcPath(x,y,r,ry,a,b,col,width,alpha){
+  if(r<=0||ry<=0||!Number.isFinite(x+y+r+ry))return;
 
-  /* BATTLE DIRECTOR */
-  before(
-   "function update(d){",
-   String.raw`
-function waveDirector(d){
- if(F)return;
- directorClock+=d;spawnClock-=d;
- const level=difficulty(),early=sector===1&&wave<=2;
- const groups=early?3+wave:min(7,3+wave+floor((sector-1)/4));
- if(wave===3&&!domainUsed&&directorClock>4.6)startDomain(9.6);
- if(sector>=2&&wave===2&&!domainUsed&&directorClock>6.45)startDomain(7.8);
- if(wave>=2&&!foldDone&&directorClock>(wave===3?16.1:11.65)&&activeHostiles()>=2&&P.over<=0){
-  if(startFold()){foldDone=true;return}
- }
- const count=activeHostiles();
- const intensity=pressure();
- if(groupIndex<groups&&(spawnClock<=0||(count===0&&directorClock>1.5))){
-  const limit=early?7:min(16,8+floor(level*.9));
-  if(count<limit&&intensity<(early?1.12:1.72)){
-   group();const baseline=early?4.62:4.16;
-   spawnClock=max(2.54,baseline-wave*.15-level*.091);
-   if(P.hp<26)spawnClock+=.65;
-  }else spawnClock=.52;
- }
- if(groupIndex>=groups&&!F&&!waveDone&&count===0){
-  waveDone=true;
-  for(const o of drops){P.shield=min(P.maxShield,P.shield+2.5);score+=35}
-  enemies=[];shots=[];bullets=[];missiles=[];drops=[];lasers=[];ghosts=[];
-  P.over=0;P.dash=0;blackTime=0;openCards(wave===3?"boss":"wave");
- }
-}
-
-function spawnEscortWing(){
- if(!boss||boss.dead)return;
- const side=world%2>1?1:-1,g=spawn("guard",side*4.6,-.45,-68,.18);
- g.role="escort";g.escort=boss.id;g.flank=side;
- const count=difficulty()>3?3:2;
- for(let i=0;i<count;i++){
-  const e=spawn("swarm",(i%2?1:-1)*6.2,rnd(-1.9,1.9),-76-i*3,.24+i*.18);
-  e.role=i===0?"hunter":"flank";
- }
- if(difficulty()>2.5&&!enemies.some(e=>e.type==="sniper"&&!e.dead)){
-  const sniper=spawn("sniper",-side*4.5,1,-78,.72);sniper.laser=1.85;
- }
-}
-
-function bossDirector(d){
- if(!boss||boss.dead||F)return;
- directorClock+=d;const ratio=boss.hp/boss.max;boss.reinforce-=d;
- if(boss.reinforce<=0&&activeHostiles()<7){boss.reinforce=max(9.5,14-difficulty()*.48);spawnEscortWing()}
- if(!domainUsed&&(ratio<.82||directorClock>10.5))startDomain(9.5);
- if(!boss.dropSent&&directorClock>7.6){boss.dropSent=true;const e=spawn("drop",-5.7,1,-74);e.fire=1.35}
- if((foldCount===0&&ratio<.69||foldCount===1&&ratio<.29)&&P.over<=0&&foldCooldown<=0)startFold();
- if(ratio<.42&&boss.phaseIndex===0){
-  boss.phaseIndex=1;sound("alert");announce("日蚀王座 · 核心过载",2.4);boss.fire=min(boss.fire,.5);
-  if(!enemies.some(e=>!e.dead&&e.type==="crystal"))spawn("crystal",3.8,-1.1,-64,.35);
- }
-}
-`
-  );
-
-  replaceBlock(
-   'blackTime=max(0,blackTime-d);\n if(mode==="battle"){',
-   "function renderSky(){",
-   String.raw`
-blackTime=max(0,blackTime-d);
- foldCooldown=max(0,foldCooldown-d);
- if(mode==="battle")waveDirector(d);else bossDirector(d);
- if(choosing||!battle())return;
- if(F&&F.state!=="run"){updateFold(d);return}
- player(d);
- if(!battle())return;
- if(folded()){updateFold(d);if(!battle()||!folded())return}
- entities(d);
-}
-`
-  );
-
-  report("✓ 战斗压力导演与 Boss 多阶段战术");
-
-  /* EVENT HORIZON */
-  before(
-   "function tunnel(){",
-   String.raw`
-let cinemaOrigin=[0,0,0];
-
-function beginCollapse(e){
- const projected=project(e.p);
- horizonPoint=[...e.p];horizonWorld=[...e.p];horizonSide=e.p[0]<0?-1:1;
- horizonAnchor=projected?[clamp(projected[0]/W*2-1,-.53,.53),clamp(1-projected[1]/H*2,-.36,.44)]:[horizonSide*.17,.14];
- if(F&&F.entered){P.p=[clamp(P.p[0],-8.6,8.6),F.old[1],0];P.x=P.tx=P.p[0];P.y=P.ty=P.p[1]}
- cinemaOrigin=[...P.p];mode="collapse";stage=0;cinematicAge=0;
- bullets=[];shots=[];missiles=[];lasers=[];ghosts=[];drops=[];enemies=[];
- P.inv=5;P.over=P.dash=0;P.boost=.18;P.vx=P.vy=0;blackTime=0;slow=0;clearInput();F=null;
- sectorTheme(sector+1);announce("引力异常 · 深空航道正在形成",2.6);tone(63,31,3.1,.16);ui();
-}
-
-function cinematicFlight(d){
- cinematicAge+=d;
- const t=horizonProgress(),approach=smooth(t/.62),arrival=smooth((t-.61)/.39),arc=sin(PI*t);
- const destination=[horizonSide*1.55*arc,.56*arc,-1.75*approach+1.75*arrival];
- P.p=lerp(cinemaOrigin,destination,smooth(t/.45));
- P.x=P.p[0];P.y=P.p[1];P.bank=damp(P.bank,0,3.4,d);P.pitch=damp(P.pitch,.045*arc,3,d);
- P.boost=.16+.72*arc;shake=0;travel+=d*(12+41*approach*(1-arrival));
- if(stage>=7.3){P.bank=P.pitch=P.boost=0;P.p=V();enterSector()}
-}
-`
-  );
-
-  once('mode="tunnel";stage=0;clearInput();boss=null;','cinemaOrigin=[...P.p];mode="tunnel";stage=0;cinematicAge=0;camBank=0;clearInput();boss=null;');
-  once(
-   "sector++;setSector();P.x=P.y=P.tx=P.ty=P.vx=P.vy=0;P.p=V();",
-   "sector++;resonance=0;foldCooldown=0;domainUsed=false;directorClock=0;camBank=0;camBoost=0;camX=camY=0;setSector();P.x=P.y=P.tx=P.ty=P.vx=P.vy=0;P.p=V();"
-  );
-  once('travel+=d*52;P.p=lerp(P.p,[0,0,-1.1],1-exp(-3*d));\n  if(stage>4.6)enterSector();return;','effects(d);cinematicFlight(d);return;');
-  once(
-   'dimension=damp(dimension,0,3,d);if(stage>2.95)tunnel();return;',
-   'cinematicAge+=d;dimension=damp(dimension,0,3.3,d);P.bank=damp(P.bank,0,3.5,d);P.pitch=damp(P.pitch,0,3.1,d);P.boost=damp(P.boost,.19,3,d);if(stage>1.55)shake*=exp(-8*d);if(stage>=3.15)tunnel();return;'
-  );
-
-  once(
-   'const side=-camBank*.105*(1-dimension)+view*(1.48+.105*sin(visual*.34));',
-   'const cinema=mode==="tunnel",passage=cinema?horizonProgress():0;\n    const side=cinema?horizonSide*.105*sin(PI*passage):-camBank*.105*(1-dimension)+view*(1.48+.105*sin(visual*.34));'
-  );
-  once('const elevation=mix(mix(.255,PI/2,dimension),.31,view);','const elevation=cinema?.255-.062*sin(PI*passage):mix(mix(.255,PI/2,dimension),.31,view);');
-  once('range=mix(range,A>.9?9.5:13.4,view);','range=mix(range,A>.9?9.5:13.4,view);\n    if(cinema){range-=2.17*sin(PI*passage);center[0]+=horizonSide*.43*sin(PI*passage);center[1]+=.31*sin(PI*passage)}');
-  once('const tilt=-camBank*.061*(1-dimension)*(1-view),old=right;','const tilt=cinema?0:-camBank*.061*(1-dimension)*(1-view),old=right;');
-  once('focal=H*.5/Math.tan((54+camBoost*5)*PI/360);','const cinemaFov=cinema?54+5.4*sin(PI*passage):54+camBoost*5;\n    focal=H*.5/Math.tan(cinemaFov*PI/360);');
-  once('F?35*max(1,.93/A):32*max(1,.76/A)','F?38*max(1,.91/A):32*max(1,.76/A)');
-
-  replaceBlock(
-   ' if(mode==="tunnel"){\n  const f=sin(clamp(stage/4.6)*PI);',
-   "function renderThreats(){",
-   String.raw`
- if(mode==="tunnel"){
-  const progress=horizonProgress(),intensity=sin(PI*progress),center=horizonCenter();
-  const hx=(center[0]+1)*W*.5,hy=(1-center[1])*H*.5;
-  for(let i=0;i<88;i++){
-   const st=dust[i],z=(st.z+stage*(.23+.16*st.k))%1,angle=st.a;
-   const radius=(.042+z*z*.74)*S,length=(1.5+st.k*16)*intensity*z,bend=.036*sin(angle*2)*intensity;
-   const x=hx+cos(angle+bend)*radius,y=hy+sin(angle+bend)*radius*.81;
-   line(x,y,x+cos(angle)*length,y+sin(angle)*length*.81,i%7?"#91acbe":"#d3b79a",.48+st.k*.44,.29*intensity*smooth(z*3));
-  }
-  const cover=1-smooth(abs(stage-4.35)/.54);
-  if(cover>.001)rect(0,0,W,H,"#02050b",cover);
- }
- if(mode==="collapse"){
-  const k=smooth(stage/3.15),center=horizonCenter(),x=(center[0]+1)*W*.5,y=(1-center[1])*H*.5,w=S*(.014+.052*k);
-  haze(x,y,w*2.3,"#bea98d",k*.24,w*.3);line(x-w,y,x+w,y,"#d5c5ac",.62,.52*k);
- }
-}
-`
-  );
-
-  report("✓ EVENT HORIZON · 7.3 秒无滚转跃迁");
-
-  /* PLANAR VISUAL LANGUAGE */
-  replaceBlock(
-   "function renderFoldWorld(){",
-   "function activeColor(a){",
-   String.raw`
-function drawCore(e){
- if(e.dead||e.age<.48||e.coreBroken||e.type==="crystal"||e.type==="cargo")return;
- const p=corePoint(e),q=project(p);if(!q)return;
- const bossCore=e.type==="boss",r=clamp(q[2]*coreRadius(e)*.69,bossCore?6:3.6,bossCore?18:10);
- const x=q[0],y=q[1],flash=clamp(e.coreFlash/.16),col=flash>.2?"#f1e7c8":"#dfbb79";
- haze(x,y,r*2.34,"#d5a75f",.22+flash*.25);
- const angle=world*.44+e.a;
- for(let i=0;i<4;i++){
-  const a=angle+i*PI*.5,b=a+PI*.5;
-  line(x+cos(a)*r,y+sin(a)*r,x+cos(b)*r,y+sin(b)*r,col,bossCore?1.55:1.08,.94);
- }
- rect(x-1.23,y-1.23,2.46,2.46,"#f4dfac",.96);
- const threshold=bossCore?min(390,e.max*.135):min(105,e.max*.65);
- if(e.foldCore>0)bar(x-r,y+r+4,r*2,1.25,e.foldCore/threshold,"#d5ae70");
-}
-
-function renderFoldWorld(){
- if(mode==="ready"||mode==="launch"||mode==="breach"){renderLaunch();return}
- if(!F||dimension<.005)return;
- const alpha=dimension;
- for(let i=-12;i<=12;i+=3)wline([i,-.2,-14],[i,-.2,14],"#365667",.55,alpha*.25);
- for(let j=-12;j<=12;j+=3)wline([-14,-.2,j],[14,-.2,j],"#365667",.55,alpha*.25);
- for(const s of [-1,1]){
-  wline([s*13.35,0,-11.45],[s*13.35,0,11.45],"#7296a5",.81,alpha*.47);
-  wline([-13.35,0,s*11.45],[13.35,0,s*11.45],"#7296a5",.81,alpha*.47);
- }
- if(F.state!=="run"){
-  const z=mix(-28,13,dimension);
-  wline([-24,.1,z],[24,.1,z],"#c2dce5",1.55,sin(PI*dimension));
-  const q=project([0,.1,z]);
-  if(q)haze(q[0],q[1],S*.23,"#a7cbd9",.27*sin(PI*dimension),S*.016);
-  return;
- }
- for(const e of enemies)drawCore(e);
- for(const cut of F.cuts){
-  if(cut.age<0)continue;
-  const active=cut.age>=cut.warn,progress=clamp(cut.age/cut.warn);
   c.save();
-  if(!active){
-   c.setLineDash([7,7]);
-   wline(cut.a,cut.b,"#d3a16f",.7+progress*.48,.37+.47*progress);
-   c.setLineDash([]);
-   const middle=lerp(cut.a,cut.b,.5),q=project(middle);
-   if(q){const r=4+8*(1-progress);line(q[0]-r,q[1],q[0]+r,q[1],"#dab480",.78,.7);line(q[0],q[1]-r,q[0],q[1]+r,"#dab480",.78,.7)}
-  }else{
-   const k=1-clamp((cut.age-cut.warn)/(cut.life-cut.warn));
-   wline(cut.a,cut.b,"#9f4b48",4.5,k*.48);wline(cut.a,cut.b,"#e3a486",1.63,k);wline(cut.a,cut.b,"#f3dbc0",.68,k);
+  c.globalAlpha*=clamp(alpha);
+  c.strokeStyle=col;
+  c.lineWidth=width;
+
+  c.beginPath();
+
+  const count=12;
+
+  for(let i=0;i<=count;i++){
+   const angle=mix(a,b,i/count);
+   const u=x+cos(angle)*r;
+   const v=y+sin(angle)*ry;
+
+   if(i)c.lineTo(u,v);
+   else c.moveTo(u,v);
   }
+
+  c.stroke();
   c.restore();
  }
- const target=nearest(42);
- if(target){
-  const q=project(corePoint(target));
-  if(q)for(const s of [-1,1])line(q[0]+s*12,q[1]-3,q[0]+s*12,q[1]+3,"#b6d7db",.81,.66);
- }
-}
-`
-  );
 
-  once(
-   'if(e.shield>0){\n   for(const s of [-1,1]){',
-   `if(!folded()&&e.shield>0){
-     if(e.escort){
-      const guardTarget=enemies.find(f=>f.id===e.escort&&!f.dead);
-      if(guardTarget&&dist(e.p,guardTarget.p)<10)wline(e.p,guardTarget.p,"#8db8ca",.76,.28+.11*sin(world*3.1));
-     }
-     for(const s of [-1,1]){`
-  );
-  once(
-   'const end=add(e.p,mul(norm(sub(e.aim,e.p)),min(36,dist(e.p,e.aim)+1.5)));',
-   'const isDrop=e.type==="drop",warningLength=isDrop?min(52,dist(e.p,e.aim)+12):45*beamReach()/95,end=add(e.p,mul(norm(sub(e.aim,e.p)),warningLength));'
-  );
-  once(
-   'c.save();c.setLineDash(e.warn>.52||e.attack>1.15?[6,7]:[]);',
-   'c.save();c.setLineDash(isDrop?(e.aimLocked?[]:[6,7]):(e.warn>.61?[6,7]:[]));'
-  );
-  once(
-   'wline(e.p,end,e.type==="drop"?"#ceb9a4":"#d37168",e.warn>.52?.8:1.15,.8);c.restore();',
-   'wline(e.p,end,isDrop?(e.aimLocked?"#df806c":"#cbb89d"):"#d37168",isDrop&&e.aimLocked?1.65:1.03,.84);c.restore();'
-  );
-  once('renderEffects();if(battle()&&!choosing&&!F)renderThreats();','renderEffects();if(battle()&&!choosing&&(!F||folded()))renderThreats();');
-  once('if(boss&&!boss.dead&&!F){','if(boss&&!boss.dead&&(!F||folded())){');
-  once('const w=min(W*.54,520),yy=W<930?117:89;','const w=min(W*.54,520),yy=folded()?(W<930?95:74):(W<930?117:89);');
+ function rvImpactDraw(){
+  for(const a of V5.impacts){
+   const q=project(a.p);
+   if(!q)continue;
 
-  replaceBlock(
-   '  if(F){\n   vec(F.index<3?',
-   '  if(blackTime>0)vec("BLACK DOMAIN',
-   String.raw`
-  if(F){
-   const remaining=max(0,F.duration-F.elapsed),t=F.state==="run"?remaining.toFixed(1):F.state==="in"?"IN":"OUT";
-   vec("PLANAR WARFARE / "+t,W*.5,H*.81,small?8:11,"#a7ced2",.5);
-   bar(W*.5-84,H*.81+8,168,2,remaining/F.duration,"#96c7ce");
-   vec("CORE "+pad(F.harvest),W*.5,H*.81+25,9,"#d9b77e",.5);
+   const t=clamp(a.age/a.life);
+   const k=1-t;
+   const radius=clamp(
+    q[2]*a.power*(.19+1.2*smooth(t)),
+    2,65
+   );
+
+   const x=q[0],y=q[1];
+
+   if(a.kind==="shield"){
+    const r=clamp(q[2]*(1.32+t*.88),9,S*.17);
+
+    for(let i=0;i<9;i++){
+     const angle=a.phase+i*T/9+t*.21;
+     rvArcPath(
+      x,y,r,r*.76,
+      angle,angle+.43,
+      a.col,
+      i%3===0?1.15:.65,
+      k*.71
+     );
+    }
+
+    for(let i=0;i<6;i++){
+     const angle=a.phase+i*T/6;
+
+     line(
+      x+cos(angle)*r*.74,
+      y+sin(angle)*r*.56,
+      x+cos(angle)*r,
+      y+sin(angle)*r*.76,
+      a.col,.61,k*.51
+     );
+    }
+   }else{
+    const count=a.kind==="core"?10:6;
+
+    for(let i=0;i<count;i++){
+     const angle=a.phase+i*2.39996;
+     const r=radius*(.72+.25*sin(i*9+a.phase));
+
+     line(
+      x+cos(angle)*r*.35,
+      y+sin(angle)*r*.35,
+      x+cos(angle)*r,
+      y+sin(angle)*r,
+      a.col,
+      i%3===0?1.13:.67,
+      k*k*.89
+     );
+    }
+
+    if(t<.36){
+     haze(
+      x,y,
+      radius*.88,
+      a.kind==="core"?"#d2ad79":"#a6cbd1",
+      .26*(1-t/.36)
+     );
+    }
+   }
   }
-  if(resonance>0&&!F)vec("ECHO "+pad(resonance),x,y+64,9,"#d6b984");
-`
+
+  for(const a of V5.rings){
+   const q=project(a.p);
+   if(!q)continue;
+
+   const t=clamp(a.age/a.life);
+   const k=1-t;
+
+   const r=min(
+    S*.31,
+    q[2]*a.k*(.22+2.15*(1-(1-t)**3))
+   );
+
+   for(let i=0;i<5;i++){
+    const start=a.phase+i*T/5;
+
+    rvArcPath(
+     q[0],q[1],
+     r,r*(folded()?1:.54),
+     start,start+.88,
+     a.col,
+     .68+k*.34,
+     k*k*.69
+    );
+   }
+  }
+ }
+
+ /* ---------- enemy ecology ---------- */
+
+ function rvEnemyGeometry(kind){
+  const m=new Mesh();
+
+  if(kind==="mirror"){
+   for(const s of [-1,1]){
+    m.plate([
+     [s*.12,-1.33],
+     [s*.44,-.23],
+     [s*1.83,-.67],
+     [s*1.14,.46],
+     [s*.52,1.14]
+    ],-.12,.27,MET,.04);
+
+    m.beam(
+     [s*.22,.2,-.94],
+     [s*1.63,.2,-.55],
+     .028,AMBER
+    );
+
+    m.beam(
+     [s*.35,.1,-.47],
+     [s*.74,.54,.79],
+     .071,EDGE
+    );
+   }
+
+   m.box(0,.02,0,.35,.31,1.39,DARK);
+   m.box(0,.34,-.27,.23,.03,.47,HOT);
+  }
+
+  if(kind==="mine"){
+   m.box(0,-.35,0,1.39,.72,1.62,DARK);
+   m.box(0,.37,0,1.04,.31,1.19,GRAY);
+
+   for(const s of [-1,1]){
+    m.box(s*.97,-.2,0,.57,.48,1.22,MET);
+
+    for(let j=0;j<3;j++){
+     m.box(
+      s*.95,.285,-.43+j*.43,
+      .37,.08,.19,
+      j===1?AMBER:RED
+     );
+    }
+   }
+  }
+
+  if(kind==="weaver"){
+   for(let i=0;i<6;i++){
+    const a=i*T/6;
+    const b=(i+1)*T/6;
+
+    m.beam(
+     [cos(a)*1.53,0,sin(a)*1.53],
+     [cos(b)*1.53,0,sin(b)*1.53],
+     .092,i%2?EDGE:MET
+    );
+
+    m.beam(
+     [cos(a)*1.53,0,sin(a)*1.53],
+     [0,.52,0],
+     .047,i%2?RED:GRAY
+    );
+   }
+
+   m.box(0,-.24,0,.71,.64,.71,DARK);
+   m.box(0,.41,0,.37,.04,.37,HOT);
+  }
+
+  return m.finish();
+ }
+
+ const RV5_SPECIAL={
+  mirror:rvEnemyGeometry("mirror"),
+  mine:rvEnemyGeometry("mine"),
+  weaver:rvEnemyGeometry("weaver")
+ };
+
+ function rvGroup(index){
+  if(sector<2)return;
+
+  const active=enemies.filter(
+   e=>!e.dead&&e.rvRole
+  ).length;
+
+  if(active>=min(4,sector))return;
+
+  let role=null;
+
+  if(sector>=4&&index%3===2)role="weaver";
+  else if(sector>=3&&index%3===1)role="mine";
+  else if(index%2===0)role="mirror";
+
+  if(!role)return;
+
+  const side=index%2===0?1:-1;
+
+  const e=spawn(
+   "swarm",
+   side*rnd(4.5,7.2),
+   rnd(-1.8,1.8),
+   -82,
+   .63
   );
 
-  once(
-   '"降维逃逸 "+record.folds+"     航行 "+floor(record.seconds/60)+":"+pad(record.seconds%60);',
-   '"维度重构 "+record.folds+"     航行 "+floor(record.seconds/60)+":"+pad(record.seconds%60)+"\\n核心 "+coreHarvest+"     擦弹 "+grazeCount+"\\nSEED "+(voyageSeed>>>0);'
-  );
+  e.rvRole=role;
+  e.role="line";
+  e.rvTimer=rnd(2.2,3.6);
+  e.rvClock=0;
+  e.rvSide=side;
 
-  once(
-   'if(mode==="tunnel"){vec("EVENT HORIZON",W*.5,H*.145,12,"#a5b9ca",.5,1.05);return}',
-   `if(mode==="tunnel"){
-     const t=sectorTheme(sector+1),reveal=smooth((stage-4.85)/1.48);
-     c.save();c.globalAlpha=1-smooth((stage-2.1)/1.36);
-     vec("EVENT HORIZON",W*.5,H*.145,11,"#a5b9ca",.5,1.05);
-     c.globalAlpha=reveal;vec(t.name,W*.5,H*.18,12,"#a8becb",.5,1.04);
-     txt(t.cn,W*.5,H*.18+33,clamp(S*.033,19,29),"#d2e0e4","center");
-     c.restore();return;
-    }`
-  );
+  e.hp=e.max=
+   (role==="mirror"?72:role==="mine"?102:137)*
+   (1+.062*min(sector,10));
 
-  report("✓ 二维核心、切割预警与黑匣子 HUD");
+  e.r=role==="weaver"?1.28:1.08;
+ }
 
-  /* CHECKPOINT SERVICES */
-  once(
-   'const list=(a.cards||[]).map(k=>modules.find(m=>m[0]===k)).filter(Boolean);',
-   `const restoreServices=[
-     ["repair","FIELD REPAIR","战地修复","机体恢复 35 点","#a8d9cb"],
-     ["charge","CAPACITOR","电容补充","获得 32% 觉醒能量","#c3b7e8"],
-     ["reload","SUPPLY","紧急补给","导弹装满，护盾恢复 28 点","#d8b78f"]
+ function rvEnemyUpdate(e,d){
+  if(!e.rvRole||e.dead||e.age<1.65||
+    folded()||e.retreat)return;
+
+  e.rvTimer-=d;
+  e.rvClock+=d;
+
+  if(e.rvRole==="mirror"){
+   const a=e.a+world*1.47;
+   const target=clamp(
+    -P.x*.61+e.rvSide*3.3+sin(a)*2.1,
+    -9.3,9.3
+   );
+
+   e.p[0]=damp(e.p[0],target,5.9,d);
+   e.p[1]=damp(
+    e.p[1],
+    clamp(P.y*.53+cos(a)*1.31,-4.1,4.1),
+    4.7,d
+   );
+
+   if(e.rvTimer<=0){
+    e.rvTimer=rnd(3.8,5.1);
+    e.rvSide*=-1;
+    e.fire=min(e.fire,.3);
+    rvRing(e.p,"#baa17c",.74,.39);
+   }
+  }
+
+  if(e.rvRole==="mine"&&e.rvTimer<=0){
+   e.rvTimer=rnd(4.6,6.1);
+
+   if(V5.mines.length<5){
+    const p=predictedPlayer(.24);
+
+    V5.mines.push({
+     p:[p[0],p[1],-.25],
+     age:0,
+     warn:2.14,
+     life:2.61,
+     radius:1.62,
+     hit:false,
+     kind:"mine"
+    });
+
+    rvRadioOnce(
+     "rv5Mine",
+     "TACTICAL / 静默雷区",
+     "离开收缩的琥珀色圆环。"
+    );
+   }
+  }
+
+  if(e.rvRole==="weaver"&&e.rvTimer<=0){
+   e.rvTimer=rnd(5.4,7.2);
+   rvLane(
+    clamp(P.x+rnd(-1,1),-7.5,7.5),
+    1.75
+   );
+  }
+ }
+
+ function rvRadioOnce(key,label,text){
+  if(db.seen[key])return;
+  db.seen[key]=true;
+  persist();
+  rvRadio(label,text,3.8);
+ }
+
+ function rvLane(x,warn=1.85){
+  if(V5.mines.length>=7)return;
+
+  V5.mines.push({
+   p:[x,0,-.22],
+   age:0,
+   warn,
+   life:warn+.38,
+   radius:.68,
+   hit:false,
+   kind:"lane"
+  });
+ }
+
+ function rvMineUpdate(d){
+  if(!battle()||F)return;
+
+  for(const m of V5.mines){
+   m.age+=d;
+
+   if(m.age<m.warn||m.hit)continue;
+
+   const near=m.kind==="lane"?
+    abs(P.x-m.p[0])<m.radius:
+    hypot(P.x-m.p[0],P.y-m.p[1])<m.radius;
+
+   if(near){
+    m.hit=true;
+
+    if(P.dash>0)perfect();
+    else hurt(m.kind==="mine"?15:17);
+
+    if(!battle())return;
+   }
+  }
+
+  V5.mines=V5.mines.filter(m=>m.age<m.life);
+ }
+
+ function rvMineDraw(){
+  if(!battle()||F)return;
+
+  for(const m of V5.mines){
+   const t=clamp(m.age/m.warn);
+   const active=m.age>=m.warn;
+
+   const alpha=active?
+    1-clamp((m.age-m.warn)/(m.life-m.warn)):
+    .43+.31*t;
+
+   if(m.kind==="lane"){
+    for(const s of [-1,1]){
+     const x=m.p[0]+s*m.radius*(active?1:1.6-.6*t);
+
+     c.save();
+     if(!active)c.setLineDash([5,7]);
+
+     wline(
+      [x,-6.8,-.19],
+      [x,6.8,-.19],
+      active?"#e4a38a":"#cdab83",
+      active?2:.9,
+      alpha
+     );
+
+     c.restore();
+    }
+    continue;
+   }
+
+   const q=project(m.p);
+   if(!q)continue;
+
+   const r=q[2]*m.radius;
+
+   for(let i=0;i<8;i++){
+    const a=i*T/8+visual*.14;
+
+    rvArcPath(
+     q[0],q[1],
+     r,r,
+     a,a+.54,
+     active?"#df907e":"#d3b182",
+     active?1.7:.91,
+     alpha
+    );
+   }
+
+   if(!active){
+    const inner=r*(1.62-.62*t);
+
+    rvArcPath(
+     q[0],q[1],
+     inner,inner,
+     0,T*t,
+     "#d1b184",.72,.64
+    );
+
+    vec(
+     (m.warn-m.age).toFixed(1),
+     q[0],q[1]+4,
+     9,"#dbb886",.5
+    );
+   }
+  }
+ }
+
+ /* ---------- distinct capital ship superstructures ---------- */
+
+ function rvCapitalMesh(level){
+  const m=new Mesh();
+
+  if(level===1){
+   for(const s of [-1,1]){
+    m.box(s*3.69,-.39,0,1.55,.94,4.15,DARK);
+    m.box(s*3.69,.55,-.1,1.17,.34,3.43,MET);
+
+    for(let j=0;j<8;j++){
+     m.box(
+      s*3.69,.91,-1.55+j*.43,
+      .78,.13,.21,
+      j%3?GRAY:HOT
+     );
+    }
+
+    m.beam(
+     [s*1.58,.74,.25],
+     [s*3.72,.81,-1.37],
+     .19,EDGE
+    );
+   }
+  }
+
+  if(level===2){
+   for(let j=-2;j<=2;j++){
+    const x=j*1.29;
+    const h=2.14+(2-abs(j))*.75;
+
+    m.box(x,.36,-.15,.61,h,.81,MET);
+    m.box(x,h+.36,-.15,.37,.38,.52,GRAY);
+    m.box(x,h+.75,-.15,.12,.13,.21,AMBER);
+
+    m.beam(
+     [x,.5,1.55],
+     [x,h,-.22],
+     .102,EDGE
+    );
+   }
+  }
+
+  if(level===3||level===5){
+   const n=52;
+
+   for(let i=0;i<n;i++){
+    if(i%13===0)continue;
+
+    const a=i*T/n;
+    const b=(i+1)*T/n;
+    const r=level===5?4.97:4.32;
+
+    const p=(v,z)=>[
+     cos(v)*r,
+     sin(v)*r*.65,
+     z
     ];
-    const list=(a.cards||[]).map(k=>[...modules,...restoreServices].find(m=>m[0]===k)).filter(Boolean);`
-  );
-  once('const a=db.run;if(!a)return;\n audio();reset();','const a=db.run;if(!a)return;\n    audio();reset();');
-  once('mode="boss";wave=4;stage=0;F=null;dimension=0;foldCount=0;','mode="boss";wave=4;stage=0;F=null;dimension=0;foldCount=0;foldCooldown=0;waveDone=false;foldDone=false;clearInput();');
-  once('mode="battle";stage=0;wave=1;sound("door");openCards("sector");','mode="battle";stage=0;wave=1;sound("door");announce("星域 "+pad(sector)+" · "+sectorTheme(sector).cn,3.1);openCards("sector");');
-  once('a?"星域 "+pad(a.sector)+" · "+(a.wave===4?"无畏舰":"第 "+pad(a.wave)+" 波")+"  /  "+pad(a.score,8):','a?"星域 "+pad(a.sector)+" · "+(a.wave===4?"无畏舰":"第 "+pad(a.wave)+" 波")+"  /  "+pad(a.score,8):');
 
-  report("✓ 检查点迁移、补给卡与星域状态恢复");
+    m.beam(
+     p(a,-.38),
+     p(b,-.38),
+     .145,i%7?MET:AMBER,6
+    );
 
-  /* FINAL BALANCE AND VALIDATION */
-  once(
-   'const radius=plane?\n    e.r*.73+.12:\n    e.r+.22;',
-   'const radius=plane?(e.coreBroken?e.r*.73+.12:min(.31,e.r*.29)):e.r+.22;'
+    if(i%4===0){
+     m.beam(
+      p(a,-.38),
+      [cos(a)*1.25,sin(a)*.92,.15],
+      .082,EDGE
+     );
+    }
+   }
+  }
+
+  if(level===4||level===5){
+   for(const s of [-1,1]){
+    m.plate([
+     [s*.8,-2.5],
+     [s*2.18,-2.99],
+     [s*4.81,-1.74],
+     [s*5.06,.68],
+     [s*3.17,3.08],
+     [s*1.42,2.37]
+    ],-.62,.72,DARK,.12);
+
+    m.plate([
+     [s*2.31,-2.46],
+     [s*4.52,-1.48],
+     [s*4.77,.45],
+     [s*3.18,2.71]
+    ],.12,.26,GRAY,.08);
+
+    for(let i=0;i<12;i++){
+     m.box(
+      s*(3.2+.37*sin(i*.41)),
+      .39,-1.82+i*.32,
+      .44,.17,.17,
+      i%4?MET:RED
+     );
+    }
+
+    m.beam(
+     [s*2.32,.51,-2.37],
+     [s*4.51,.51,-1.45],
+     .052,AMBER
+    );
+   }
+  }
+
+  return m.finish();
+ }
+
+ const RV5_CAPITAL=[
+  null,
+  rvCapitalMesh(1),
+  rvCapitalMesh(2),
+  rvCapitalMesh(3),
+  rvCapitalMesh(4),
+  rvCapitalMesh(5)
+ ];
+
+ function rvBossBegin(){
+  if(!boss)return;
+
+  const type=clamp(sector-1,0,5);
+
+  boss.rvBoss=type;
+  boss.rvCycle=0;
+  boss.rvSpecial=4.1;
+  boss.rvPhase=0;
+
+  boss.hp=boss.max=
+   2180*
+   (1+.18*min(10,sector-1))*
+   (1+type*.046);
+
+  V5.mines.length=0;
+
+  const b=rvBoss();
+
+  announce(b[1]+" · "+b[0],3.3);
+  rvStory(3);
+ }
+
+ function rvBossUpdate(d){
+  if(!boss||boss.dead||F||!battle())return;
+
+  const level=boss.rvBoss||0;
+
+  if(!level)return;
+
+  boss.rvSpecial-=d;
+
+  if(boss.rvSpecial>0||boss.age<2.5)return;
+
+  const ratio=boss.hp/boss.max;
+
+  boss.rvCycle++;
+
+  boss.rvSpecial=
+   max(3.9,6.8-level*.31-(ratio<.42?.62:0));
+
+  const sequence=boss.rvCycle;
+  const ability=
+   level===5?1+(sequence%4):level;
+
+  if(ability===1){
+   const direction=sequence%2?1:-1;
+
+   for(const side of [-1,1]){
+    const p=add(
+     boss.p,
+     [side*4.5,0,.48]
+    );
+
+    const target=[
+     clamp(P.x+direction*side*1.87,-8,8),
+     P.y,
+     0
+    ];
+
+    for(let j=-1;j<=1;j++){
+     const v=mul(norm(sub(target,p)),12.6);
+     v[0]+=j*.79;
+     hostile(p,v);
+    }
+   }
+
+   rvRing(boss.p,"#c5a77f",1.57,.56);
+  }
+
+  if(ability===2){
+   const x=P.x,y=P.y;
+
+   for(let i=0;i<3;i++){
+    const a=i*T/3+world*.28;
+
+    if(V5.mines.length>=6)break;
+
+    V5.mines.push({
+     p:[
+      clamp(x+cos(a)*2.4,-8,8),
+      clamp(y+sin(a)*2.15,-4,4),
+      -.22
+     ],
+     age:-i*.19,
+     warn:2.11,
+     life:2.61,
+     radius:1.59,
+     kind:"mine",
+     hit:false
+    });
+   }
+  }
+
+  if(ability===3){
+   rvLane(clamp(P.x,-7,7),1.92);
+
+   const side=P.x>0?-1:1;
+   rvLane(clamp(P.x+side*3.9,-8,8),2.34);
+  }
+
+  if(ability===4){
+   const x=clamp(P.x,-7.3,7.3);
+
+   rvLane(x-2.8,1.86);
+   rvLane(x+2.8,1.86);
+
+   if(!domainUsed&&blackTime<=0){
+    startDomain(7.4);
+   }
+
+   rvRing(boss.p,"#c3ccda",2.1,.72);
+  }
+
+  tone(243,146,.46,.057,"triangle");
+ }
+
+ function rvEnemyMesh(e){
+  return e.rvRole?
+   RV5_SPECIAL[e.rvRole]:
+   models[e.type];
+ }
+
+ function rvBossMesh(e,R,k){
+  if(e.type!=="boss")return;
+
+  const i=e.rvBoss||0;
+  const mesh=RV5_CAPITAL[i];
+
+  if(!mesh)return;
+
+  let r=R;
+
+  if(i===3||i===5){
+   r=combine(
+    R,
+    rot(0,0,world*.081)
+   );
+  }
+
+  draw(
+   mesh,
+   e.p,
+   r,
+   [k,k*max(.12,1-dimension*.82),k],
+   dimension*.68,
+   100,
+   e.hit*.9,
+   .86
   );
-  once(
-   'if(plane&&!e.coreBroken){\n    const cp=corePoint(e);',
-   'if(plane&&!e.coreBroken&&e.type!=="cargo"&&e.type!=="crystal"){\n     const cp=corePoint(e);'
-  );
-  once(
-   'const count=activeHostiles();\n const intensity=pressure();',
-   `if(groupIndex>=groups&&directorClock>72){
-     for(const e of enemies){
-      if(e.type!=="boss"&&e.age>38&&!e.dead){e.retreat=true;e.shield=0;if(e.type==="drop"){e.attack=0;e.fire=99}}
+ }
+
+ /* ---------- living tutorial ---------- */
+
+ function rvGuide(d){
+  if(!battle()||choosing||paused)return;
+
+  V5.introClock+=d;
+
+  if(sector===1&&wave===1){
+   if(V5.introClock>4.2&&
+     !V5.tutorial.graze&&
+     !db.seen.rv5Graze){
+
+    V5.tutorial.graze=true;
+
+    teach(
+     "rv5Graze",
+     "红色弹道从翼侧擦过可充能 · 贴近时冲刺反击",
+     4
+    );
+
+    const e=enemies.find(
+     a=>!a.dead&&a.age>1
+    );
+
+    if(e){
+     const p=[
+      P.x+(P.x>0?-.89:.89),
+      P.y,
+      P.p[2]
+     ];
+
+     hostile(
+      e.p,
+      mul(norm(sub(p,e.p)),8.8)
+     );
+    }
+   }
+
+   if(V5.introClock>8.3&&!db.seen.rv5Dash){
+    teach(
+     "rv5Dash",
+     "移动时轻点冲刺 · 穿过临近弹道",
+     3.6
+    );
+   }
+  }
+
+  if(locking&&locks.length>=2){
+   teach(
+    "rv5Locked",
+    "已建立多目标锁定 · 现在松开发射",
+    2.5
+   );
+  }
+
+  if(folded()&&!db.seen.rv5Core){
+   teach(
+    "rv5Core",
+    "击中旋转金色菱形 · 回收维度核心",
+    3.6
+   );
+  }
+
+  if(!F){
+   const probe=enemies.find(
+    e=>!e.dead&&e.type==="drop"&&e.attack>1.15
+   );
+
+   if(probe){
+    teach(
+     "rv5Droplet",
+     "诱导水滴与敌舰重叠 · 红线固定后横移",
+     3.9
+    );
+   }
+  }
+ }
+
+ function rvGuideDraw(){
+  if(!battle()||choosing||paused)return;
+
+  if(!F){
+   const e=enemies.find(
+    a=>!a.dead&&a.type==="guard"&&
+    a.escort&&a.shield>0&&a.age>1.1
+   );
+
+   if(e){
+    const q=project(e.p);
+
+    if(q&&q[0]>30&&q[0]<W-30){
+     const x=q[0];
+     const y=q[1]-max(18,q[2]*1.7);
+
+     vec(
+      "LINK",
+      x,y,
+      8,"#9fc9d3",.5
+     );
+
+     bar(
+      x-16,y+5,32,1.6,
+      e.shield/95,"#94c4d0"
+     );
+    }
+   }
+
+   if(sector===1&&
+     wave===1&&
+     V5.introClock<13&&
+     grazeCount<2){
+
+    const q=project(P.p);
+
+    if(q){
+     const r=clamp(q[2]*1.07,7,50);
+
+     for(let i=0;i<4;i++){
+      rvArcPath(
+       q[0],q[1],
+       r,r,
+       i*PI*.5+.12,
+       i*PI*.5+.63,
+       "#9ec0cc",.61,.44
+      );
      }
     }
-    const count=activeHostiles(),intensity=pressure();`
+   }
+  }
+
+  if(!F&&P.meter>=100&&P.over<=0&&
+    !db.seen.rv5Awaken){
+
+   teach(
+    "rv5Awaken",
+    "觉醒已充满 · 释放双轨离子洪流",
+    3.4
+   );
+  }
+
+  if(V5.pulse>0){
+   const a=clamp(V5.pulse*3);
+   const sz=min(S*.038,19);
+
+   const px=W*.5;
+   const py=H*.5;
+
+   for(const s of [-1,1]){
+    line(
+     px+s*(sz+4),py-3,
+     px+s*(sz+10),py-3,
+     "#b5d4de",.65,.28*a
+    );
+   }
+  }
+ }
+
+ /* ---------- two-dimensional foil ---------- */
+
+ function rvFoldArt(){
+  if(!F||dimension<.015)return;
+
+  const k=dimension;
+  const transition=F.state!=="run";
+  const pulse=sin(k*PI);
+
+  if(transition){
+   const scanY=H*(.09+.82*k);
+
+   for(let i=0;i<11;i++){
+    const y=scanY+(i-5)*5.2;
+
+    const alpha=
+     (.055+.16*(1-abs(i-5)/6))*pulse;
+
+    line(
+     W*.075,y,
+     W*.925,y,
+     "#9bbecb",
+     i===5?1.15:.51,
+     alpha
+    );
+   }
+
+   for(let i=0;i<30;i++){
+    const x=(i+.5)*W/30;
+
+    line(
+     x,scanY-4,
+     x,scanY+(i%5===0?12:5),
+     "#b4d0d9",
+     .61,
+     pulse*.45
+    );
+   }
+
+   const title=F.state==="in"?
+    "DIMENSION / 03 - 02":
+    "DIMENSION / 02 - 03";
+
+   c.save();
+   c.globalAlpha=pulse*.78;
+
+   vec(
+    title,
+    W*.5,
+    clamp(scanY-21,32,H-35),
+    clamp(S*.018,9,13),
+    "#c1d8df",.5
+   );
+
+   c.restore();
+
+   for(const e of enemies){
+    if(e.dead||e.age<0)continue;
+
+    const a=project(e.p);
+    const b=project([e.p[0],0,e.p[2]]);
+
+    if(!a||!b)continue;
+
+    line(
+     a[0],a[1],
+     b[0],b[1],
+     "#a6c5cf",.66,pulse*.46
+    );
+
+    const r=clamp(a[2]*e.r*.82,3,28);
+
+    rvArcPath(
+     b[0],b[1],r,r*.35,
+     0,T,
+     "#93adbd",.63,pulse*.48
+    );
+   }
+  }else{
+   for(const s of [-1,1]){
+    for(let i=-10;i<=10;i++){
+     const major=i%5===0;
+
+     wline(
+      [s*13.35,0,i],
+      [s*(13.35+(major?.38:.17)),0,i],
+      "#8baebb",
+      .61,
+      major?.59:.27
+     );
+    }
+   }
+
+   for(const e of enemies){
+    if(e.dead||e.age<.6||e.coreBroken||
+      e.type==="cargo"||e.type==="crystal")
+     continue;
+
+    const cp=corePoint(e);
+    const a=project(e.p);
+    const b=project(cp);
+
+    if(!a||!b)continue;
+
+    line(
+     a[0],a[1],
+     b[0],b[1],
+     "#c5a777",.55,.31
+    );
+   }
+  }
+ }
+
+ /* ---------- event horizon ---------- */
+
+ function rvCollapse(){
+  V5.radio.length=0;
+  V5.message=null;
+  V5.mines.length=0;
+  V5.timeKick=0;
+
+  rvSound("anchor");
+
+  rvRadio(
+   "CURVATURE ANCHOR / 失效",
+   "封锁场正在坍缩。抓住这条航道，它只会存在数秒。",
+   4.8
   );
-  once('function control(){return battle()&&!paused&&!choosing&&!calibrating}','function control(){return battle()&&!paused&&!choosing&&!calibrating&&(!F||F.state==="run")}');
-  once('<title>RIFT VECTOR V4 — FOLDING LIGHT</title>','<title>RIFT VECTOR V4 — SILENT TIDES · 寂静潮汐</title>');
-  once('if(sparks.length>360)sparks.splice(0,sparks.length-360);','const particleLimit=quality<.8?220:320;if(sparks.length>particleLimit)sparks.splice(0,sparks.length-particleLimit);');
-  once('if(bullets.length<175)bullets.push(','if(bullets.length<(folded()?130:170))bullets.push(');
-  once('const id=themeId(),t=themes[id];','const id=themeId(),t=activeTheme();');
-  once('const t=themes[themeId()],pos=[],colors=[];','const t=activeTheme(),pos=[],colors=[];');
-  once('P.maxShield=clamp(P.maxShield||100,100,180);','P.maxShield=clamp(P.maxShield||100,100,180);P.hp=clamp(P.hp||1,1,100);P.meter=clamp(P.meter||0,0,100);');
+ }
 
-  once('uniform vec3 uEye,uAmbient,uSun;','uniform vec3 uEye,uAmbient,uSun;\n    uniform vec3 uKeyDirection;');
-  once('vec3 l=normalize(vec3(.86,.57,-.71));','vec3 l=normalize(uKeyDirection);');
-  once('uFog uMirror uLamp[0] uLampColor[0]");','uFog uMirror uLamp[0] uLampColor[0] uKeyDirection");');
-  once('gl.uniform3fv(U.uAmbient,t.amb);gl.uniform3fv(U.uSun,t.sun);','gl.uniform3fv(U.uAmbient,t.amb);gl.uniform3fv(U.uSun,t.sun);gl.uniform3fv(U.uKeyDirection,norm([t.sunX*2.4,.42+t.sunY,-.71]));');
-  once('gl.uniform1f(SU.uDark,clamp(blackTime/1.4));','gl.uniform1f(SU.uDark,smooth(min(blackTime,1)));');
-  once('if(P.over>0&&battle()&&!F){','if(P.over>0&&battle()&&!F&&!choosing){');
-  once('sectorTheme(sector+1);announce("引力异常 · 深空航道正在形成",2.6);','sectorTheme(sector+1);db.best=max(db.best,score);persist();announce("引力异常 · 深空航道正在形成",2.6);');
+ function rvTunnelStart(){
+  rvRadio(
+   "NAVIGATION / 逃逸航道",
+   "远端星系已显现。保持静默，穿越引力边界。",
+   4.9
+  );
+ }
 
-  report("✓ 平衡修订与运行时边界检查");
+ function rvArrival(){
+  V5.entry=false;
+  V5.mines.length=0;
+  V5.trail.length=0;
+  V5.tier=rvLevel();
 
-  /* GYROSCOPE SOURCE INTEGRITY */
-  const gyroFinal=extract(gyroBegin,gyroEnd);
-  if(gyroOriginal!==gyroFinal)throw Error("安全检查失败：原始重力驾驶模块发生改变，已中止生成。");
-  for(const symbol of ["function motion(e){","function calibration(d){","function recenter(restored=false){","function carryAxis(v,a,b){","function gravityInput(d){","function restoreAxes(){","function saveAxes(){","function startCal(){","function acceptCal(manual=false){","function orientationChange(){"]){
-   if(gyroFinal.split(symbol).length-1!==1)throw Error("陀螺仪函数完整性异常："+symbol);
+  rvSound("arrival");
+ }
+
+ function rvHorizon(){
+  if(mode!=="collapse"&&mode!=="tunnel")return;
+
+  const center=horizonCenter();
+
+  const hx=(center[0]+1)*W*.5;
+  const hy=(1-center[1])*H*.5;
+
+  const tunnelMode=mode==="tunnel";
+
+  const t=tunnelMode?horizonProgress():0;
+  const build=tunnelMode?1:smooth(stage/3.15);
+
+  const strength=tunnelMode?
+   (1-smooth((t-.69)/.29)):
+   build;
+
+  const radius=
+   max(2,horizonRadius()*H*.5);
+
+  if(strength>.01){
+   for(let i=0;i<6;i++){
+    const r=radius*(1.11+i*.104);
+
+    const a=
+     visual*(i%2?.09:-.065)+i*.87;
+
+    rvArcPath(
+     hx,hy,
+     r,r*(.21+i*.028),
+     a,a+1.27+i*.19,
+     i%2?"#b1c4d1":"#d0b18b",
+     i%3?.55:.86,
+     strength*(.34-i*.027)
+    );
+   }
   }
-  report("✓ 重力驾驶源码逐字符一致（"+gyroFinal.length.toLocaleString()+" 字符）");
 
-  /* STRUCTURAL VALIDATION */
-  const required=[
-   "function sectorTheme(n){","function activeTheme(){","function propagation(){","function mobility(){",
-   "function beamReach(){","function distantUniverse(){","function geometricVolley(e){","function updateCuts(d){",
-   "function moveToPlane(){","function restoreSpace(){","function updatePlanarEnemy(e,d){","function updateDroplet(e,d){",
-   "function waveDirector(d){","function bossDirector(d){","function beginCollapse(e){","function cinematicFlight(d){",
-   "function renderFoldWorld(){","function renderWorld(){","function renderSky(){","function entities(d){",
-   "function update(d){","function frame(now){"
+  if(mode==="collapse"){
+   for(let i=0;i<78;i++){
+    const st=dust[i];
+
+    const u=(st.z+stage*(.15+.08*st.k))%1;
+    const a=st.a+build*(.52+u*.87);
+
+    const r=
+     (1-u)*
+     S*(.04+.28*st.k)*
+     (.24+.76*build);
+
+    const x=hx+cos(a)*r;
+    const y=hy+sin(a)*r*.62;
+
+    const next=a+.04+build*.044;
+
+    line(
+     x,y,
+     hx+cos(next)*r*.92,
+     hy+sin(next)*r*.92*.62,
+     i%7?"#91afbf":"#d0ad83",
+     .55+st.k*.31,
+     sin(u*PI)*build*.47
+    );
+   }
+   return;
+  }
+
+  const intensity=sin(PI*t);
+
+  const count=quality<.78?72:120;
+
+  for(let i=0;i<count;i++){
+   const st=dust[i];
+
+   const z=
+    (st.z+stage*(.18+.23*st.k))%1;
+
+   const a=
+    st.a+
+    .22*sin(PI*t)*(1-z)+
+    .071*stage*(1-z);
+
+   const r=(.035+z*z*.83)*S;
+   const l=(2+st.k*25)*intensity*z;
+
+   const x=hx+cos(a)*r;
+   const y=hy+sin(a)*r*.85;
+
+   line(
+    x,y,
+    x+cos(a+.035)*l,
+    y+sin(a+.035)*l*.85,
+    i%8?"#9ab5c7":"#ccaf89",
+    .48+st.k*.39,
+    .34*intensity*smooth(z*3)
+   );
+  }
+
+  const aperture=smooth((t-.19)/.54);
+
+  if(aperture>.025&&aperture<.99){
+   const r=
+    mix(.038,sqrt(A*A+1)+.18,aperture)*H*.5;
+
+   for(let i=0;i<7;i++){
+    const a=i*.91+visual*.064;
+
+    rvArcPath(
+     hx,hy,
+     r*(1+i*.009),
+     r*(1+i*.009),
+     a,a+.49,
+     i%2?"#b9cccc":"#cfb188",
+     .58,
+     sin(aperture*PI)*.39
+    );
+   }
+  }
+ }
+
+ function rvFlight(d){
+  cinematicAge+=d;
+
+  const t=horizonProgress();
+
+  const approach=smooth(t/.51);
+  const arrival=smooth((t-.58)/.42);
+  const arch=sin(PI*t);
+
+  const destination=[
+   horizonSide*1.03*arch,
+   .62*arch,
+   -2.18*approach+2.18*arrival
   ];
-  for(const symbol of required){
-   const count=src.split(symbol).length-1;
-   if(count!==1)throw Error("V4 模块数量异常："+symbol+"，实际数量："+count);
-  }
-  const obsolete=["function foldTarget(){","function foldFront(","function breakAnchor(){","F.nodes[","F.index<3","ANCHORS ","ESCAPE GATE OPEN","blackTime>0?.42:1","float twist=uWarp"];
-  for(const symbol of obsolete)if(src.includes(symbol))throw Error("检测到旧版机制残留："+symbol);
-  report("✓ V4 模块结构与旧版机制清理检查");
 
-  /* JAVASCRIPT SYNTAX VALIDATION */
-  const scriptStart="<"+"script>",scriptEnd="<"+"/script>";
-  const scriptI=src.indexOf(scriptStart),scriptJ=src.lastIndexOf(scriptEnd);
-  if(scriptI<0||scriptJ<=scriptI)throw Error("无法识别 V4 游戏脚本边界。");
-  try{new Function(src.slice(scriptI+scriptStart.length,scriptJ))}
-  catch(e){throw Error("JavaScript 语法检查失败："+e.message)}
-  report("✓ JavaScript 静态语法检查");
+  P.p=lerp(
+   cinemaOrigin,
+   destination,
+   smooth(t/.39)
+  );
 
-  /* SHADER VALIDATION */
-  function shaderSource(name){
-   const marker="const "+name+"=`",a=src.indexOf(marker);
-   if(a<0)throw Error("找不到着色器："+name);
-   const b=src.indexOf("`;",a+marker.length);
-   if(b<0)throw Error("着色器边界异常："+name);
-   return src.slice(a+marker.length,b);
-  }
-  const shaderTexts={};
-  for(const name of ["meshVS","meshFS","skyVS","skyFS"]){
-   const text=shaderSource(name);shaderTexts[name]=text;
-   if(/\bflat\b/.test(text))throw Error(name+" 中检测到不安全的 GLSL 标识符。");
-   if(!text.includes("void main()"))throw Error(name+" 缺少着色器入口。");
-   if((text.match(/\{/g)||[]).length!==(text.match(/\}/g)||[]).length)throw Error(name+" 大括号数量不匹配。");
-  }
-  report("✓ GLSL 标识符与着色器结构检查");
+  P.x=P.p[0];
+  P.y=P.p[1];
 
-  /* LIVE WEBGL COMPILE TEST */
-  function validateWebGL(){
-   const probe=document.createElement("canvas");probe.width=16;probe.height=16;
-   let context=null;
-   try{context=probe.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:false})}catch(e){return false}
-   if(!context)return false;
-   const shaders=[],programs=[];
-   function compileShader(type,text,label){
-    const s=context.createShader(type);if(!s)throw Error("无法创建 "+label+" 着色器。");
-    shaders.push(s);context.shaderSource(s,text);context.compileShader(s);
-    if(!context.getShaderParameter(s,context.COMPILE_STATUS))throw Error(label+" 编译失败：\n"+context.getShaderInfoLog(s));
-    return s;
+  P.bank=damp(
+   P.bank,
+   -horizonSide*.16*arch,
+   3.5,d
+  );
+
+  P.pitch=damp(
+   P.pitch,
+   .073*arch,
+   3.2,d
+  );
+
+  P.boost=.17+.79*arch;
+
+  shake=0;
+
+  travel+=d*(
+   12+48*approach*(1-arrival)
+  );
+
+  if(stage>=7.3){
+   P.bank=P.pitch=P.boost=0;
+   P.p=V();
+   enterSector();
+  }
+ }
+
+ /* ---------- per-frame controls ---------- */
+
+ function rvTick(d){
+  V5.hitGate=max(0,V5.hitGate-d);
+  V5.soundGate=max(0,V5.soundGate-d);
+  V5.defense=max(0,V5.defense-d);
+
+  for(const a of V5.impacts)a.age+=d;
+  for(const a of V5.rings)a.age+=d;
+
+  V5.impacts=V5.impacts.filter(
+   a=>a.age<a.life
+  );
+
+  V5.rings=V5.rings.filter(
+   a=>a.age<a.life
+  );
+
+  if(!battle()||choosing)return;
+
+  rvGuide(d);
+
+  if(!F){
+   rvMineUpdate(d);
+   if(!battle())return;
+
+   if(mode==="boss")rvBossUpdate(d);
+  }
+ }
+
+ function rvFrame(d){
+  V5.timeKick=max(0,V5.timeKick-d);
+  V5.pulse=max(0,V5.pulse-d);
+  rvRadioFrame(d);
+ }
+
+ function rvDetails(){
+  rvFoldArt();
+  rvImpactDraw();
+  rvMineDraw();
+  rvGuideDraw();
+  rvHorizon();
+ }
+
+ function rvHUD(){
+  if(mode==="ready"||mode==="dead"||
+    choosing||!battle())return;
+
+  if(W<600||H<440)return;
+
+  const x=24;
+  const low=H-30;
+
+  const tier=rvLevel();
+  const era=V5_ERAS[tier];
+
+  vec(
+   "MK "+pad(tier+1)+" / "+era[2],
+   x,low-78,
+   8,"#8bafbf"
+  );
+
+  if(!F&&sector>=2){
+   const n=min(5,tier);
+
+   for(let i=0;i<5;i++){
+    rect(
+     x+i*12,low-72,
+     8,1.2,
+     i<n?"#b9a37d":"#2b4153",
+     .87
+    );
    }
-   function linkPair(vName,fName){
-    const v=compileShader(context.VERTEX_SHADER,shaderTexts[vName],vName);
-    const f=compileShader(context.FRAGMENT_SHADER,shaderTexts[fName],fName);
-    const p=context.createProgram();if(!p)throw Error("无法创建着色器程序。");
-    programs.push(p);context.attachShader(p,v);context.attachShader(p,f);context.linkProgram(p);
-    if(!context.getProgramParameter(p,context.LINK_STATUS))throw Error(vName+" / "+fName+" 链接失败：\n"+context.getProgramInfoLog(p));
-   }
-   try{linkPair("meshVS","meshFS");linkPair("skyVS","skyFS");return true}
-   finally{
-    for(const p of programs)context.deleteProgram(p);
-    for(const s of shaders)context.deleteShader(s);
-    try{const ext=context.getExtension("WEBGL_lose_context");if(ext)ext.loseContext()}catch(e){}
-   }
   }
-  const compiled=validateWebGL();
-  report(compiled?"✓ 当前浏览器 WebGL 着色器现场编译与链接全部通过":"⚠ 静态检查通过，仍需目标设备验证");
+ }
 
-  if(!src.includes("RIFT VECTOR V4")||!src.includes("RV4.SILENT.TIDES.1")||!src.includes("PLANAR WARFARE"))
-   throw Error("V4 版本或关键模块缺失，已取消导出。");
-  if(!src.trimEnd().endsWith("</html>"))throw Error("生成文件结尾不完整，已取消导出。");
+}
 
-  compiledText=src;
-  if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null}
-  const blob=new Blob([src],{type:"text/html;charset=utf-8"});
-  outputURL=URL.createObjectURL(blob);
-  const download=el("download");
-  download.href=outputURL;download.download="RIFT_VECTOR_V4.html";
-  download.style.display="block";
-  el("copyBtn").style.display="block";
+/* ==========================================================
+   BUILDER CORE
+   ========================================================== */
 
-  report("");
-  report("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  report("RIFT VECTOR V4 · SILENT TIDES 构建成功");
-  report("文件大小："+(blob.size/1024).toFixed(1)+" KiB");
-  report("点上方「一键复制 V4 完整代码」粘回 GitHub astra.html 即可！");
- }catch(error){
-  el("download").style.display="none";
-  el("copyBtn").style.display="none";
-  report("\n✕ 构建中止\n"+(error&&error.message?error.message:String(error)));
-  console.error(error);
+async function build(source){
+
+ let html=source;
+ let patches=0;
+
+ assert(
+  html.includes("RV4.SILENT.TIDES.1"),
+  "需要输入原版 RIFT VECTOR V4 HTML"
+ );
+
+ assert(
+  !html.includes("RV5.LAST.SIGNAL.1"),
+  "输入文件已经包含 V5 标识，不允许重复构建"
+ );
+
+ const gyroStart="let gyro=false,pending=false";
+ const gyroEnd="let eye=V(),right=V(),up=V()";
+
+ const originalGyro=between(
+  source,gyroStart,gyroEnd
+ );
+
+ const originalGravity=between(
+  source,
+  "function gravityInput(d){",
+  '$("gyro").onclick=enableGyro'
+ );
+
+ const originalDrive=between(
+  source,
+  "function drive(d,map=false){",
+  "function beamRails()"
+ );
+
+ const originalMotion=between(
+  source,
+  "function motion(e){",
+  "function gyroOff()"
+ );
+
+ const originalOrientation=between(
+  source,
+  "function orientationChange(){",
+  gyroEnd
+ );
+
+ const hashBefore=await digest(originalGyro);
+
+ log(
+  "✓ 陀螺仪原始模块已提取："+originalGyro.length+" 字符",
+  "ok"
+ );
+
+ if(hashBefore){
+  log("GYRO SHA-256 / "+hashBefore);
+ }
+
+ progress(8);
+
+ function patch(a,b,label){
+  const count=occurrences(html,a);
+
+  assert(
+   count===1,
+   label+"：预期唯一命中，实际命中 "+count+" 次"
+  );
+
+  html=html.replace(a,()=>b);
+
+  patches++;
+ }
+
+ function replaceRegion(a,b,replacement,label){
+  const part=between(html,a,b);
+
+  patch(part,replacement,label);
+ }
+
+ function after(anchor,text,label){
+  patch(anchor,anchor+text,label);
+ }
+
+ function before(anchor,text,label){
+  patch(anchor,text+anchor,label);
+ }
+
+ function patchIn(start,end,a,b,label){
+  const part=between(html,start,end);
+  const count=occurrences(part,a);
+
+  assert(
+   count===1,
+   label+"：局部补丁命中 "+count+" 次"
+  );
+
+  patch(part,part.replace(a,()=>b),label);
+ }
+
+ /* ---------- identity and independent storage ---------- */
+
+ patch(
+  "<title>RIFT VECTOR V4 — SILENT TIDES · 寂静潮汐</title>",
+  "<title>RIFT VECTOR V5 — THE LAST SIGNAL · 最后的信号</title>",
+  "版本标题"
+ );
+
+ patch(
+  'const KEY="RV4.SILENT.TIDES.1";',
+  'const KEY="RV5.LAST.SIGNAL.1";',
+  "V5 独立存档"
+ );
+
+ patch(
+  'localStorage.getItem("RV3.FOLDING.LIGHT.1")||',
+  'localStorage.getItem("RV4.SILENT.TIDES.1")||\n'+
+  '    localStorage.getItem("RV3.FOLDING.LIGHT.1")||',
+  "V4 存档只读继承"
+ );
+
+ patch(
+  "version:4,record:{...record},stats:{...stats},",
+  "version:5,rvArchiveUsed:V5.entry,"+
+  "record:{...record},stats:{...stats},",
+  "存档版本顺延"
+ );
+
+ patch(
+  'vec("SILENT TIDES",W/2,H*.14,',
+  'vec("THE LAST SIGNAL",W/2,H*.14,',
+  "主菜单副标题"
+ );
+
+ patch(
+  'vec("V4",W/2,H*.14+h*2.04,',
+  'vec("V5",W/2,H*.14+h*2.04,',
+  "主菜单版本号"
+ );
+
+ patch(
+  "裂 隙 航 迹  ·  寂 静 潮 汐",
+  "裂 隙 航 迹  ·  最 后 的 信 号",
+  "中文标题"
+ );
+
+ before(
+  "</style>",
+  "\n"+STYLE5+"\n",
+  "V5 UI 样式"
+ );
+
+ before(
+  '<div id="failure"></div>',
+  '<div id="rv5Radio"><small></small><b></b></div>\n'+
+  '<div id="rv5Edition">RV5.0 / LAST SIGNAL</div>\n',
+  "无线电与版本组件"
+ );
+
+ log("✓ V5 身份、菜单、存档体系","ok");
+
+ progress(17);
+
+ /* ---------- physical sky transition ---------- */
+
+ patch(
+  "uniform float uTime,uTheme,uWarp,uDark,uMap,uAspect;",
+  "uniform float uTime,uTheme,uWarp,uDark,uMap,uAspect;\n"+
+  "uniform float uRvPass;\n"+
+  "uniform float uRvGate;",
+  "天空双层交接参数"
+ );
+
+ patch(
+  'uDetailStyle uHorizon");',
+  'uDetailStyle uHorizon uRvPass uRvGate");',
+  "着色器参数映射"
+ );
+
+ patch(
+  "rgb=mix(rgb,vec3(.002,.005,.011),\n"+
+  "   voidMask*uWarp*.995);",
+  "float rvVoidWeight=voidMask*uWarp*"+
+  "mix(.74,.12,uRvGate);\n"+
+  "  rgb=mix(rgb,vec3(.008,.016,.028),"+
+  "rvVoidWeight*(1.-uRvPass));",
+  "消除跳切式纯黑中心"
+ );
+
+ patch(
+  "gl_FragColor=vec4(max(rgb,vec3(0.)),1.);",
+  String.raw`
+ float rvAperture=mix(
+  .038,
+  sqrt(uAspect*uAspect+1.)+.18,
+  uRvGate
+ );
+ float rvSoft=.026+.075*uRvGate;
+ float rvMask=1.-smoothstep(
+  rvAperture-rvSoft,
+  rvAperture+rvSoft,
+  rH
+ );
+ rvMask*=smoothstep(0.,.055,uRvGate);
+ float rvEdge=exp(
+  -abs(rH-rvAperture)/
+  (.014+.036*uRvGate)
+ );
+ float rvEnergy=sin(
+  3.14159265*clamp(uRvGate,0.,1.)
+ );
+ rgb+=mix(uSun,uAmbient,.46)*
+  rvEdge*rvEnergy*.085;
+ float rvOpacity=mix(
+  1.,
+  rvMask,
+  uRvPass
+ );
+ gl_FragColor=vec4(
+  max(rgb,vec3(0.)),
+  rvOpacity
+ );
+ `,
+  "空间圆形过渡遮罩"
+ );
+
+ patch(
+  "function renderSky(){\n"+
+  " const id=themeId(),t=activeTheme();",
+  "function renderSkyPass(rvTheme,rvPass,rvGate){\n"+
+  " const id=themeId(),t=rvTheme;",
+  "天空渲染拆分"
+ );
+
+ patch(
+  "gl.uniform1f(SU.uWarp,horizonPresence());",
+  "gl.uniform1f(SU.uWarp,"+
+  "horizonPresence()*(rvPass?.32:1));\n"+
+  " gl.uniform1f(SU.uRvPass,rvPass);\n"+
+  " gl.uniform1f(SU.uRvGate,rvGate);",
+  "连续视界参数"
+ );
+
+ before(
+  "function lighting(){",
+  String.raw`
+function renderSky(){
+ gl.disable(gl.BLEND);
+ if(mode!=="tunnel"){
+  renderSkyPass(activeTheme(),0,0);
+  return;
+ }
+
+ const t=horizonProgress();
+ const gate=smooth((t-.19)/.54);
+
+ if(gate>=.9999){
+  renderSkyPass(sectorTheme(sector+1),0,1);
+  return;
+ }
+
+ renderSkyPass(sectorTheme(sector),0,gate);
+
+ if(gate>.0001){
+  gl.enable(gl.BLEND);
+  gl.blendFunc(
+   gl.SRC_ALPHA,
+   gl.ONE_MINUS_SRC_ALPHA
+  );
+
+  renderSkyPass(
+   sectorTheme(sector+1),
+   1,
+   gate
+  );
+
+  gl.disable(gl.BLEND);
+ }
+}
+`,
+  "双宇宙连续交接"
+ );
+
+ replaceRegion(
+  "function cinematicFlight(d){",
+  "function tunnel(){",
+  "function cinematicFlight(d){rvFlight(d)}\n\n",
+  "连续跃迁飞行"
+ );
+
+ patchIn(
+  "function renderEffects(){",
+  "function renderThreats(){",
+  "const cover=1-smooth(abs(stage-4.35)/.54);\n"+
+  '  if(cover>.001)rect(0,0,W,H,"#02050b",cover);',
+  "/* V5: sky aperture replaces blackout */",
+  "删除纯黑覆盖帧"
+ );
+
+ const oldTunnelFX=between(
+  html,
+  ' if(mode==="tunnel"){\n'+
+  "  const progress=horizonProgress(),intensity=",
+  ' if(mode==="collapse"){\n'+
+  "  const k=smooth(stage/3.15)"
+ );
+
+ patch(
+  oldTunnelFX,
+  "\n",
+  "替换旧星尘效果"
+ );
+
+ after(
+  "function beginCollapse(e){",
+  "\n rvCollapse();",
+  "曲率锚叙事"
+ );
+
+ after(
+  "function tunnel(){",
+  "\n rvTunnelStart();",
+  "航道捕获叙事"
+ );
+
+ after(
+  "function enterSector(){",
+  "\n rvArrival();",
+  "跃迁完成事件"
+ );
+
+ patch(
+  'announce("引力异常 · 深空航道正在形成",2.6);',
+  'announce("曲率锚失效 · 逃逸航道形成",2.8);',
+  "视界因果提示"
+ );
+
+ patch(
+  "const reveal_PLACEHOLDER_UNUSED",
+  "",
+  "PLACEHOLDER"
+ );
+
+ return html;
+}
+
+/* ==========================================================
+   Additional build stages.
+
+   The first-stage function is rebound below without any
+   external loading or network request.
+   ========================================================== */
+
+const originalBuildText=build.toString();
+
+const stageOneText=originalBuildText.replace(
+ /patch\(\s*"const reveal_PLACEHOLDER_UNUSED",\s*"",\s*"PLACEHOLDER"\s*\);\s*return html;/,
+ "return {html,patches};"
+);
+
+const stageOne=new Function(
+ "between","occurrences","assert","digest","log",
+ "progress","STYLE5",
+ "return ("+stageOneText+")"
+)(
+ between,occurrences,assert,digest,log,
+ progress,STYLE5
+);
+
+async function compileV5(source){
+
+ const first=await stageOne(source);
+
+ assert(first&&first.html,"第一阶段构建异常");
+
+ let html=first.html;
+ let patches=first.patches||0;
+
+ function patch(a,b,label){
+  const count=occurrences(html,a);
+
+  assert(
+   count===1,
+   label+"：预期唯一命中，实际命中 "+count+" 次"
+  );
+
+  html=html.replace(a,()=>b);
+  patches++;
+ }
+
+ function before(anchor,text,label){
+  patch(anchor,text+anchor,label);
+ }
+
+ function after(anchor,text,label){
+  patch(anchor,anchor+text,label);
+ }
+
+ function region(a,b,text,label){
+  patch(between(html,a,b),text,label);
+ }
+
+ function local(start,end,a,b,label){
+  const part=between(html,start,end);
+
+  assert(
+   occurrences(part,a)===1,
+   label+"：局部定位失败"
+  );
+
+  patch(part,part.replace(a,()=>b),label);
+ }
+
+ progress(32);
+
+ log("✓ 双天空视界交接与连续跃迁","ok");
+
+ /* ---------- engine replacement ---------- */
+
+ const originalEngine=between(
+  html,
+  "function engineFX(){",
+  "function renderEffects(){"
+ );
+
+ const newEngine=
+  "function engineFX(){\n"+
+  ' if(mode==="dead")return;\n'+
+  " const sc=shipScale();\n"+
+  " for(const s of [-1,1])rvPlume(s);\n"+
+  " rvWingWake();\n"+
+  originalEngine.slice(
+   originalEngine.indexOf(" if(P.meter>=100")
+  );
+
+ assert(
+  originalEngine.includes(" if(P.meter>=100"),
+  "推进羽流尾部边界定位失败"
+ );
+
+ patch(
+  originalEngine,
+  newEngine,
+  "重建推进羽流"
+ );
+
+ const effectsScope=between(
+  html,
+  "function renderEffects(){",
+  "function renderThreats(){"
+ );
+
+ const oldShots=between(
+  effectsScope,
+  " for(const a of shots){",
+  " if(P.over>0&&battle()&&!F&&!choosing){"
+ );
+
+ patch(
+  oldShots,
+  " for(const a of shots)rvShot(a);\n",
+  "主炮分层弹道"
+ );
+
+ after(
+  "renderFoldWorld();\n engineFX();",
+  "\n rvDetails();",
+  "新增微反馈渲染"
+ );
+
+ after(
+  "draw(ship,playerPos(),r,[sc,sc*max(.12,1-dimension*.82),sc],blue,scan,P.inv>0?.047:0,1+P.boost*.9);",
+  "\n  rvRenderParts(r,sc,blue,scan);",
+  "渐进战机几何组件"
+ );
+
+ patch(
+  'draw(models[e.type],e.p,R,[k,k*max(.08,1-dimension*.91),k],dimension*.72,100,e.hit/.09*.53,1,0,e.type==="drop"?1:0);',
+  'draw(rvEnemyMesh(e),e.p,R,[k,k*max(.08,1-dimension*.91),k],dimension*.72,100,e.hit/.09*.53,1,0,e.type==="drop"?1:0);\n'+
+  "  rvBossMesh(e,R,k);",
+  "新敌机与首领几何"
+ );
+
+ log("✓ 推进羽流、翼流、主炮弹道","ok");
+ log("✓ 五级战机进化组件","ok");
+
+ progress(44);
+
+ /* ---------- RPG progression ---------- */
+
+ after(
+  "const pool=modules.filter(m=>{",
+  "\n    if(!rvFilterCards(m))return false;",
+  "阶段强化卡解锁"
+ );
+
+ patch(
+  "else if(stats.rail&&stats.ion&&!stats.singularity&&Math.random()<.56)",
+  'else if(rvUnlocked("singularity")&&'+
+  'pool.some(m=>m[0]==="singularity")&&'+
+  "stats.rail&&stats.ion&&!stats.singularity&&Math.random()<.56)",
+  "高阶融合解锁保护"
+ );
+
+ after(
+  "function openCards(destination,saved=null){",
+  "\n rvCardEntry();",
+  "强化界面进入事件"
+ );
+
+ after(
+  "choosing=false;clearInput();sound(\"door\");",
+  "\n rvChosen(m);",
+  "成长反馈"
+ );
+
+ after(
+  "function reset(){",
+  "\n rvReset();",
+  "V5 重置"
+ );
+
+ after(
+  "function beginWave(n){",
+  "\n /* V5 wave initialization */",
+  "波次初始化标记"
+ );
+
+ local(
+  "function beginWave(n){",
+  "function beginBoss(){",
+  "saveRun();ui();",
+  "rvBeginWave();saveRun();ui();",
+  "波次生态与叙事"
+ );
+
+ local(
+  "function resumeRun(){",
+  "function beginWave(n){",
+  "sanitizeProgress();",
+  "sanitizeProgress();\n"+
+  " V5.entry=!!a.rvArchiveUsed;\n"+
+  " V5.tier=rvLevel();",
+  "V5 强化与方舟存档"
+ );
+
+ local(
+  "function beginBoss(){",
+  "function openCards(",
+  'announce("无畏舰压境 · 日蚀王座",3.3);',
+  "rvBossBegin();",
+  "动态首领登场"
+ );
+
+ local(
+  "function hudDraw(){",
+  "function skillsUI(){",
+  'vec("ECLIPSE",W/2,yy-9,10,',
+  'vec(rvBoss()[0],W/2,yy-9,10,',
+  "首领名牌"
+ );
+
+ patch(
+  'announce("日蚀王座 · 核心过载",2.4);',
+  'announce(rvBoss()[1]+" · 核心过载",2.4);',
+  "首领过载提示"
+ );
+
+ after(
+  "function group(){\n const i=groupIndex++;",
+  "\n rvGroup(i);",
+  "新敌群接入"
+ );
+
+ local(
+  "function entities(d){",
+  "function effects(d){",
+  "updateEnemy(e,d);if(!battle())return",
+  "updateEnemy(e,d);if(!battle())return;"+
+  "rvEnemyUpdate(e,d);if(!battle())return",
+  "敌军战术行为"
+ );
+
+ log("✓ 六阶段文明成长与新型敌军生态","ok");
+ log("✓ 首领形态与高阶强化分支","ok");
+
+ progress(58);
+
+ /* ---------- impacts ---------- */
+
+ local(
+  "function damage(e,n,",
+  "function hurt(n){",
+  "e.hp-=n;e.hit=.09;",
+  "rvHit(e,n,kind,source);\n"+
+  " e.hp-=n;e.hit=.09;",
+  "命中反馈"
+ );
+
+ local(
+  "function damage(e,n,",
+  "function hurt(n){",
+  "e.dead=true;combo=min(24,combo+1);",
+  "rvKill(e);\n"+
+  "  e.dead=true;combo=min(24,combo+1);",
+  "击毁反馈"
+ );
+
+ local(
+  "function damage(e,n,",
+  "function hurt(n){",
+  "if(guardian.shield<=0){",
+  "if(guardian.shield<=0){\n"+
+  "      rvShield(guardian.p,true);",
+  "护卫屏障崩溃"
+ );
+
+ local(
+  "function damage(e,n,",
+  "function hurt(n){",
+  "if(e.shield<=0){spark(e.p,12,",
+  "if(e.shield<=0){rvShield(e.p,true);spark(e.p,12,",
+  "敌舰护盾崩溃"
+ );
+
+ local(
+  "function hurt(n){",
+  "function hostile(p,v){",
+  "if(P.hp<=0)die();",
+  "rvDamageResponse();\n"+
+  " if(P.hp<=0&&!rvRescue())die();",
+  "护盾反击与紧急重构"
+ );
+
+ local(
+  "function perfect(){",
+  "function dash(){",
+  'sound("perfect");',
+  'rvPerfect();sound("perfect");',
+  "极限闪避强化"
+ );
+
+ local(
+  "function harvestCore(e){",
+  "function spark(",
+  "P.meter=min(100,P.meter+5);",
+  "P.meter=min(100,P.meter+5+stats.reclaim*1.25);\n"+
+  " rvRing(p,'#dfbe87',.93,.43);\n"+
+  " rvSound('core');",
+  "维度核心回收"
+ );
+
+ /* Never modify drive().
+    Detect dash completion in its caller. */
+
+ local(
+  "function player(d){",
+  "function planarPosition(p)",
+  "drive(d,!!F);",
+  "const rvWasDashing=P.dash>0;\n"+
+  " drive(d,!!F);\n"+
+  " if(rvWasDashing&&P.dash<=0){\n"+
+  "  rvDashEnd();if(!battle())return;\n"+
+  " }",
+  "冲刺结束事件，保持 drive 原文"
+ );
+
+ after(
+  "function update(d){",
+  "\n rvTick(d);",
+  "V5 更新入口"
+ );
+
+ after(
+  "visual+=d;silence=max(0,silence-d);",
+  "\n rvFrame(d);",
+  "无线电与实时反馈"
+ );
+
+ patch(
+  "const speed=slow>0?.23:view>.09?1-view*.77:1;",
+  "const rvSpeed=slow>0?.23:view>.09?1-view*.77:1;\n"+
+  "  const speed=V5.timeKick>0?min(rvSpeed,.34):rvSpeed;",
+  "短促命中时间压缩"
+ );
+
+ patch(
+  "hudDraw();skillsUI();cardUI();",
+  "hudDraw();rvHUD();skillsUI();cardUI();",
+  "战机进化 HUD"
+ );
+
+ progress(71);
+
+ log("✓ 破盾、核心、冲刺、反击、低频反馈","ok");
+
+ /* ---------- early encounter pacing ---------- */
+
+ local(
+  "function group(){",
+  "function activeHostiles(){",
+  "const n=min(7,early?2+wave:3+floor(d*.55)+wave%2);",
+  "const n=sector===1&&wave===1&&i===0?2:"+
+  "min(7,early?2+wave:3+floor(d*.55)+wave%2);",
+  "首波引导缓冲"
+ );
+
+ local(
+  "function group(){",
+  "function activeHostiles(){",
+  "if(i%2===0||wave===3)spawn(",
+  "if((i%2===0||wave===3)&&"+
+  "!(sector===1&&wave===1&&i===0))spawn(",
+  "首波视觉负担"
+ );
+
+ local(
+  "function waveDirector(d){",
+  "function spawnEscortWing(){",
+  "const baseline=early?4.62:4.16;",
+  "const baseline=sector===1&&wave===1?"+
+  "5.6:early?4.82:4.28;",
+  "新手首波节奏"
+ );
+
+ local(
+  "function bossDirector(d){",
+  "function update(d){",
+  "if(!boss.dropSent&&directorClock>7.6){",
+  "if(!boss.dropSent&&directorClock>9.1){",
+  "首领战机制分离"
+ );
+
+ /* ---------- fix card offer exhaustion safeguards ---------- */
+
+ local(
+  "function openCards(",
+  "function choose(i){",
+  'if(!stats.ion&&wave===1)cardList.push(',
+  'if(!stats.ion&&wave===1&&'+
+  'pool.some(m=>m[0]==="ion"))cardList.push(',
+  "升级卡池边界"
+ );
+
+ /* ---------- lifecycle protection ---------- */
+
+ local(
+  "function finishFold(){",
+  "function updateFold(d){",
+  'announce(gain>0?"三维重构 · 维度残响 +"+gain:"三维重构 · 未捕获核心",2.8);',
+  'announce(gain>0?"三维重构 · 维度残响 +"+gain:'+
+  'f.harvest>0?"三维重构 · 残响已饱和":'+
+  '"三维重构 · 未捕获核心",2.8);',
+  "满级核心反馈"
+ );
+
+ /* ---------- runtime injection ---------- */
+
+ const runtime=RV5_RUNTIME.toString();
+
+ const body=runtime.slice(
+  runtime.indexOf("{")+1,
+  runtime.lastIndexOf("}")
+ );
+
+ const anchor=
+  'canvas.addEventListener("webglcontextlost",e=>';
+
+ before(
+  anchor,
+  "\n/* RIFT VECTOR V5 / EXTENSION RUNTIME */\n"+
+  body+
+  "\n/* END RV5 */\n",
+  "V5 模块注入"
+ );
+
+ progress(80);
+
+ log("✓ 无线电叙事与活体引导","ok");
+ log("✓ 渐进式敌群调度","ok");
+
+ /* ---------- integrity verification ---------- */
+
+ const protectedRegions=[
+  [
+   "完整体感模块",
+   "let gyro=false,pending=false",
+   "let eye=V(),right=V(),up=V()"
+  ],
+  [
+   "重力输入算法",
+   "function gravityInput(d){",
+   '$("gyro").onclick=enableGyro'
+  ],
+  [
+   "原始驾驶动力学",
+   "function drive(d,map=false){",
+   "function beamRails()"
+  ],
+  [
+   "传感器采样算法",
+   "function motion(e){",
+   "function gyroOff()"
+  ],
+  [
+   "屏幕方向响应",
+   "function orientationChange(){",
+   "let eye=V(),right=V(),up=V()"
+  ],
+  [
+   "回中向量运输",
+   "function carryAxis(v,a,b){",
+   "function gravityInput(d){"
+  ],
+  [
+   "两步重力校准",
+   "function acceptCal(manual=false){",
+   "function carryAxis(v,a,b){"
+  ]
+ ];
+
+ for(const item of protectedRegions){
+  const [name,a,b]=item;
+  const old=between(source,a,b);
+  const now=between(html,a,b);
+
+  assert(old===now,name+"发生字符变化，构建已停止");
+
+  log(
+   "✓ "+name+" / "+old.length+" 字符完全一致",
+   "ok"
+  );
+ }
+
+ const oldModule=between(
+  source,
+  protectedRegions[0][1],
+  protectedRegions[0][2]
+ );
+
+ const newModule=between(
+  html,
+  protectedRegions[0][1],
+  protectedRegions[0][2]
+ );
+
+ const [oldHash,newHash]=await Promise.all([
+  digest(oldModule),
+  digest(newModule)
+ ]);
+
+ if(oldHash&&newHash){
+  assert(oldHash===newHash,"陀螺仪 SHA-256 不匹配");
+
+  log("✓ GYRO SHA-256 VERIFIED","ok");
+  log(newHash);
+ }else{
+  log(
+   "当前环境无法使用 SHA-256，逐字符检查已通过",
+   "warn"
+  );
+ }
+
+ progress(87);
+
+ const js=getGameScript(html);
+
+ assert(
+  js.includes('const KEY="RV5.LAST.SIGNAL.1";'),
+  "存档键缺失"
+ );
+
+ assert(
+  js.includes("function rvPlume(s)"),
+  "推进模块缺失"
+ );
+
+ assert(
+  js.includes("function renderSkyPass("),
+  "双天空交接模块缺失"
+ );
+
+ assert(
+  js.includes("function rvBossUpdate("),
+  "首领生态模块缺失"
+ );
+
+ assert(
+  !js.includes(
+   "const cover=1-smooth(abs(stage-4.35)/.54)"
+  ),
+  "仍存在旧版黑屏转场"
+ );
+
+ assert(
+  occurrences(js,"const V5={")===1,
+  "V5 运行时注入次数异常"
+ );
+
+ assert(
+  js.indexOf("const V5={")<
+  js.lastIndexOf("\nreset();"),
+  "运行时初始化顺序错误"
+ );
+
+ new Function(js);
+
+ log("✓ JavaScript 语法检查通过","ok");
+
+ progress(92);
+
+ validateShaders(js);
+
+ assert(
+  html.includes("THE LAST SIGNAL"),
+  "版本标识缺失"
+ );
+
+ log("✓ 关键模块静态完整性通过","ok");
+
+ log(
+  "✓ 完成 "+patches+" 项受控源码补丁",
+  "ok"
+ );
+
+ return html;
+}
+
+/* ==========================================================
+   UI / FILE OPERATIONS
+   ========================================================== */
+
+function clearOutput(){
+ generated="";
+ el("output").value="";
+ el("copy").disabled=true;
+ el("download").style.display="none";
+
+ if(objectURL){
+  URL.revokeObjectURL(objectURL);
+  objectURL=null;
  }
 }
 
-el("fetchBuild").onclick=async()=>{
- el("fetchBuild").disabled=true;el("build").disabled=true;
- el("log").textContent="正在拉取 ./astra.html ...\n";
+el("file").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+
+ if(!file)return;
+
+ clearOutput();
+
  try{
-  const res=await fetch("./astra.html?t="+Date.now());
-  if(!res.ok)throw Error("HTTP "+res.status+"（请确保 builder.html 与 astra.html 在同一目录）");
-  runUpgrade(await res.text());
- }catch(e){
-  report("\n拉取失败："+e.message);
- }finally{
-  el("fetchBuild").disabled=false;el("build").disabled=false;
+  original=await file.text();
+
+  el("source").value="";
+
+  el("info").textContent=
+   file.name+
+   " / "+
+   (file.size/1024).toFixed(1)+
+   " KiB / 已加载";
+
+ }catch(err){
+  el("info").textContent=String(err);
  }
-};
-
-el("build").onclick=async()=>{
- const file=el("file").files[0];
- if(!file){el("log").textContent="请先选择本地 V3 HTML 文件，或直接点上方一键拉取 ./astra.html";return}
- runUpgrade(await file.text());
-};
-
-el("copyBtn").onclick=async()=>{
- if(!compiledText)return;
- try{
-  await navigator.clipboard.writeText(compiledText);
-  el("copyBtn").textContent="✓ 已复制 V4 完整代码！去 GitHub 全选粘贴进 astra.html";
-  setTimeout(()=>el("copyBtn").textContent="一键复制 V4 完整代码（粘回 GitHub astra.html）",3000);
- }catch(e){
-  const ta=document.createElement("textarea");ta.value=compiledText;
-  document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
-  el("copyBtn").textContent="✓ 已通过兼容模式复制！";
- }
-};
-
-el("file").addEventListener("change",()=>{
- const file=el("file").files[0];
- el("download").style.display="none";el("copyBtn").style.display="none";
- if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null}
- el("log").textContent=file?"已选择："+file.name+" ("+(file.size/1024).toFixed(1)+" KiB)":"等待载入 V3 源码……";
 });
 
-addEventListener("pagehide",()=>{if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null}});
+el("source").addEventListener("input",()=>{
+ clearOutput();
+
+ const text=el("source").value;
+
+ el("info").textContent=text.trim()?
+  "已粘贴 "+text.length+" 字符，优先使用粘贴源码":
+  "将使用已选择的文件";
+});
+
+el("build").addEventListener("click",async()=>{
+ const source=
+  el("source").value.trim()?
+  el("source").value:
+  original;
+
+ el("log").innerHTML="";
+ clearOutput();
+ progress(0);
+
+ if(!source){
+  log("请先选择或粘贴 V4 源码。","err");
+  return;
+ }
+
+ el("build").disabled=true;
+
+ try{
+  log("RIFT VECTOR V5 / BUILD START");
+  log("原始源码："+source.length+" 字符");
+
+  const start=performance.now();
+
+  generated=await compileV5(source);
+
+  const blob=new Blob(
+   [generated],
+   {type:"text/html;charset=utf-8"}
+  );
+
+  objectURL=URL.createObjectURL(blob);
+
+  const a=el("download");
+  a.href=objectURL;
+  a.download="RIFT_VECTOR_V5_THE_LAST_SIGNAL.html";
+  a.style.display="inline-block";
+
+  el("output").value=generated;
+  el("copy").disabled=false;
+
+  progress(100);
+
+  log(
+   "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  );
+
+  log(
+   "BUILD COMPLETE / V5.0",
+   "ok"
+  );
+
+  log(
+   "输出文件："+(blob.size/1024).toFixed(1)+" KiB",
+   "ok"
+  );
+
+  log(
+   "耗时："+(performance.now()-start).toFixed(0)+" ms"
+  );
+
+  log(
+   "请下载 HTML，并在目标 Safari 环境进行实机测试。",
+   "warn"
+  );
+
+ }catch(err){
+  clearOutput();
+  progress(0);
+
+  log("BUILD ABORTED","err");
+  log(
+   err&&err.message?err.message:String(err),
+   "err"
+  );
+
+  log(
+   "未输出不完整文件，原始 V4 源码未被修改。",
+   "warn"
+  );
+
+  console.error(err);
+ }finally{
+  el("build").disabled=false;
+ }
+});
+
+el("copy").addEventListener("click",async()=>{
+ if(!generated)return;
+
+ try{
+  await navigator.clipboard.writeText(generated);
+  log("✓ 完整 HTML 已复制","ok");
+ }catch(e){
+  const t=el("output");
+  t.parentElement.open=true;
+  t.focus();
+  t.select();
+
+  try{
+   const success=document.execCommand("copy");
+
+   log(
+    success?"✓ 已复制":"请手动全选复制输出框中的源码",
+    success?"ok":"warn"
+   );
+  }catch(err){
+   log("请手动全选复制输出框中的源码","warn");
+  }
+ }
+});
 </script>
 </body>
 </html>
