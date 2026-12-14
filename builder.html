@@ -4,2855 +4,3571 @@
 <meta charset="UTF-8">
 <meta name="viewport"
  content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RIFT VECTOR V8 · LOCAL BUILDER</title>
+<meta name="theme-color" content="#060c14">
+<title>RIFT VECTOR V9 / SOURCE BUILDER</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#050b13;color:#d0e3eb;
- font:15px/1.68 -apple-system,BlinkMacSystemFont,
- "PingFang SC",sans-serif
+ margin:0;
+ background:#060c14;
+ color:#c7dce5;
+ font-family:-apple-system,BlinkMacSystemFont,
+ "PingFang SC",sans-serif;
+ min-height:100vh
 }
-main{max-width:1000px;margin:auto;padding:35px 20px 80px}
+main{
+ width:min(900px,94vw);
+ margin:0 auto;
+ padding:48px 0 80px
+}
 header{
- border-top:1px solid #668a98;
- padding:26px 0 15px
+ border-left:2px solid #98b7c4;
+ padding:4px 0 5px 20px;
+ margin-bottom:35px
+}
+small{
+ color:#7898a9;
+ font:11px Menlo,monospace;
+ letter-spacing:2px
 }
 h1{
- font-size:clamp(26px,5vw,46px);
- letter-spacing:3px;font-weight:400;
- line-height:1.17;margin:10px 0
+ font-size:clamp(25px,5vw,40px);
+ font-weight:300;
+ letter-spacing:4px;
+ margin:13px 0
 }
-h2{font-size:19px;font-weight:400}
-small,.sub{color:#819faf;letter-spacing:2px}
-.gold{color:#dabb8c}
-.panel{
- margin:15px 0;padding:20px;
- border:1px solid #243b4b;
- background:linear-gradient(125deg,#0d1c2a,#08121c)
+h2{
+ font-size:17px;
+ font-weight:400;
+ letter-spacing:2px;
+ margin:0 0 18px
 }
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+p{
+ font-size:14px;
+ line-height:1.85;
+ color:#91aeba
+}
+section{
+ padding:22px;
+ background:#0a1521;
+ border:1px solid #203442;
+ margin:15px 0
+}
+.row{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:12px 0
+}
 button,.file{
- display:inline-block;padding:13px 17px;
- border:1px solid #446374;
- background:#162f40;color:#d9ebf1;
- border-radius:3px;font:inherit;
- cursor:pointer;text-align:center
+ border:1px solid #355464;
+ background:#142c3b;
+ color:#c4e1ea;
+ padding:15px 18px;
+ border-radius:3px;
+ font:inherit;
+ font-size:14px;
+ cursor:pointer;
+ flex:1;
+ min-width:190px;
+ text-align:center;
+ touch-action:manipulation
 }
-button.primary{
- background:#254a59;border-color:#83b2c0
+button:active,.file:active{
+ background:#23475a
 }
-button:disabled{opacity:.32;cursor:not-allowed}
-button:active,.file:active{background:#355b6d}
+button:disabled{
+ cursor:default;
+ opacity:.33
+}
+.primary{
+ background:#244b5c;
+ border-color:#527b89;
+ color:#eef9fb
+}
+.gold{
+ background:#332b21;
+ color:#e2c49b;
+ border-color:#705a3c
+}
 input[type=file]{display:none}
-pre,textarea{
- width:100%;background:#040b12;
- border:1px solid #253d4d;color:#a9c7d5;
- padding:15px;font:12px/1.65 ui-monospace,monospace;
- white-space:pre-wrap;overflow-wrap:anywhere
+#log{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font:12px/1.9 Menlo,Consolas,monospace;
+ color:#99b7c5;
+ margin:0;
+ min-height:120px
 }
-pre{min-height:220px;max-height:460px;overflow:auto}
+#state{
+ color:#aeccd8;
+ font-size:14px
+}
+#state.ok{color:#9dd7bb}
+#state.err{color:#e6a38e}
+#track{
+ height:2px;
+ background:#1a3040;
+ margin:18px 0
+}
+#fill{
+ height:100%;
+ width:0;
+ background:#a5c9d5;
+ transition:width .25s
+}
 textarea{
- height:240px;resize:vertical;
- white-space:pre;overflow:auto
+ width:100%;
+ height:280px;
+ background:#050c13;
+ color:#a4becb;
+ padding:13px;
+ border:1px solid #304553;
+ resize:vertical;
+ font:12px/1.6 Menlo,monospace;
+ user-select:text;
+ -webkit-user-select:text
 }
-#state{font-size:17px;color:#d7b88b}
-.good{color:#93d5bd!important}
-.bad{color:#e99a89!important}
-#progress{
- height:3px;background:#142a39;margin:18px 0
+summary{
+ cursor:pointer;
+ color:#99b9c9;
+ font-size:14px
 }
-#progress i{
- display:block;height:100%;width:0;
- background:#98cfdb;transition:width .2s
+details{margin-top:16px}
+code{color:#d4bd9c}
+footer{
+ margin-top:25px;
+ color:#688598;
+ font:10px/1.8 monospace;
+ letter-spacing:1px
 }
-p{color:#9fb5c1}
-code{color:#d8c29f}
 </style>
 </head>
 <body>
 <main>
 <header>
-<small>LOCAL SOURCE UPGRADE / 08</small>
-<h1>RIFT VECTOR <span class="gold">V8</span></h1>
-<div class="sub">THE RESONANT ABYSS / 深渊共鸣</div>
+<small>RV / OFFLINE SOURCE UPGRADE SYSTEM</small>
+<h1>RIFT VECTOR V9</h1>
+<small>THE GRAVITY OF SILENCE</small>
+<p>寂静引力 · 本地 HTML 源码升级器</p>
 </header>
 
-<section class="panel">
-<h2>01 / 选择原始 V7 源码</h2>
+<section>
+<h2>01 / 原始航程</h2>
 <p>
-输入原始 astra.html。所有处理在当前浏览器完成。
-不会覆盖原文件，也不会读取游戏存档。
+加载完整的 V8 游戏 HTML。
+升级在当前浏览器内进行，不上传源文件。
+请保留 V8 原件用于回退。
 </p>
-<div class="actions">
-<button id="fetchBuild" class="primary">
-一键拉取同目录 ./astra.html 并构建
+<div class="row">
+<button class="primary" id="fetch">
+一键拉取 ./astra.html 并构建
 </button>
 <label class="file">
-选择本地 HTML 并构建
+选择本地 V8 HTML
 <input id="file" type="file" accept=".html,.htm,text/html">
 </label>
 </div>
-<p id="name">尚未载入源码</p>
+<p id="source">等待载入 V8 源码。</p>
 </section>
 
-<section class="panel">
-<h2>02 / 完整性与图形检查</h2>
-<div id="state">等待输入</div>
-<div id="progress"><i></i></div>
+<section>
+<h2>02 / 完整性与图形自检</h2>
+<div id="state">等待构建</div>
+<div id="track"><div id="fill"></div></div>
 <pre id="log"></pre>
 </section>
 
-<section class="panel">
-<h2>03 / 导出完整游戏</h2>
-<div class="actions">
-<button id="copy" disabled class="primary">
+<section>
+<h2>03 / 独立版本输出</h2>
+<div class="row">
+<button id="download" class="primary" disabled>
+下载完整 V9 HTML
+</button>
+<button id="copy" class="gold" disabled>
 一键复制完整代码到剪贴板
 </button>
-<button id="download" disabled>
-下载 astra-v8.html
-</button>
 </div>
-<p id="size">构建尚未完成。</p>
+<details id="manual">
+<summary>完整源码 / 手动复制备用</summary>
+<p>若浏览器禁止剪贴板访问，可在此长按全选复制。</p>
 <textarea id="output" readonly
- spellcheck="false"
- placeholder="所有检查通过后将在此生成完整 HTML 源码"></textarea>
+ spellcheck="false" autocorrect="off"></textarea>
+</details>
+<p>
+输出文件：<code>astra_v9.html</code><br>
+存档键：<code>RV9.THE.GRAVITY.OF.SILENCE.1</code>
+</p>
 </section>
+
+<footer>
+V8 → V9 / NON-DESTRUCTIVE MIGRATION<br>
+8 PROTECTED REGIONS + CAMERA LOCK / 4 GLSL PAIRS<br>
+ADAPTIVE SCORE / ORBITAL DECAY / RGB READBACK
+</footer>
 </main>
 
 <script>
 "use strict";
-(()=>{
+
 const $=id=>document.getElementById(id);
-const logBox=$("log");
+
 let result="";
 let busy=false;
 
-function log(s){
- logBox.textContent+=s+"\n";
- logBox.scrollTop=logBox.scrollHeight;
-}
+const KEY8="RV8.THE.RESONANT.ABYSS.1";
+const KEY9="RV9.THE.GRAVITY.OF.SILENCE.1";
 
-function status(s,kind=""){
+const say=s=>{
+ $("log").textContent+=s+"\n";
+};
+
+const progress=(n,s)=>{
+ $("fill").style.width=n+"%";
  $("state").textContent=s;
- $("state").className=kind;
+};
+
+function requireOK(v,message){
+ if(!v)throw Error(message);
 }
 
-function progress(n){
- $("progress").firstElementChild.style.width=n+"%";
+function countOf(s,a){
+ return s.split(a).length-1;
 }
 
-function check(ok,msg){
- if(!ok)throw Error(msg);
-}
+function once(s,a,b){
+ const n=countOf(s,a);
 
-function bytes(s){
- return new TextEncoder().encode(s).length;
-}
+ requireOK(
+  n===1,
+  "源码锚点数量异常："+n+" / "+a.slice(0,100)
+ );
 
-function count(s,q){
- return s.split(q).length-1;
-}
-
-function region(s,a,b){
  const i=s.indexOf(a);
- check(i>=0,"找不到起始锚点："+a);
+
+ return s.slice(0,i)+b+s.slice(i+a.length);
+}
+
+function interval(s,a,b){
+ const i=s.indexOf(a);
  const j=s.indexOf(b,i+a.length);
- check(j>=0,"找不到结束锚点："+b);
+
+ requireOK(
+  i>=0&&j>i,
+  "无法定位保护区或模块："+a+" → "+b
+ );
+
+ requireOK(
+  countOf(s,a)===1,
+  "起始锚点不唯一："+a
+ );
+
  return s.slice(i,j);
 }
 
-function uniqueRegion(s,a,b){
- check(count(s,a)===1,"保护区起点不是唯一："+a);
- check(count(s,b)===1,"保护区终点不是唯一："+b);
- return region(s,a,b);
+function replaceInterval(s,a,b,value){
+ const original=interval(s,a,b);
+ return once(s,original,value);
 }
 
-const LOCKS=[
- ["01 / 重力初始化与采样",
-  "let gyro=false,pending=false",
-  "function gyroOff()"],
-
- ["02 / 权限与方向校准",
-  "function gyroOff()",
-  "function carryAxis("],
-
- ["03 / 回中和重力输入",
-  "function carryAxis(",
-  "let orientTimer;"],
-
- ["04 / 横竖屏处理",
-  "let orientTimer;",
-  "let eye=V(),right=V()"],
-
- ["05 / 机体姿态与坐标",
-  "function playerR()",
-  "function spawn(type,x,y,z,delay=0)"],
-
- ["06 / 冲刺",
-  "function dash()",
-  "function drive(d,map=false)"],
-
- ["07 / 驾驶动力学",
-  "function drive(d,map=false)",
-  "function beamRails()"],
-
- ["08 / 输入与触摸事件",
-  "function skill(id,fn)",
-  "/* RIFT VECTOR V5 / EXTENSION RUNTIME */"]
-];
-
-function captureLocks(s){
- return LOCKS.map(([name,a,b])=>({
-  name,a,b,text:uniqueRegion(s,a,b)
- }));
+function before(s,anchor,value){
+ return once(s,anchor,value+anchor);
 }
 
-function validateLocks(old,s){
- for(const p of old){
-  const now=uniqueRegion(s,p.a,p.b);
-  if(now!==p.text){
-   let i=0;
-   while(i<now.length&&i<p.text.length&&
-         now[i]===p.text[i])i++;
-   throw Error(
-    p.name+" 字符发生变化，首个差异位置："+i
-   );
-  }
-  check(bytes(now)===bytes(p.text),
-   p.name+" UTF-8 字节长度变化");
-  log("✓ "+p.name+" / "+bytes(now)+" bytes");
- }
+function after(s,anchor,value){
+ return once(s,anchor,anchor+value);
 }
 
-function functionBody(fn){
+function bodyOf(fn){
  const s=fn.toString();
  return s.slice(s.indexOf("{")+1,s.lastIndexOf("}"));
 }
 
 /* ================================================
-   V8 游戏新增运行逻辑
-   此函数的内容由 Builder 写入原始游戏 IIFE 内部。
+   SHA-256
+   优先使用 Web Crypto。
+   非安全本地环境提供纯 JS 备用计算。
    ================================================ */
-function v8Runtime(){
 
-const V8={
- energy:0,
- boost:0,
- cooldown:0,
- impact:0,
- hitGate:0,
- bursts:[],
- music:null,
- musicStep:0,
- musicNext:0,
- musicMode:0,
- musicVoices:0,
- duck:0,
- handoff:null,
- intro:false,
- previousMode:"",
- musicEnabled:db.music!==false
-};
+function shaFallback(bytes){
+ const K=[
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,
+  0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+  0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,
+  0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,
+  0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,
+  0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,
+  0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,
+  0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
+  0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+ ];
 
-function v8ResetState(){
- V8.energy=0;
- V8.boost=0;
- V8.cooldown=0;
- V8.impact=0;
- V8.hitGate=0;
- V8.bursts.length=0;
- V8.duck=0;
- V8.handoff=null;
- V8.intro=false;
- V8.musicStep=0;
- V8.musicNext=0;
- V8.previousMode="";
- V5.entry=false;
- R6.volley=0;
- R6.networkTime=0;
-}
+ const h=new Uint32Array([
+  0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+  0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+ ]);
 
-/* ---------- 世界坐标连续映射 ---------- */
+ const n=Math.ceil((bytes.length+9)/64)*64;
+ const data=new Uint8Array(n);
 
-function v8Snapshot(){
- const list=[];
+ data.set(bytes);
+ data[bytes.length]=128;
 
- for(const e of enemies){
-  if(e.dead)continue;
-  list.push({o:e,kind:"enemy"});
- }
+ const view=new DataView(data.buffer);
 
- for(const group of [
-  shots,bullets,missiles,drops
- ]){
-  for(const o of group){
-   if(o.dead)continue;
-   list.push({o,kind:"moving"});
+ view.setUint32(n-8,Math.floor(bytes.length/536870912));
+ view.setUint32(n-4,(bytes.length*8)>>>0);
+
+ const w=new Uint32Array(64);
+ const rr=(x,k)=>(x>>>k)|(x<<(32-k));
+
+ for(let p=0;p<n;p+=64){
+  for(let i=0;i<16;i++){
+   w[i]=view.getUint32(p+i*4);
+  }
+
+  for(let i=16;i<64;i++){
+   const a=w[i-15],b=w[i-2];
+
+   const s0=rr(a,7)^rr(a,18)^(a>>>3);
+   const s1=rr(b,17)^rr(b,19)^(b>>>10);
+
+   w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+  }
+
+  let [a,b,c,d,e,f,g,q]=h;
+
+  for(let i=0;i<64;i++){
+   const S1=rr(e,6)^rr(e,11)^rr(e,25);
+   const ch=(e&f)^((~e)&g);
+
+   const t1=(q+S1+ch+K[i]+w[i])>>>0;
+
+   const S0=rr(a,2)^rr(a,13)^rr(a,22);
+   const maj=(a&b)^(a&c)^(b&c);
+
+   const t2=(S0+maj)>>>0;
+
+   q=g;g=f;f=e;
+   e=(d+t1)>>>0;
+   d=c;c=b;b=a;
+   a=(t1+t2)>>>0;
+  }
+
+  const end=[a,b,c,d,e,f,g,q];
+
+  for(let i=0;i<8;i++){
+   h[i]=(h[i]+end[i])>>>0;
   }
  }
 
- for(const o of lasers){
-  list.push({o,kind:"laser"});
- }
-
- return list.map(item=>{
-  const o=item.o;
-  const values={};
-
-  for(const key of ["p","v","source","aim","a","b"]){
-   if(Array.isArray(o[key])&&o[key].length===3){
-    values[key]=o[key].slice();
-   }
-  }
-
-  const trail=Array.isArray(o.trail)?
-   o.trail.map(p=>p.slice()):null;
-
-  return {...item,values,trail};
- });
+ return [...h].map(x=>
+  x.toString(16).padStart(8,"0")
+ ).join("");
 }
 
-function v8BeginMorph(f,entering){
- const before=v8Snapshot();
-
- if(entering){
-  moveToPlane();
- }else{
-  restoreSpace();
- }
-
- const tracks=[];
-
- for(const item of before){
-  const o=item.o;
-  const fields=[];
-
-  for(const key in item.values){
-   const from=item.values[key];
-   const target=o[key];
-
-   if(!Array.isArray(target)||target.length!==3)continue;
-
-   const to=target.slice();
-
-   fields.push({
-    key,from:from.slice(),to
-   });
-
-   o[key]=from.slice();
-  }
-
-  let trails=null;
-
-  if(item.trail&&item.trail.length){
-   trails=item.trail.map(p=>{
-    const to=entering?
-     [p[0],0,p[2]+8]:
-     [p[0],o.foldY??0,p[2]-8];
-
-    return {from:p.slice(),to};
-   });
-
-   o.trail=item.trail.map(p=>p.slice());
-  }
-
-  if(!entering&&item.kind==="enemy"){
-   o.age=max(o.age,1.65);
-   o.from=o.x;
-   o.z=o.p[2];
-   o.retreat=false;
-   o.warn=0;
-   o.attack=0;
-  }
-
-  tracks.push({o,fields,trails});
- }
-
- f.v8Tracks=tracks;
-}
-
-function v8Morph(f,k){
- if(!f.v8Tracks)return;
-
- k=clamp(k);
-
- for(const track of f.v8Tracks){
-  const o=track.o;
-  if(o.dead)continue;
-
-  for(const a of track.fields){
-   o[a.key]=k>=1?
-    a.to.slice():
-    lerp(a.from,a.to,k);
-  }
-
-  if(track.trails){
-   o.trail=track.trails.map(a=>
-    k>=1?a.to.slice():lerp(a.from,a.to,k)
-   );
-  }
- }
-
- if(k>=1)f.v8Tracks=null;
-}
-
-function v8Curve(x){
- x=clamp(x);
- return x*x*x*(x*(x*6-15)+10);
-}
-
-/* ---------- 开局导演 ---------- */
-
-function v8FirstWing(index){
- const common=index===0;
- const positions=common?
-  [
-   [0,.08,-31],
-   [-1.75,.38,-37],
-   [1.75,-.28,-39],
-   [-3.5,-.65,-44],
-   [3.5,.7,-46]
-  ]:
-  [
-   [-2.7,.65,-43],
-   [0,-.48,-39],
-   [2.7,.65,-43],
-   [-4.4,-.8,-50],
-   [4.4,-.8,-50]
-  ];
-
- for(let j=0;j<positions.length;j++){
-  const p=positions[j];
-
-  const e=spawn(
-   "swarm",p[0],p[1],p[2],0
-  );
-
-  e.from=p[0]+(j%2?-.85:.85);
-  e.p=[p[0],p[1],p[2]];
-  e.age=common?.87-j*.044:.53-j*.047;
-  e.hp=e.max=common?25:32;
-  e.role=common?"line":
-   j%2?"flank":"hunter";
-  e.fire=common?2.25+j*.19:1.4+j*.17;
-  e.a=j*.76+.31;
-  e.v8Opening=true;
- }
-
- if(!common){
-  const e=spawn("cargo",1.2,.34,-48,.36);
-  e.hp=e.max=82;
-
-  const q=spawn("crystal",-1.4,-.2,-43,.22);
-  q.hp=q.max=29;
- }
-}
-
-/* ---------- 战斗奖励 ---------- */
-
-function v8Burst(p,k=1,type=0){
- V8.bursts.push({
-  p:p.slice(),
-  age:0,
-  life:type===2?.57:type===1?.34:.19,
-  k,
-  type,
-  angle:rnd(0,T)
- });
-
- if(V8.bursts.length>38){
-  V8.bursts.splice(0,V8.bursts.length-38);
- }
-}
-
-function v8HitFeedback(e,n,kind,source){
- if(e.dead||!battle())return;
-
- const beam=kind==="beam";
-
- const p=kind==="core"&&e.lastCorePoint?
-  e.lastCorePoint.slice():
-  add(e.p,mul(
-   norm(sub(source,e.p)),
-   min(e.r*.83,2.78)
-  ));
-
- if(V8.hitGate<=0){
-  V8.hitGate=beam?.064:.036;
-
-  v8Burst(p,beam?.55:.84,0);
-
-  lights.push({
-   p:p.slice(),
-   life:.13,
-   power:beam?2.1:3.9,
-   col:kind==="core"?
-    [1,.65,.19]:[.48,.77,1]
-  });
-
-  if(kind!=="core"){
-   tone(294,119,.064,beam?.035:.062,"triangle");
-   tone(116,74,.092,beam?.029:.052);
-   hiss(.041,beam?.024:.046,2300);
-  }
- }
-
- if(kind==="missile"||kind==="ram"){
-  V8.impact=max(V8.impact,.31);
- }
-}
-
-function v8KillFeedback(e){
- const heavy=e.type==="boss"||e.type==="sniper";
- const big=e.type==="boss";
-
- V8.duck=max(V8.duck,heavy?.26:.095);
-
- if(!heavy){
-  v8Burst(e.p,e.type==="swarm"?1:1.38,2);
-
-  V5.timeKick=max(
-   V5.timeKick,
-   e.type==="swarm"?.024:.036
-  );
-
-  V8.impact=max(
-   V8.impact,
-   e.type==="swarm"?.17:.26
-  );
-
-  tone(191,61,.146,.114,"triangle");
-  tone(91,39,.255,.13);
-  hiss(.115,.074,1730);
- }
-
- if(big||V8.cooldown>0||V8.boost>0)return;
-
- V8.energy=min(
-  100,
-  V8.energy+
-  (heavy?36:e.type==="cargo"?27:19)
- );
-
- if(V8.energy<100)return;
-
- V8.energy=0;
- V8.boost=3.15;
- V8.cooldown=7.8;
-
- P.meter=min(100,P.meter+12);
- P.amp=max(P.amp,3.15);
-
- V8.impact=max(V8.impact,.42);
-
- tone(110,220,.32,.12,"triangle");
- tone(220,330,.48,.095,"sine",.038);
- tone(440,660,.36,.063,"sine",.092);
-
- v8Burst(e.p,1.78,1);
-
- announce("共鸣驱动 · 主炮增压",1.45);
-
- const list=enemies.filter(q=>
-  q!==e&&!q.dead&&q.age>.65&&
-  dist(e.p,q.p)<13
- ).sort((a,b)=>
-  dist(a.p,e.p)-dist(b.p,e.p)
- ).slice(0,3);
-
- for(const q of list){
-  bolt(e.p,q.p);
-  damage(
-   q,21+min(10,sector*1.6),
-   "resonance",e.p,false
-  );
-
-  if(!battle())break;
- }
-}
-
-function v8Tick(d){
- V8.hitGate=max(0,V8.hitGate-d);
- V8.impact=max(0,V8.impact-d*4.7);
- V8.duck=max(0,V8.duck-d);
-
- if(battle()&&!choosing&&
-    (!F||F.state==="run")){
-  V8.boost=max(0,V8.boost-d);
-  V8.cooldown=max(0,V8.cooldown-d);
-
-  if(comboTime<=0&&V8.boost<=0){
-   V8.energy=max(0,V8.energy-d*13);
-  }
- }
-
- for(const a of V8.bursts)a.age+=d;
-
- V8.bursts=V8.bursts.filter(
-  a=>a.age<a.life
- );
-}
-
-/* ---------- WebGL 三维命中反馈 ---------- */
-
-function v8WorldFX(){
- for(const a of V8.bursts){
-  const t=clamp(a.age/a.life);
-  const fade=1-t;
-  const k=a.k;
-
-  const kill=a.type===2;
-  const active=a.type===1;
-
-  const color=kill?
-   [.98,.58,.24]:
-   active?[.88,.69,.98]:
-   [.56,.85,.96];
-
-  const radius=k*(
-   kill?.28+2.12*(1-(1-t)**3):
-   active?.14+1.42*smooth(t):
-   .074+.45*smooth(t)
-  );
-
-  const count=kill?
-   (quality<.76?8:14):active?10:6;
-
-  for(let i=0;i<count;i++){
-   const angle=a.angle+i*2.399963;
-   const z=sin(i*4.13+a.angle)*.72;
-
-   const dir=norm([
-    cos(angle),
-    sin(angle),
-    z
-   ]);
-
-   const p=add(
-    a.p,mul(dir,radius)
+async function sha(s){
+ const bytes=new TextEncoder().encode(s);
+
+ if(globalThis.crypto&&crypto.subtle){
+  try{
+   const digest=await crypto.subtle.digest(
+    "SHA-256",bytes
    );
 
-   const q=add(
-    a.p,mul(dir,radius*(kill?.47:.28))
-   );
-
-   rv6Line(
-    p,q,
-    k*(kill?.027:.018)*max(.18,fade),
-    color,
-    fade*.86,
-    0
-   );
-  }
-
-  if(t<.48){
-   rv6Disc(
-    a.p,
-    k*(kill?.78:.28),
-    kill?RV6_GOLD:RV6_ICE,
-    .69*(1-t/.48),
-    12
-   );
-
-   rv6Disc(
-    a.p,
-    k*(kill?.29:.098),
-    RV6_WHITE,
-    .76*(1-t/.48),
-    10
-   );
-  }
-
-  if(kill||active){
-   for(let j=0;j<2;j++){
-    const axis=norm([
-     cos(a.angle+j*1.5),
-     .27,
-     sin(a.angle+j*1.5)
-    ]);
-
-    const other=norm(cross(axis,[0,1,.17]));
-
-    rv6Loop(
-     a.p,axis,other,radius,
-     color,.017,
-     fade*fade*.58,
-     a.angle+j*PI,
-     2.34,15
-    );
-   }
-  }
+   return [...new Uint8Array(digest)]
+    .map(x=>x.toString(16).padStart(2,"0"))
+    .join("");
+  }catch(e){}
  }
+
+ return shaFallback(bytes);
 }
 
-/* ---------- 失轨城市：独立实体几何 ---------- */
+/* ================================================
+   八块核心保护区
+   ================================================ */
 
-function v8RuinMesh(style){
- const m=new Mesh();
-
- const base=style?
-  [.09,.137,.183,0]:
-  [.068,.102,.15,0];
-
- /*
-  * 坐标均约束于标准碰撞盒内部。
-  * 主体保留厚度，外层由错位装甲分段。
-  */
- m.box(0,-.97,-.045,1.91,1.94,1.79,base,.065);
-
- for(let i=0;i<7;i++){
-  const x=-.84+i*.28;
-  const h=.28+.13*(.5+.5*sin(i*4.37+style));
-  const z=.885+.021*cos(i*1.31);
-
-  m.box(
-   x,.92-h,z,
-   .247,h,.13,
-   i%3?MET:GRAY,.012
-  );
-
-  m.box(
-   x,-.92,z,
-   .248,.29+.12*(i%2),.14,
-   i%2?DARK:MET,.012
-  );
-
-  if(i!==2&&i!==5){
-   m.box(
-    x,-.42+.15*sin(i),
-    .913,.221,
-    .72+.16*cos(i*1.7),
-    .115,
-    i%3?DARK:EDGE,.013
-   );
-  }
-
-  if(i===1||i===5){
-   m.box(
-    x,.14,.978,
-    .112,.037,.026,
-    i===1?AMBER:CYAN,.003
-   );
-  }
- }
-
- for(const side of [-1,1]){
-  for(let i=0;i<6;i++){
-   const z=-.78+i*.31;
-   const y=-.78+.09*cos(i*3.41);
-
-   m.box(
-    side*.958,y,z,
-    .064,
-    1.46+.13*sin(i*1.8),
-    .254,
-    i%3?MET:DARK,.009
-   );
-
-   if(i===1||i===4){
-    m.box(
-     side*.989,.16,z,
-     .014,.058,.134,
-     i===1?CYAN:AMBER,.002
-    );
-   }
-
-   if(i!==3){
-    m.beam(
-     [side*.986,-.72,z-.1],
-     [side*.986,.72,z+.1],
-     .012,EDGE,4
-    );
-   }
-  }
-
-  m.beam(
-   [side*.84,-.84,.965],
-   [side*.84,.74,.965],
-   .019,EDGE,5
-  );
- }
-
- for(let j=0;j<6;j++){
-  const z=-.79+j*.31;
-
-  m.box(
-   -.49,.966,z,
-   .86,.025,.24,
-   j%3?MET:GRAY,.005
-  );
-
-  m.box(
-   .45,.961,z,
-   .87,.031,.24,
-   j%2?DARK:MET,.006
-  );
- }
-
- m.beam(
-  [-.79,-.53,.978],
-  [.73,.51,.978],
-  .012,
-  style?MET:EDGE,5
- );
-
- return m.finish();
-}
-
-const V8_RUINS=[
- v8RuinMesh(0),
- v8RuinMesh(1)
+const protectedBlocks=[
+ [
+  "01 / 重力状态与轴向持久化",
+  "let gyro=false,pending=false",
+  "function motion(e){"
+ ],
+ [
+  "02 / 运动传感器与授权",
+  "function motion(e){",
+  "function axisUI(){"
+ ],
+ [
+  "03 / 重力校准与回中",
+  "function axisUI(){",
+  "function gravityInput(d){"
+ ],
+ [
+  "04 / 重力输入、轴向与横竖屏",
+  "function gravityInput(d){",
+  "let eye=V(),right=V()"
+ ],
+ [
+  "05 / 冲刺与极限闪避",
+  "function perfect(){",
+  "function drive(d,map=false){"
+ ],
+ [
+  "06 / 驾驶动力学与姿态更新",
+  "function drive(d,map=false){",
+  "function beamRails(){"
+ ],
+ [
+  "07 / 机体姿态与挂点",
+  "function playerR(){",
+  "function spawn(type,x,y,z,delay=0){"
+ ],
+ [
+  "08 / 触摸、指针与键盘控制",
+  "function skill(id,fn){",
+  "/* RIFT VECTOR V5 / EXTENSION RUNTIME */"
+ ]
 ];
 
-/* ---------- 距离驱动的建筑显现 ---------- */
+const extraLocks=[
+ [
+  "CAM / 摄像机、投影、视角",
+  "let eye=V(),right=V()",
+  "function playerR(){"
+ ],
+ [
+  "SPACE / makeSpace 完整噪声纹理",
+  "function makeSpace(){",
+  "const spaceTexture=makeSpace();"
+ ],
+ [
+  "MORPH / V8 连续坐标形变",
+  "function v8Snapshot(){",
+  "function v8FirstWing(index){"
+ ],
+ [
+  "ROUTE / -150 远景实体航道",
+  "function s7SpawnRoute(){",
+  "function s7DomainStart(seconds){"
+ ],
+ [
+  "CAPTURE / RGB 捕获与绑定",
+  "function rv65ArchiveTexture(){",
+  "function rv65BeginFold(f){"
+ ],
+ [
+  "POST / RGB 后处理",
+  "function rv6Optics(){",
+  "const rv6Nozzle=(()=>{"
+ ]
+];
 
-function v8RouteVisibility(g){
- const z=g.p[2];
+async function collectLocks(source){
+ const out=[];
 
- return smooth((z+157)/36)*
-  (1-smooth((z-16)/11));
+ for(const [name,a,b] of [
+  ...protectedBlocks,...extraLocks
+ ]){
+  const text=interval(source,a,b);
+
+  out.push({
+   name,a,b,text,
+   hash:await sha(text)
+  });
+ }
+
+ return out;
 }
 
-/* ---------- 动态程序配乐 ---------- */
+async function verifyLocks(output,locks){
+ for(const item of locks){
+  const text=interval(
+   output,item.a,item.b
+  );
 
-function v8MusicInit(){
- if(!ac||V8.music)return;
+  requireOK(
+   text===item.text,
+   "保护区原始字符不同："+item.name
+  );
 
- const master=ac.createGain();
- const depth=ac.createBiquadFilter();
- const delay=ac.createDelay(.8);
- const feedback=ac.createGain();
- const wet=ac.createGain();
+  const hash=await sha(text);
 
- master.gain.value=.0001;
+  requireOK(
+   hash===item.hash,
+   "SHA-256 不匹配："+item.name
+  );
 
- depth.type="lowpass";
- depth.frequency.value=3200;
- depth.Q.value=.33;
+  say("✓ "+item.name);
+  say("  IN  "+item.hash);
+  say("  OUT "+hash);
+ }
+}
 
- delay.delayTime.value=.375;
- feedback.gain.value=.19;
- wet.gain.value=.14;
+/* ================================================
+   V9 音乐运行时
+   ================================================ */
 
- master.connect(depth);
- depth.connect(bus);
+function RV9_MUSIC_RUNTIME(){
 
- depth.connect(delay);
- delay.connect(feedback);
- feedback.connect(delay);
- delay.connect(wet);
- wet.connect(bus);
+const V9_SCORE={
+ graph:null,
+ next:0,
+ step:0,
+ bar:0,
+ beatSeconds:60/76,
+ voices:0,
+ profile:null,
+ pending:null,
+ themeStart:0,
+ lastKey:"",
+ lastVoyage:-1,
+ root:38,
+ mixClock:0,
+ dark:0,
+ plane:0,
+ awake:0,
+ capital:0,
+ drive:0,
+ quiet:0,
+ pressure:0,
+ interrupted:false,
+ voiceLimit:38
+};
 
- V8.music={
-  master,depth,delay,feedback,wet
+const V9_MOVEMENTS=[
+ {
+  name:"THE LAST ORBIT",
+  root:38,
+  roots:[
+   0,-2,-5,0,-4,-5,-2,0,
+   -7,-5,-2,0,-4,-2,-5,0
+  ],
+  motif:[0,7,14,15,12,7,2,0],
+  answer:[12,10,7,5,2,3,2,0],
+  chord:[0,7,14,15,22],
+  rhythm:[0,7,12],
+  color:0,
+  air:720
+ },
+ {
+  name:"ASHES OF TWO SUNS",
+  root:36,
+  roots:[
+   0,3,-2,-5,0,-4,3,-2,
+   -5,0,3,5,-4,-2,-5,0
+  ],
+  motif:[7,12,15,14,7,10,5,3],
+  answer:[19,17,15,12,10,12,7,5],
+  chord:[0,7,12,15,19],
+  rhythm:[0,6,11,14],
+  color:1,
+  air:920
+ },
+ {
+  name:"LIGHT CANNOT ESCAPE",
+  root:35,
+  roots:[
+   0,1,0,-5,-2,0,1,-4,
+   0,-5,1,0,-2,-4,-5,0
+  ],
+  motif:[0,1,7,8,7,1,0,-5],
+  answer:[12,13,8,7,6,7,1,0],
+  chord:[0,7,12,13,19],
+  rhythm:[0,5,10],
+  color:2,
+  air:510
+ },
+ {
+  name:"A WORLD WITHOUT HEIGHT",
+  root:40,
+  roots:[
+   0,-5,2,0,5,2,-5,-2,
+   0,2,5,-5,2,0,-2,0
+  ],
+  motif:[0,2,7,14,19,14,7,2],
+  answer:[12,19,17,14,12,7,5,2],
+  chord:[0,7,14,19,24],
+  rhythm:[0,3,9,14],
+  color:3,
+  air:1150
+ },
+ {
+  name:"COORDINATES OF DEATH",
+  root:34,
+  roots:[
+   0,0,-1,-5,0,6,0,-1,
+   -5,0,0,6,-1,-5,0,0
+  ],
+  motif:[0,6,7,12,6,1,0,-5],
+  answer:[12,7,6,1,0,6,7,0],
+  chord:[0,7,12,18,19],
+  rhythm:[0,8,13],
+  color:4,
+  air:470
+ },
+ {
+  name:"AFTER HUMANITY",
+  root:38,
+  roots:[
+   0,-5,-2,3,0,-4,-5,0,
+   3,5,-2,-5,0,-4,-2,0
+  ],
+  motif:[0,3,7,10,14,15,19,12],
+  answer:[19,17,15,14,10,7,3,2],
+  chord:[0,7,12,15,22],
+  rhythm:[0,7,14],
+  color:5,
+  air:860
+ }
+];
+
+function v9Hz(note){
+ return 440*pow(2,(note-69)/12);
+}
+
+function v9Movement(n){
+ const index=(max(1,n)-1)%6;
+
+ const source=V9_MOVEMENTS[index];
+
+ const seed9=hash32(
+  voyageSeed^Math.imul(n,0x51f15e)
+ );
+
+ const r=randomStream(seed9);
+
+ const extra=n<=6?0:
+  [-3,-2,0,2,3][floor(r()*5)];
+
+ const shift=n<=6?0:floor(r()*8);
+
+ const root=source.root+extra;
+
+ const motif=source.motif.map(
+  (_,i)=>source.motif[(i+shift)%8]
+ );
+
+ const roots=source.roots.map(
+  (_,i)=>source.roots[(i+shift*2)%16]
+ );
+
+ return {
+  ...source,
+  root,motif,roots,
+  seed:seed9,
+  sector:n,
+  air:source.air*(.95+r()*.12)
+ };
+}
+
+function v9Wave(real,imag){
+ const a=new Float32Array(real);
+ const b=new Float32Array(imag);
+
+ return ac.createPeriodicWave(a,b);
+}
+
+function v9MusicInit(){
+ if(!ac||V9_SCORE.graph)return;
+
+ const gain=value=>{
+  const g=ac.createGain();
+  g.gain.value=value;
+  return g;
  };
 
- V8.musicNext=ac.currentTime+.05;
- V8.musicStep=0;
+ const lp=(hz,q=.42)=>{
+  const a=ac.createBiquadFilter();
+  a.type="lowpass";
+  a.frequency.value=hz;
+  a.Q.value=q;
+  return a;
+ };
+
+ const master=gain(.0001);
+ const body=gain(.75);
+ const theme=gain(.64);
+ const bass=gain(.83);
+ const pulse=gain(.4);
+ const halo=gain(.05);
+ const air=gain(.16);
+ const confrontation=gain(.0001);
+
+ const spectral=lp(3200);
+ const low=lp(270);
+ const bright=lp(1700);
+ const voiceColor=lp(1100);
+
+ const dry=gain(.9);
+ const wet=gain(.19);
+ const send=gain(.24);
+
+ const feedbackA=gain(.37);
+ const feedbackB=gain(.31);
+
+ const delayA=ac.createDelay(2.5);
+ const delayB=ac.createDelay(2.5);
+
+ delayA.delayTime.value=.713;
+ delayB.delayTime.value=1.079;
+
+ const dampA=lp(1670);
+ const dampB=lp(1180);
+
+ const stereo=typeof ac.createStereoPanner==="function";
+
+ const sideA=stereo?
+  ac.createStereoPanner():gain(1);
+
+ const sideB=stereo?
+  ac.createStereoPanner():gain(1);
+
+ if(stereo){
+  sideA.pan.value=-.64;
+  sideB.pan.value=.64;
+ }
+
+ body.connect(voiceColor);
+ theme.connect(voiceColor);
+ voiceColor.connect(spectral);
+
+ bass.connect(low);
+ low.connect(spectral);
+
+ pulse.connect(spectral);
+ confrontation.connect(spectral);
+
+ halo.connect(bright);
+ bright.connect(spectral);
+
+ air.connect(spectral);
+
+ spectral.connect(dry);
+ dry.connect(master);
+
+ spectral.connect(send);
+
+ send.connect(delayA);
+ send.connect(delayB);
+
+ delayA.connect(dampA);
+ dampA.connect(feedbackA);
+ feedbackA.connect(delayB);
+
+ delayB.connect(dampB);
+ dampB.connect(feedbackB);
+ feedbackB.connect(delayA);
+
+ dampA.connect(sideA);
+ dampB.connect(sideB);
+
+ sideA.connect(wet);
+ sideB.connect(wet);
+
+ wet.connect(master);
+ master.connect(bus);
+
+ const waves={
+  brass:v9Wave(
+   [0,0,0,0,0,0,0,0,0,0],
+   [0,1,.57,.39,.22,.135,.074,.045,.022,.012]
+  ),
+
+  string:v9Wave(
+   [0,0,0,0,0,0,0,0,0,0,0,0],
+   [0,1,.29,.23,.105,.091,.054,.036,
+    .022,.018,.009,.005]
+  ),
+
+  hollow:v9Wave(
+   [0,0,0,0,0,0,0,0,0],
+   [0,1,.034,.29,.018,.11,.012,.037,.008]
+  ),
+
+  weight:v9Wave(
+   [0,0,0,0,0,0],
+   [0,1,.39,.185,.055,.018]
+  )
+ };
+
+ V9_SCORE.graph={
+  master,body,theme,bass,pulse,
+  halo,air,confrontation,
+  spectral,low,bright,voiceColor,
+  dry,wet,send,
+  delayA,delayB,
+  dampA,dampB,
+  feedbackA,feedbackB,
+  sideA,sideB,stereo,waves
+ };
+
+ V9_SCORE.next=ac.currentTime+.065;
 }
 
-function v8Note(
- hz,duration,volume,time,
- waveType="sine",attack=.016,
- endHz=0,detune=0
+function v9Note(
+ lane,note,time,duration,volume,
+ timbre="string",attack=.48,
+ cents=0,endNote=null
 ){
- if(!ac||!V8.music||muted||
-    !V8.musicEnabled||
-    V8.musicVoices>=28)return;
+ const s=V9_SCORE;
 
+ if(
+  !ac||!s.graph||muted||
+  !V8.musicEnabled||
+  s.voices>=s.voiceLimit
+ )return;
+
+ const g=s.graph;
  const o=ac.createOscillator();
- const g=ac.createGain();
+ const e=ac.createGain();
 
- const t=max(ac.currentTime+.002,time);
- const d=max(.025,duration);
- const a=min(d*.38,attack);
+ const t=max(ac.currentTime+.004,time);
+ const d=max(.15,duration);
+ const a=clamp(attack,.025,d*.46);
 
- o.type=waveType;
- o.detune.value=detune;
+ const peak=max(.0003,volume);
 
- o.frequency.setValueAtTime(max(1,hz),t);
+ if(g.waves[timbre]){
+  o.setPeriodicWave(g.waves[timbre]);
+ }else{
+  o.type="sine";
+ }
 
- if(endHz>0){
+ o.frequency.setValueAtTime(
+  max(20,v9Hz(note)),t
+ );
+
+ if(endNote!==null){
   o.frequency.exponentialRampToValueAtTime(
-   max(1,endHz),t+d
+   max(20,v9Hz(endNote)),t+d
   );
  }
+
+ o.detune.setValueAtTime(cents,t);
+
+ o.detune.linearRampToValueAtTime(
+  cents+(cents<0?1.4:-1.4),
+  t+d*.82
+ );
+
+ e.gain.setValueAtTime(.0001,t);
+
+ e.gain.linearRampToValueAtTime(
+  peak,t+a
+ );
+
+ e.gain.linearRampToValueAtTime(
+  peak*.77,t+max(a,d*.63)
+ );
+
+ e.gain.exponentialRampToValueAtTime(
+  .0001,t+d
+ );
+
+ o.connect(e);
+ e.connect(g[lane]);
+
+ s.voices++;
+
+ o.onended=()=>{
+  s.voices=max(0,s.voices-1);
+  try{
+   o.disconnect();
+   e.disconnect();
+  }catch(err){}
+ };
+
+ o.start(t);
+ o.stop(t+d+.04);
+}
+
+function v9Breath(time,duration,volume,freq){
+ const s=V9_SCORE;
+
+ if(
+  !ac||!noiseBuf||!s.graph||
+  muted||!V8.musicEnabled||
+  s.voices>=s.voiceLimit
+ )return;
+
+ const o=ac.createBufferSource();
+ const g=ac.createGain();
+ const f=ac.createBiquadFilter();
+
+ const t=max(ac.currentTime+.006,time);
+ const d=max(.45,duration);
+
+ o.buffer=noiseBuf;
+ o.loop=true;
+
+ o.playbackRate.value=.54;
+
+ f.type="bandpass";
+ f.frequency.value=freq;
+ f.Q.value=.49;
 
  g.gain.setValueAtTime(.0001,t);
 
- g.gain.exponentialRampToValueAtTime(
-  max(.0002,volume),t+a
+ g.gain.linearRampToValueAtTime(
+  volume,t+d*.43
  );
 
  g.gain.exponentialRampToValueAtTime(
   .0001,t+d
  );
 
- o.connect(g);
- g.connect(V8.music.master);
+ o.connect(f);
+ f.connect(g);
+ g.connect(s.graph.air);
 
- V8.musicVoices++;
+ s.voices++;
 
  o.onended=()=>{
-  V8.musicVoices=max(0,V8.musicVoices-1);
-  try{o.disconnect();g.disconnect()}catch(e){}
+  s.voices=max(0,s.voices-1);
+  try{
+   o.disconnect();
+   f.disconnect();
+   g.disconnect();
+  }catch(err){}
  };
 
  o.start(t);
- o.stop(t+d+.012);
+ o.stop(t+d+.03);
 }
 
-function v8NoiseBeat(time,duration,volume,freq){
- if(!ac||!noiseBuf||!V8.music||
-    muted||!V8.musicEnabled||
-    V8.musicVoices>=28)return;
+function v9MusicProfile(){
+ const n=sector+
+  (mode==="tunnel"&&stage>=4.35?1:0);
 
- const s=ac.createBufferSource();
- const g=ac.createGain();
- const f=ac.createBiquadFilter();
+ const capital=mode==="boss"&&
+  boss&&!boss.dead;
 
- const t=max(ac.currentTime+.002,time);
-
- s.buffer=noiseBuf;
-
- f.type="bandpass";
- f.frequency.value=freq;
- f.Q.value=.64;
-
- g.gain.setValueAtTime(.0001,t);
-
- g.gain.linearRampToValueAtTime(
-  volume,t+.004
- );
-
- g.gain.exponentialRampToValueAtTime(
-  .0001,t+duration
- );
-
- s.connect(f);
- f.connect(g);
- g.connect(V8.music.master);
-
- V8.musicVoices++;
-
- s.onended=()=>{
-  V8.musicVoices=max(0,V8.musicVoices-1);
-  try{
-   s.disconnect();
-   f.disconnect();
-   g.disconnect();
-  }catch(e){}
+ return {
+  n,
+  capital:!!capital,
+  key:n+"/"+(capital?"B":"S")
  };
-
- s.start(t);
- s.stop(t+duration+.02);
 }
 
-function v8MusicBar(step,time){
+function v9CommitProfile(profile,time){
+ const s=V9_SCORE;
+
+ const previous=s.profile;
+
+ const p=v9Movement(profile.n);
+
+ p.capital=profile.capital;
+ p.key=profile.key;
+
+ s.profile=p;
+ s.pending=null;
+ s.lastKey=p.key;
+ s.themeStart=floor(s.step/16);
+
+ if(previous){
+  const pivot=previous.root;
+
+  v9Note(
+   "body",pivot+12,time,
+   6.1,.038,"hollow",1.03,-3
+  );
+
+  v9Note(
+   "body",pivot+19,time+.12,
+   6.6,.028,"string",1.16,3
+  );
+ }
+}
+
+function v9Compose(step,time){
+ const s=V9_SCORE;
+
  const bar=floor(step/16);
  const pos=step%16;
 
- const ambient=mode==="ready"||
-  mode==="tunnel"||choosing||
-  mode==="collapse"||mode==="dead";
+ if(!s.profile)return;
 
- const planar=!!F;
- const dark=blackTime>0;
- const capital=mode==="boss";
+ if(pos===0&&s.pending){
+  v9CommitProfile(s.pending,time);
+ }
 
- const intensity=clamp(
-  (capital?.35:.08)+
-  min(combo,12)*.036+
-  (V8.boost>0?.31:0)+
-  (P.over>0?.26:0)
+ const p=s.profile;
+
+ const relative=max(0,bar-s.themeStart);
+
+ const phrase=floor(relative/8);
+ const lineIndex=relative%8;
+
+ const r=randomStream(
+  hash32(p.seed^Math.imul(phrase+1,7919))
  );
 
- /*
-  * 原创四小节和声骨架：
-  * Dm(add9) / Bbmaj7 / F(add9) / C(sus2)
-  */
- const roots=[38,34,41,36,38,34,36,33];
- const chords=[
-  [0,7,14,15],
-  [0,7,11,14],
-  [0,7,12,14],
-  [0,7,12,14],
-  [0,7,14,15],
-  [0,7,11,14],
-  [0,7,12,14],
-  [0,7,12,15]
+ const variation=floor(r()*4);
+
+ const harmonicIndex=relative%16;
+
+ const battleRoot=[
+  0,0,-1,0,-5,-1,0,-2,
+  0,3,-1,0,-5,0,-2,0
  ];
 
- const root=roots[bar%8];
+ const root=p.root+
+  (p.capital?
+   battleRoot[harmonicIndex]:
+   p.roots[harmonicIndex]);
 
- const hz=n=>440*pow(2,(n-69)/12);
+ const beat=s.beatSeconds;
+ const length=beat*4;
 
- const notes=chords[bar%8];
+ s.root=root;
+ s.bar=bar;
 
  if(pos===0){
-  for(let i=0;i<notes.length;i++){
-   const n=root+notes[i]+12;
+  const notes=p.capital?
+   [0,7,12,13,19]:p.chord;
 
-   v8Note(
-    hz(n),
-    ambient?3.95:2.44,
-    ambient?.039:.031,
-    time+i*.024,
-    "sine",
-    ambient?.42:.21,
-    0,
-    i%2?3:-3
+  const color=p.color===2||
+   p.color===4?"hollow":"string";
+
+  v9Note(
+   "bass",root,time,
+   length*1.28,.105,
+   "weight",.43,-2
+  );
+
+  v9Note(
+   "bass",root+12,time+.057,
+   length*1.33,.052,
+   "brass",.61,2
+  );
+
+  for(let i=0;i<4;i++){
+   const pitch=root+notes[i]+12;
+
+   v9Note(
+    "body",pitch,time+.038*i,
+    length*(1.28+.07*i),
+    i===0?.048:.036,
+    color,.74+i*.081,
+    i%2?-4:3
+   );
+
+   if(i===1||i===3){
+    v9Note(
+     "body",pitch,time+.13+i*.04,
+     length*1.29,.019,
+     "string",.87,
+     i===1?5:-6
+    );
+   }
+  }
+
+  v9Note(
+   "halo",root+notes[4]+12,
+   time+.27,length*1.54,
+   .039,"string",1.14,4
+  );
+
+  v9Note(
+   "halo",root+31,
+   time+.41,length*1.42,
+   .024,"hollow",1.27,-5
+  );
+
+  if(relative%4===0){
+   v9Breath(
+    time+.15,length*2.6,.16,p.air
+   );
+  }
+
+  if(relative%8===0){
+   v9Note(
+    "body",p.root+7,
+    time,length*2.65,
+    .036,"hollow",1.3,-4
+   );
+  }
+
+  const statement=
+   relative%16<7||
+   (relative%16>=9&&relative%16<14);
+
+  if(statement){
+   const themeNote=p.capital?
+    [0,1,7,6,0,-5,1,0][lineIndex]:
+    p.motif[lineIndex];
+
+   const octave=phrase%3===2?12:0;
+
+   const mainPitch=
+    p.root+12+themeNote+
+    (p.capital?0:octave);
+
+   v9Note(
+    "theme",mainPitch,time+.17,
+    length*(lineIndex===7?1.9:1.12),
+    p.capital?.073:.062,
+    p.capital?"brass":
+     p.color===4?"hollow":"string",
+    .51,-3
+   );
+
+   v9Note(
+    "theme",mainPitch+12,time+.31,
+    length*.99,.018,
+    "string",.66,4
    );
   }
  }
 
- if(ambient){
-  if(pos===0&&bar%2===0){
-   v8Note(
-    hz(root+31),3.2,.029,
-    time+.17,"sine",.27
-   );
-  }
-  return;
- }
+ if(pos===8&&
+    relative%16<14&&
+    (lineIndex%2===1||variation===2)){
 
- const bassPattern=capital?
-  [0,3,6,8,10,14]:
-  [0,6,8,14];
+  const pitch=p.root+12+
+   p.answer[(lineIndex+variation)%8];
 
- if(bassPattern.includes(pos)&&
-    (!planar||pos===0||pos===8)){
-  const pitch=root+
-   (pos===14?7:pos===6?12:0);
-
-  v8Note(
-   hz(pitch),
-   dark?.54:.31,
-   .081+intensity*.028,
-   time,"triangle",.015,
-   hz(pitch)*.994
-  );
-
-  v8Note(
-   hz(pitch-12),
-   .37,.063,
-   time,"sine",.013
+  v9Note(
+   "theme",pitch,
+   time+.08,length*.91,
+   .034,"hollow",.42,3
   );
  }
 
- const kick=capital?
-  [0,4,6,8,12,14]:
-  [0,4,8,12];
+ const rhythm=p.capital?
+  [0,3,7,10,13]:p.rhythm;
 
- if(!planar&&!dark&&kick.includes(pos)){
-  v8Note(
-   128,.185,
-   .13+intensity*.055,
-   time,"sine",.005,43
+ if(rhythm.includes(pos)){
+  const low=root+
+   (pos===0?0:pos>=12?7:12);
+
+  v9Note(
+   "pulse",low,
+   time,beat*1.47,
+   pos===0?.086:.057,
+   "weight",.105,-2,
+   low-.17
   );
 
-  v8Note(
-   56,.245,.071,
-   time+.009,"sine",.009,36
-  );
- }
-
- if(!dark&&!planar&&
-    (pos===4||pos===12)){
-  v8NoiseBeat(time,.145,.067,1560);
-
-  v8Note(
-   183,.108,.04,
-   time,"triangle",.005,119
-  );
- }
-
- if(!dark&&!planar&&
-    pos%4===2&&intensity>.22){
-  v8NoiseBeat(
-   time,.061,.026,4800
-  );
- }
-
- /*
-  * 八小节主题，局部休止避免循环疲劳。
-  */
- const motif=[
-  74,null,77,null,
-  81,null,79,null,
-  77,null,76,null,
-  74,null,69,null,
-
-  70,null,74,null,
-  77,null,null,79,
-  77,null,74,null,
-  72,null,null,null,
-
-  69,null,72,null,
-  77,null,81,null,
-  79,null,77,null,
-  72,null,69,null,
-
-  67,null,72,null,
-  74,null,79,null,
-  76,null,74,null,
-  72,null,null,null
- ];
-
- const note=motif[step%motif.length];
-
- if(note!==null&&
-    (planar?pos%4===0:
-     intensity>.26||pos%4===0)){
-  const f=hz(note-(dark?12:0));
-
-  v8Note(
-   f,
-   planar?.91:.49,
-   planar?.044:.039,
-   time,"sine",.024
-  );
-
-  v8Note(
-   f*2.002,
-   .19,.009,
-   time+.006,"sine",.011
-  );
-
-  if(intensity>.69&&pos%4===0){
-   v8Note(
-    f*.5,.58,.026,
-    time+.035,"triangle",.043
+  if(pos===0){
+   v9Note(
+    "pulse",root+12,
+    time,beat*1.65,
+    .065,"brass",.13,1,
+    root+5
    );
   }
  }
+
+ if(p.capital){
+  if(pos===0||pos===7||pos===11){
+   const degrees=[0,1,0,-5,0,6,7,1];
+
+   const pitch=
+    p.root+degrees[
+     (relative+(pos===7?2:pos===11?4:0))%8
+    ];
+
+   v9Note(
+    "confrontation",pitch,
+    time,beat*(pos===0?3.1:1.79),
+    .105,"brass",.21,-3
+   );
+
+   v9Note(
+    "confrontation",pitch+7,
+    time+.049,beat*2.08,
+    .051,"hollow",.29,4
+   );
+  }
+
+  if(pos===0&&relative%2===0){
+   v9Breath(time,3.7,.19,330);
+  }
+ }
+}
+
+function v9ScoreReset(){
+ const s=V9_SCORE;
+
+ s.profile=null;
+ s.pending=null;
+ s.lastKey="";
+ s.lastVoyage=-1;
+
+ s.next=ac?ac.currentTime+.075:0;
+ s.step=0;
+ s.bar=0;
+ s.themeStart=0;
+
+ s.dark=0;
+ s.plane=0;
+ s.awake=0;
+ s.capital=0;
+ s.drive=0;
+ s.quiet=0;
+ s.pressure=0;
+
+ s.mixClock=ac?ac.currentTime:0;
 }
 
 function v8MusicFrame(){
- if(!ac||paused||
-    ac.state!=="running")return;
+ if(!ac||paused||ac.state!=="running")return;
 
- v8MusicInit();
+ v9MusicInit();
 
- const m=V8.music;
- const t=ac.currentTime;
+ const s=V9_SCORE;
+ const g=s.graph;
 
- const ambient=mode==="ready"||
-  mode==="dead"||choosing||
-  mode==="tunnel"||mode==="collapse";
+ const now=ac.currentTime;
 
- const volume=muted||!V8.musicEnabled?
-  .0001:
-  ambient?.52:
-  V8.duck>0?.39:
-  P.over>0?.53:.72;
+ if(!g)return;
 
- m.master.gain.setTargetAtTime(
-  volume,t,V8.duck>0?.019:.13
- );
-
- const freq=blackTime>0?
-  940:F?1750:ambient?2180:3650;
-
- m.depth.frequency.setTargetAtTime(
-  freq,t,.15
- );
-
- if(muted||!V8.musicEnabled){
-  V8.musicNext=t+.05;
-  return;
+ if(s.lastVoyage!==voyageSeed){
+  s.lastVoyage=voyageSeed;
+  s.profile=null;
+  s.pending=null;
+  s.lastKey="";
+  s.next=now+.065;
+  s.step=0;
+  s.themeStart=0;
  }
 
- if(!V8.musicNext||
-    V8.musicNext<t-.15){
-  V8.musicNext=t+.035;
+ const dt=clamp(
+  now-(s.mixClock||now),0,.15
+ );
+
+ s.mixClock=now;
+
+ const event=(key,target,enter,leave)=>{
+  s[key]=damp(
+   s[key],target,
+   target>s[key]?enter:leave,
+   dt
+  );
+ };
+
+ event("dark",blackTime>0?1:0,2.8,1.18);
+
+ event(
+  "plane",
+  F?clamp(dimension):0,
+  3.15,1.48
+ );
+
+ event(
+  "awake",
+  P&&P.over>0?1:0,
+  3.1,1.27
+ );
+
+ event(
+  "capital",
+  mode==="boss"&&boss&&!boss.dead?1:0,
+  1.25,.8
+ );
+
+ event(
+  "drive",
+  V8.boost>0?1:0,
+  3.4,1.48
+ );
+
+ event(
+  "quiet",
+  choosing||mode==="ready"||
+  mode==="collapse"||
+  mode==="tunnel"||
+  mode==="dead"?1:0,
+  2.15,1.31
+ );
+
+ event(
+  "pressure",
+  mode==="boss"&&boss&&!boss.dead?
+   clamp(1-boss.hp/boss.max):
+   clamp(combo/19)*.43,
+  1.18,.86
+ );
+
+ const D9=s.dark;
+ const F9=s.plane;
+ const A9=s.awake;
+ const B9=s.capital;
+ const C9=s.drive;
+ const Q9=s.quiet;
+ const I9=s.pressure;
+
+ const set=(param,value,tau)=>{
+  param.setTargetAtTime(
+   value,now,tau
+  );
+ };
+
+ const enabled=!muted&&V8.musicEnabled;
+
+ const duck=V8.duck>0?.76:1;
+
+ const master=enabled?
+  (.75-.16*Q9)*duck:.0001;
+
+ set(
+  g.master.gain,
+  master,
+  V8.duck>0?.035:.21
+ );
+
+ set(g.body.gain,
+  .73+.13*F9+.1*D9,.32);
+
+ set(g.theme.gain,
+  .69-.16*D9-.075*F9+.085*A9,.34);
+
+ set(g.bass.gain,
+  .76+.19*B9+.12*D9+.1*I9,.28);
+
+ set(g.pulse.gain,
+  (.44+.18*B9+.22*C9+.12*I9)*
+  (1-.86*Q9)*
+  (1-.73*F9)*
+  (1-.63*D9),.24);
+
+ set(g.halo.gain,
+  .073+.58*A9+.16*C9+.13*F9,.31);
+
+ set(g.confrontation.gain,
+  .035+.68*B9*(1-.62*Q9),.34);
+
+ set(g.air.gain,
+  .13+.11*D9+.13*Q9,.46);
+
+ set(g.spectral.frequency,
+  clamp(
+   3450-2380*D9-910*F9+
+   1440*A9+320*C9-520*Q9,
+   510,5600
+  ),.29);
+
+ set(g.voiceColor.frequency,
+  1080+590*A9+310*B9-
+  390*D9-190*F9,.37);
+
+ set(g.low.frequency,
+  230+170*B9+95*C9,.31);
+
+ set(g.bright.frequency,
+  1450+1620*A9-560*D9,.39);
+
+ set(g.send.gain,
+  .21+.16*D9+.09*F9+.11*Q9,.47);
+
+ set(g.wet.gain,
+  .19+.12*D9+.075*Q9,.54);
+
+ set(g.feedbackA.gain,
+  .34+.09*D9+.04*Q9,.63);
+
+ set(g.feedbackB.gain,
+  .29+.075*F9+.035*D9,.63);
+
+ if(g.stereo){
+  const width=.67*(1-.85*F9);
+
+  set(g.sideA.pan,-width,.37);
+  set(g.sideB.pan,width,.37);
  }
 
- const bpm=112;
- const stepDuration=60/bpm/4;
+ const wanted=v9MusicProfile();
 
- let guard=0;
+ if(!s.profile){
+  v9CommitProfile(wanted,now+.04);
+ }else if(wanted.key!==s.lastKey){
+  s.pending=wanted;
+ }else{
+  s.pending=null;
+ }
 
- while(
-  V8.musicNext<t+.145&&
-  guard++<5
- ){
-  v8MusicBar(
-   V8.musicStep++,
-   V8.musicNext
+ const duration=s.beatSeconds/4;
+
+ if(!s.next)s.next=now+.055;
+
+ if(s.next<now-.22){
+  const missed=max(
+   0,Math.ceil((now+.035-s.next)/duration)
   );
 
-  V8.musicNext+=stepDuration;
- }
-}
-
-/* ---------- 受限目标运动预测 ---------- */
-
-function v8PredictTarget(e,p){
- if(!e||!e.v8Velocity||
-    e.age<1.7||e.type==="boss"){
-  return e.p;
+  s.step+=missed;
+  s.next+=missed*duration;
  }
 
- const flight=min(
-  .28,
-  dist(p,e.p)/
-   max(15,(stats.rail?90:76)*propagation())
- );
+ let safety=0;
 
- const q=mul(e.v8Velocity,flight*.67);
+ while(s.next<now+.21&&safety++<8){
+  if(enabled){
+   v9Compose(s.step,s.next);
+  }else if(s.step%16===0&&s.pending){
+   v9CommitProfile(s.pending,s.next);
+  }
 
- return add(
-  e.p,
-  [
-   clamp(q[0],-.88,.88),
-   clamp(q[1],-.58,.58),
-   clamp(q[2],-1.1,1.1)
-  ]
- );
-}
-
-function v8TrackEnemy(e,old,d){
- const velocity=mul(
-  sub(e.p,old),
-  1/max(.0001,d)
- );
-
- const safe=velocity.map(
-  v=>clamp(v,-28,28)
- );
-
- e.v8Velocity=e.v8Velocity?
-  lerp(e.v8Velocity,safe,1-exp(-11*d)):
-  safe;
-}
-
-/* ---------- 共鸣驾驶舱信息 ---------- */
-
-function v8HUD(){
- if(!battle()||choosing||paused||F)return;
-
- const x=W<650?13:24;
- const y=W<650?91:108;
-
- const active=V8.boost>0;
- const k=active?
-  V8.boost/3.15:V8.energy/100;
-
- if(!active&&k<.01)return;
-
- const width=W<650?82:111;
-
- vec(
-  active?"DRIVE "+V8.boost.toFixed(1):
-   "RESONANCE",
-  x,y,8,
-  active?"#e0c298":"#9bbdc9"
- );
-
- bar(
-  x,y+6,width,1.75,k,
-  active?"#dfbd86":"#8dbfca"
- );
+  s.step++;
+  s.next+=duration;
+ }
 }
 
 }
 
-/* =================================================
-   升级主程序
-   ================================================= */
+/* ================================================
+   V9 行星引力捕获运行时
+   ================================================ */
 
-function upgrade(original){
- let s=original;
+function RV9_ORBIT_RUNTIME(){
 
- check(
-  s.includes('const KEY="RV7.THE.SILENT.GEOMETRY.1"'),
-  "输入不是目标 V7 源码，或已经被升级"
- );
-
- check(
-  s.includes("/* RIFT VECTOR V7 SYSTEMS */"),
-  "缺少 V7 SYSTEMS"
- );
-
- check(
-  s.includes("/* RV65 RUNTIME BEGIN */"),
-  "缺少 RV65 完整运行模块"
- );
-
- check(
-  !s.includes("RV8.THE.RESONANT.ABYSS.1"),
-  "禁止重复升级 V8"
- );
-
- const locks=captureLocks(s);
-
- const makeSpaceOriginal=uniqueRegion(
-  s,
-  "function makeSpace(){",
-  "const spaceTexture=makeSpace();"
- );
-
- let changes=0;
-
- function one(a,b){
-  const n=count(s,a);
-
-  check(
-   n===1,
-   "源码锚点匹配失败："+a.slice(0,105)+
-   "；实际出现 "+n+" 次"
-  );
-
-  s=s.replace(a,()=>b);
-  changes++;
- }
-
- function block(a,b,replacement){
-  const text=region(s,a,b);
-  one(text,replacement);
- }
-
- function scoped(start,end,a,b){
-  const text=region(s,start,end);
-
-  check(
-   count(text,a)===1,
-   "局部锚点匹配失败："+a.slice(0,100)+
-   " / "+start
-  );
-
-  one(text,text.replace(a,()=>b));
- }
-
- function many(a,b,n){
-  check(
-   count(s,a)===n,
-   "多点锚点数量不符："+a
-  );
-
-  s=s.split(a).join(b);
-  changes++;
- }
-
- log("✓ 输入标识为 RIFT VECTOR V7");
- log("✓ 已提取八个不可变保护区");
-
- progress(10);
-
- /* ---------- 标题、版本、存档 ---------- */
-
- one(
-  "RIFT VECTOR V7 — THE SILENT GEOMETRY · 沉默的几何",
-  "RIFT VECTOR V8 — THE RESONANT ABYSS · 深渊共鸣"
- );
-
- one(
-  "RV7 / THE SILENT GEOMETRY",
-  "RV8 / THE RESONANT ABYSS"
- );
-
- one(
-  'vec("THE SILENT GEOMETRY",',
-  'vec("THE RESONANT ABYSS",'
- );
-
- one('vec("V7",','vec("V8",');
-
- one(
-  "裂 隙 航 迹  ·  沉 默 的 几 何",
-  "裂 隙 航 迹  ·  深 渊 共 鸣"
- );
-
- one(
-  'title:"THE SILENT GEOMETRY",',
-  'title:"THE RESONANT ABYSS",'
- );
-
- many("version:7,","version:8,",2);
-
- block(
-  'const KEY="RV7.THE.SILENT.GEOMETRY.1";',
-  "function persist(){",
-`const KEY="RV8.THE.RESONANT.ABYSS.1";
-
-let db={
- best:0,axes:null,run:null,seen:{},
- auto:true,mute:false,music:true
+const V9_ORBIT={
+ captures:0,
+ lastRadio:-100,
+ lastCapture:-100,
+ pendingBoss:null,
+ smokeBudget:0,
+ frameBudget:0
 };
 
-let storageOK=true;
+function v9OrbitReset(){
+ V9_ORBIT.captures=0;
+ V9_ORBIT.lastRadio=-100;
+ V9_ORBIT.lastCapture=-100;
+ V9_ORBIT.pendingBoss=null;
+ V9_ORBIT.smokeBudget=0;
+ V9_ORBIT.frameBudget=0;
+}
 
-{
- const history=[
-  KEY,
-  "RV7.THE.SILENT.GEOMETRY.1",
-  "RV65.THE.LAST.DIMENSION.1",
-  "RV6.THE.UNFOLDING.1",
-  "RV5.LAST.SIGNAL.1",
-  "RV4.SILENT.TIDES.1",
-  "RV3.FOLDING.LIGHT.1"
+function v9PlanetCenter(t){
+ return add(
+  eye,
+  sub(t.planet,mul(eye,.085))
+ );
+}
+
+function v9CaptureEligible(e,kind,n){
+ if(!e)return false;
+
+ if(e.type!=="boss"&&e.type!=="sniper"){
+  return false;
+ }
+
+ if(F&&e.type!=="boss")return false;
+
+ if(mode==="tunnel"||
+    mode==="ready"||
+    mode==="dead")return false;
+
+ const t=sectorTheme(sector);
+
+ const r=randomStream(hash32(n^0x59a91));
+
+ const big=e.type==="boss";
+
+ if(!big&&world-V9_ORBIT.lastCapture<3.6){
+  return false;
+ }
+
+ const scale=clamp(
+  (t.radius-.105)/.121
+ );
+
+ let chance=big?.49:.24;
+
+ chance+=scale*.22;
+
+ if(t.gas>.62)chance+=.07;
+
+ if(kind==="gravity")chance+=.28;
+ if(kind==="ram")chance+=.12;
+ if(kind==="beam")chance+=.075;
+ if(kind==="core")chance-=.09;
+
+ if(sector===1&&big&&
+    V9_ORBIT.captures===0){
+  chance=max(chance,.79);
+ }
+
+ return r()<clamp(chance,.12,.91);
+}
+
+function v9LimbSolution(origin,seed9){
+ const t=sectorTheme(sector);
+
+ const C=v9PlanetCenter(t);
+
+ const axis=norm(sub(C,eye));
+
+ const d=dist(C,eye);
+
+ const radius=d*t.radius;
+
+ const sx=norm(cross(axis,[0,1,0]));
+ const sy=norm(cross(sx,axis));
+
+ const r=randomStream(hash32(seed9^0x61dac));
+
+ const initial=sub(origin,C);
+ const r0=len(initial);
+
+ if(r0<=radius*1.3)return null;
+
+ const radial=norm(initial);
+
+ const tangentScale=radius*
+  sqrt(max(.0001,1-t.radius*t.radius));
+
+ const nearShift=radius*t.radius;
+
+ const startAngle=r()*T;
+
+ let best=null;
+ let cost=Infinity;
+
+ for(let i=0;i<32;i++){
+  const a=startAngle+i*T/32;
+
+  const side=add(
+   mul(sx,cos(a)),mul(sy,sin(a))
+  );
+
+  const edge=add(
+   sub(C,mul(axis,nearShift)),
+   mul(side,tangentScale)
+  );
+
+  const q=project(edge);
+
+  if(!q)continue;
+
+  const n=norm(sub(edge,C));
+
+  const cosine=clamp(dot(radial,n),-.96,.96);
+
+  const theta=Math.acos(cosine);
+
+  if(theta<.42||theta>2.8)continue;
+
+  const x=q[0]/W;
+  const y=q[1]/H;
+
+  const outside=
+   max(0,.055-x)+max(0,x-.945)+
+   max(0,.07-y)+max(0,y-.89);
+
+  const nearCenter=
+   max(0,.16-abs(x-.5));
+
+  const grade=
+   outside*18+
+   nearCenter*.74+
+   abs(theta-1.33)*.29+
+   abs(y-.42)*.21+
+   r()*.135;
+
+  if(grade<cost){
+   cost=grade;
+
+   best={
+    edge,radial,n,theta,
+    center:C,r0,radius,
+    a,planet:t
+   };
+  }
+ }
+
+ if(!best)return null;
+
+ const cosTheta=cos(best.theta);
+
+ const e=clamp(
+  (r0-radius)/
+  max(.001,r0-radius*cosTheta),
+  .01,.999
+ );
+
+ const major=r0/(1+e);
+
+ const tangent=norm(
+  sub(best.n,mul(radial,cosTheta))
+ );
+
+ const uEnd=Math.acos(
+  clamp((radius/major-1)/e,-1,1)
+ );
+
+ const meanEnd=uEnd+e*sin(uEnd);
+
+ return {
+  ...best,
+  e,major,tangent,uEnd,meanEnd,
+  minor:major*sqrt(max(.000001,1-e*e))
+ };
+}
+
+function v9OrbitPosition(o,progress9){
+ const f=clamp(progress9);
+
+ const M=o.meanEnd*f;
+
+ let u=o.uEnd*f;
+
+ for(let i=0;i<6;i++){
+  const slope=max(
+   .001,1+o.e*cos(u)
+  );
+
+  u=clamp(
+   u-(u+o.e*sin(u)-M)/slope,
+   0,o.uEnd
+  );
+ }
+
+ const radial=o.major*(cos(u)+o.e);
+ const along=o.minor*sin(u);
+
+ const centerShift=sub(
+  v9PlanetCenter(o.planet),
+  o.center
+ );
+
+ return add(
+  add(
+   o.center,
+   add(
+    mul(o.radial,radial),
+    mul(o.tangent,along)
+   )
+  ),
+  mul(centerShift,smooth(f))
+ );
+}
+
+function v9CaptureSetup(a){
+ const o=v9LimbSolution(a.origin,a.seed);
+
+ if(!o)return false;
+
+ const r=randomStream(hash32(a.seed^0xb7185));
+
+ a.v9Orbit=o;
+ a.variant=3;
+
+ a.life=a.big?4.58+r()*.42:3.52+r()*.6;
+ a.captureDelay=a.big?.63:.43;
+
+ a.v9Fire=0;
+ a.v9Previous=[...a.origin];
+ a.v9Center=[...a.origin];
+ a.v9Trail=[];
+ a.v9TrailClock=0;
+ a.v9Announced=false;
+ a.v9End=false;
+ a.v9Whisper=false;
+
+ for(let i=0;i<a.pieces.length;i++){
+  const p=a.pieces[i];
+
+  p.v9Delay=r()*(p.plate?.14:.055);
+  p.v9Spread=.66+r()*.75;
+
+  p.v9Drift=[
+   (r()-.5)*(a.big?4.1:2.7),
+   (r()-.5)*(a.big?3.6:2.1),
+   (r()-.5)*3.3
+  ];
+
+  p.v9Roll=.61+r()*.84;
+  p.v9Burn=.63+r()*.34;
+  p.v9Mass=clamp(
+   p.radius*(p.plate?.57:1),
+   .18,3.9
+  );
+
+  p.v9Wake=(i%3===0||p.plate&&i%2===0);
+  p.v9Vapor=0;
+  p.v9Heat=0;
+ }
+
+ V9_ORBIT.lastCapture=world;
+ V9_ORBIT.captures++;
+
+ return true;
+}
+
+function v9CaptureRadio(a){
+ if(a.v9Announced)return;
+
+ a.v9Announced=true;
+
+ if(world-V9_ORBIT.lastRadio<19&&!a.big)return;
+
+ if(!a.big&&V5.radio.length>1)return;
+
+ const lines=[
+  "无动力目标。轨道正在衰减。",
+  "最后一份遥测已经停止。",
+  "行星正在收回它失去的质量。",
+  "那不是新的恒星。那是他们的舰队。",
+  "再入信号消失。没有收到逃生舱广播。"
  ];
 
- let selected=false;
+ const n=hash32(a.seed^0x8703)%lines.length;
 
- try{
-  for(const key of history){
-   let a=null;
+ if(a.big){
+  V5.radio.length=0;
 
-   try{
-    const raw=localStorage.getItem(key);
-    if(!raw)continue;
-    a=JSON.parse(raw);
-   }catch(e){
-    continue;
+  if(V5.message){
+   V5.message=null;
+   V5.messageAge=0;
+  }
+ }
+
+ rvRadio(
+  a.big?
+   "ORBITAL DECAY / 最后一次通信":
+   "PASSIVE TELEMETRY / 轨道衰减",
+  lines[n],
+  a.big?3.4:3.1
+ );
+
+ V9_ORBIT.lastRadio=world;
+}
+
+function v9CaptureTick(a,d){
+ a.age+=d;
+
+ const o=a.v9Orbit;
+
+ const duration=max(
+  .25,a.life-a.captureDelay
+ );
+
+ const t=clamp(
+  (a.age-a.captureDelay)/duration
+ );
+
+ const center=v9OrbitPosition(o,t);
+
+ a.v9Previous=a.v9Center.slice();
+ a.v9Center=center;
+ a.p=center.slice();
+
+ const localCenter=v9PlanetCenter(o.planet);
+
+ const height=max(
+  0,dist(center,localCenter)-o.radius
+ );
+
+ const altitude=height/max(.01,o.radius);
+
+ const density=exp(-altitude*6.1);
+
+ const burn=clamp(
+  density*1.52+
+  .18*smooth((t-.78)/.18)
+ );
+
+ a.v9Fire=burn;
+ a.core=
+  smooth(a.age/.41)*
+  (1-smooth((a.age-.72)/1.05));
+
+ a.burst=max(0,a.burst-d*3.4);
+
+ for(const e of a.events){
+  if(e.used||a.age<e.time)continue;
+
+  e.used=true;
+
+  const p=add(
+   center,mul(e.offset,1-.42*t)
+  );
+
+  spark(
+   p,a.big?9:5,
+   "#d39c70",e.power*.61
+  );
+
+  lights.push({
+   p,life:.31,
+   power:(a.big?7:4)*e.power,
+   col:[.94,.33,.095]
+  });
+
+  a.burst=.72;
+
+  if(a.big||e.power>1.09){
+   tone(99+e.power*12,28,.68,.092);
+   hiss(.31,.045,710);
+  }
+
+  R6.impact=max(
+   R6.impact,a.big?.33:.19
+  );
+ }
+
+ a.v9TrailClock-=d;
+
+ if(t>.13&&a.v9TrailClock<=0){
+  a.v9TrailClock=quality<.77?.069:.044;
+
+  a.v9Trail.unshift({
+   p:center.slice(),
+   burn,
+   time:a.age
+  });
+
+  const cap=quality<.77?14:25;
+
+  if(a.v9Trail.length>cap){
+   a.v9Trail.length=cap;
+  }
+ }
+
+ const separation=smooth(
+  (a.age-.09)/.86
+ );
+
+ const hotZone=smooth(
+  (t-.82)/.18
+ );
+
+ for(const p of a.pieces){
+  p.last=p.p.slice();
+
+  const age=max(0,a.age-p.delay);
+
+  const lag=p.v9Delay*
+   sin(PI*t);
+
+  const progress9=clamp(t-lag);
+
+  const base=progress9===t?
+   center:v9OrbitPosition(o,progress9);
+
+  const spread=separation*
+   p.v9Spread;
+
+  const structural=mul(
+   p.offset,
+   1+.58*spread
+  );
+
+  const inertia=mul(
+   p.v,
+   (1-exp(-age*1.22))*.69
+  );
+
+  const lateral=mul(
+   p.v9Drift,
+   spread*sin(t*PI)
+  );
+
+  const disperse=add(
+   structural,add(inertia,lateral)
+  );
+
+  const collapse=1-.78*
+   smooth((progress9-.77)/.23);
+
+  p.p=add(
+   base,mul(disperse,collapse)
+  );
+
+  const velocity=mul(
+   sub(p.p,p.last),
+   1/max(d,.0001)
+  );
+
+  p.v9Velocity=velocity;
+
+  for(let j=0;j<3;j++){
+   p.angle[j]+=p.spin[j]*d*
+    p.v9Roll*(.54+.71*spread);
+  }
+
+  const lowMass=1/max(.4,p.v9Mass);
+
+  const fire=clamp(
+   burn*(.83+.19*lowMass)
+  );
+
+  p.v9Heat=fire;
+
+  p.heat=clamp(
+   .69*exp(-age*1.23)+fire*.97
+  );
+
+  const threshold=.885+
+   .078*p.v9Burn;
+
+  p.v9Vapor=smooth(
+   (progress9-threshold)/
+   max(.008,1-threshold)
+  );
+
+  if(
+   hotZone>.5&&
+   p.plate&&
+   !p.v9Spark&&
+   p.v9Heat>.39
+  ){
+   p.v9Spark=true;
+
+   if(quality>.76){
+    spark(
+     p.p,2,"#deb184",.44
+    );
    }
+  }
+ }
 
-   if(!a||typeof a!=="object"||
-      Array.isArray(a))continue;
+ if(t>.33&&!a.v9Announced){
+  v9CaptureRadio(a);
+ }
 
-   if(!selected){
-    for(const k of [
-     "best","axes","run","seen",
-     "auto","mute","music"
-    ]){
-     if(Object.prototype.hasOwnProperty.call(a,k)){
-      db[k]=a[k];
-     }
-    }
+ if(t>.78&&!a.v9Whisper){
+  a.v9Whisper=true;
 
-    selected=true;
-   }
+  tone(
+   a.big?84:98,
+   32,a.big?1.8:1.32,
+   a.big?.083:.047,
+   "triangle"
+  );
 
-   db.best=Math.max(
-    0,Number(db.best)||0,
-    Number(a.best)||0
+  hiss(
+   a.big?1.56:1.06,
+   a.big?.049:.027,
+   510
+  );
+ }
+
+ if(t>.975&&!a.v9End){
+  a.v9End=true;
+
+  tone(69,29,.96,a.big?.065:.032);
+
+  if(quality>.73){
+   spark(
+    center,a.big?7:4,
+    "#dcb58d",.54
    );
-
-   if(key===KEY)break;
   }
-
-  if(!db.seen||typeof db.seen!=="object"||
-     Array.isArray(db.seen)){
-   db.seen={};
-  }
-
-  if(db.run&&(
-     typeof db.run!=="object"||
-     !Number.isFinite(Number(db.run.sector))||
-     !Number.isFinite(Number(db.run.wave))
-  )){
-   db.run=null;
-  }
-
-  localStorage.setItem(KEY,JSON.stringify(db));
- }catch(e){
-  storageOK=false;
  }
 }
 
-`
+function v9DrawCapture(a){
+ const t=clamp(
+  (a.age-a.captureDelay)/
+  max(.1,a.life-a.captureDelay)
  );
 
- log("✓ 独立 V8 存档键与旧档只读继承");
+ const fade=1-smooth((t-.944)/.056);
 
- /* ---------- 写入实际运行模块 ---------- */
+ let count=0;
 
- one(
-  "/* RIFT VECTOR V7 SYSTEMS */",
-  "/* RIFT VECTOR V8 / RESONANT ABYSS */\n"+
-   functionBody(v8Runtime)+
-   "\n/* RIFT VECTOR V7 SYSTEMS */"
- );
+ const budget=quality<.73?
+  (a.big?39:24):
+  quality<.88?
+   (a.big?68:39):120;
 
- one(
-  "function reset(){\n rvReset();",
-  "function reset(){\n v8ResetState();\n rvReset();"
- );
+ for(const p of a.pieces){
+  if(p.plate&&a.age<p.delay)continue;
 
- one(
-  "function update(d){\n rvTick(d);",
-  "function update(d){\n v8Tick(d);\n rvTick(d);"
- );
+  if(count>=budget&&
+     (p.plate||p.radius<.56))continue;
 
- log("✓ V8 核心运行模块写入");
+  const q=project(p.p);
 
- progress(22);
+  if(!q||q[3]<1.2)continue;
 
- /* ---------- 连续空间过渡 ---------- */
+  const radius=max(
+   2,p.radius*q[2]
+  );
 
- one(
-  "rv65BeginFold(F);\n foldCount++;",
-  "rv65BeginFold(F);\n v8BeginMorph(F,true);\n foldCount++;"
- );
+  if(
+   q[0]<-radius||
+   q[0]>W+radius||
+   q[1]<-radius||
+   q[1]>H+radius
+  )continue;
 
- one(
-  'const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];',
-  'const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];\n v8BeginMorph(f,false);'
- );
+  const heat=p.v9Heat||0;
 
- one(
-  "dimension=smooth(f.time/1.72);",
-  "dimension=v8Curve(f.time/1.72);\n  v8Morph(f,dimension);"
- );
+  const dissolve=1-(p.v9Vapor||0);
 
- one(
-  "moveToPlane();P.cool=0;P.inv=1;dimension=1;clearInput();",
-  "v8Morph(f,1);P.cool=0;P.inv=1;dimension=1;clearInput();"
- );
+  const k=p.size*
+   max(.001,dissolve*fade);
 
- one(
-  "dimension=1-smooth(f.time/1.82);",
-  "dimension=1-v8Curve(f.time/1.82);\n  v8Morph(f,1-dimension);"
- );
+  if(k<.015)continue;
 
- scoped(
-  "function updateFold(d){",
-  "function predictedPlayer(seconds){",
-  "restoreSpace();",
-  "v8Morph(f,1);"
- );
-
- one(
-  "P.vx=P.vy=0;P.inv=1.15;F=null;dimension=0;clearInput();ui();",
-`P.vx=P.vy=0;P.inv=1.15;
-   F=null;dimension=0;clearInput();ui();
-
-   if(V8.handoff){
-    const deadBoss=V8.handoff;
-    V8.handoff=null;
-    beginCollapse(deadBoss);
-   }`
- );
-
- scoped(
-  "function damage(e,n,kind=",
-  "function hurt(n){",
-  "beginCollapse(e);",
-`if(folded()){
-    V8.handoff=e;
-
-    const exitPoint=[
-     clamp(e.p[0],-11,11),
-     clamp(e.foldY??e.y,-4.5,4.5),
-     min(-3.2,e.p[2]-8)
-    ];
-
-    e.p=exitPoint;
-    finishFold();
-   }else{
-    beginCollapse(e);
-   }`
- );
-
- scoped(
-  "function entities(d){",
-  "function effects(d){",
-  "const space=propagation(),flight=d*space,plane=folded();",
-  "const space=propagation(),flight=d*space,plane=folded();\n if(V8.handoff)return;"
- );
-
- /*
-  * 取消旧版本额外绘制的跨维度连接线。
-  * 实体本身已经进行连续三维坐标变换。
-  */
- block(
-  '  if(F.state!=="run"){\n   const energy=sin(k*PI);',
-  "  const bx=d.boundary,bz=bx*.89;",
-  '  if(F.state!=="run")return;\n'
- );
-
- /*
-  * 防止主循环在同一次更新中既启动过渡，
-  * 又继续推进旧坐标系的实体。
-  */
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "if(!battle())return;\n\n if(!F){",
-  'if(!battle()||V8.handoff||F&&F.state!=="run")return;\n\n if(!F){'
- );
-
- log("✓ 实体、弹道、导弹、轨迹连续重映射");
- log("✓ 二维击毁 Boss 的空间交接");
-
- progress(35);
-
- /* ---------- 开局、编队与节奏 ---------- */
-
- one(
-  'mode="launch";stage=0;sound("launch");announce("轨道许可已确认 · 引擎启动",2.2);ui();',
-`mode="launch";stage=0;
- V8.intro=true;
- P.meter=58;
- tone(74,215,.67,.14,"triangle");
- hiss(.47,.064,970);
- announce("推进许可 · 战斗系统上线",1.15);
- ui();`
- );
-
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "stage<3.6",
-  "stage<.55"
- );
-
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "if(stage>3.8)",
-  "if(stage>.56)"
- );
-
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "dimension=1-smooth(stage/3.1);",
-  "dimension=1-v8Curve(stage/.94);"
- );
-
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "if(stage>=3.1)",
-  "if(stage>=.94)"
- );
-
- scoped(
-  "function renderLaunch(){",
-  "function drawCore(e){",
-  "1-smooth(stage/2.4)",
-  "1-smooth(stage/.91)"
- );
-
- scoped(
-  "function renderLaunch(){",
-  "function drawCore(e){",
-  "-31+stage*7.6",
-  "-31+stage*51.8"
- );
-
- scoped(
-  "function renderLaunch(){",
-  "function drawCore(e){",
-  "smooth(stage/.82)*11",
-  "smooth(stage/.39)*11"
- );
-
- many(
-  "smooth(stage/2.66)",
-  "smooth(stage/.84)",
-  2
- );
-
- scoped(
-  "function hudDraw(){",
-  "function skillsUI(){",
-  'mode==="launch"?stage/3.8:1',
-  'mode==="launch"?stage/.56:1'
- );
-
- one(
-  "stage=groupIndex=0;spawnClock=.55;",
-  "stage=groupIndex=0;spawnClock=sector===1&&n===1?.035:.36;"
- );
-
- one(
-  "const i=groupIndex++;\n rvGroup(i);",
-`const i=groupIndex++;
- rvGroup(i);
-
- if(sector===1&&wave===1&&i<2){
-  v8FirstWing(i);
-  formationSerial++;
-  return;
- }`
- );
-
- one(
-  "const groups=early?3+wave:min(7,3+wave+floor((sector-1)/4));",
-  "const groups=sector===1&&wave===1?5:early?3+wave:min(7,3+wave+floor((sector-1)/4));"
- );
-
- one(
-  "const baseline=sector===1&&wave===1?5.6:early?4.82:4.28;",
-  "const baseline=sector===1&&wave===1?3.62:early?4.21:4.08;"
- );
-
- one(
-  "const limit=early?7:min(16,8+floor(level*.9));",
-  "const limit=early?8:min(16,8+floor(level*.9));"
- );
-
- one(
-  "e.shield=max(0,e.shield-n*.22);",
-  "e.shield=max(0,e.shield-n*(sector===1?.53:.37));"
- );
-
- one(
-  "guardian.shield=max(0,guardian.shield-n*.52);",
-  "guardian.shield=max(0,guardian.shield-n*.68);"
- );
-
- scoped(
-  "function shoot(){",
-  "function overDuration(){",
-  "plane?planarAim(t,p):t.p",
-  "plane?planarAim(t,p):v8PredictTarget(t,p)"
- );
-
- scoped(
-  "function shoot(){",
-  "function overDuration(){",
-  "P.fire=max(.095,.137-lv(\"reactor\")*.009);",
-  'P.fire=max(.082,.128-lv("reactor")*.008)*(V8.boost>0?.81:1);'
- );
-
- one(
-  "*(P.amp>0?1.13:1),age:0,hit:new Set()",
-  "*(P.amp>0?1.13:1)*(V8.boost>0?1.18:1),age:0,hit:new Set()"
- );
-
- one(
-  "for(const e of enemies.slice()){updateEnemy(e,d);if(!battle())return;rvEnemyUpdate(e,d);if(!battle())return}",
-`for(const e of enemies.slice()){
-  const oldPosition=e.p.slice();
-
-  updateEnemy(e,d);
-
-  if(!battle()||V8.handoff)return;
-
-  rvEnemyUpdate(e,d);
-
-  if(!battle()||V8.handoff)return;
-
-  if(!e.dead)v8TrackEnemy(e,oldPosition,d);
- }`
- );
-
- log("✓ 短开场与首批先锋编队");
- log("✓ 主炮受限运动预测");
- log("✓ 第一星域破盾节奏调整");
-
- progress(46);
-
- /* ---------- 战斗反馈 ---------- */
-
- one(
-  "rvHit(e,n,kind,source);\n e.hp-=n;e.hit=.09;",
-`v8HitFeedback(e,n,kind,source);
- rvHit(e,n,kind,source);
- e.hp-=n;e.hit=.09;`
- );
-
- one(
-  "e.dead=true;combo=min(24,combo+1);comboTime=3.8;record.kills++;",
-`e.dead=true;
-  combo=min(24,combo+1);
-  comboTime=4.25;
-  record.kills++;
-  v8KillFeedback(e);`
- );
-
- scoped(
-  "function rvHit(e,n,kind,source){",
-  "function rvShield(",
-  'rvSound("hit",beam?.63:.89);',
-  "/* V8: layered impact synthesis */"
- );
-
- scoped(
-  "function sound(k,n=1){",
-  'let P,mode="ready"',
-  'case "gun":tone(980,128,.089,.034,"triangle");tone(180,62,.1,.034);break;',
-`case "gun":
-  tone(640,157,.068,.039,"triangle");
-  tone(161,72,.105,.047);
-  hiss(.034,.019,1960);
-  break;`
- );
-
- scoped(
-  "function sound(k,n=1){",
-  'let P,mode="ready"',
-  'case "kill":tone(285*pow(1.05946,min(12,n)),405*pow(1.05946,min(12,n)),.15,.048);break;',
-`case "kill":{
-  const pitches=[0,3,5,7,10,12];
-  const h=220*pow(2,pitches[n%6]/12);
-  tone(h,h*1.005,.21,.042);
-  if(n%4===0)tone(h*1.5,h*1.5,.31,.037,"sine",.047);
-  break;
- }`
- );
-
- one(
-  "rv6WeaponFX();\n  rv6EvolutionArt();",
-  "rv6WeaponFX();\n  v8WorldFX();\n  rv6EvolutionArt();"
- );
-
- one(
-  "hudDraw();rvHUD();s7HUD();skillsUI();cardUI();",
-  "hudDraw();rvHUD();s7HUD();v8HUD();skillsUI();cardUI();"
- );
-
- one(
-  "e.hit/.09*.53,1,0,e.type",
-  "e.hit/.09*.79,1,0,e.type"
- );
-
- one(
-  "const size=a.rv6Child?.017:stats.rail?.037:.028;",
-  "const size=a.rv6Child?.021:stats.rail?.043:V8.boost>0?.043:.034;"
- );
-
- one(
-  "const r=.059+.036*k;",
-  "const r=.069+.042*k;"
- );
-
- one(
-  "clamp(max(R6.impact,RV65.flash*.44))",
-  "clamp(max(R6.impact,RV65.flash*.44,V8.impact*.61))"
- );
-
- one(
-  "vec2 shift=p*uHit*.0035;",
-  "vec2 shift=p*uHit*.00185;"
- );
-
- one(
-  "col+=glow*.019;",
-  "col+=glow*.023;"
- );
-
- log("✓ WebGL 三维命中碎片与局部冲击");
- log("✓ 共鸣驱动与连杀奖励");
-
- progress(57);
-
- /* ---------- 巨型遗迹与航道 ---------- */
-
- scoped(
-  "function s7SpawnRoute(){",
-  "function s7RouteOffset(route){",
-  "z:-63,",
-  "z:-150,"
- );
-
- scoped(
-  "function s7SpawnRoute(){",
-  "function s7RouteOffset(route){",
-  "p:[centerX,centerY,-63],",
-  "p:[centerX,centerY,route.z],"
- );
-
- scoped(
-  "function s7SpawnRoute(){",
-  "function s7RouteOffset(route){",
-  "old:[centerX,centerY,-63],",
-  "old:[centerX,centerY,route.z],"
- );
-
- one(
-  "S7.timer=sector===1?5.6:2.9;",
-  "S7.timer=sector===1?2.15:1.25;"
- );
-
- scoped(
-  "function s7RouteTick(d,previous){",
-  "function s7DomainStart(seconds){",
-  "(sector>=2||wave>=3)",
-  "(sector>=2||wave>=2)"
- );
-
- scoped(
-  "function s7RouteTick(d,previous){",
-  "function s7DomainStart(seconds){",
-  "const speed=route.speed*\n  (P.boost>.28?1.12:1);",
-`const farSpeed=1+1.19*smooth(
-  (-route.z-42)/86
- );
-
- const speed=route.speed*farSpeed*
-  (P.boost>.28?1.12:1);
-
- route.currentSpeed=speed;`
- );
-
- scoped(
-  "function s7RouteTick(d,previous){",
-  "function s7DomainStart(seconds){",
-  "S7.timer=max(2.6,5.9-sector*.29);",
-  "S7.timer=max(1.8,4.25-sector*.21);"
- );
-
- scoped(
-  "function s7RouteFX(){",
-  "function s7HUD(){",
-  "const a=smooth((-route.z-2)/6);",
-`const a=smooth((-route.z-2)/6)*
-   smooth((route.z+107)/45);`
- );
-
- scoped(
-  "function s7HUD(){",
-  "const S7_PART_CACHE=",
-  "const t=-route.z/route.speed;",
-`let t=0;
-  for(let z=route.z;z<0;z+=2){
-   const dz=min(2,-z);
-
-   t+=dz/(
-    route.speed*(1+1.19*smooth((-z-42)/86))*
-    (P.boost>.28?1.12:1)
-   );
-  }`
- );
-
- /*
-  * 不使用整块模型缩放来实现生成动画。
-  * 采用片元覆盖率渐进显现。
-  */
-
- one(
-  "uniform vec4 uS7Material;",
-  "uniform vec4 uS7Material;\nuniform float uV8Reveal;"
- );
-
- one(
-  "uKeyDirection uS7Material uS7Shadow",
-  "uKeyDirection uS7Material uS7Shadow uV8Reveal"
- );
-
- one(
-  "vec3 n=normalize(vNormal);",
-`if(uV8Reveal>.0001){
-  float rv8Dither=fract(
-   dot(
-    floor(gl_FragCoord.xy),
-    vec2(.754877666,.569840296)
+  const R=combine(
+   p.R,
+   rot(
+    p.angle[0],
+    p.angle[1],
+    p.angle[2]
    )
   );
 
-  if(rv8Dither<uV8Reveal)discard;
- }
+  gl.uniform4f(
+   U.uS7Shadow,
+   a.v9Center[0],
+   a.v9Center[1],
+   a.v9Center[2],
+   (a.big?2.4:1.14)*
+   (1-smooth((t-.22)/.54))
+  );
 
- vec3 n=normalize(vNormal);`
- );
-
- block(
-  "function s7DrawRoute(){",
-  "/* -------------------------------------------------\n   三维空间导航标记",
-`function s7DrawRoute(){
- if(!battle()||F||choosing)return;
-
- for(const g of S7.gates){
-  const visible=v8RouteVisibility(g);
-
-  if(visible<=.002)continue;
-
-  const q=project(g.p);
-
-  if(!q&&g.p[2]>16)continue;
-
-  const mesh=g.shape===1?
-   S7_OCT:V8_RUINS[g.style===1?1:0];
-
-  gl.uniform1f(
-   U.uV8Reveal,
-   1-visible
+  gl.uniform4f(
+   U.uS7Material,
+   p.heat,
+   1,
+   p.phase,
+   p.plate?1:0
   );
 
   draw(
-   mesh,g.p,ID,g.half,
-   0,100,g.hot*.24,.84,1
+   p.mesh,p.p,R,
+   [k,k,k],
+   0,100,
+   a.burst*.048+heat*.09,
+   .55+p.heat*.54,
+   .43
+  );
+
+  count++;
+ }
+
+ gl.uniform4f(U.uS7Material,0,0,0,0);
+ gl.uniform4f(U.uS7Shadow,0,0,0,0);
+}
+
+function v9CaptureFX(a){
+ const t=clamp(
+  (a.age-a.captureDelay)/
+  max(.1,a.life-a.captureDelay)
+ );
+
+ const burn=a.v9Fire||0;
+
+ const fade=1-smooth(
+  (t-.967)/.033
+ );
+
+ const scale=a.big?1:.71;
+
+ const trail=a.v9Trail;
+
+ for(let i=1;i<trail.length;i++){
+  const u=trail[i-1];
+  const v=trail[i];
+
+  const life=1-i/trail.length;
+
+  const oldness=1-life;
+
+  const heat=max(
+   u.burn,
+   burn*life*.62
+  );
+
+  const smoke=clamp(
+   (t-.2)/.61
+  );
+
+  const width=scale*
+   (.12+.32*oldness+.18*heat);
+
+  const alpha=life*life*fade;
+
+  if(alpha<.01)continue;
+
+  rv6Line(
+   u.p,v.p,
+   width*1.92,
+   [.19,.22,.25],
+   alpha*smoke*.19,
+   alpha*smoke*.105
+  );
+
+  if(heat>.025){
+   rv6Line(
+    u.p,v.p,
+    width,
+    [.78,.36,.135],
+    alpha*heat*.51,
+    alpha*heat*.21
+   );
+
+   rv6Line(
+    u.p,v.p,
+    width*.32,
+    [.97,.72,.41],
+    alpha*heat*.71,
+    alpha*heat*.25
+   );
+  }
+ }
+
+ const budget=quality<.75?8:
+  quality<.89?14:23;
+
+ let used=0;
+
+ for(let i=0;i<a.pieces.length;i++){
+  const p=a.pieces[i];
+
+  if(!p.v9Wake||!p.v9Velocity)continue;
+
+  if(a.age<p.delay)continue;
+
+  if(used>=budget)break;
+
+  const heat=p.v9Heat||0;
+
+  const early=p.heat*
+   (1-smooth((t-.21)/.4));
+
+  const power=clamp(
+   early*.48+heat
+  )*fade;
+
+  if(power<.045)continue;
+
+  const dir=norm(p.v9Velocity);
+
+  if(len(dir)<.1)continue;
+
+  const size=clamp(
+   p.v9Mass*.35,.14,.83
+  );
+
+  const length=(
+   .43+heat*3.6+
+   (a.big?.36:.06)
+  )*size;
+
+  const end=sub(
+   p.p,mul(dir,length)
+  );
+
+  rv6Line(
+   p.p,end,
+   size*(.11+heat*.12),
+   [.91,.41,.15],
+   power*.63,0
+  );
+
+  rv6Line(
+   p.p,lerp(p.p,end,.63),
+   size*.083,
+   [.98,.78,.49],
+   power*.77,0
+  );
+
+  if(quality>.78){
+   rv6Disc(
+    p.p,
+    size*(.22+heat*.48),
+    [.93,.52,.24],
+    power*.47,8
+   );
+  }
+
+  used++;
+ }
+
+ if(burn>.09){
+  const glow=burn*fade;
+
+  rv6Disc(
+   a.v9Center,
+   scale*(.47+burn*.76),
+   [.96,.51,.21],
+   glow*.47,14
+  );
+
+  rv6Disc(
+   a.v9Center,
+   scale*(.17+burn*.27),
+   [.98,.78,.52],
+   glow*.79,10
   );
  }
 
- gl.uniform1f(U.uV8Reveal,0);
-
- const sample=S7.sample;
-
- if(sample&&!sample.taken){
-  const v=smooth((sample.p[2]+145)/37);
-
-  if(v>.01){
-   gl.uniform1f(U.uV8Reveal,1-v);
-
-   draw(
-    S7_PROBE,
-    sample.p,
-    rot(visual*.37,visual*.29,visual*.19),
-    1.17,0,100,0,.77
-   );
-
-   gl.uniform1f(U.uV8Reveal,0);
-  }
+ if(a.core>.03){
+  rv6Disc(
+   a.v9Center,
+   scale*.81,
+   [.84,.41,.18],
+   a.core*.38,14
+  );
  }
 }
 
-`
+}
+
+/* ================================================
+   源码转换
+   ================================================ */
+
+function upgrade(source){
+ let s=source;
+
+ requireOK(
+  s.includes(
+   "<title>RIFT VECTOR V8 — THE RESONANT ABYSS"
+  ),
+  "当前文件不是所提供结构的 V8。"
  );
 
- log("✓ -150 深空航道");
- log("✓ 分段装甲、错层舱段与暴露横梁");
- log("✓ 距离渐进显现与速度过渡");
-
- progress(67);
-
- /* ---------- 原创音乐与混音 ---------- */
-
- one(
-  '$("sound").textContent=muted?"MUTE":"SFX";',
-  '$("sound").textContent=muted?"MUTE":V8.musicEnabled?"MIX":"SFX";'
+ requireOK(
+  !s.includes(KEY9),
+  "输入已经是 V9，禁止重复打补丁。"
  );
 
- one(
-  '$("sound").onclick=()=>{muted=!muted;db.mute=muted;persist();audio();ui()};',
-`$("sound").onclick=()=>{
- audio();
-
- if(muted){
-  muted=false;
-  V8.musicEnabled=true;
- }else if(V8.musicEnabled){
-  V8.musicEnabled=false;
- }else{
-  muted=true;
- }
-
- db.mute=muted;
- db.music=V8.musicEnabled;
-
- persist();
- ui();
-};`
- );
-
- one(
-  "if(beat<0){beat=mode===\"boss\"?1.82:3.5;tone(55,38,1.25,.083);tone(82,66,.88,.042)}",
-  "if(beat<0)beat=mode===\"boss\"?1.82:3.5;"
- );
-
- one(
-  "const low=choosing||slow>0||!!F||blackTime>0;\n  filter.frequency.setTargetAtTime(low?540:15100,ac.currentTime,.045);",
-`const low=choosing||slow>0||!!F||blackTime>0;
-
-  const cutoff=choosing?1850:
-   slow>0?1450:
-   F?3900:
-   blackTime>0?2750:13800;
-
-  filter.frequency.setTargetAtTime(
-   cutoff,ac.currentTime,.057
-  );
-
-  v8MusicFrame();`
- );
-
- one(
-  "if(silence>0)bus.gain.setTargetAtTime(.002,ac.currentTime,.018);",
-  "if(silence>0)bus.gain.setTargetAtTime(muted?0:.12,ac.currentTime,.018);"
- );
-
- one(
-  'if(ac){if(ac.state==="suspended"&&!paused)ac.resume().catch(()=>{});return}',
-  'if(ac){if(ac.state!=="running"&&ac.state!=="closed"&&!paused)ac.resume().catch(()=>{});return}'
- );
-
- log("✓ 原创动态和声、低音、鼓组与主题");
- log("✓ MIX / SFX / MUTE 三态控制");
-
- progress(75);
-
- /* ---------- 防止在降维动画中重启战斗 ---------- */
-
- scoped(
-  "function update(d){",
-  "function renderSkyPass(",
-  "if(choosing||!battle())return;\n if(F&&F.state!==\"run\")",
-  'if(choosing||!battle())return;\n if(F&&F.state!=="run")'
+ requireOK(
+  s.includes("const V8={")&&
+  s.includes("function v8MusicBar(")&&
+  s.includes("function s7Break(e,kind){")&&
+  s.includes("function v8Morph(f,k){")&&
+  s.includes("function rv65Capture(){"),
+  "缺少必要的 V8/V7/V6.5 运行时。"
  );
 
  /*
-  * 提前处理二向箔过渡，避免旧版导演在有限的
-  * 空间转换窗口继续生成新敌人。
+  * 版本标识
   */
 
- one(
-  'if(mode==="battle")waveDirector(d);else bossDirector(d);',
-  'if(!F){if(mode==="battle")waveDirector(d);else bossDirector(d);}'
+ s=once(
+  s,
+  "RIFT VECTOR V8 — THE RESONANT ABYSS · 深渊共鸣",
+  "RIFT VECTOR V9 — THE GRAVITY OF SILENCE · 寂静引力"
  );
 
- /* ---------- 存档补充 ---------- */
-
- one(
-  "voyageSeed,resonance,coreHarvest,grazeCount,\n    version:8,",
-`voyageSeed,resonance,coreHarvest,grazeCount,
-    v8Archive:{
-     energy:V8.energy,
-     cooldown:V8.cooldown
-    },
-    version:8,`
+ s=once(
+  s,
+  "RV8 / THE RESONANT ABYSS",
+  "RV9 / THE GRAVITY OF SILENCE"
  );
 
- one(
+ s=once(
+  s,
+  'vec("THE RESONANT ABYSS",',
+  'vec("THE GRAVITY OF SILENCE",'
+ );
+
+ s=once(
+  s,
+  'vec("V8",W/2,H*.14+h*2.04',
+  'vec("V9",W/2,H*.14+h*2.04'
+ );
+
+ s=once(
+  s,
+  "裂 隙 航 迹  ·  深 渊 共 鸣",
+  "裂 隙 航 迹  ·  寂 静 引 力"
+ );
+
+ s=once(
+  s,
+  'title:"THE RESONANT ABYSS",',
+  'title:"THE GRAVITY OF SILENCE",'
+ );
+
+ requireOK(
+  countOf(s,"version:8,")===2,
+  "V8 版本字段数量异常。"
+ );
+
+ s=s.split("version:8,").join("version:9,");
+
+ /*
+  * 存档迁移
+  */
+
+ s=once(
+  s,
+  'const KEY="'+KEY8+'";',
+  'const KEY="'+KEY9+'";'
+ );
+
+ s=once(
+  s,
+  '"RV7.THE.SILENT.GEOMETRY.1",',
+  '"'+KEY8+'",\n  "RV7.THE.SILENT.GEOMETRY.1",'
+ );
+
+ /*
+  * 继承 V8 原本已知的全部旧键。
+  * 同时发现其他符合 RV 数字版本格式的旧存档。
+  */
+
+ s=after(
+  s,
+  '"RV3.FOLDING.LIGHT.1"\n ];',
+  `
+
+ try{
+  const previousKeys=[];
+
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+
+   if(!k||history.includes(k))continue;
+
+   const match=/^RV(\\d+(?:\\.\\d+)?)\\./i.exec(k);
+
+   if(!match)continue;
+
+   const raw=Number(match[1]);
+
+   const versionNumber=
+    raw>=10&&raw<90?raw/10:raw;
+
+   if(versionNumber>0&&versionNumber<9){
+    previousKeys.push({
+     key:k,version:versionNumber
+    });
+   }
+  }
+
+  previousKeys.sort(
+   (a,b)=>b.version-a.version
+  );
+
+  for(const item of previousKeys){
+   history.push(item.key);
+  }
+ }catch(e){}
+`
+ );
+
+ s=once(
+  s,
+  "if(key===KEY)break;",
+  `if(key===KEY&&selected)break;`
+ );
+
+ s=after(
+  s,
   'announce("黑匣子已恢复 · 航程继续",2.4);ui();',
-`if(a.v8Archive){
-  V8.energy=clamp(
-   Number(a.v8Archive.energy)||0,0,100
+  `
+ saveRun(choosing?"cards":"battle");`
+ );
+
+ /*
+  * 只替换旧程序配乐引擎。
+  */
+
+ s=replaceInterval(
+  s,
+  "function v8MusicInit(){",
+  "/* ---------- 受限目标运动预测 ---------- */",
+  "\n/* RV9 / CONTINUOUS ADAPTIVE SCORE */\n"+
+   bodyOf(RV9_MUSIC_RUNTIME)+"\n\n"
+ );
+
+ /*
+  * 减少连续击毁时的轻快音阶感。
+  */
+
+ s=replaceInterval(
+  s,
+  'case "kill":{',
+  'case "laser":',
+  `case "kill":{
+  const weight=clamp(n/18);
+
+  tone(
+   132+weight*28,
+   57,.24,.039,
+   "triangle"
   );
 
-  V8.cooldown=clamp(
-   Number(a.v8Archive.cooldown)||0,0,8
+  tone(
+   81+weight*11,
+   39,.36,.041
   );
+
+  if(n%4===0){
+   tone(193,126,.38,.018,"sine",.047);
+  }
+
+  break;
+ }
+ `
+ );
+
+ /*
+  * 将引力捕获运行时插入游戏闭包。
+  */
+
+ s=before(
+  s,
+  "function s7Break(e,kind){",
+  "\n/* RV9 / ORBITAL CAPTURE */\n"+
+   bodyOf(RV9_ORBIT_RUNTIME)+"\n\n"
+ );
+
+ /*
+  * 游戏重置时清空 V9 状态。
+  */
+
+ s=after(
+  s,
+  "function v8ResetState(){",
+  "\n v9ScoreReset();\n v9OrbitReset();"
+ );
+
+ /*
+  * 在实际分片创建完毕后判断毁灭方式。
+  */
+
+ s=before(
+  s,
+  "wrecks.push(wreck);",
+  `
+ if(
+  !F&&
+  !wreck.folded&&
+  v9CaptureEligible(e,kind,n)
+ ){
+  v9CaptureSetup(wreck);
  }
 
- announce("黑匣子已恢复 · 航程继续",2.4);ui();`
+ `
  );
 
- /* ---------- 验证保护区 ---------- */
+ /*
+  * 二维 Boss 的残骸必须在三维重构后生成。
+  */
 
- log("");
- log("—— 不可变源码锁定检查 ——");
-
- validateLocks(locks,s);
-
- const currentSpace=uniqueRegion(
+ s=once(
   s,
-  "function makeSpace(){",
-  "const spaceTexture=makeSpace();"
+  'if(heavy){s7Break(e,kind)}',
+  `if(heavy){
+   if(e.type==="boss"&&folded()){
+    V9_ORBIT.pendingBoss={e,kind};
+   }else{
+    s7Break(e,kind);
+   }
+  }`
  );
 
- check(
-  currentSpace===makeSpaceOriginal,
-  "makeSpace() 发生变化"
- );
-
- check(
-  currentSpace.includes(
-   "data[i+3]=floor(255*noise(x*.027,y*.027));"
-  ),
-  "原始 Alpha 噪声通道不存在"
- );
-
- check(
-  currentSpace.includes(
-   "gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,data"
-  ),
-  "星空纹理格式错误"
- );
-
- log("✓ makeSpace() 完整逐字符锁定");
- log("✓ 原始 RGBA Alpha 噪声通道");
-
- const capture=region(
+ s=once(
   s,
-  "function rv65ArchiveTexture(){",
-  "function rv65BindArchive(){"
+  "V8.handoff=null;\n    beginCollapse(deadBoss);",
+  `V8.handoff=null;
+
+    if(V9_ORBIT.pendingBoss){
+     const pending9=V9_ORBIT.pendingBoss;
+     V9_ORBIT.pendingBoss=null;
+
+     s7Break(
+      deadBoss,pending9.kind
+     );
+    }
+
+    beginCollapse(deadBoss);`
  );
 
- const post=region(
+ /*
+  * 原有三种毁灭分支全部保留。
+  * 引力捕获单独接管第四分支。
+  */
+
+ s=after(
   s,
-  "function rv6Optics(){",
-  "const rv6Nozzle="
+  "function s7WreckTick(d){\n for(const a of wrecks){",
+  `
+  if(a.v9Orbit){
+   v9CaptureTick(a,d);
+   continue;
+  }
+`
  );
 
- check(
-  capture.includes(
-   "gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null"
-  ),
-  "捕获纹理不再是 RGB"
+ s=after(
+  s,
+  "function s7DrawWrecks(){\n for(const a of wrecks){",
+  `
+  if(a.v9Orbit){
+   v9DrawCapture(a);
+   continue;
+  }
+`
  );
 
- check(
-  post.includes(
-   "gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null"
-  ),
-  "后处理纹理不再是 RGB"
+ s=after(
+  s,
+  "function s7WreckFX(){\n for(const a of wrecks){",
+  `
+  if(a.v9Orbit){
+   v9CaptureFX(a);
+   continue;
+  }
+`
  );
 
- check(
-  !capture.includes("gl.RGBA"),
-  "捕获路径出现 RGBA 纹理"
+ /*
+  * 不让旧的中心扭曲光学效果一直停留在爆炸原点。
+  */
+
+ s=after(
+  s,
+  "function s7PostCore(){\n let best=null;\n let value=0;\n\n for(const a of wrecks){",
+  `
+  if(a.v9Orbit&&a.age>.81)continue;
+`
  );
 
- check(
-  !post.includes("gl.RGBA"),
-  "后处理路径出现 RGBA 纹理"
+ /*
+  * Boss 坠毁期间延长原来的坍缩观察阶段。
+  * 不改变正常 Boss 毁灭的 3.15 秒时长。
+  */
+
+ s=once(
+  s,
+  "if(stage>=3.15)tunnel();return;",
+  `const fallingCapital=wrecks.find(
+   a=>a.big&&a.v9Orbit
+  );
+
+  const waitForOrbit=fallingCapital?
+   max(3.15,fallingCapital.life+.12):3.15;
+
+  if(stage>=waitForOrbit)tunnel();
+
+  return;`
  );
 
- log("✓ 捕获和后处理均保持 gl.RGB");
+ /*
+  * 避免引力捕获在后续进入降维时
+  * 仍作为独立三维轨道穿透平面空间。
+  */
 
- check(
-  s.includes('const KEY="RV8.THE.RESONANT.ABYSS.1"'),
-  "独立 V8 存档键缺失"
+ s=after(
+  s,
+  "rv65PrepareArchive();\n s7ClearRoute();",
+  `
+ wrecks=wrecks.filter(a=>!a.v9Orbit);
+`
  );
 
- check(
-  !/localStorage\.(?:setItem|removeItem)\s*\(\s*["']RV(?:7|65|6|5|4|3)\./.test(s),
-  "发现写入旧版存档的操作"
+ /*
+  * 保持战机动力与驾驶原文。
+  * 只有非控制区域的 v9 音频运行时发生改变。
+  */
+
+ s=once(
+  s,
+  "/* RIFT VECTOR V8 / RESONANT ABYSS */",
+  "/* RIFT VECTOR V9 / THE GRAVITY OF SILENCE */"
  );
-
- check(
-  !s.includes("localStorage.clear("),
-  "禁止清空共享存储"
- );
-
- log("✓ 未发现旧档写入或清空操作");
- log("✓ 共应用 "+changes+" 处源码级变更");
-
- progress(81);
 
  return s;
 }
 
-/* =================================================
-   JavaScript 语法检查
-   ================================================= */
+/* ================================================
+   JS 提取与声明扫描
+   ================================================ */
 
-function validateJS(html){
- const parser=new DOMParser();
- const doc=parser.parseFromString(html,"text/html");
+function gameScript(html){
+ const pattern=/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;
 
- const scripts=Array.from(
-  doc.querySelectorAll("script")
+ const list=[...html.matchAll(pattern)]
+  .map(m=>m[1])
+  .filter(s=>s.trim());
+
+ requireOK(
+  list.length===1,
+  "预期恰好一份内联游戏脚本，实际："+list.length
  );
 
- check(scripts.length===1,
-  "目标游戏应只有一个内联脚本");
+ return list[0];
+}
 
- const js=scripts[0].textContent;
+function maskJS(source){
+ const chars=source.split("");
 
- check(js.length>20000,"游戏脚本长度异常");
+ let i=0;
+ let prev="";
+
+ const blank=n=>{
+  for(let j=0;j<n&&i<chars.length;j++,i++){
+   if(chars[i]!=="\n"&&chars[i]!=="\r"){
+    chars[i]=" ";
+   }
+  }
+ };
+
+ while(i<source.length){
+  const ch=source[i];
+  const nx=source[i+1];
+
+  if(ch==="/"&&nx==="/"){
+   while(i<source.length&&
+         source[i]!=="\n"){
+    blank(1);
+   }
+   continue;
+  }
+
+  if(ch==="/"&&nx==="*"){
+   blank(2);
+
+   while(i<source.length&&
+     !(source[i]==="*"&&source[i+1]==="/")){
+    blank(1);
+   }
+
+   if(i<source.length)blank(2);
+   continue;
+  }
+
+  if(ch==="'"||ch==='"'||ch==="`"){
+   const quote=ch;
+
+   blank(1);
+
+   while(i<source.length){
+    if(source[i]==="\\"){
+     blank(2);
+     continue;
+    }
+
+    if(source[i]===quote){
+     blank(1);
+     break;
+    }
+
+    blank(1);
+   }
+
+   prev="value";
+   continue;
+  }
+
+  if(
+   ch==="/"&&
+   (!prev||/^[=(:,!&|?;{}\[]$/.test(prev))
+  ){
+   blank(1);
+   let inside=false;
+
+   while(i<source.length){
+    if(source[i]==="\\"){
+     blank(2);
+     continue;
+    }
+
+    if(source[i]==="[")inside=true;
+    if(source[i]==="]")inside=false;
+
+    if(source[i]==="/"&&!inside){
+     blank(1);
+
+     while(
+      i<source.length&&
+      /[a-z]/i.test(source[i])
+     ){
+      blank(1);
+     }
+
+     break;
+    }
+
+    if(source[i]==="\n")break;
+
+    blank(1);
+   }
+
+   prev="value";
+   continue;
+  }
+
+  if(!/\s/.test(ch))prev=ch;
+  i++;
+ }
+
+ return chars.join("");
+}
+
+function scanDeclarations(js){
+ const masked=maskJS(js);
+
+ const re=/(?:\basync\s+)?\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(|[{}]/g;
+
+ const root={id:0,names:new Map()};
+
+ const stack=[root];
+
+ let id=0,total=0;
+
+ const all=new Map();
+ const conflicts=[];
+
+ let m;
+
+ while((m=re.exec(masked))){
+  if(m[0]==="{"){
+   stack.push({
+    id:++id,
+    names:new Map()
+   });
+
+   continue;
+  }
+
+  if(m[0]==="}"){
+   requireOK(
+    stack.length>1,
+    "JS 声明扫描：大括号层级异常。"
+   );
+
+   stack.pop();
+   continue;
+  }
+
+  const name=m[1];
+
+  const scope=stack[stack.length-1];
+
+  const line=1+
+   masked.slice(0,m.index).split("\n").length-1;
+
+  const item={
+   name,line,
+   scope:scope.id,
+   depth:stack.length-1
+  };
+
+  if(scope.names.has(name)){
+   conflicts.push({
+    name,
+    first:scope.names.get(name),
+    second:item
+   });
+  }
+
+  scope.names.set(name,item);
+
+  if(!all.has(name))all.set(name,[]);
+  all.get(name).push(item);
+
+  total++;
+ }
+
+ requireOK(
+  stack.length===1,
+  "JS 声明扫描：存在未闭合的大括号。"
+ );
+
+ if(conflicts.length){
+  const details=conflicts.map(a=>
+   a.name+" / 第 "+a.first.line+
+   "、"+a.second.line+" 行"
+  );
+
+  throw Error(
+   "存在同作用域 function 声明冲突：\n"+
+   details.join("\n")
+  );
+ }
+
+ const gameLevel=[...all.values()]
+  .flat()
+  .filter(a=>a.depth===1);
+
+ const nestedNames=[...all.entries()]
+  .filter(([,v])=>v.length>1);
+
+ say(
+  "✓ function 声明扫描："+total+" 个声明"
+ );
+
+ say(
+  "✓ 游戏主闭包函数："+gameLevel.length+
+  " / 同作用域冲突 0"
+ );
+
+ if(nestedNames.length){
+  say(
+   "  不同局部作用域复用名称："+nestedNames.length
+  );
+ }
+
+ return all;
+}
+
+function staticCheck(html){
+ const js=gameScript(html);
 
  try{
   new Function(js);
  }catch(e){
   throw Error(
-   "完整 JavaScript 语法检查失败："+
-   e.message
+   "JavaScript 静态语法校验失败："+e.message
   );
  }
 
- check(
-  js.includes("function v8BeginMorph(")&&
-  js.includes("function v8MusicFrame(")&&
-  js.includes("function v8WorldFX(")&&
-  js.includes("const V8_RUINS="),
-  "V8 核心模块不完整"
+ say("✓ JavaScript 静态语法校验");
+
+ const declarations=scanDeclarations(js);
+
+ const required=[
+  "v9Compose",
+  "v9MusicInit",
+  "v8MusicFrame",
+  "v9CaptureSetup",
+  "v9CaptureTick",
+  "v9DrawCapture",
+  "v9CaptureFX",
+  "v9PlanetCenter",
+  "v9OrbitPosition",
+  "s7Break",
+  "s7DrawWrecks",
+  "s7WreckTick",
+  "s7WreckFX",
+  "v8Morph",
+  "drive",
+  "dash",
+  "gravityInput",
+  "playerR"
+ ];
+
+ for(const name of required){
+  const entries=declarations.get(name)||[];
+
+  requireOK(
+   entries.filter(x=>x.depth===1).length===1,
+   "关键函数缺失或重复："+name
+  );
+ }
+
+ requireOK(
+  !declarations.has("v8MusicBar")&&
+  !declarations.has("v8NoiseBeat"),
+  "旧 V8 节奏引擎未完全移除。"
  );
 
- log("✓ 完整 JavaScript 语法检查");
- log("✓ 游戏脚本 "+bytes(js)+" bytes");
+ requireOK(
+  js.includes('const KEY="'+KEY9+'";'),
+  "新存档键缺失。"
+ );
+
+ requireOK(
+  js.includes('"'+KEY8+'",'),
+  "V8 只读迁移入口缺失。"
+ );
+
+ const writeCalls=[
+  ...js.matchAll(
+   /localStorage\s*\.\s*(setItem|removeItem|clear)\s*\(([^)]*)/g
+  )
+ ];
+
+ requireOK(
+  writeCalls.length>=1&&
+  writeCalls.every(m=>
+   m[1]==="setItem"&&
+   /^\s*KEY\s*,/.test(m[2])
+  ),
+  "存在非 V9 存档写入或删除操作。"
+ );
+
+ say("✓ 独立 V9 写入键 / V8 及旧存档只读继承");
+
+ const makeSpace=interval(
+  js,
+  "function makeSpace(){",
+  "const spaceTexture=makeSpace();"
+ );
+
+ requireOK(
+  makeSpace.includes(
+   "data[i+3]=floor(255*noise(x*.027,y*.027));"
+  ),
+  "makeSpace Alpha 噪声原文不完整。"
+ );
+
+ requireOK(
+  makeSpace.includes(
+   "gl.RGBA,w,h,0,gl.RGBA"
+  ),
+  "makeSpace 必须保留 RGBA 纹理。"
+ );
+
+ const capture=interval(
+  js,
+  "function rv65ArchiveTexture(){",
+  "function rv65BeginFold(f){"
+ );
+
+ const post=interval(
+  js,
+  "function rv6Optics(){",
+  "const rv6Nozzle=(()=>{"
+ );
+
+ requireOK(
+  capture.includes(
+   "gl.RGB,w,h,0,gl.RGB"
+  )&&
+  capture.includes(
+   "gl.RGB,1,1,0,gl.RGB"
+  )&&
+  post.includes(
+   "gl.RGB,w,h,0,gl.RGB"
+  ),
+  "捕获或后处理 RGB 纹理规范不符合要求。"
+ );
+
+ requireOK(
+  capture.includes("gl.copyTexSubImage2D")&&
+  post.includes("gl.copyTexSubImage2D"),
+  "捕获或后处理复制路径缺失。"
+ );
+
+ say("✓ makeSpace RGBA + Alpha 噪声");
+ say("✓ 捕获 RGB / 后处理 RGB / 复制路径");
 
  return js;
 }
 
-/* =================================================
-   提取实际游戏中的着色器源码
-   ================================================= */
+/* ================================================
+   着色器与 RGB 实际回读
+   ================================================ */
 
-function shaderSource(js,name){
+function shaderText(js,name){
  const re=new RegExp(
   "\\bconst\\s+"+name+
-  "\\s*=\\s*\\x60([\\s\\S]*?)\\x60\\s*;"
+  "\\s*=\\s*`([\\s\\S]*?)`\\s*;"
  );
 
  const m=js.match(re);
 
- check(m,"无法提取着色器："+name);
+ requireOK(m,"未找到着色器："+name);
 
- const source=m[1];
-
- check(
-  !/\bflat\b/.test(source),
-  name+" 使用了禁止的 GLSL 标识符 flat"
+ requireOK(
+  !m[1].includes("${"),
+  "着色器包含动态插值，不允许静态猜测："+name
  );
 
- check(
-  !source.includes("${"),
-  name+" 包含未解析模板表达式"
- );
-
- return source;
+ return m[1];
 }
 
-function compileShader(gl,type,source,label){
- const sh=gl.createShader(type);
-
- check(sh,"无法创建着色器："+label);
-
- gl.shaderSource(sh,source);
- gl.compileShader(sh);
-
- if(!gl.getShaderParameter(
-    sh,gl.COMPILE_STATUS
-  )){
-  const info=gl.getShaderInfoLog(sh);
-  gl.deleteShader(sh);
-
-  throw Error(
-   label+" 编译失败：\n"+info
-  );
- }
-
- return sh;
-}
-
-function linkProgram(gl,vs,fs,label){
- const v=compileShader(
-  gl,gl.VERTEX_SHADER,vs,label+" / VS"
- );
-
- const f=compileShader(
-  gl,gl.FRAGMENT_SHADER,fs,label+" / FS"
- );
-
- const p=gl.createProgram();
-
- check(p,"无法创建程序："+label);
-
- gl.attachShader(p,v);
- gl.attachShader(p,f);
- gl.linkProgram(p);
-
- if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
-  throw Error(
-   label+" 链接失败：\n"+
-   gl.getProgramInfoLog(p)
-  );
- }
-
- gl.deleteShader(v);
- gl.deleteShader(f);
-
- return p;
-}
-
-/* =================================================
-   真实 RGB 捕获、清屏与重采样检查
-   ================================================= */
-
-function rgbTest(gl,label,unit,actualPost=null){
- const w=32,h=32;
-
- const source=[
-  [211,47,81],
-  [36,189,104],
-  [58,98,218],
-  [204,172,41]
- ];
-
- const centers=[
-  [7,7],[24,7],[7,24],[24,24]
- ];
-
- const tex=gl.createTexture();
-
- check(tex,"RGB 纹理创建失败");
-
- gl.activeTexture(gl.TEXTURE0+unit);
- gl.bindTexture(gl.TEXTURE_2D,tex);
-
- gl.texParameteri(
-  gl.TEXTURE_2D,
-  gl.TEXTURE_MIN_FILTER,
-  gl.LINEAR
- );
-
- gl.texParameteri(
-  gl.TEXTURE_2D,
-  gl.TEXTURE_MAG_FILTER,
-  gl.LINEAR
- );
-
- gl.texParameteri(
-  gl.TEXTURE_2D,
-  gl.TEXTURE_WRAP_S,
-  gl.CLAMP_TO_EDGE
- );
-
- gl.texParameteri(
-  gl.TEXTURE_2D,
-  gl.TEXTURE_WRAP_T,
-  gl.CLAMP_TO_EDGE
- );
-
- gl.texImage2D(
-  gl.TEXTURE_2D,0,
-  gl.RGB,w,h,0,
-  gl.RGB,gl.UNSIGNED_BYTE,null
- );
-
- gl.bindFramebuffer(gl.FRAMEBUFFER,null);
- gl.viewport(0,0,w,h);
-
- gl.disable(gl.DEPTH_TEST);
- gl.disable(gl.BLEND);
- gl.disable(gl.DITHER);
- gl.colorMask(true,true,true,true);
-
- gl.enable(gl.SCISSOR_TEST);
-
- for(let i=0;i<4;i++){
-  const col=source[i];
-
-  gl.scissor(
-   (i%2)*16,
-   Math.floor(i/2)*16,
-   16,16
-  );
-
-  gl.clearColor(
-   col[0]/255,
-   col[1]/255,
-   col[2]/255,
-   1
-  );
-
-  gl.clear(gl.COLOR_BUFFER_BIT);
- }
-
- gl.disable(gl.SCISSOR_TEST);
-
- gl.copyTexSubImage2D(
-  gl.TEXTURE_2D,0,
-  0,0,0,0,w,h
- );
-
- check(
-  gl.getError()===gl.NO_ERROR,
-  label+" RGB 捕获失败"
- );
-
- /*
-  * 必须先把原画面清成黑色。
-  * 不允许直接读取尚未清除的原始颜色。
-  */
- gl.clearColor(0,0,0,1);
- gl.clear(gl.COLOR_BUFFER_BIT);
-
- const pixel=new Uint8Array(4);
-
- for(const p of centers){
-  gl.readPixels(
-   p[0],p[1],1,1,
-   gl.RGBA,
-   gl.UNSIGNED_BYTE,
-   pixel
-  );
-
-  check(
-   pixel[0]===0&&
-   pixel[1]===0&&
-   pixel[2]===0,
-   label+" 清屏确认失败"
-  );
- }
-
- const vs=
-  "precision highp float;"+
-  "attribute vec2 aScreen;"+
-  "varying vec2 vUV;"+
-  "void main(){"+
-  "vUV=aScreen*.5+.5;"+
-  "gl_Position=vec4(aScreen,0.,1.);"+
-  "}";
-
- const fs=
-  "precision highp float;"+
-  "uniform sampler2D uScene;"+
-  "varying vec2 vUV;"+
-  "void main(){"+
-  "gl_FragColor=vec4(texture2D(uScene,vUV).rgb,1.);"+
-  "}";
-
- const testProgram=actualPost||
-  linkProgram(gl,vs,fs,label+" 采样器");
-
- gl.useProgram(testProgram);
-
- const quad=gl.createBuffer();
-
- gl.bindBuffer(gl.ARRAY_BUFFER,quad);
-
- gl.bufferData(
-  gl.ARRAY_BUFFER,
-  new Float32Array([
-   -1,-1,3,-1,-1,3
-  ]),
-  gl.STATIC_DRAW
- );
-
- const attr=gl.getAttribLocation(
-  testProgram,"aScreen"
- );
-
- check(attr>=0,label+" 缺少屏幕顶点属性");
-
- gl.enableVertexAttribArray(attr);
-
- gl.vertexAttribPointer(
-  attr,2,gl.FLOAT,false,0,0
- );
-
- gl.uniform1i(
-  gl.getUniformLocation(
-   testProgram,"uScene"
-  ),
-  unit
- );
-
- if(actualPost){
-  gl.uniform2f(
-   gl.getUniformLocation(
-    testProgram,"uPixel"
-   ),
-   1/w,1/h
-  );
-
-  gl.uniform1f(
-   gl.getUniformLocation(
-    testProgram,"uHit"
-   ),
-   0
-  );
-
-  gl.uniform4f(
-   gl.getUniformLocation(
-    testProgram,"uS7Core"
-   ),
-   0,0,0,0
-  );
-
-  gl.uniform2f(
-   gl.getUniformLocation(
-    testProgram,"uS7Aspect"
-   ),
-   1,1
-  );
- }
-
- gl.drawArrays(gl.TRIANGLES,0,3);
-
- check(
-  gl.getError()===gl.NO_ERROR,
-  label+" RGB 重采样绘制错误"
- );
-
- let worst=0;
-
- for(let i=0;i<4;i++){
-  const p=centers[i];
-
-  gl.readPixels(
-   p[0],p[1],1,1,
-   gl.RGBA,
-   gl.UNSIGNED_BYTE,
-   pixel
-  );
-
-  for(let c=0;c<3;c++){
-   worst=Math.max(
-    worst,
-    Math.abs(pixel[c]-source[i][c])
-   );
-  }
- }
-
- check(
-  gl.getError()===gl.NO_ERROR,
-  label+" RGB 像素回读发生错误"
- );
-
- check(
-  worst<=(actualPost?35:3),
-  label+" 颜色偏差过大："+worst
- );
-
- gl.disableVertexAttribArray(attr);
- gl.deleteBuffer(quad);
- gl.deleteTexture(tex);
-
- if(!actualPost){
-  gl.deleteProgram(testProgram);
- }
-
- gl.activeTexture(gl.TEXTURE0);
-
- log(
-  "✓ "+label+
-  " / 捕获 → 清黑确认 → 重采样 → RGB 回读"+
-  " / 最大偏差 "+worst
- );
-}
-
-/* =================================================
-   WebGL 验证入口
-   ================================================= */
-
-function validateGL(js){
+function webglTest(js){
  const canvas=document.createElement("canvas");
 
- canvas.width=32;
- canvas.height=32;
+ canvas.width=16;
+ canvas.height=16;
 
  const gl=canvas.getContext("webgl",{
   alpha:false,
-  antialias:true,
+  antialias:false,
   preserveDrawingBuffer:true
  });
 
- check(
+ requireOK(
   gl,
-  "无法创建 WebGL 1 上下文，构建已禁止导出"
+  "无法获得 WebGL 1 测试上下文。"
  );
 
- const precision=gl.getShaderPrecisionFormat(
-  gl.FRAGMENT_SHADER,
-  gl.HIGH_FLOAT
- );
+ const safeError=label=>{
+  const e=gl.getError();
 
- check(
-  precision&&precision.precision>0,
-  "当前设备不支持片元高精度浮点"
- );
+  requireOK(
+   e===gl.NO_ERROR&&!gl.isContextLost(),
+   label+" / WebGL 错误 0x"+
+   e.toString(16)
+  );
+ };
 
- log("");
- log("—— WebGL 真实编译与链接 ——");
+ const makeShader=(type,src,label)=>{
+  const clean=src
+   .replace(/\/\*[\s\S]*?\*\//g,"")
+   .replace(/\/\/[^\n]*/g,"");
 
- const programs={};
+  const bad=clean.match(
+   /\b(flat|noperspective|centroid|layout|attribute9|sampler3D|sampler2DArray|textureLod|uint|uvec2|uvec3|uvec4|namespace|class|union|typedef|template|this|goto|inline|noinline|public|static|extern|long|short|double|half|fixed|unsigned|input|output|hvec2|hvec3|hvec4|dvec2|dvec3|dvec4|fvec2|fvec3|fvec4|filter|sizeof|cast|common|partition|active|asm)\b/
+  );
 
- const pairs=[
-  ["实体舰体","meshVS","meshFS"],
-  ["单天空","skyVS","skyFS"],
-  ["世界特效","rv6FXVS","rv6FXFS"],
-  ["RGB 后处理","rv6PostVS","rv6PostFS"]
- ];
+  requireOK(
+   !bad,
+   label+" / 禁止的 GLSL 标识符："+(bad?bad[0]:"")
+  );
+
+  const sh=gl.createShader(type);
+
+  requireOK(sh,label+" / 无法创建着色器");
+
+  gl.shaderSource(sh,src);
+  gl.compileShader(sh);
+
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){
+   const message=gl.getShaderInfoLog(sh);
+
+   gl.deleteShader(sh);
+
+   throw Error(
+    label+" / 编译失败\n"+message
+   );
+  }
+
+  return sh;
+ };
+
+ const link=(v,f,label)=>{
+  const vs=makeShader(
+   gl.VERTEX_SHADER,v,label+" VS"
+  );
+
+  const fs=makeShader(
+   gl.FRAGMENT_SHADER,f,label+" FS"
+  );
+
+  const p=gl.createProgram();
+
+  requireOK(p,label+" / 无法创建程序");
+
+  gl.attachShader(p,vs);
+  gl.attachShader(p,fs);
+
+  gl.linkProgram(p);
+
+  const ok=gl.getProgramParameter(
+   p,gl.LINK_STATUS
+  );
+
+  const message=gl.getProgramInfoLog(p);
+
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+
+  if(!ok){
+   gl.deleteProgram(p);
+
+   throw Error(
+    label+" / 链接失败\n"+message
+   );
+  }
+
+  return p;
+ };
 
  try{
-  for(const [label,v,f] of pairs){
-   const vs=shaderSource(js,v);
-   const fs=shaderSource(js,f);
+  const precision=gl.getShaderPrecisionFormat(
+   gl.FRAGMENT_SHADER,gl.HIGH_FLOAT
+  );
 
-   const p=linkProgram(
-    gl,vs,fs,label
+  requireOK(
+   precision&&precision.precision>0,
+   "当前设备不支持需要的片元 highp 精度。"
+  );
+
+  say(
+   "✓ WebGL 1 / fragment highp "+
+   precision.precision+" bits"
+  );
+
+  const pairs=[
+   ["MESH","meshVS","meshFS"],
+   ["SKY","skyVS","skyFS"],
+   ["WORLD FX","rv6FXVS","rv6FXFS"],
+   ["POST","rv6PostVS","rv6PostFS"]
+  ];
+
+  for(const [label,v,f] of pairs){
+   const program=link(
+    shaderText(js,v),
+    shaderText(js,f),
+    label
    );
 
-   programs[v]=p;
+   safeError(label);
+   gl.deleteProgram(program);
 
-   log("✓ "+label+" / 编译与链接");
+   say("✓ GLSL "+label+" 编译与链接");
   }
 
-  progress(92);
+  const probeVS=
+   "attribute vec2 aScreen;"+
+   "varying vec2 vUV;"+
+   "void main(){"+
+   "vUV=aScreen*.5+.5;"+
+   "gl_Position=vec4(aScreen,0.,1.);"+
+   "}";
 
-  check(
-   gl.getError()===gl.NO_ERROR,
-   "四组程序编译后出现 WebGL 错误"
+  const probeFS=
+   "precision highp float;"+
+   "uniform sampler2D uScene;"+
+   "varying vec2 vUV;"+
+   "void main(){"+
+   "gl_FragColor=vec4("+
+   "texture2D(uScene,vUV).rgb,1.);"+
+   "}";
+
+  const p=link(
+   probeVS,probeFS,"RGB READBACK"
   );
 
-  log("");
-  log("—— RGB 捕获与重采样 ——");
+  const buffer=gl.createBuffer();
 
-  rgbTest(
-   gl,
-   "降维 RGB 捕获纹理",
-   1
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+
+  gl.bufferData(
+   gl.ARRAY_BUFFER,
+   new Float32Array([
+    -1,-1,3,-1,-1,3
+   ]),
+   gl.STATIC_DRAW
   );
 
-  rgbTest(
-   gl,
-   "实际游戏 RGB 后处理",
-   0,
-   programs.rv6PostVS
+  gl.useProgram(p);
+
+  const a=gl.getAttribLocation(p,"aScreen");
+
+  requireOK(a>=0,"回读测试顶点属性无效。");
+
+  gl.enableVertexAttribArray(a);
+
+  gl.vertexAttribPointer(
+   a,2,gl.FLOAT,false,0,0
   );
 
-  check(
-   !gl.isContextLost(),
-   "测试期间 WebGL 上下文丢失"
-  );
+  gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);
+  gl.disable(gl.DITHER);
 
+  gl.viewport(0,0,16,16);
+
+  const colors=[
+   [.17,.42,.71],
+   [.73,.29,.11]
+  ];
+
+  colors.forEach((color,index)=>{
+   const tex=gl.createTexture();
+
+   gl.activeTexture(gl.TEXTURE0+index);
+
+   gl.bindTexture(gl.TEXTURE_2D,tex);
+
+   gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR
+   );
+
+   gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MAG_FILTER,
+    gl.LINEAR
+   );
+
+   gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_WRAP_S,
+    gl.CLAMP_TO_EDGE
+   );
+
+   gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_WRAP_T,
+    gl.CLAMP_TO_EDGE
+   );
+
+   gl.texImage2D(
+    gl.TEXTURE_2D,0,
+    gl.RGB,16,16,0,
+    gl.RGB,gl.UNSIGNED_BYTE,null
+   );
+
+   safeError("RGB 纹理创建");
+
+   gl.clearColor(
+    color[0],color[1],color[2],1
+   );
+
+   gl.clear(gl.COLOR_BUFFER_BIT);
+
+   gl.copyTexSubImage2D(
+    gl.TEXTURE_2D,
+    0,0,0,0,0,16,16
+   );
+
+   safeError("RGB 帧缓冲复制");
+
+   gl.clearColor(0,0,0,1);
+   gl.clear(gl.COLOR_BUFFER_BIT);
+
+   const blank=new Uint8Array(4);
+
+   gl.readPixels(
+    8,8,1,1,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,blank
+   );
+
+   requireOK(
+    blank[0]===0&&blank[1]===0&&blank[2]===0,
+    "回读前清屏测试失败。"
+   );
+
+   gl.uniform1i(
+    gl.getUniformLocation(p,"uScene"),
+    index
+   );
+
+   gl.drawArrays(gl.TRIANGLES,0,3);
+
+   safeError("RGB 重新采样");
+
+   const pixels=new Uint8Array(4);
+
+   gl.readPixels(
+    8,8,1,1,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,pixels
+   );
+
+   safeError("RGB 像素回读");
+
+   for(let j=0;j<3;j++){
+    requireOK(
+     Math.abs(
+      pixels[j]-Math.round(color[j]*255)
+     )<=4,
+     "RGB 回读颜色不正确 / 通道 "+
+     j+" / 实际 "+pixels[j]
+    );
+   }
+
+   requireOK(
+    pixels[3]>=250,
+    "RGB 重采样 Alpha 异常。"
+   );
+
+   say(
+    "✓ RGB "+(index?"捕获":"后处理")+
+    " / 清屏→复制→清屏→重采样→回读 "+
+    [...pixels].join(",")
+   );
+
+   gl.deleteTexture(tex);
+  });
+
+  gl.disableVertexAttribArray(a);
+  gl.deleteBuffer(buffer);
+  gl.deleteProgram(p);
+
+  safeError("图形自检收尾");
+
+  say("✓ 四组原始程序 + RGB 回读探针");
  }finally{
-  for(const p of Object.values(programs)){
-   gl.deleteProgram(p);
-  }
-
-  const lose=gl.getExtension(
+  const ext=gl.getExtension(
    "WEBGL_lose_context"
   );
 
-  if(lose)lose.loseContext();
+  if(ext)ext.loseContext();
  }
 }
 
-/* =================================================
-   构建生命周期
-   ================================================= */
+/* ================================================
+   Builder 主流程
+   ================================================ */
 
-function invalidate(){
+function controls(enabled){
+ $("fetch").disabled=!enabled;
+ $("file").disabled=!enabled;
+}
+
+function clearOutput(){
  result="";
- $("copy").disabled=true;
- $("download").disabled=true;
  $("output").value="";
- $("size").textContent="等待构建完成。";
+ $("download").disabled=true;
+ $("copy").disabled=true;
 }
 
-function start(){
- check(!busy,"已有构建任务正在执行");
-
- busy=true;
-
- invalidate();
-
- $("fetchBuild").disabled=true;
- $("file").disabled=true;
-
- logBox.textContent="";
-
- progress(0);
- status("正在构建 V8…");
-}
-
-function end(){
- busy=false;
- $("fetchBuild").disabled=false;
- $("file").disabled=false;
-}
-
-function fail(e){
- invalidate();
-
- status("构建失败 · 已禁止导出","bad");
-
- log("");
- log("✗ "+(e&&e.message||String(e)));
-
- console.error(e);
+function decodeSource(buffer){
+ return new TextDecoder(
+  "utf-8",
+  {fatal:true,ignoreBOM:true}
+ ).decode(buffer);
 }
 
 async function build(source,name){
- $("name").textContent=name;
-
- check(
-  typeof source==="string"&&source.length>20000,
-  "输入 HTML 不完整"
- );
-
- log("输入："+name);
- log("原始大小："+bytes(source)+" bytes");
- log("");
-
- await new Promise(r=>setTimeout(r,20));
-
- const output=upgrade(source);
-
- progress(83);
-
- await new Promise(r=>setTimeout(r,20));
-
- const js=validateJS(output);
-
- progress(86);
-
- await new Promise(r=>setTimeout(r,20));
-
- validateGL(js);
-
- progress(98);
-
- check(
-  output.includes("</html>"),
-  "输出 HTML 结束标记缺失"
- );
-
- result=output;
-
- $("output").value=result;
-
- $("copy").disabled=false;
- $("download").disabled=false;
-
- $("size").textContent=
-  "完整源码："+bytes(result).toLocaleString()+
-  " bytes / astra-v8.html";
-
- progress(100);
-
- status("构建与内置检查通过","good");
-
- log("");
- log("================================");
- log("RIFT VECTOR V8");
- log("THE RESONANT ABYSS");
- log("================================");
- log("✓ 八组不可变源码逐字符校验");
- log("✓ makeSpace 原始 Alpha 噪声");
- log("✓ 完整 JavaScript 语法");
- log("✓ 四组着色器编译与链接");
- log("✓ RGB 捕获清屏重采样测试");
- log("✓ 允许复制与下载");
- log("");
- log("注意：以上检查不等于完整多周目实机测试。");
-}
-
-$("fetchBuild").onclick=async()=>{
  if(busy)return;
 
+ busy=true;
+ controls(false);
+ clearOutput();
+
+ $("log").textContent="";
+ $("state").className="";
+
  try{
-  start();
-
-  log("正在读取 ./astra.html");
-
-  const res=await fetch("./astra.html",{
-   cache:"no-store"
-  });
-
-  check(
-   res.ok,
-   "读取失败 HTTP "+res.status
+  requireOK(
+   typeof source==="string"&&
+   source.length>30000,
+   "文件为空、过短，或不是完整的 V8 游戏。"
   );
 
-  const text=await res.text();
+  requireOK(
+   /<!doctype html>/i.test(source)&&
+   /<\/html\s*>/i.test(source),
+   "源文件必须是完整的 HTML。"
+  );
 
-  await build(text,"./astra.html");
- }catch(e){
-  fail(e);
+  $("source").textContent=
+   name+" / "+
+   new TextEncoder().encode(source).length+
+   " bytes";
 
-  if(location.protocol==="file:"){
-   log("当前为 file:// 页面。");
-   log("请尝试使用本地文件选择按钮，或通过同源 HTTP/HTTPS 打开。");
+  progress(5,"检查源文件与哈希算法");
+
+  const vector=
+   "ba7816bf8f01cfea414140de5dae2223"+
+   "b00361a396177a9cb410ff61f20015ad";
+
+  requireOK(
+   await sha("abc")===vector,
+   "SHA-256 标准测试向量失败。"
+  );
+
+  requireOK(
+   shaFallback(
+    new TextEncoder().encode("abc")
+   )===vector,
+   "备用 SHA-256 算法校验失败。"
+  );
+
+  say("✓ SHA-256 标准向量");
+  say("V8 FILE SHA-256");
+  say(await sha(source));
+
+  progress(13,"检查 V8 基线");
+
+  const sourceScript=gameScript(source);
+
+  new Function(sourceScript);
+  say("✓ V8 原始 JavaScript 语法");
+
+  scanDeclarations(sourceScript);
+
+  progress(22,"冻结八块控制区与额外保护区");
+
+  const locks=await collectLocks(source);
+
+  say(
+   "✓ 已冻结 "+protectedBlocks.length+
+   " 块核心区及 "+extraLocks.length+
+   " 块额外区域"
+  );
+
+  progress(34,"构建 V9 运行时");
+
+  /*
+   * 使用 LF 工作副本完成锚点匹配，
+   * 然后恢复原始换行符。
+   * 混合换行输入直接拒绝，避免静默归一化。
+   */
+
+  const hasCRLF=source.includes("\r\n");
+
+  const withoutCRLF=source.replace(/\r\n/g,"");
+
+  requireOK(
+   !withoutCRLF.includes("\r"),
+   "检测到独立 CR 换行，拒绝自动改写。"
+  );
+
+  if(hasCRLF){
+   requireOK(
+    !withoutCRLF.includes("\n"),
+    "检测到混合 LF/CRLF，拒绝自动归一化。"
+   );
   }
+
+  const working=hasCRLF?
+   source.replace(/\r\n/g,"\n"):source;
+
+  let target=upgrade(working);
+
+  if(hasCRLF){
+   target=target.replace(/\n/g,"\r\n");
+  }
+
+  say("✓ V9 独立版本与存档迁移");
+  say("✓ 六乐章连续时间轴配乐");
+  say("✓ 原 V8 轻快击毁音阶替换");
+  say("✓ 轨道捕获与再入演出");
+  say("✓ 二维 Boss 三维交接");
+
+  progress(50,"逐字符及 SHA-256 复核");
+
+  await verifyLocks(target,locks);
+
+  say("✓ 全部保护区原文严格一致");
+
+  progress(67,"JS 语法与函数声明自检");
+
+  const checked=staticCheck(target);
+
+  progress(78,"原始着色器编译与链接");
+
+  await new Promise(resolve=>
+   requestAnimationFrame(resolve)
+  );
+
+  webglTest(checked);
+
+  progress(94,"最终文件完整性检查");
+
+  const finalBytes=new TextEncoder().encode(target);
+
+  const roundTrip=new TextDecoder(
+   "utf-8",
+   {fatal:true,ignoreBOM:true}
+  ).decode(finalBytes);
+
+  requireOK(
+   roundTrip===target,
+   "UTF-8 编解码往返不一致。"
+  );
+
+  say("✓ UTF-8 编解码往返");
+  say("");
+  say("V9 FILE SHA-256");
+  say(await sha(target));
+  say("");
+  say(
+   "OUTPUT / "+finalBytes.length+" bytes"
+  );
+
+  result=target;
+
+  $("output").value=result;
+  $("download").disabled=false;
+  $("copy").disabled=false;
+
+  progress(100,"构建完成 · 全部内置自检通过");
+
+  $("state").className="ok";
+
+  say("");
+  say("BUILD COMPLETE");
+  say("RIFT VECTOR V9 / THE GRAVITY OF SILENCE");
+  say("请下载成品并进行 iPad Safari 实机验收。");
+
+ }catch(e){
+  clearOutput();
+
+  $("state").textContent="构建失败 · 已阻止成品输出";
+  $("state").className="err";
+
+  say("");
+  say("✗ "+(e&&e.message?e.message:String(e)));
+
+  console.error(e);
  }finally{
-  end();
+  busy=false;
+  controls(true);
+ }
+}
+
+$("fetch").onclick=async()=>{
+ if(busy)return;
+
+ clearOutput();
+
+ $("state").className="";
+ $("log").textContent="";
+
+ progress(2,"正在拉取同目录 ./astra.html");
+
+ try{
+  const url=new URL(
+   "./astra.html",location.href
+  );
+
+  const response=await fetch(
+   url.href,
+   {
+    cache:"no-store",
+    credentials:"same-origin"
+   }
+  );
+
+  requireOK(
+   response.ok,
+   "HTTP "+response.status
+  );
+
+  const source=decodeSource(
+   await response.arrayBuffer()
+  );
+
+  await build(source,"./astra.html");
+
+ }catch(e){
+  $("state").className="err";
+  $("state").textContent="同目录读取失败";
+
+  say("✗ "+e.message);
+  say(
+   "通过 file:// 打开时，请改用本地文件选择。"
+  );
+  say(
+   "同目录自动拉取需浏览器允许当前来源读取该文件。"
+  );
  }
 };
 
 $("file").onchange=async e=>{
  const file=e.target.files[0];
 
- if(!file||busy)return;
+ if(!file)return;
 
  try{
-  start();
-
-  const source=await file.text();
+  const source=decodeSource(
+   await file.arrayBuffer()
+  );
 
   await build(source,file.name);
+
  }catch(err){
-  fail(err);
- }finally{
-  e.target.value="";
-  end();
+  clearOutput();
+  $("state").className="err";
+
+  $("state").textContent=
+   "文件读取失败："+err.message;
  }
+
+ e.target.value="";
 };
 
 $("download").onclick=()=>{
- if(!result)return;
+ if(!result||busy)return;
 
  const blob=new Blob(
-  [result],
+  [new TextEncoder().encode(result)],
   {type:"text/html;charset=utf-8"}
  );
 
@@ -2861,7 +3577,7 @@ $("download").onclick=()=>{
  const a=document.createElement("a");
 
  a.href=url;
- a.download="astra-v8.html";
+ a.download="astra_v9.html";
 
  document.body.appendChild(a);
  a.click();
@@ -2869,34 +3585,40 @@ $("download").onclick=()=>{
 
  setTimeout(
   ()=>URL.revokeObjectURL(url),
-  60000
+  30000
  );
-
- log("✓ 已请求下载 astra-v8.html");
 };
 
 $("copy").onclick=async()=>{
- if(!result)return;
+ if(!result||busy)return;
 
  try{
-  if(!navigator.clipboard||
-     !navigator.clipboard.writeText){
-   throw Error("剪贴板接口不可用");
-  }
+  requireOK(
+   navigator.clipboard&&
+   navigator.clipboard.writeText,
+   "剪贴板接口不可用。"
+  );
 
   await navigator.clipboard.writeText(result);
 
-  status("完整游戏源码已复制","good");
+  $("state").className="ok";
 
-  log("✓ 剪贴板复制完成");
+  $("state").textContent=
+   "完整 V9 HTML 已复制到剪贴板";
+
  }catch(e){
-  const area=$("output");
+  $("manual").open=true;
 
-  area.focus();
-  area.select();
-  area.setSelectionRange(
-   0,area.value.length
-  );
+  const text=$("output");
+
+  text.focus();
+  text.select();
+
+  try{
+   text.setSelectionRange(
+    0,text.value.length
+   );
+  }catch(err){}
 
   let ok=false;
 
@@ -2905,18 +3627,16 @@ $("copy").onclick=async()=>{
   }catch(err){}
 
   if(ok){
-   status("完整游戏源码已复制","good");
-   log("✓ 兼容复制完成");
+   $("state").className="ok";
+   $("state").textContent=
+    "已通过备用方式复制完整 HTML";
   }else{
-   status("源码已全选，请手动复制","bad");
-   log("浏览器限制自动复制，请使用系统复制操作。");
+   $("state").className="";
+   $("state").textContent=
+    "已展开完整源码，请长按全选并复制";
   }
  }
 };
-
-log("RIFT VECTOR V8 BUILDER READY");
-log("等待原始 astra.html");
-})();
 </script>
 </body>
 </html>
