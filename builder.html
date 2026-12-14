@@ -3,4283 +3,2856 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07101a">
-<title>RIFT VECTOR V7 / SOURCE BUILDER</title>
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RIFT VECTOR V8 · LOCAL BUILDER</title>
 <style>
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent
-}
-html,body{
- margin:0;
- min-height:100%;
- background:#050b12;
- color:#cedee5;
- font-family:-apple-system,BlinkMacSystemFont,
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b13;color:#d0e3eb;
+ font:15px/1.68 -apple-system,BlinkMacSystemFont,
  "PingFang SC",sans-serif
 }
-body{
- padding:max(16px,env(safe-area-inset-top))
- max(15px,env(safe-area-inset-right))
- max(24px,env(safe-area-inset-bottom))
- max(15px,env(safe-area-inset-left))
-}
-main{
- width:min(920px,100%);
- margin:auto;
- padding:clamp(17px,4vw,36px);
- background:linear-gradient(145deg,#10202e,#08131e 65%);
- border:1px solid #7898a639;
- box-shadow:0 24px 85px #0008
-}
+main{max-width:1000px;margin:auto;padding:35px 20px 80px}
 header{
- border-bottom:1px solid #87a5b133;
- padding-bottom:20px;
- margin-bottom:22px
+ border-top:1px solid #668a98;
+ padding:26px 0 15px
 }
 h1{
- font-size:clamp(23px,5vw,38px);
- font-weight:350;
- letter-spacing:4px;
- margin:9px 0
+ font-size:clamp(26px,5vw,46px);
+ letter-spacing:3px;font-weight:400;
+ line-height:1.17;margin:10px 0
 }
-h2{
- font-size:14px;
- letter-spacing:2px;
- font-weight:500;
- margin:25px 0 12px;
- color:#d7bb8f
+h2{font-size:19px;font-weight:400}
+small,.sub{color:#819faf;letter-spacing:2px}
+.gold{color:#dabb8c}
+.panel{
+ margin:15px 0;padding:20px;
+ border:1px solid #243b4b;
+ background:linear-gradient(125deg,#0d1c2a,#08121c)
 }
-p{
- font-size:13px;
- line-height:1.8;
- color:#91abb9
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button,.file{
+ display:inline-block;padding:13px 17px;
+ border:1px solid #446374;
+ background:#162f40;color:#d9ebf1;
+ border-radius:3px;font:inherit;
+ cursor:pointer;text-align:center
 }
-small{
- font-size:10px;
- color:#88a7b5;
- letter-spacing:2px
+button.primary{
+ background:#254a59;border-color:#83b2c0
 }
-button,input,textarea{font:inherit}
-button{
- appearance:none;
- -webkit-appearance:none;
- min-height:52px;
- padding:12px 14px;
- color:#d5e8ed;
- background:linear-gradient(130deg,#1c3849,#10202e);
- border:1px solid #8cb4c34d;
- cursor:pointer;
- width:100%;
- font-size:14px;
- letter-spacing:.5px
+button:disabled{opacity:.32;cursor:not-allowed}
+button:active,.file:active{background:#355b6d}
+input[type=file]{display:none}
+pre,textarea{
+ width:100%;background:#040b12;
+ border:1px solid #253d4d;color:#a9c7d5;
+ padding:15px;font:12px/1.65 ui-monospace,monospace;
+ white-space:pre-wrap;overflow-wrap:anywhere
 }
-button:active{
- background:#315467;
- transform:translateY(1px)
+pre{min-height:220px;max-height:460px;overflow:auto}
+textarea{
+ height:240px;resize:vertical;
+ white-space:pre;overflow:auto
 }
-button:disabled{
- opacity:.34;
- cursor:default;
- transform:none
-}
-.primary{
- border-color:#a2ced279;
- background:linear-gradient(130deg,#234959,#132937)
-}
-.gold{
- color:#e4cc9f;
- border-color:#c3a36d66
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px
-}
-input[type=file]{
- width:100%;
- padding:15px 10px;
- background:#07131d;
- border:1px dashed #84a8b34f;
- color:#a2bdc8;
- margin-bottom:12px
-}
-#log{
- padding:15px;
- margin-top:13px;
- min-height:180px;
- max-height:460px;
- overflow:auto;
- background:#03090f;
- border:1px solid #7396a534;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;
- -webkit-user-select:text;
- user-select:text
-}
+#state{font-size:17px;color:#d7b88b}
+.good{color:#93d5bd!important}
+.bad{color:#e99a89!important}
 #progress{
- height:3px;
- background:#213443;
- margin:19px 0 10px
+ height:3px;background:#142a39;margin:18px 0
 }
-#fill{
- height:100%;
- width:0;
- background:#9dc9cf;
- transition:width .18s
+#progress i{
+ display:block;height:100%;width:0;
+ background:#98cfdb;transition:width .2s
 }
-#state{
- font-size:13px;
- color:#a3c2cb
-}
-.ok{color:#9acbb4}
-.err{color:#e39786}
-.warn{color:#d5b382}
-.muted{color:#718e9e}
-#manual{
- display:none;
- width:100%;
- min-height:240px;
- margin-top:14px;
- background:#061019;
- border:1px solid #8fb4c355;
- padding:12px;
- color:#c2d9e2;
- font:12px/1.55 monospace;
- -webkit-user-select:text;
- user-select:text
-}
-.badges{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin-top:17px
-}
-.badges span{
- border:1px solid #789ba441;
- font-size:10px;
- padding:6px 9px;
- color:#9bbcc8;
- letter-spacing:.6px
-}
-@media(max-width:620px){
- .grid{grid-template-columns:1fr}
-}
+p{color:#9fb5c1}
+code{color:#d8c29f}
 </style>
 </head>
 <body>
 <main>
 <header>
- <small>LOCAL SOURCE TRANSFORMATION / 07</small>
- <h1>RIFT VECTOR V7</h1>
- <small>THE SILENT GEOMETRY</small>
- <p>沉默的几何 · V6.5 → V7 本地源码构建器</p>
- <div class="badges">
-  <span>8 SOURCE LOCKS</span>
-  <span>4 GLSL PROGRAMS</span>
-  <span>RGB READBACK</span>
-  <span>128 REGRESSION CASES</span>
-  <span>3D FRACTURE</span>
-  <span>CONTINUOUS COLLISION</span>
- </div>
+<small>LOCAL SOURCE UPGRADE / 08</small>
+<h1>RIFT VECTOR <span class="gold">V8</span></h1>
+<div class="sub">THE RESONANT ABYSS / 深渊共鸣</div>
 </header>
 
-<h2>01 / V6.5 原始源码</h2>
-
-<input id="file" type="file"
- accept=".html,.htm,text/html">
-
-<div class="grid">
- <button id="fetch" class="primary">
- 一键拉取同目录 ./astra.html 并构建
- </button>
- <button id="build">
- 使用选中的 HTML 构建 V7
- </button>
-</div>
-
-<h2>02 / 构建与验证</h2>
-<div id="state">等待载入原始 V6.5 源码</div>
-<div id="progress"><div id="fill"></div></div>
-<div id="log"></div>
-
-<h2>03 / 导出正式游戏</h2>
-<div class="grid">
- <button id="copy" class="gold" disabled>
- 一键复制 V7 完整代码到剪贴板
- </button>
- <button id="download" disabled>
- 下载 rift-vector-v7.html
- </button>
-</div>
-
-<textarea id="manual" readonly
- spellcheck="false"></textarea>
-
+<section class="panel">
+<h2>01 / 选择原始 V7 源码</h2>
 <p>
- 本地文件无法直接拉取同目录源码时，请使用文件选择器。
- 所有构建与检查均在当前浏览器内完成。
- 构建失败时不会提供未经验证的输出。
+输入原始 astra.html。所有处理在当前浏览器完成。
+不会覆盖原文件，也不会读取游戏存档。
 </p>
+<div class="actions">
+<button id="fetchBuild" class="primary">
+一键拉取同目录 ./astra.html 并构建
+</button>
+<label class="file">
+选择本地 HTML 并构建
+<input id="file" type="file" accept=".html,.htm,text/html">
+</label>
+</div>
+<p id="name">尚未载入源码</p>
+</section>
+
+<section class="panel">
+<h2>02 / 完整性与图形检查</h2>
+<div id="state">等待输入</div>
+<div id="progress"><i></i></div>
+<pre id="log"></pre>
+</section>
+
+<section class="panel">
+<h2>03 / 导出完整游戏</h2>
+<div class="actions">
+<button id="copy" disabled class="primary">
+一键复制完整代码到剪贴板
+</button>
+<button id="download" disabled>
+下载 astra-v8.html
+</button>
+</div>
+<p id="size">构建尚未完成。</p>
+<textarea id="output" readonly
+ spellcheck="false"
+ placeholder="所有检查通过后将在此生成完整 HTML 源码"></textarea>
+</section>
 </main>
 
 <script>
 "use strict";
-
 (()=>{
 const $=id=>document.getElementById(id);
-
-let output="";
+const logBox=$("log");
+let result="";
 let busy=false;
 
-const oldKey="RV65.THE.LAST.DIMENSION.1";
-const newKey="RV7.THE.SILENT.GEOMETRY.1";
-
-function log(s,kind=""){
- const el=document.createElement("div");
- el.className=kind;
- el.textContent=s;
- $("log").appendChild(el);
- $("log").scrollTop=$("log").scrollHeight;
+function log(s){
+ logBox.textContent+=s+"\n";
+ logBox.scrollTop=logBox.scrollHeight;
 }
 
-function check(v,message){
- if(!v)throw Error(message);
-}
-
-function progress(n,s){
- $("fill").style.width=n+"%";
+function status(s,kind=""){
  $("state").textContent=s;
+ $("state").className=kind;
 }
 
-function invalidate(){
- output="";
- $("download").disabled=true;
- $("copy").disabled=true;
- $("manual").value="";
- $("manual").style.display="none";
+function progress(n){
+ $("progress").firstElementChild.style.width=n+"%";
 }
 
-function nextFrame(){
- return new Promise(resolve=>
-  requestAnimationFrame(()=>resolve())
- );
+function check(ok,msg){
+ if(!ok)throw Error(msg);
 }
 
-function once(src,from,to,label){
- const i=src.indexOf(from);
-
- check(i>=0,"缺少替换锚点："+label);
-
- check(
-  src.indexOf(from,i+from.length)<0,
-  "替换锚点不唯一："+label
- );
-
- return src.slice(0,i)+to+src.slice(i+from.length);
+function bytes(s){
+ return new TextEncoder().encode(s).length;
 }
 
-function cut(src,start,end,replacement,label){
- const i=src.indexOf(start);
-
- check(i>=0,"缺少起始锚点："+label);
-
- const j=src.indexOf(end,i+start.length);
-
- check(j>=0,"缺少结束锚点："+label);
-
- return src.slice(0,i)+replacement+src.slice(j);
+function count(s,q){
+ return s.split(q).length-1;
 }
 
-function insertBefore(src,anchor,text,label){
- return once(src,anchor,text+"\n"+anchor,label);
+function region(s,a,b){
+ const i=s.indexOf(a);
+ check(i>=0,"找不到起始锚点："+a);
+ const j=s.indexOf(b,i+a.length);
+ check(j>=0,"找不到结束锚点："+b);
+ return s.slice(i,j);
 }
 
-function take(src,start,end,label){
- const a=src.indexOf(start);
- check(a>=0,"无法读取："+label);
-
- const b=src.indexOf(end,a+start.length);
- check(b>a,"无法闭合："+label);
-
- return src.slice(a,b);
+function uniqueRegion(s,a,b){
+ check(count(s,a)===1,"保护区起点不是唯一："+a);
+ check(count(s,b)===1,"保护区终点不是唯一："+b);
+ return region(s,a,b);
 }
-
-/* -------------------------------------------------
-   八个原始源码保护区
-   直接比较字符串，不依赖摘要碰撞概率。
-   ------------------------------------------------- */
 
 const LOCKS=[
- [
-  "01 / 重力传感器与权限",
+ ["01 / 重力初始化与采样",
   "let gyro=false,pending=false",
-  "function axisUI(){"
- ],
- [
-  "02 / 校准与采样",
-  "function axisUI(){",
-  "function carryAxis(v,a,b){"
- ],
- [
-  "03 / 回中与重力输入",
-  "function carryAxis(v,a,b){",
-  "let orientTimer;"
- ],
- [
-  "04 / 横竖屏适配",
+  "function gyroOff()"],
+
+ ["02 / 权限与方向校准",
+  "function gyroOff()",
+  "function carryAxis("],
+
+ ["03 / 回中和重力输入",
+  "function carryAxis(",
+  "let orientTimer;"],
+
+ ["04 / 横竖屏处理",
   "let orientTimer;",
-  "let eye=V(),right=V()"
- ],
- [
-  "05 / 战机姿态与挂点",
-  "function playerR(){",
-  "function spawn(type,x,y,z,delay=0){"
- ],
- [
-  "06 / 极限闪避与冲刺",
-  "function perfect(){",
-  "function drive(d,map=false){"
- ],
- [
-  "07 / 驾驶动力学",
-  "function drive(d,map=false){",
-  "function beamRails(){"
- ],
- [
-  "08 / 技能触摸与键盘",
-  "function skill(id,fn){",
-  "/* RIFT VECTOR V5 / EXTENSION RUNTIME */"
- ]
+  "let eye=V(),right=V()"],
+
+ ["05 / 机体姿态与坐标",
+  "function playerR()",
+  "function spawn(type,x,y,z,delay=0)"],
+
+ ["06 / 冲刺",
+  "function dash()",
+  "function drive(d,map=false)"],
+
+ ["07 / 驾驶动力学",
+  "function drive(d,map=false)",
+  "function beamRails()"],
+
+ ["08 / 输入与触摸事件",
+  "function skill(id,fn)",
+  "/* RIFT VECTOR V5 / EXTENSION RUNTIME */"]
 ];
 
-function captureLocks(src){
- return LOCKS.map(([name,a,b])=>{
-  const value=take(src,a,b,name);
-  check(value.length>80,"保护区异常短："+name);
-  return {name,value};
- });
+function captureLocks(s){
+ return LOCKS.map(([name,a,b])=>({
+  name,a,b,text:uniqueRegion(s,a,b)
+ }));
 }
 
-function compareLocks(before,after){
- check(before.length===8&&after.length===8,
-  "保护区数量错误");
-
- for(let i=0;i<8;i++){
-  const a=before[i];
-  const b=after[i];
-
-  if(a.value!==b.value){
-   let p=0;
-
-   while(
-    p<a.value.length&&
-    p<b.value.length&&
-    a.value[p]===b.value[p]
-   )p++;
-
+function validateLocks(old,s){
+ for(const p of old){
+  const now=uniqueRegion(s,p.a,p.b);
+  if(now!==p.text){
+   let i=0;
+   while(i<now.length&&i<p.text.length&&
+         now[i]===p.text[i])i++;
    throw Error(
-    a.name+" 在偏移 "+p+" 处发生变化"
+    p.name+" 字符发生变化，首个差异位置："+i
    );
   }
-
-  log(
-   "✓ "+a.name+" · "+
-   a.value.length.toLocaleString()+" 字符完全相同",
-   "ok"
-  );
+  check(bytes(now)===bytes(p.text),
+   p.name+" UTF-8 字节长度变化");
+  log("✓ "+p.name+" / "+bytes(now)+" bytes");
  }
 }
 
-/* -------------------------------------------------
-   最终游戏完整 JS 静态语法检查。
-   不执行输入游戏脚本。
-   ------------------------------------------------- */
-
-function gameJS(src){
- const a=src.indexOf("<script>");
- const close="<"+"/script>";
- const b=src.lastIndexOf(close);
-
- check(a>=0&&b>a,"无法定位游戏主脚本");
-
- const code=src.slice(a+8,b);
-
- check(!code.includes(close),
-  "游戏脚本内部出现异常的 HTML 结束标记");
-
- return code;
-}
-
-function syntaxCheck(src){
- const code=gameJS(src);
- try{
-  new Function(code);
- }catch(e){
-  throw Error("JavaScript 静态语法检查失败："+e.message);
- }
-}
-
-function shaderSource(src,name){
- const re=new RegExp(
-  "\\bconst\\s+"+name+"\\s*=\\s*`([\\s\\S]*?)`\\s*;"
- );
-
- const m=src.match(re);
-
- check(m,"无法提取着色器："+name);
- check(!m[1].includes("${"),
-  "着色器含未展开表达式："+name);
-
- check(!/\bflat\b/.test(m[1]),
-  "GLSL 保留字冲突："+name);
-
- return m[1];
-}
-
-/* -------------------------------------------------
-   WebGL 真编译、链接、RGB 纹理复制及重新采样回读
-   ------------------------------------------------- */
-
-function gpuTests(src){
- const cv=document.createElement("canvas");
- cv.width=8;
- cv.height=8;
-
- const gl=cv.getContext("webgl",{
-  alpha:false,
-  antialias:true,
-  preserveDrawingBuffer:true
- });
-
- check(gl,"无法创建 WebGL 1 测试上下文");
-
- const programs=[];
- const shaders=[];
-
- function compile(type,code,name){
-  const s=gl.createShader(type);
-  check(s,"无法创建着色器："+name);
-
-  shaders.push(s);
-
-  gl.shaderSource(s,code);
-  gl.compileShader(s);
-
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){
-   throw Error(
-    name+" 编译失败：\n"+
-    gl.getShaderInfoLog(s)
-   );
-  }
-
-  return s;
- }
-
- function link(v,f,name){
-  const p=gl.createProgram();
-  check(p,"无法创建程序："+name);
-
-  programs.push(p);
-
-  gl.attachShader(
-   p,compile(gl.VERTEX_SHADER,v,name+" VS")
-  );
-
-  gl.attachShader(
-   p,compile(gl.FRAGMENT_SHADER,f,name+" FS")
-  );
-
-  gl.linkProgram(p);
-
-  check(
-   gl.getProgramParameter(p,gl.LINK_STATUS),
-   name+" 链接失败：\n"+gl.getProgramInfoLog(p)
-  );
-
-  return p;
- }
-
- try{
-  const groups=[
-   ["meshVS","meshFS","MESH / 实体装甲"],
-   ["skyVS","skyFS","SKY / 曲率视界"],
-   ["rv6FXVS","rv6FXFS","FX / 三维弹道"],
-   ["rv6PostVS","rv6PostFS","POST / 核心内爆"]
-  ];
-
-  for(const [vs,fs,label] of groups){
-   link(
-    shaderSource(src,vs),
-    shaderSource(src,fs),
-    label
-   );
-
-   log("✓ "+label+" · 真编译与链接通过","ok");
-  }
-
-  const sampleProgram=link(
-   [
-    "attribute vec2 aPos;",
-    "varying vec2 vCoord;",
-    "void main(){",
-    " vCoord=aPos*.5+.5;",
-    " gl_Position=vec4(aPos,0.,1.);",
-    "}"
-   ].join("\n"),
-   [
-    "precision mediump float;",
-    "uniform sampler2D uTest;",
-    "varying vec2 vCoord;",
-    "void main(){",
-    " gl_FragColor=vec4(texture2D(uTest,vCoord).rgb,1.);",
-    "}"
-   ].join("\n"),
-   "RGB READBACK"
-  );
-
-  const tex=gl.createTexture();
-  const buffer=gl.createBuffer();
-
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D,tex);
-
-  for(const k of [
-   gl.TEXTURE_MIN_FILTER,
-   gl.TEXTURE_MAG_FILTER
-  ]){
-   gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
-  }
-
-  for(const k of [
-   gl.TEXTURE_WRAP_S,
-   gl.TEXTURE_WRAP_T
-  ]){
-   gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
-  }
-
-  gl.texImage2D(
-   gl.TEXTURE_2D,0,gl.RGB,
-   8,8,0,gl.RGB,gl.UNSIGNED_BYTE,null
-  );
-
-  gl.viewport(0,0,8,8);
-  gl.disable(gl.DITHER);
-  gl.disable(gl.BLEND);
-  gl.disable(gl.DEPTH_TEST);
-
-  const colors=[
-   [43,97,181],
-   [197,73,29],
-   [17,203,119],
-   [221,173,83]
-  ];
-
-  gl.enable(gl.SCISSOR_TEST);
-
-  for(let i=0;i<4;i++){
-   const a=colors[i];
-
-   gl.scissor((i%2)*4,Math.floor(i/2)*4,4,4);
-   gl.clearColor(a[0]/255,a[1]/255,a[2]/255,1);
-   gl.clear(gl.COLOR_BUFFER_BIT);
-  }
-
-  gl.disable(gl.SCISSOR_TEST);
-
-  gl.copyTexSubImage2D(
-   gl.TEXTURE_2D,0,
-   0,0,0,0,8,8
-  );
-
-  check(
-   gl.getError()===gl.NO_ERROR,
-   "RGB copyTexSubImage2D 失败"
-  );
-
-  /*
-   * 关键：将原帧缓冲清黑，再采样刚复制的纹理。
-   * 因此不能靠原始 clearColor 蒙混过关。
-   */
-
-  gl.clearColor(0,0,0,1);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-
-  gl.useProgram(sampleProgram);
-
-  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  gl.bufferData(
-   gl.ARRAY_BUFFER,
-   new Float32Array([-1,-1,3,-1,-1,3]),
-   gl.STATIC_DRAW
-  );
-
-  const loc=gl.getAttribLocation(sampleProgram,"aPos");
-
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-
-  gl.uniform1i(
-   gl.getUniformLocation(sampleProgram,"uTest"),0
-  );
-
-  gl.drawArrays(gl.TRIANGLES,0,3);
-
-  const pixel=new Uint8Array(4);
-
-  for(let i=0;i<4;i++){
-   gl.readPixels(
-    (i%2)*4+2,
-    Math.floor(i/2)*4+2,
-    1,1,
-    gl.RGBA,gl.UNSIGNED_BYTE,pixel
-   );
-
-   for(let j=0;j<3;j++){
-    check(
-     Math.abs(pixel[j]-colors[i][j])<=3,
-     "RGB 复制后采样错误：象限 "+i+
-     " 通道 "+j+
-     "，预期 "+colors[i][j]+
-     "，实际 "+pixel[j]
-    );
-   }
-  }
-
-  check(
-   gl.getError()===gl.NO_ERROR,
-   "RGB 像素回读发生 WebGL 错误"
-  );
-
-  check(!gl.isContextLost(),"测试期间图形上下文丢失");
-
-  log("✓ RGB 分配 → 复制 → 清屏 → 重采样 → 四象限回读","ok");
-
-  gl.deleteBuffer(buffer);
-  gl.deleteTexture(tex);
-
- }finally{
-  for(const p of programs)gl.deleteProgram(p);
-  for(const s of shaders)gl.deleteShader(s);
-
-  const ext=gl.getExtension("WEBGL_lose_context");
-  if(ext)ext.loseContext();
- }
-}
-
-/* -------------------------------------------------
-   Builder 与游戏共享相同碰撞数学代码
-   ------------------------------------------------- */
-
-function v7Deterministic(n){
- n=n|0;
- n=Math.imul(n^(n>>>16),0x7feb352d);
- n=Math.imul(n^(n>>>15),0x846ca68b);
- return ((n^(n>>>16))>>>0)/4294967296;
-}
-
-/*
- * 相对运动的连续凸体碰撞。
- *
- * a,b：物体起点和终点
- * g0,g1：障碍起点和终点
- * half：障碍半尺寸
- * ext：运动物体的轴对齐半尺寸
- * shape 0：长方体
- * shape 1：菱形截面八面体
- *
- * 返回首次进入的归一化时间。
- * -1 表示整个时间段没有碰撞。
- */
-
-function v7Sweep(a,b,g0,g1,half,ext,shape=0){
- const p=[
-  a[0]-g0[0],
-  a[1]-g0[1],
-  a[2]-g0[2]
- ];
-
- const v=[
-  b[0]-g1[0]-p[0],
-  b[1]-g1[1]-p[1],
-  b[2]-g1[2]-p[2]
- ];
-
- let lo=0;
- let hi=1;
-
- function plane(x,y,z,h){
-  const q=x*p[0]+y*p[1]+z*p[2];
-
-  const speed=x*v[0]+y*v[1]+z*v[2];
-
-  const bound=h+
-   Math.abs(x)*ext[0]+
-   Math.abs(y)*ext[1]+
-   Math.abs(z)*ext[2];
-
-  const gap=bound-q;
-
-  if(Math.abs(speed)<1e-10){
-   return gap>=-1e-8;
-  }
-
-  const t=gap/speed;
-
-  if(speed>0)hi=Math.min(hi,t);
-  else lo=Math.max(lo,t);
-
-  return lo<=hi+1e-9;
- }
-
- for(let i=0;i<3;i++){
-  const n=[0,0,0];
-  n[i]=1;
-
-  if(!plane(n[0],n[1],n[2],half[i]))return -1;
-  if(!plane(-n[0],-n[1],-n[2],half[i]))return -1;
- }
-
- if(shape===1){
-  const x=1/half[0];
-  const y=1/half[1];
-  const z=1/half[2];
-
-  for(const i of [-1,1]){
-   for(const j of [-1,1]){
-    if(!plane(i*x,j*y,0,1))return -1;
-    if(!plane(i*x,0,j*z,1))return -1;
-    if(!plane(0,i*y,j*z,1))return -1;
-
-    for(const k of [-1,1]){
-     if(!plane(i*x,j*y,k*z,1))return -1;
-    }
-   }
-  }
- }
-
- if(hi<0||lo>1)return -1;
-
- return Math.max(0,lo);
-}
-
-function regressionTests(){
- const zero=[0,0,0];
- const h=[1,1,1];
- const r=[.4,.3,.45];
-
- for(let i=0;i<128;i++){
-  const n=Math.imul(i+17,7919);
-
-  const x=v7Deterministic(n);
-  const y=v7Deterministic(n+117);
-
-  check(
-   x===v7Deterministic(n)&&
-   y===v7Deterministic(n+117),
-   "确定性哈希失败："+i
-  );
-
-  check(
-   x>=0&&x<1&&y>=0&&y<1,
-   "随机数范围错误："+i
-  );
-
-  const px=(x-.5)*12;
-  const py=(y-.5)*6;
-  const a=[px,py,0];
-
-  check(
-   v7Sweep(
-    a,a,
-    [px,py,-50],
-    [px,py,-49],
-    h,r
-   )<0,
-   "远距离 Z 隔空碰撞："+i
-  );
-
-  check(
-   v7Sweep(
-    a,a,
-    [px,py,-8],
-    [px,py,8],
-    h,r
-   )>=0,
-   "高速穿透漏检："+i
-  );
-
-  check(
-   v7Sweep(
-    a,a,
-    [px+4,py,-8],
-    [px+4,py,8],
-    h,r
-   )<0,
-   "横向安全通道误判："+i
-  );
-
-  check(
-   v7Sweep(
-    [px-8,py,0],
-    [px+8,py,0],
-    [px,py,0],
-    [px,py,0],
-    h,r
-   )>=0,
-   "横向冲刺连续碰撞失败："+i
-  );
-
-  check(
-   v7Sweep(
-    [.9,.9,0],
-    [.9,.9,0],
-    zero,zero,h,zero,1
-   )<0,
-   "晶体空角被误判为实体："+i
-  );
-
-  check(
-   v7Sweep(
-    [0,0,-5],
-    [0,0,5],
-    zero,zero,h,zero,1
-   )>=0,
-   "晶体中央穿透漏检："+i
-  );
- }
-
- log("✓ 128 组哈希稳定性与连续碰撞回归通过","ok");
-}
-
-/* =================================================
-   以下为 V7 游戏内部源代码。
-   通过 function.toString() 提取，
-   避免多层模板字符串相互破坏。
-   ================================================= */
-
-function runtimeBody(fn){
+function functionBody(fn){
  const s=fn.toString();
  return s.slice(s.indexOf("{")+1,s.lastIndexOf("}"));
 }
 
-/* -------------------------------------------------
-   V7 游戏状态、航道和战术系统
-   ------------------------------------------------- */
+/* ================================================
+   V8 游戏新增运行逻辑
+   此函数的内容由 Builder 写入原始游戏 IIFE 内部。
+   ================================================ */
+function v8Runtime(){
 
-function v7Systems(){
-
-const S7={
- gates:[],
- current:null,
- timer:0,
- serial:0,
- age:0,
- field:null,
- sample:null,
- insight:0,
- exposure:0,
- broadcast:null,
- quiet:0,
- cool:0,
- sector:0,
- wave:0,
- serialKill:0,
- pathMode:0,
- side:1,
- prism:0,
- shock:0,
- explanation:0,
- prev:[0,0,0]
+const V8={
+ energy:0,
+ boost:0,
+ cooldown:0,
+ impact:0,
+ hitGate:0,
+ bursts:[],
+ music:null,
+ musicStep:0,
+ musicNext:0,
+ musicMode:0,
+ musicVoices:0,
+ duck:0,
+ handoff:null,
+ intro:false,
+ previousMode:"",
+ musicEnabled:db.music!==false
 };
 
-function s7Seed(n=0){
- return hash32(
-  voyageSeed^
-  Math.imul(sector,0x9e3779b1)^
-  Math.imul(wave+1,65537)^
-  Math.imul(n+19,7919)
+function v8ResetState(){
+ V8.energy=0;
+ V8.boost=0;
+ V8.cooldown=0;
+ V8.impact=0;
+ V8.hitGate=0;
+ V8.bursts.length=0;
+ V8.duck=0;
+ V8.handoff=null;
+ V8.intro=false;
+ V8.musicStep=0;
+ V8.musicNext=0;
+ V8.previousMode="";
+ V5.entry=false;
+ R6.volley=0;
+ R6.networkTime=0;
+}
+
+/* ---------- 世界坐标连续映射 ---------- */
+
+function v8Snapshot(){
+ const list=[];
+
+ for(const e of enemies){
+  if(e.dead)continue;
+  list.push({o:e,kind:"enemy"});
+ }
+
+ for(const group of [
+  shots,bullets,missiles,drops
+ ]){
+  for(const o of group){
+   if(o.dead)continue;
+   list.push({o,kind:"moving"});
+  }
+ }
+
+ for(const o of lasers){
+  list.push({o,kind:"laser"});
+ }
+
+ return list.map(item=>{
+  const o=item.o;
+  const values={};
+
+  for(const key of ["p","v","source","aim","a","b"]){
+   if(Array.isArray(o[key])&&o[key].length===3){
+    values[key]=o[key].slice();
+   }
+  }
+
+  const trail=Array.isArray(o.trail)?
+   o.trail.map(p=>p.slice()):null;
+
+  return {...item,values,trail};
+ });
+}
+
+function v8BeginMorph(f,entering){
+ const before=v8Snapshot();
+
+ if(entering){
+  moveToPlane();
+ }else{
+  restoreSpace();
+ }
+
+ const tracks=[];
+
+ for(const item of before){
+  const o=item.o;
+  const fields=[];
+
+  for(const key in item.values){
+   const from=item.values[key];
+   const target=o[key];
+
+   if(!Array.isArray(target)||target.length!==3)continue;
+
+   const to=target.slice();
+
+   fields.push({
+    key,from:from.slice(),to
+   });
+
+   o[key]=from.slice();
+  }
+
+  let trails=null;
+
+  if(item.trail&&item.trail.length){
+   trails=item.trail.map(p=>{
+    const to=entering?
+     [p[0],0,p[2]+8]:
+     [p[0],o.foldY??0,p[2]-8];
+
+    return {from:p.slice(),to};
+   });
+
+   o.trail=item.trail.map(p=>p.slice());
+  }
+
+  if(!entering&&item.kind==="enemy"){
+   o.age=max(o.age,1.65);
+   o.from=o.x;
+   o.z=o.p[2];
+   o.retreat=false;
+   o.warn=0;
+   o.attack=0;
+  }
+
+  tracks.push({o,fields,trails});
+ }
+
+ f.v8Tracks=tracks;
+}
+
+function v8Morph(f,k){
+ if(!f.v8Tracks)return;
+
+ k=clamp(k);
+
+ for(const track of f.v8Tracks){
+  const o=track.o;
+  if(o.dead)continue;
+
+  for(const a of track.fields){
+   o[a.key]=k>=1?
+    a.to.slice():
+    lerp(a.from,a.to,k);
+  }
+
+  if(track.trails){
+   o.trail=track.trails.map(a=>
+    k>=1?a.to.slice():lerp(a.from,a.to,k)
+   );
+  }
+ }
+
+ if(k>=1)f.v8Tracks=null;
+}
+
+function v8Curve(x){
+ x=clamp(x);
+ return x*x*x*(x*(x*6-15)+10);
+}
+
+/* ---------- 开局导演 ---------- */
+
+function v8FirstWing(index){
+ const common=index===0;
+ const positions=common?
+  [
+   [0,.08,-31],
+   [-1.75,.38,-37],
+   [1.75,-.28,-39],
+   [-3.5,-.65,-44],
+   [3.5,.7,-46]
+  ]:
+  [
+   [-2.7,.65,-43],
+   [0,-.48,-39],
+   [2.7,.65,-43],
+   [-4.4,-.8,-50],
+   [4.4,-.8,-50]
+  ];
+
+ for(let j=0;j<positions.length;j++){
+  const p=positions[j];
+
+  const e=spawn(
+   "swarm",p[0],p[1],p[2],0
+  );
+
+  e.from=p[0]+(j%2?-.85:.85);
+  e.p=[p[0],p[1],p[2]];
+  e.age=common?.87-j*.044:.53-j*.047;
+  e.hp=e.max=common?25:32;
+  e.role=common?"line":
+   j%2?"flank":"hunter";
+  e.fire=common?2.25+j*.19:1.4+j*.17;
+  e.a=j*.76+.31;
+  e.v8Opening=true;
+ }
+
+ if(!common){
+  const e=spawn("cargo",1.2,.34,-48,.36);
+  e.hp=e.max=82;
+
+  const q=spawn("crystal",-1.4,-.2,-43,.22);
+  q.hp=q.max=29;
+ }
+}
+
+/* ---------- 战斗奖励 ---------- */
+
+function v8Burst(p,k=1,type=0){
+ V8.bursts.push({
+  p:p.slice(),
+  age:0,
+  life:type===2?.57:type===1?.34:.19,
+  k,
+  type,
+  angle:rnd(0,T)
+ });
+
+ if(V8.bursts.length>38){
+  V8.bursts.splice(0,V8.bursts.length-38);
+ }
+}
+
+function v8HitFeedback(e,n,kind,source){
+ if(e.dead||!battle())return;
+
+ const beam=kind==="beam";
+
+ const p=kind==="core"&&e.lastCorePoint?
+  e.lastCorePoint.slice():
+  add(e.p,mul(
+   norm(sub(source,e.p)),
+   min(e.r*.83,2.78)
+  ));
+
+ if(V8.hitGate<=0){
+  V8.hitGate=beam?.064:.036;
+
+  v8Burst(p,beam?.55:.84,0);
+
+  lights.push({
+   p:p.slice(),
+   life:.13,
+   power:beam?2.1:3.9,
+   col:kind==="core"?
+    [1,.65,.19]:[.48,.77,1]
+  });
+
+  if(kind!=="core"){
+   tone(294,119,.064,beam?.035:.062,"triangle");
+   tone(116,74,.092,beam?.029:.052);
+   hiss(.041,beam?.024:.046,2300);
+  }
+ }
+
+ if(kind==="missile"||kind==="ram"){
+  V8.impact=max(V8.impact,.31);
+ }
+}
+
+function v8KillFeedback(e){
+ const heavy=e.type==="boss"||e.type==="sniper";
+ const big=e.type==="boss";
+
+ V8.duck=max(V8.duck,heavy?.26:.095);
+
+ if(!heavy){
+  v8Burst(e.p,e.type==="swarm"?1:1.38,2);
+
+  V5.timeKick=max(
+   V5.timeKick,
+   e.type==="swarm"?.024:.036
+  );
+
+  V8.impact=max(
+   V8.impact,
+   e.type==="swarm"?.17:.26
+  );
+
+  tone(191,61,.146,.114,"triangle");
+  tone(91,39,.255,.13);
+  hiss(.115,.074,1730);
+ }
+
+ if(big||V8.cooldown>0||V8.boost>0)return;
+
+ V8.energy=min(
+  100,
+  V8.energy+
+  (heavy?36:e.type==="cargo"?27:19)
+ );
+
+ if(V8.energy<100)return;
+
+ V8.energy=0;
+ V8.boost=3.15;
+ V8.cooldown=7.8;
+
+ P.meter=min(100,P.meter+12);
+ P.amp=max(P.amp,3.15);
+
+ V8.impact=max(V8.impact,.42);
+
+ tone(110,220,.32,.12,"triangle");
+ tone(220,330,.48,.095,"sine",.038);
+ tone(440,660,.36,.063,"sine",.092);
+
+ v8Burst(e.p,1.78,1);
+
+ announce("共鸣驱动 · 主炮增压",1.45);
+
+ const list=enemies.filter(q=>
+  q!==e&&!q.dead&&q.age>.65&&
+  dist(e.p,q.p)<13
+ ).sort((a,b)=>
+  dist(a.p,e.p)-dist(b.p,e.p)
+ ).slice(0,3);
+
+ for(const q of list){
+  bolt(e.p,q.p);
+  damage(
+   q,21+min(10,sector*1.6),
+   "resonance",e.p,false
+  );
+
+  if(!battle())break;
+ }
+}
+
+function v8Tick(d){
+ V8.hitGate=max(0,V8.hitGate-d);
+ V8.impact=max(0,V8.impact-d*4.7);
+ V8.duck=max(0,V8.duck-d);
+
+ if(battle()&&!choosing&&
+    (!F||F.state==="run")){
+  V8.boost=max(0,V8.boost-d);
+  V8.cooldown=max(0,V8.cooldown-d);
+
+  if(comboTime<=0&&V8.boost<=0){
+   V8.energy=max(0,V8.energy-d*13);
+  }
+ }
+
+ for(const a of V8.bursts)a.age+=d;
+
+ V8.bursts=V8.bursts.filter(
+  a=>a.age<a.life
  );
 }
 
-function s7ClearRoute(){
- S7.gates.length=0;
- S7.current=null;
- S7.field=null;
- S7.sample=null;
- S7.broadcast=null;
- S7.timer=2.8;
- S7.prev=P?[...P.p]:[0,0,0];
-}
+/* ---------- WebGL 三维命中反馈 ---------- */
 
-function s7Reset(){
- s7ClearRoute();
- S7.age=0;
- S7.serial=0;
- S7.exposure=0;
- S7.insight=0;
- S7.quiet=0;
- S7.cool=0;
- S7.sector=0;
- S7.wave=0;
- S7.serialKill=0;
- S7.pathMode=0;
- S7.side=1;
- S7.prism=0;
- S7.shock=0;
- S7.explanation=0;
-}
+function v8WorldFX(){
+ for(const a of V8.bursts){
+  const t=clamp(a.age/a.life);
+  const fade=1-t;
+  const k=a.k;
 
-function s7Begin(){
- s7ClearRoute();
+  const kill=a.type===2;
+  const active=a.type===1;
 
- S7.serial=0;
- S7.sector=sector;
- S7.wave=wave;
- S7.age=0;
+  const color=kill?
+   [.98,.58,.24]:
+   active?[.88,.69,.98]:
+   [.56,.85,.96];
 
- S7.exposure*=.36;
- S7.insight=0;
- S7.cool=0;
- S7.timer=sector===1?5.6:2.9;
-
- if(sector===2&&wave===1){
-  rvRadioOnce(
-   "s7Route",
-   "NAVIGATION / 失去轨道的城市",
-   "建筑残骸仍保有质量。穿过空隙，或让它替你挡住追击。"
+  const radius=k*(
+   kill?.28+2.12*(1-(1-t)**3):
+   active?.14+1.42*smooth(t):
+   .074+.45*smooth(t)
   );
- }
 
- if(sector===3&&wave===1){
-  rvRadioOnce(
-   "s7Prism",
-   "OBSERVATORY / 第四个方向",
-   "银蓝色采样体并非障碍。穿过它，我们就能看见装甲内部。"
-  );
- }
+  const count=kill?
+   (quality<.76?8:14):active?10:6;
 
- if(sector===5&&wave===1){
-  rvRadioOnce(
-   "s7Forest",
-   "LISTENING ARRAY / 寂静公约",
-   "每一次高能释放，都在宇宙中重新写下我们的坐标。"
-  );
- }
-}
+  for(let i=0;i<count;i++){
+   const angle=a.angle+i*2.399963;
+   const z=sin(i*4.13+a.angle)*.72;
 
-/* -------------------------------------------------
-   独立建筑实体模型
-   ------------------------------------------------- */
+   const dir=norm([
+    cos(angle),
+    sin(angle),
+    z
+   ]);
 
-const S7_ARCH=(()=>{
- const m=new Mesh();
-
- m.box(
-  0,-1,0,
-  2,2,2,
-  [.085,.125,.17,0],.022
- );
-
- for(const s of [-1,1]){
-  for(let j=0;j<6;j++){
-   const z=-.85+j*.338;
-
-   m.box(
-    s*.78,.935,z,
-    .32,.062,.26,
-    j%3?MET:GRAY,.008
+   const p=add(
+    a.p,mul(dir,radius)
    );
 
-   m.box(
-    s*.986,-.76,z,
-    .019,1.47,.21,
-    j%2?DARK:MET,.004
+   const q=add(
+    a.p,mul(dir,radius*(kill?.47:.28))
    );
 
-   if(j===1||j===4){
-    m.box(
-     s*.989,.13,z,
-     .015,.15,.13,
-     j===1?CYAN:AMBER,.002
+   rv6Line(
+    p,q,
+    k*(kill?.027:.018)*max(.18,fade),
+    color,
+    fade*.86,
+    0
+   );
+  }
+
+  if(t<.48){
+   rv6Disc(
+    a.p,
+    k*(kill?.78:.28),
+    kill?RV6_GOLD:RV6_ICE,
+    .69*(1-t/.48),
+    12
+   );
+
+   rv6Disc(
+    a.p,
+    k*(kill?.29:.098),
+    RV6_WHITE,
+    .76*(1-t/.48),
+    10
+   );
+  }
+
+  if(kill||active){
+   for(let j=0;j<2;j++){
+    const axis=norm([
+     cos(a.angle+j*1.5),
+     .27,
+     sin(a.angle+j*1.5)
+    ]);
+
+    const other=norm(cross(axis,[0,1,.17]));
+
+    rv6Loop(
+     a.p,axis,other,radius,
+     color,.017,
+     fade*fade*.58,
+     a.angle+j*PI,
+     2.34,15
     );
    }
   }
  }
+}
 
- m.box(0,.96,0,1.08,.035,1.87,MET,.006);
+/* ---------- 失轨城市：独立实体几何 ---------- */
 
- return m.finish();
-})();
-
-const S7_ARMOR=(()=>{
+function v8RuinMesh(style){
  const m=new Mesh();
 
- m.box(
-  0,-1,0,2,2,2,
-  [.11,.15,.19,0],.015
- );
+ const base=style?
+  [.09,.137,.183,0]:
+  [.068,.102,.15,0];
+
+ /*
+  * 坐标均约束于标准碰撞盒内部。
+  * 主体保留厚度，外层由错位装甲分段。
+  */
+ m.box(0,-.97,-.045,1.91,1.94,1.79,base,.065);
 
  for(let i=0;i<7;i++){
-  const z=-.84+i*.28;
+  const x=-.84+i*.28;
+  const h=.28+.13*(.5+.5*sin(i*4.37+style));
+  const z=.885+.021*cos(i*1.31);
 
   m.box(
-   0,.934,z,
-   1.84,.061,.218,
+   x,.92-h,z,
+   .247,h,.13,
    i%3?MET:GRAY,.012
   );
- }
-
- for(const s of [-1,1]){
-  m.box(
-   s*.956,-.81,0,
-   .055,1.64,1.82,
-   DARK,.008
-  );
 
   m.box(
-   s*.979,-.21,0,
-   .025,.096,1.51,
-   [.23,.39,.43,3],.003
+   x,-.92,z,
+   .248,.29+.12*(i%2),.14,
+   i%2?DARK:MET,.012
   );
+
+  if(i!==2&&i!==5){
+   m.box(
+    x,-.42+.15*sin(i),
+    .913,.221,
+    .72+.16*cos(i*1.7),
+    .115,
+    i%3?DARK:EDGE,.013
+   );
+  }
+
+  if(i===1||i===5){
+   m.box(
+    x,.14,.978,
+    .112,.037,.026,
+    i===1?AMBER:CYAN,.003
+   );
+  }
  }
 
- return m.finish();
-})();
+ for(const side of [-1,1]){
+  for(let i=0;i<6;i++){
+   const z=-.78+i*.31;
+   const y=-.78+.09*cos(i*3.41);
 
-/* 八面体采用与碰撞体相同的标准化几何 */
+   m.box(
+    side*.958,y,z,
+    .064,
+    1.46+.13*sin(i*1.8),
+    .254,
+    i%3?MET:DARK,.009
+   );
 
-const S7_OCT=(()=>{
- const m=new Mesh();
+   if(i===1||i===4){
+    m.box(
+     side*.989,.16,z,
+     .014,.058,.134,
+     i===1?CYAN:AMBER,.002
+    );
+   }
 
- for(const x of [-1,1]){
-  for(const y of [-1,1]){
-   for(const z of [-1,1]){
-    const a=[x,0,0];
-    const b=[0,y,0];
-    const d=[0,0,z];
-
-    m.tri(
-     a,b,d,
-     x*y*z>0?
-      [.19,.27,.34,0]:
-      [.29,.37,.42,1]
+   if(i!==3){
+    m.beam(
+     [side*.986,-.72,z-.1],
+     [side*.986,.72,z+.1],
+     .012,EDGE,4
     );
    }
   }
+
+  m.beam(
+   [side*.84,-.84,.965],
+   [side*.84,.74,.965],
+   .019,EDGE,5
+  );
  }
+
+ for(let j=0;j<6;j++){
+  const z=-.79+j*.31;
+
+  m.box(
+   -.49,.966,z,
+   .86,.025,.24,
+   j%3?MET:GRAY,.005
+  );
+
+  m.box(
+   .45,.961,z,
+   .87,.031,.24,
+   j%2?DARK:MET,.006
+  );
+ }
+
+ m.beam(
+  [-.79,-.53,.978],
+  [.73,.51,.978],
+  .012,
+  style?MET:EDGE,5
+ );
 
  return m.finish();
-})();
-
-const S7_PROBE=(()=>{
- const m=new Mesh();
-
- for(let i=0;i<4;i++){
-  const a=i*PI*.5;
-  const b=(i+1)*PI*.5;
-
-  const p=[cos(a),sin(a),0];
-  const q=[cos(b),sin(b),0];
-
-  m.beam(p,q,.032,CYAN,5);
-  m.beam(p,[0,0,1.15],.019,EDGE,4);
-  m.beam(p,[0,0,-1.15],.019,EDGE,4);
- }
-
- m.box(0,-.12,0,.22,.24,.23,ICE,.01);
-
- return m.finish();
-})();
-
-function s7SpawnRoute(){
- if(!battle()||F||choosing||mode==="boss")return;
- if(S7.current||S7.gates.length)return;
-
- const serial=S7.serial++;
- const seed7=s7Seed(serial);
- const r=randomStream(seed7);
-
- let type=sector===1?0:
-  sector===2?floor(r()*2):
-  floor(r()*3);
-
- const side=r()<.5?-1:1;
-
- const centerX=side*(1.4+r()*2.5);
- const centerY=(r()-.5)*2.7;
-
- const speed=min(17.8,10.6+sector*.52+r()*1.8);
-
- const route={
-  type,seed:seed7,
-  age:0,
-  z:-63,
-  speed,
-  cx:centerX,
-  cy:centerY,
-  hit:false,
-  passed:false,
-  drift:sector>=3?.65+r()*.63:0,
-  phase:r()*T,
-  side
- };
-
- S7.current=route;
- S7.pathMode=type;
-
- function block(x,y,z,hx,hy,hz,shape=0,style=0){
-  const p=[x,y,route.z+z];
-
-  S7.gates.push({
-   x,y,z,
-   p:[...p],
-   old:[...p],
-   half:[hx,hy,hz],
-   shape,
-   style,
-   hit:false,
-   route,
-   hot:0
-  });
- }
-
- if(type===0){
-  /*
-   * 破碎空间站峡谷。
-   * 中央安全通道随星域偏移。
-   */
-  const gap=sector<3?4.25:3.62;
-
-  for(const s of [-1,1]){
-   const x=centerX+s*(gap+2.9);
-
-   block(
-    x,centerY,0,
-    2.9,7.1,3.6,0,0
-   );
-
-   block(
-    x+s*2.8,centerY+.7,-8.1,
-    3.7,8.9,4.1,0,1
-   );
-
-   block(
-    x+s*3.2,centerY-.8,7.7,
-    3.2,7.9,3.3,0,1
-   );
-  }
-
-  block(
-   centerX,centerY+5.65,-1.5,
-   gap,1.75,2.73,0,1
-  );
-
-  block(
-   centerX,centerY-5.65,1.5,
-   gap,1.75,2.73,0,1
-  );
- }
-
- if(type===1){
-  /*
-   * 断裂戴森风道：
-   * 上下分层，保留足够大的通行开口。
-   */
-  const y=centerY;
-
-  block(centerX,y+5.2,0,12,2.3,3.7,0,1);
-  block(centerX,y-5.2,0,12,2.3,3.7,0,1);
-
-  block(
-   centerX-side*5.9,y,-5.7,
-   2.05,2.88,2.1,0,0
-  );
-
-  block(
-   centerX+side*7.6,y,5.1,
-   1.22,2.88,2.5,0,0
-  );
-
-  for(const s of [-1,1]){
-   block(
-    centerX+s*10.8,y,0,
-    1.1,5.1,6.4,0,0
-   );
-  }
- }
-
- if(type===2){
-  /*
-   * 有实际八面体碰撞体的破碎晶体阵。
-   * 中间保留连续安全窗口。
-   */
-  for(let i=0;i<10;i++){
-   const s=i%2?1:-1;
-   const j=floor(i/2);
-
-   block(
-    centerX+s*(4.9+r()*3.1),
-    centerY+(j-2)*2.48,
-    (r()-.5)*12,
-    1.14+r()*.71,
-    1.65+r()*1.5,
-    1.5+r()*1.51,
-    1,2
-   );
-  }
- }
-
- if(sector>=3&&serial%2===0){
-  S7.sample={
-   route,
-   p:[centerX,centerY,-63],
-   old:[centerX,centerY,-63],
-   taken:false
-  };
- }
-
- if(!db.seen.s7RouteHint){
-  teach(
-   "s7RouteHint",
-   "实体航道 · 对准蓝色通行标记，建筑可截断敌弹",
-   4.1
-  );
- }
 }
 
-function s7RouteOffset(route){
- return [
-  sin(route.age*.78+route.phase)*route.drift,
-  cos(route.age*.63+route.phase)*route.drift*.48
+const V8_RUINS=[
+ v8RuinMesh(0),
+ v8RuinMesh(1)
+];
+
+/* ---------- 距离驱动的建筑显现 ---------- */
+
+function v8RouteVisibility(g){
+ const z=g.p[2];
+
+ return smooth((z+157)/36)*
+  (1-smooth((z-16)/11));
+}
+
+/* ---------- 动态程序配乐 ---------- */
+
+function v8MusicInit(){
+ if(!ac||V8.music)return;
+
+ const master=ac.createGain();
+ const depth=ac.createBiquadFilter();
+ const delay=ac.createDelay(.8);
+ const feedback=ac.createGain();
+ const wet=ac.createGain();
+
+ master.gain.value=.0001;
+
+ depth.type="lowpass";
+ depth.frequency.value=3200;
+ depth.Q.value=.33;
+
+ delay.delayTime.value=.375;
+ feedback.gain.value=.19;
+ wet.gain.value=.14;
+
+ master.connect(depth);
+ depth.connect(bus);
+
+ depth.connect(delay);
+ delay.connect(feedback);
+ feedback.connect(delay);
+ delay.connect(wet);
+ wet.connect(bus);
+
+ V8.music={
+  master,depth,delay,feedback,wet
+ };
+
+ V8.musicNext=ac.currentTime+.05;
+ V8.musicStep=0;
+}
+
+function v8Note(
+ hz,duration,volume,time,
+ waveType="sine",attack=.016,
+ endHz=0,detune=0
+){
+ if(!ac||!V8.music||muted||
+    !V8.musicEnabled||
+    V8.musicVoices>=28)return;
+
+ const o=ac.createOscillator();
+ const g=ac.createGain();
+
+ const t=max(ac.currentTime+.002,time);
+ const d=max(.025,duration);
+ const a=min(d*.38,attack);
+
+ o.type=waveType;
+ o.detune.value=detune;
+
+ o.frequency.setValueAtTime(max(1,hz),t);
+
+ if(endHz>0){
+  o.frequency.exponentialRampToValueAtTime(
+   max(1,endHz),t+d
+  );
+ }
+
+ g.gain.setValueAtTime(.0001,t);
+
+ g.gain.exponentialRampToValueAtTime(
+  max(.0002,volume),t+a
+ );
+
+ g.gain.exponentialRampToValueAtTime(
+  .0001,t+d
+ );
+
+ o.connect(g);
+ g.connect(V8.music.master);
+
+ V8.musicVoices++;
+
+ o.onended=()=>{
+  V8.musicVoices=max(0,V8.musicVoices-1);
+  try{o.disconnect();g.disconnect()}catch(e){}
+ };
+
+ o.start(t);
+ o.stop(t+d+.012);
+}
+
+function v8NoiseBeat(time,duration,volume,freq){
+ if(!ac||!noiseBuf||!V8.music||
+    muted||!V8.musicEnabled||
+    V8.musicVoices>=28)return;
+
+ const s=ac.createBufferSource();
+ const g=ac.createGain();
+ const f=ac.createBiquadFilter();
+
+ const t=max(ac.currentTime+.002,time);
+
+ s.buffer=noiseBuf;
+
+ f.type="bandpass";
+ f.frequency.value=freq;
+ f.Q.value=.64;
+
+ g.gain.setValueAtTime(.0001,t);
+
+ g.gain.linearRampToValueAtTime(
+  volume,t+.004
+ );
+
+ g.gain.exponentialRampToValueAtTime(
+  .0001,t+duration
+ );
+
+ s.connect(f);
+ f.connect(g);
+ g.connect(V8.music.master);
+
+ V8.musicVoices++;
+
+ s.onended=()=>{
+  V8.musicVoices=max(0,V8.musicVoices-1);
+  try{
+   s.disconnect();
+   f.disconnect();
+   g.disconnect();
+  }catch(e){}
+ };
+
+ s.start(t);
+ s.stop(t+duration+.02);
+}
+
+function v8MusicBar(step,time){
+ const bar=floor(step/16);
+ const pos=step%16;
+
+ const ambient=mode==="ready"||
+  mode==="tunnel"||choosing||
+  mode==="collapse"||mode==="dead";
+
+ const planar=!!F;
+ const dark=blackTime>0;
+ const capital=mode==="boss";
+
+ const intensity=clamp(
+  (capital?.35:.08)+
+  min(combo,12)*.036+
+  (V8.boost>0?.31:0)+
+  (P.over>0?.26:0)
+ );
+
+ /*
+  * 原创四小节和声骨架：
+  * Dm(add9) / Bbmaj7 / F(add9) / C(sus2)
+  */
+ const roots=[38,34,41,36,38,34,36,33];
+ const chords=[
+  [0,7,14,15],
+  [0,7,11,14],
+  [0,7,12,14],
+  [0,7,12,14],
+  [0,7,14,15],
+  [0,7,11,14],
+  [0,7,12,14],
+  [0,7,12,15]
  ];
-}
 
-function s7ObstacleHit(old,p,radius=0){
- if(F||!S7.gates.length)return null;
+ const root=roots[bar%8];
 
- const ext=[radius,radius,radius];
+ const hz=n=>440*pow(2,(n-69)/12);
 
- let first=2;
- let target=null;
+ const notes=chords[bar%8];
 
- for(const g of S7.gates){
-  const t=v7Sweep(
-   old,p,g.old,g.p,g.half,ext,g.shape
-  );
+ if(pos===0){
+  for(let i=0;i<notes.length;i++){
+   const n=root+notes[i]+12;
 
-  if(t>=0&&t<first){
-   first=t;
-   target=g;
+   v8Note(
+    hz(n),
+    ambient?3.95:2.44,
+    ambient?.039:.031,
+    time+i*.024,
+    "sine",
+    ambient?.42:.21,
+    0,
+    i%2?3:-3
+   );
   }
  }
 
- if(!target)return null;
-
- return {
-  obstacle:target,
-  p:lerp(old,p,first),
-  time:first
- };
-}
-
-function s7RouteTick(d,previous){
- if(!battle()||F||choosing)return;
- if(mode==="boss")return;
-
- S7.timer-=d;
-
- if(
-  !S7.current&&
-  S7.timer<=0&&
-  (sector>=2||wave>=3)
- ){
-  s7SpawnRoute();
+ if(ambient){
+  if(pos===0&&bar%2===0){
+   v8Note(
+    hz(root+31),3.2,.029,
+    time+.17,"sine",.27
+   );
+  }
+  return;
  }
 
- const route=S7.current;
+ const bassPattern=capital?
+  [0,3,6,8,10,14]:
+  [0,6,8,14];
 
- if(!route)return;
+ if(bassPattern.includes(pos)&&
+    (!planar||pos===0||pos===8)){
+  const pitch=root+
+   (pos===14?7:pos===6?12:0);
 
- route.age+=d;
+  v8Note(
+   hz(pitch),
+   dark?.54:.31,
+   .081+intensity*.028,
+   time,"triangle",.015,
+   hz(pitch)*.994
+  );
 
- const speed=route.speed*
+  v8Note(
+   hz(pitch-12),
+   .37,.063,
+   time,"sine",.013
+  );
+ }
+
+ const kick=capital?
+  [0,4,6,8,12,14]:
+  [0,4,8,12];
+
+ if(!planar&&!dark&&kick.includes(pos)){
+  v8Note(
+   128,.185,
+   .13+intensity*.055,
+   time,"sine",.005,43
+  );
+
+  v8Note(
+   56,.245,.071,
+   time+.009,"sine",.009,36
+  );
+ }
+
+ if(!dark&&!planar&&
+    (pos===4||pos===12)){
+  v8NoiseBeat(time,.145,.067,1560);
+
+  v8Note(
+   183,.108,.04,
+   time,"triangle",.005,119
+  );
+ }
+
+ if(!dark&&!planar&&
+    pos%4===2&&intensity>.22){
+  v8NoiseBeat(
+   time,.061,.026,4800
+  );
+ }
+
+ /*
+  * 八小节主题，局部休止避免循环疲劳。
+  */
+ const motif=[
+  74,null,77,null,
+  81,null,79,null,
+  77,null,76,null,
+  74,null,69,null,
+
+  70,null,74,null,
+  77,null,null,79,
+  77,null,74,null,
+  72,null,null,null,
+
+  69,null,72,null,
+  77,null,81,null,
+  79,null,77,null,
+  72,null,69,null,
+
+  67,null,72,null,
+  74,null,79,null,
+  76,null,74,null,
+  72,null,null,null
+ ];
+
+ const note=motif[step%motif.length];
+
+ if(note!==null&&
+    (planar?pos%4===0:
+     intensity>.26||pos%4===0)){
+  const f=hz(note-(dark?12:0));
+
+  v8Note(
+   f,
+   planar?.91:.49,
+   planar?.044:.039,
+   time,"sine",.024
+  );
+
+  v8Note(
+   f*2.002,
+   .19,.009,
+   time+.006,"sine",.011
+  );
+
+  if(intensity>.69&&pos%4===0){
+   v8Note(
+    f*.5,.58,.026,
+    time+.035,"triangle",.043
+   );
+  }
+ }
+}
+
+function v8MusicFrame(){
+ if(!ac||paused||
+    ac.state!=="running")return;
+
+ v8MusicInit();
+
+ const m=V8.music;
+ const t=ac.currentTime;
+
+ const ambient=mode==="ready"||
+  mode==="dead"||choosing||
+  mode==="tunnel"||mode==="collapse";
+
+ const volume=muted||!V8.musicEnabled?
+  .0001:
+  ambient?.52:
+  V8.duck>0?.39:
+  P.over>0?.53:.72;
+
+ m.master.gain.setTargetAtTime(
+  volume,t,V8.duck>0?.019:.13
+ );
+
+ const freq=blackTime>0?
+  940:F?1750:ambient?2180:3650;
+
+ m.depth.frequency.setTargetAtTime(
+  freq,t,.15
+ );
+
+ if(muted||!V8.musicEnabled){
+  V8.musicNext=t+.05;
+  return;
+ }
+
+ if(!V8.musicNext||
+    V8.musicNext<t-.15){
+  V8.musicNext=t+.035;
+ }
+
+ const bpm=112;
+ const stepDuration=60/bpm/4;
+
+ let guard=0;
+
+ while(
+  V8.musicNext<t+.145&&
+  guard++<5
+ ){
+  v8MusicBar(
+   V8.musicStep++,
+   V8.musicNext
+  );
+
+  V8.musicNext+=stepDuration;
+ }
+}
+
+/* ---------- 受限目标运动预测 ---------- */
+
+function v8PredictTarget(e,p){
+ if(!e||!e.v8Velocity||
+    e.age<1.7||e.type==="boss"){
+  return e.p;
+ }
+
+ const flight=min(
+  .28,
+  dist(p,e.p)/
+   max(15,(stats.rail?90:76)*propagation())
+ );
+
+ const q=mul(e.v8Velocity,flight*.67);
+
+ return add(
+  e.p,
+  [
+   clamp(q[0],-.88,.88),
+   clamp(q[1],-.58,.58),
+   clamp(q[2],-1.1,1.1)
+  ]
+ );
+}
+
+function v8TrackEnemy(e,old,d){
+ const velocity=mul(
+  sub(e.p,old),
+  1/max(.0001,d)
+ );
+
+ const safe=velocity.map(
+  v=>clamp(v,-28,28)
+ );
+
+ e.v8Velocity=e.v8Velocity?
+  lerp(e.v8Velocity,safe,1-exp(-11*d)):
+  safe;
+}
+
+/* ---------- 共鸣驾驶舱信息 ---------- */
+
+function v8HUD(){
+ if(!battle()||choosing||paused||F)return;
+
+ const x=W<650?13:24;
+ const y=W<650?91:108;
+
+ const active=V8.boost>0;
+ const k=active?
+  V8.boost/3.15:V8.energy/100;
+
+ if(!active&&k<.01)return;
+
+ const width=W<650?82:111;
+
+ vec(
+  active?"DRIVE "+V8.boost.toFixed(1):
+   "RESONANCE",
+  x,y,8,
+  active?"#e0c298":"#9bbdc9"
+ );
+
+ bar(
+  x,y+6,width,1.75,k,
+  active?"#dfbd86":"#8dbfca"
+ );
+}
+
+}
+
+/* =================================================
+   升级主程序
+   ================================================= */
+
+function upgrade(original){
+ let s=original;
+
+ check(
+  s.includes('const KEY="RV7.THE.SILENT.GEOMETRY.1"'),
+  "输入不是目标 V7 源码，或已经被升级"
+ );
+
+ check(
+  s.includes("/* RIFT VECTOR V7 SYSTEMS */"),
+  "缺少 V7 SYSTEMS"
+ );
+
+ check(
+  s.includes("/* RV65 RUNTIME BEGIN */"),
+  "缺少 RV65 完整运行模块"
+ );
+
+ check(
+  !s.includes("RV8.THE.RESONANT.ABYSS.1"),
+  "禁止重复升级 V8"
+ );
+
+ const locks=captureLocks(s);
+
+ const makeSpaceOriginal=uniqueRegion(
+  s,
+  "function makeSpace(){",
+  "const spaceTexture=makeSpace();"
+ );
+
+ let changes=0;
+
+ function one(a,b){
+  const n=count(s,a);
+
+  check(
+   n===1,
+   "源码锚点匹配失败："+a.slice(0,105)+
+   "；实际出现 "+n+" 次"
+  );
+
+  s=s.replace(a,()=>b);
+  changes++;
+ }
+
+ function block(a,b,replacement){
+  const text=region(s,a,b);
+  one(text,replacement);
+ }
+
+ function scoped(start,end,a,b){
+  const text=region(s,start,end);
+
+  check(
+   count(text,a)===1,
+   "局部锚点匹配失败："+a.slice(0,100)+
+   " / "+start
+  );
+
+  one(text,text.replace(a,()=>b));
+ }
+
+ function many(a,b,n){
+  check(
+   count(s,a)===n,
+   "多点锚点数量不符："+a
+  );
+
+  s=s.split(a).join(b);
+  changes++;
+ }
+
+ log("✓ 输入标识为 RIFT VECTOR V7");
+ log("✓ 已提取八个不可变保护区");
+
+ progress(10);
+
+ /* ---------- 标题、版本、存档 ---------- */
+
+ one(
+  "RIFT VECTOR V7 — THE SILENT GEOMETRY · 沉默的几何",
+  "RIFT VECTOR V8 — THE RESONANT ABYSS · 深渊共鸣"
+ );
+
+ one(
+  "RV7 / THE SILENT GEOMETRY",
+  "RV8 / THE RESONANT ABYSS"
+ );
+
+ one(
+  'vec("THE SILENT GEOMETRY",',
+  'vec("THE RESONANT ABYSS",'
+ );
+
+ one('vec("V7",','vec("V8",');
+
+ one(
+  "裂 隙 航 迹  ·  沉 默 的 几 何",
+  "裂 隙 航 迹  ·  深 渊 共 鸣"
+ );
+
+ one(
+  'title:"THE SILENT GEOMETRY",',
+  'title:"THE RESONANT ABYSS",'
+ );
+
+ many("version:7,","version:8,",2);
+
+ block(
+  'const KEY="RV7.THE.SILENT.GEOMETRY.1";',
+  "function persist(){",
+`const KEY="RV8.THE.RESONANT.ABYSS.1";
+
+let db={
+ best:0,axes:null,run:null,seen:{},
+ auto:true,mute:false,music:true
+};
+
+let storageOK=true;
+
+{
+ const history=[
+  KEY,
+  "RV7.THE.SILENT.GEOMETRY.1",
+  "RV65.THE.LAST.DIMENSION.1",
+  "RV6.THE.UNFOLDING.1",
+  "RV5.LAST.SIGNAL.1",
+  "RV4.SILENT.TIDES.1",
+  "RV3.FOLDING.LIGHT.1"
+ ];
+
+ let selected=false;
+
+ try{
+  for(const key of history){
+   let a=null;
+
+   try{
+    const raw=localStorage.getItem(key);
+    if(!raw)continue;
+    a=JSON.parse(raw);
+   }catch(e){
+    continue;
+   }
+
+   if(!a||typeof a!=="object"||
+      Array.isArray(a))continue;
+
+   if(!selected){
+    for(const k of [
+     "best","axes","run","seen",
+     "auto","mute","music"
+    ]){
+     if(Object.prototype.hasOwnProperty.call(a,k)){
+      db[k]=a[k];
+     }
+    }
+
+    selected=true;
+   }
+
+   db.best=Math.max(
+    0,Number(db.best)||0,
+    Number(a.best)||0
+   );
+
+   if(key===KEY)break;
+  }
+
+  if(!db.seen||typeof db.seen!=="object"||
+     Array.isArray(db.seen)){
+   db.seen={};
+  }
+
+  if(db.run&&(
+     typeof db.run!=="object"||
+     !Number.isFinite(Number(db.run.sector))||
+     !Number.isFinite(Number(db.run.wave))
+  )){
+   db.run=null;
+  }
+
+  localStorage.setItem(KEY,JSON.stringify(db));
+ }catch(e){
+  storageOK=false;
+ }
+}
+
+`
+ );
+
+ log("✓ 独立 V8 存档键与旧档只读继承");
+
+ /* ---------- 写入实际运行模块 ---------- */
+
+ one(
+  "/* RIFT VECTOR V7 SYSTEMS */",
+  "/* RIFT VECTOR V8 / RESONANT ABYSS */\n"+
+   functionBody(v8Runtime)+
+   "\n/* RIFT VECTOR V7 SYSTEMS */"
+ );
+
+ one(
+  "function reset(){\n rvReset();",
+  "function reset(){\n v8ResetState();\n rvReset();"
+ );
+
+ one(
+  "function update(d){\n rvTick(d);",
+  "function update(d){\n v8Tick(d);\n rvTick(d);"
+ );
+
+ log("✓ V8 核心运行模块写入");
+
+ progress(22);
+
+ /* ---------- 连续空间过渡 ---------- */
+
+ one(
+  "rv65BeginFold(F);\n foldCount++;",
+  "rv65BeginFold(F);\n v8BeginMorph(F,true);\n foldCount++;"
+ );
+
+ one(
+  'const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];',
+  'const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];\n v8BeginMorph(f,false);'
+ );
+
+ one(
+  "dimension=smooth(f.time/1.72);",
+  "dimension=v8Curve(f.time/1.72);\n  v8Morph(f,dimension);"
+ );
+
+ one(
+  "moveToPlane();P.cool=0;P.inv=1;dimension=1;clearInput();",
+  "v8Morph(f,1);P.cool=0;P.inv=1;dimension=1;clearInput();"
+ );
+
+ one(
+  "dimension=1-smooth(f.time/1.82);",
+  "dimension=1-v8Curve(f.time/1.82);\n  v8Morph(f,1-dimension);"
+ );
+
+ scoped(
+  "function updateFold(d){",
+  "function predictedPlayer(seconds){",
+  "restoreSpace();",
+  "v8Morph(f,1);"
+ );
+
+ one(
+  "P.vx=P.vy=0;P.inv=1.15;F=null;dimension=0;clearInput();ui();",
+`P.vx=P.vy=0;P.inv=1.15;
+   F=null;dimension=0;clearInput();ui();
+
+   if(V8.handoff){
+    const deadBoss=V8.handoff;
+    V8.handoff=null;
+    beginCollapse(deadBoss);
+   }`
+ );
+
+ scoped(
+  "function damage(e,n,kind=",
+  "function hurt(n){",
+  "beginCollapse(e);",
+`if(folded()){
+    V8.handoff=e;
+
+    const exitPoint=[
+     clamp(e.p[0],-11,11),
+     clamp(e.foldY??e.y,-4.5,4.5),
+     min(-3.2,e.p[2]-8)
+    ];
+
+    e.p=exitPoint;
+    finishFold();
+   }else{
+    beginCollapse(e);
+   }`
+ );
+
+ scoped(
+  "function entities(d){",
+  "function effects(d){",
+  "const space=propagation(),flight=d*space,plane=folded();",
+  "const space=propagation(),flight=d*space,plane=folded();\n if(V8.handoff)return;"
+ );
+
+ /*
+  * 取消旧版本额外绘制的跨维度连接线。
+  * 实体本身已经进行连续三维坐标变换。
+  */
+ block(
+  '  if(F.state!=="run"){\n   const energy=sin(k*PI);',
+  "  const bx=d.boundary,bz=bx*.89;",
+  '  if(F.state!=="run")return;\n'
+ );
+
+ /*
+  * 防止主循环在同一次更新中既启动过渡，
+  * 又继续推进旧坐标系的实体。
+  */
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "if(!battle())return;\n\n if(!F){",
+  'if(!battle()||V8.handoff||F&&F.state!=="run")return;\n\n if(!F){'
+ );
+
+ log("✓ 实体、弹道、导弹、轨迹连续重映射");
+ log("✓ 二维击毁 Boss 的空间交接");
+
+ progress(35);
+
+ /* ---------- 开局、编队与节奏 ---------- */
+
+ one(
+  'mode="launch";stage=0;sound("launch");announce("轨道许可已确认 · 引擎启动",2.2);ui();',
+`mode="launch";stage=0;
+ V8.intro=true;
+ P.meter=58;
+ tone(74,215,.67,.14,"triangle");
+ hiss(.47,.064,970);
+ announce("推进许可 · 战斗系统上线",1.15);
+ ui();`
+ );
+
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "stage<3.6",
+  "stage<.55"
+ );
+
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "if(stage>3.8)",
+  "if(stage>.56)"
+ );
+
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "dimension=1-smooth(stage/3.1);",
+  "dimension=1-v8Curve(stage/.94);"
+ );
+
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "if(stage>=3.1)",
+  "if(stage>=.94)"
+ );
+
+ scoped(
+  "function renderLaunch(){",
+  "function drawCore(e){",
+  "1-smooth(stage/2.4)",
+  "1-smooth(stage/.91)"
+ );
+
+ scoped(
+  "function renderLaunch(){",
+  "function drawCore(e){",
+  "-31+stage*7.6",
+  "-31+stage*51.8"
+ );
+
+ scoped(
+  "function renderLaunch(){",
+  "function drawCore(e){",
+  "smooth(stage/.82)*11",
+  "smooth(stage/.39)*11"
+ );
+
+ many(
+  "smooth(stage/2.66)",
+  "smooth(stage/.84)",
+  2
+ );
+
+ scoped(
+  "function hudDraw(){",
+  "function skillsUI(){",
+  'mode==="launch"?stage/3.8:1',
+  'mode==="launch"?stage/.56:1'
+ );
+
+ one(
+  "stage=groupIndex=0;spawnClock=.55;",
+  "stage=groupIndex=0;spawnClock=sector===1&&n===1?.035:.36;"
+ );
+
+ one(
+  "const i=groupIndex++;\n rvGroup(i);",
+`const i=groupIndex++;
+ rvGroup(i);
+
+ if(sector===1&&wave===1&&i<2){
+  v8FirstWing(i);
+  formationSerial++;
+  return;
+ }`
+ );
+
+ one(
+  "const groups=early?3+wave:min(7,3+wave+floor((sector-1)/4));",
+  "const groups=sector===1&&wave===1?5:early?3+wave:min(7,3+wave+floor((sector-1)/4));"
+ );
+
+ one(
+  "const baseline=sector===1&&wave===1?5.6:early?4.82:4.28;",
+  "const baseline=sector===1&&wave===1?3.62:early?4.21:4.08;"
+ );
+
+ one(
+  "const limit=early?7:min(16,8+floor(level*.9));",
+  "const limit=early?8:min(16,8+floor(level*.9));"
+ );
+
+ one(
+  "e.shield=max(0,e.shield-n*.22);",
+  "e.shield=max(0,e.shield-n*(sector===1?.53:.37));"
+ );
+
+ one(
+  "guardian.shield=max(0,guardian.shield-n*.52);",
+  "guardian.shield=max(0,guardian.shield-n*.68);"
+ );
+
+ scoped(
+  "function shoot(){",
+  "function overDuration(){",
+  "plane?planarAim(t,p):t.p",
+  "plane?planarAim(t,p):v8PredictTarget(t,p)"
+ );
+
+ scoped(
+  "function shoot(){",
+  "function overDuration(){",
+  "P.fire=max(.095,.137-lv(\"reactor\")*.009);",
+  'P.fire=max(.082,.128-lv("reactor")*.008)*(V8.boost>0?.81:1);'
+ );
+
+ one(
+  "*(P.amp>0?1.13:1),age:0,hit:new Set()",
+  "*(P.amp>0?1.13:1)*(V8.boost>0?1.18:1),age:0,hit:new Set()"
+ );
+
+ one(
+  "for(const e of enemies.slice()){updateEnemy(e,d);if(!battle())return;rvEnemyUpdate(e,d);if(!battle())return}",
+`for(const e of enemies.slice()){
+  const oldPosition=e.p.slice();
+
+  updateEnemy(e,d);
+
+  if(!battle()||V8.handoff)return;
+
+  rvEnemyUpdate(e,d);
+
+  if(!battle()||V8.handoff)return;
+
+  if(!e.dead)v8TrackEnemy(e,oldPosition,d);
+ }`
+ );
+
+ log("✓ 短开场与首批先锋编队");
+ log("✓ 主炮受限运动预测");
+ log("✓ 第一星域破盾节奏调整");
+
+ progress(46);
+
+ /* ---------- 战斗反馈 ---------- */
+
+ one(
+  "rvHit(e,n,kind,source);\n e.hp-=n;e.hit=.09;",
+`v8HitFeedback(e,n,kind,source);
+ rvHit(e,n,kind,source);
+ e.hp-=n;e.hit=.09;`
+ );
+
+ one(
+  "e.dead=true;combo=min(24,combo+1);comboTime=3.8;record.kills++;",
+`e.dead=true;
+  combo=min(24,combo+1);
+  comboTime=4.25;
+  record.kills++;
+  v8KillFeedback(e);`
+ );
+
+ scoped(
+  "function rvHit(e,n,kind,source){",
+  "function rvShield(",
+  'rvSound("hit",beam?.63:.89);',
+  "/* V8: layered impact synthesis */"
+ );
+
+ scoped(
+  "function sound(k,n=1){",
+  'let P,mode="ready"',
+  'case "gun":tone(980,128,.089,.034,"triangle");tone(180,62,.1,.034);break;',
+`case "gun":
+  tone(640,157,.068,.039,"triangle");
+  tone(161,72,.105,.047);
+  hiss(.034,.019,1960);
+  break;`
+ );
+
+ scoped(
+  "function sound(k,n=1){",
+  'let P,mode="ready"',
+  'case "kill":tone(285*pow(1.05946,min(12,n)),405*pow(1.05946,min(12,n)),.15,.048);break;',
+`case "kill":{
+  const pitches=[0,3,5,7,10,12];
+  const h=220*pow(2,pitches[n%6]/12);
+  tone(h,h*1.005,.21,.042);
+  if(n%4===0)tone(h*1.5,h*1.5,.31,.037,"sine",.047);
+  break;
+ }`
+ );
+
+ one(
+  "rv6WeaponFX();\n  rv6EvolutionArt();",
+  "rv6WeaponFX();\n  v8WorldFX();\n  rv6EvolutionArt();"
+ );
+
+ one(
+  "hudDraw();rvHUD();s7HUD();skillsUI();cardUI();",
+  "hudDraw();rvHUD();s7HUD();v8HUD();skillsUI();cardUI();"
+ );
+
+ one(
+  "e.hit/.09*.53,1,0,e.type",
+  "e.hit/.09*.79,1,0,e.type"
+ );
+
+ one(
+  "const size=a.rv6Child?.017:stats.rail?.037:.028;",
+  "const size=a.rv6Child?.021:stats.rail?.043:V8.boost>0?.043:.034;"
+ );
+
+ one(
+  "const r=.059+.036*k;",
+  "const r=.069+.042*k;"
+ );
+
+ one(
+  "clamp(max(R6.impact,RV65.flash*.44))",
+  "clamp(max(R6.impact,RV65.flash*.44,V8.impact*.61))"
+ );
+
+ one(
+  "vec2 shift=p*uHit*.0035;",
+  "vec2 shift=p*uHit*.00185;"
+ );
+
+ one(
+  "col+=glow*.019;",
+  "col+=glow*.023;"
+ );
+
+ log("✓ WebGL 三维命中碎片与局部冲击");
+ log("✓ 共鸣驱动与连杀奖励");
+
+ progress(57);
+
+ /* ---------- 巨型遗迹与航道 ---------- */
+
+ scoped(
+  "function s7SpawnRoute(){",
+  "function s7RouteOffset(route){",
+  "z:-63,",
+  "z:-150,"
+ );
+
+ scoped(
+  "function s7SpawnRoute(){",
+  "function s7RouteOffset(route){",
+  "p:[centerX,centerY,-63],",
+  "p:[centerX,centerY,route.z],"
+ );
+
+ scoped(
+  "function s7SpawnRoute(){",
+  "function s7RouteOffset(route){",
+  "old:[centerX,centerY,-63],",
+  "old:[centerX,centerY,route.z],"
+ );
+
+ one(
+  "S7.timer=sector===1?5.6:2.9;",
+  "S7.timer=sector===1?2.15:1.25;"
+ );
+
+ scoped(
+  "function s7RouteTick(d,previous){",
+  "function s7DomainStart(seconds){",
+  "(sector>=2||wave>=3)",
+  "(sector>=2||wave>=2)"
+ );
+
+ scoped(
+  "function s7RouteTick(d,previous){",
+  "function s7DomainStart(seconds){",
+  "const speed=route.speed*\n  (P.boost>.28?1.12:1);",
+`const farSpeed=1+1.19*smooth(
+  (-route.z-42)/86
+ );
+
+ const speed=route.speed*farSpeed*
   (P.boost>.28?1.12:1);
 
- route.z+=speed*d;
+ route.currentSpeed=speed;`
+ );
 
- const shift=s7RouteOffset(route);
+ scoped(
+  "function s7RouteTick(d,previous){",
+  "function s7DomainStart(seconds){",
+  "S7.timer=max(2.6,5.9-sector*.29);",
+  "S7.timer=max(1.8,4.25-sector*.21);"
+ );
 
- const ext=[.46,.34,.53];
+ scoped(
+  "function s7RouteFX(){",
+  "function s7HUD(){",
+  "const a=smooth((-route.z-2)/6);",
+`const a=smooth((-route.z-2)/6)*
+   smooth((route.z+107)/45);`
+ );
 
- for(const g of S7.gates){
-  g.old=[...g.p];
+ scoped(
+  "function s7HUD(){",
+  "const S7_PART_CACHE=",
+  "const t=-route.z/route.speed;",
+`let t=0;
+  for(let z=route.z;z<0;z+=2){
+   const dz=min(2,-z);
 
-  g.p=[
-   g.x+shift[0],
-   g.y+shift[1],
-   route.z+g.z
-  ];
-
-  g.hot=max(0,g.hot-d*3.2);
-
-  if(route.hit||g.hit)continue;
-
-  const t=v7Sweep(
-   previous,P.p,g.old,g.p,
-   g.half,ext,g.shape
-  );
-
-  if(t<0)continue;
-
-  g.hit=true;
-  route.hit=true;
-  g.hot=1;
-
-  if(P.dash>0||P.inv>.25){
-   spark(P.p,7,"#a7ccd3",.61);
-   score+=65;
-  }else{
-   hurt(8+min(7,sector));
-
-   if(!battle())return;
-
-   spark(P.p,10,"#d1a67d",.72);
-   tone(117,36,.33,.075);
-  }
- }
-
- if(S7.sample&&!S7.sample.taken){
-  const a=S7.sample;
-
-  a.old=[...a.p];
-
-  a.p=[
-   route.cx+shift[0],
-   route.cy+shift[1],
-   route.z
-  ];
-
-  const t=v7Sweep(
-   previous,P.p,a.old,a.p,
-   [1.26,1.24,1.25],
-   [.26,.21,.23],1
-  );
-
-  if(t>=0){
-   a.taken=true;
-   S7.insight=7.2+min(2.8,sector*.26);
-
-   P.meter=min(100,P.meter+8);
-   score+=240;
-
-   rvSound("core");
-
-   announce(
-    "四维采样完成 · 主炮可绕过护卫屏障",
-    2.8
+   t+=dz/(
+    route.speed*(1+1.19*smooth((-z-42)/86))*
+    (P.boost>.28?1.12:1)
    );
-  }
- }
-
- if(!route.passed&&route.z>12.5){
-  route.passed=true;
-
-  if(!route.hit){
-   score+=180+sector*25;
-
-   P.shield=min(P.maxShield,P.shield+5);
-
-   S7.exposure=max(0,S7.exposure-14);
-
-   tone(392,587,.21,.04);
-  }
- }
-
- if(route.z>26){
-  S7.gates.length=0;
-  S7.current=null;
-  S7.sample=null;
-
-  S7.timer=max(2.6,5.9-sector*.29);
- }
-}
-
-/* -------------------------------------------------
-   演化黑域。
-   原驾驶动力学不改；新增局部弹道传播机制。
-   ------------------------------------------------- */
-
-function s7DomainStart(seconds){
- const r=randomStream(s7Seed(309+S7.serial));
-
- S7.field={
-  mode:sector<3?0:sector<5?1:2,
-  age:0,
-  life:seconds,
-  phase:r()*T,
-  cx:(r()-.5)*5.4,
-  cy:(r()-.5)*2.5
- };
-
- if(sector>=3){
-  announce(
-   sector<5?
-    "黑域潮汐 · 银蓝窗口内弹道传播恢复":
-    "双层黑域 · 两条光速边界正在交错",
-   3.2
-  );
- }
-}
-
-function s7FieldCenter(){
- const a=S7.field;
-
- if(!a)return [0,0];
-
- return [
-  a.cx+sin(a.phase+a.age*.75)*2.75,
-  a.cy+cos(a.phase+a.age*.53)*1.18
- ];
-}
-
-function s7FieldFactor(p){
- const a=S7.field;
-
- if(!a||blackTime<=0||F||a.mode===0)return 1;
-
- const q=s7FieldCenter();
-
- const x=p[0]-q[0];
- const y=p[1]-q[1];
-
- const first=hypot(x*.82,y*1.2);
-
- const second=hypot(
-  (p[0]+q[0])*.81,
-  (p[1]+q[1])*1.18
+  }`
  );
 
- const radius=a.mode===2?
-  min(first,second):first;
+ /*
+  * 不使用整块模型缩放来实现生成动画。
+  * 采用片元覆盖率渐进显现。
+  */
 
- const windowStrength=1-smooth((radius-1.5)/2.1);
-
- const depthWave=.5+.5*sin(
-  a.age*1.4+p[2]*.17+a.phase
+ one(
+  "uniform vec4 uS7Material;",
+  "uniform vec4 uS7Material;\nuniform float uV8Reveal;"
  );
 
- return mix(
-  .75+.12*depthWave,
-  2.28,
-  windowStrength
- );
-}
-
-function s7Flight(p,d){
- return d*propagation()*s7FieldFactor(p);
-}
-
-/* -------------------------------------------------
-   黑暗森林广播危机
-   ------------------------------------------------- */
-
-function s7BroadcastTick(d){
- if(sector<5||F||!battle())return;
-
- S7.cool=max(0,S7.cool-d);
-
- const loud=P.over>0||locking;
-
- const emitted=
-  (P.heat>.015?4.8:0)+
-  (P.over>0?13.1:0)+
-  (locking?3.4:0);
-
- const decay=loud?1.4:
-  S7.insight>0?8.5:
-  P.heat>.015?1.3:6.2;
-
- S7.exposure=clamp(
-  S7.exposure+(emitted-decay)*d,
-  0,100
+ one(
+  "uKeyDirection uS7Material uS7Shadow",
+  "uKeyDirection uS7Material uS7Shadow uV8Reveal"
  );
 
- if(S7.exposure>=99.99&&
-    !S7.broadcast&&S7.cool<=0){
-
-  const p=predictedPlayer(.18);
-
-  S7.broadcast={
-   p:[p[0],p[1],-.1],
-   age:0,
-   warn:2.65,
-   radius:2.32,
-   fired:false,
-   life:3.24
-  };
-
-  S7.exposure=31;
-  S7.cool=10.2;
-
-  sound("alert");
-
-  announce(
-   "坐标暴露 · 离开被锁定的空间",
-   2.3
-  );
- }
-
- const a=S7.broadcast;
-
- if(!a)return;
-
- a.age+=d;
-
- if(!a.fired&&a.age>=a.warn){
-  a.fired=true;
-
-  if(
-   hypot(
-    P.p[0]-a.p[0],
-    P.p[1]-a.p[1]
-   )<a.radius&&P.dash<=0
-  ){
-   hurt(16+min(6,sector));
-
-   if(!battle())return;
-  }
-
-  for(const e of enemies.slice()){
-   if(e.dead||e.age<.65)continue;
-
-   const x=e.p[0]-a.p[0];
-   const y=e.p[1]-a.p[1];
-
-   if(hypot(x,y)<a.radius+e.r*.57){
-    damage(
-     e,e.type==="boss"?121:196,
-     "coordinate",a.p,false
-    );
-
-    if(!battle())return;
-   }
-  }
-
-  bullets=bullets.filter(b=>
-   hypot(
-    b.p[0]-a.p[0],
-    b.p[1]-a.p[1]
-   )>a.radius
+ one(
+  "vec3 n=normalize(vNormal);",
+`if(uV8Reveal>.0001){
+  float rv8Dither=fract(
+   dot(
+    floor(gl_FragCoord.xy),
+    vec2(.754877666,.569840296)
+   )
   );
 
-  tone(82,22,.82,.13);
-  R6.impact=max(R6.impact,.39);
+  if(rv8Dither<uV8Reveal)discard;
  }
 
- if(a.age>a.life)S7.broadcast=null;
-}
-
-function s7Tick(d){
- if(!battle()||choosing)return;
-
- S7.age+=d;
- S7.insight=max(0,S7.insight-d);
- S7.shock=max(0,S7.shock-d*1.8);
-
- if(F)return;
-
- if(S7.field){
-  S7.field.age+=d;
-
-  if(blackTime<=0)S7.field=null;
- }
-
- s7BroadcastTick(d);
-}
-
-function s7HighDimension(e,kind){
- return (
-  S7.insight>0&&
-  !F&&
-  (kind==="gun"||kind==="beam")&&
-  e.type!=="crystal"
+ vec3 n=normalize(vNormal);`
  );
-}
 
-/* -------------------------------------------------
-   三维建筑渲染。
-   近机区域压低装饰细节，不改变碰撞体。
-   ------------------------------------------------- */
-
-function s7DrawRoute(){
+ block(
+  "function s7DrawRoute(){",
+  "/* -------------------------------------------------\n   三维空间导航标记",
+`function s7DrawRoute(){
  if(!battle()||F||choosing)return;
 
  for(const g of S7.gates){
+  const visible=v8RouteVisibility(g);
+
+  if(visible<=.002)continue;
+
   const q=project(g.p);
 
   if(!q&&g.p[2]>16)continue;
 
   const mesh=g.shape===1?
-   S7_OCT:g.style===1?S7_ARMOR:S7_ARCH;
+   S7_OCT:V8_RUINS[g.style===1?1:0];
+
+  gl.uniform1f(
+   U.uV8Reveal,
+   1-visible
+  );
 
   draw(
    mesh,g.p,ID,g.half,
-   0,100,g.hot*.17,.81,1
+   0,100,g.hot*.24,.84,1
   );
  }
+
+ gl.uniform1f(U.uV8Reveal,0);
 
  const sample=S7.sample;
 
  if(sample&&!sample.taken){
-  draw(
-   S7_PROBE,
-   sample.p,
-   rot(visual*.37,visual*.29,visual*.19),
-   1.17,
-   0,100,0,.77
-  );
- }
-}
+  const v=smooth((sample.p[2]+145)/37);
 
-/* -------------------------------------------------
-   三维空间导航标记、窗口和广播切面
-   ------------------------------------------------- */
-
-function s7RouteFX(){
- if(!battle()||F||choosing)return;
-
- const route=S7.current;
-
- if(route&&route.z<-2){
-  const offset=s7RouteOffset(route);
-
-  const p=[
-   route.cx+offset[0],
-   route.cy+offset[1],
-   route.z+.07
-  ];
-
-  const a=smooth((-route.z-2)/6);
-
-  for(const s of [-1,1]){
-   for(const t of [-1,1]){
-    const x=p[0]+s*2.05;
-    const y=p[1]+t*1.59;
-    const z=p[2];
-
-    rv6Line(
-     [x,y,z],
-     [x-s*.53,y,z],
-     .024,RV6_ICE,.67*a
-    );
-
-    rv6Line(
-     [x,y,z],
-     [x,y-t*.41,z],
-     .024,RV6_ICE,.67*a
-    );
-   }
-  }
- }
-
- if(S7.field&&blackTime>0&&S7.field.mode>0){
-  const q=s7FieldCenter();
-
-  const total=S7.field.mode===2?2:1;
-
-  for(let j=0;j<total;j++){
-   const s=j?-1:1;
-
-   for(let i=0;i<14;i++){
-    const z=-34+i*2.5;
-
-    const d=.11*sin(
-     S7.field.phase+
-     S7.field.age*1.3+
-     i*.27
-    );
-
-    for(const edge of [-1,1]){
-     const p=[
-      q[0]*s+edge*(2.36+d),
-      q[1]*s-.86,
-      z
-     ];
-
-     const b=[
-      p[0],p[1]+1.72,z-.65
-     ];
-
-     rv6Line(
-      p,b,.016,
-      [.49,.69,.73],
-      .23,.04
-     );
-    }
-   }
-  }
- }
-
- const a=S7.broadcast;
-
- if(a){
-  const ratio=clamp(a.age/a.warn);
-
-  const radius=a.radius;
-
-  const color=a.fired?
-   [.91,.46,.29]:[.78,.61,.41];
-
-  for(let j=0;j<12;j++){
-   const theta=j*T/12;
-
-   const x=a.p[0]+cos(theta)*radius;
-
-   const y=a.p[1]+sin(theta)*radius;
-
-   const z=mix(-44,-.2,ratio);
-
-   rv6Line(
-    [x,y,-48],
-    [x,y,1.8],
-    a.fired?.035:.015,
-    color,
-    a.fired?.57:.12,
-    a.fired?.31:.24
-   );
-
-   rv6Line(
-    [x,y,z],
-    [
-     a.p[0]+cos(theta+.26)*radius,
-     a.p[1]+sin(theta+.26)*radius,
-     z
-    ],
-    .025,color,.71
-   );
-  }
-
-  if(a.fired){
-   rv6Disc(
-    a.p,2.25,
-    [.75,.47,.29],
-    .22*(1-clamp((a.age-a.warn)/.59)),
-    20
-   );
-  }
- }
-}
-
-function s7HUD(){
- if(!battle()||F||choosing||paused)return;
-
- const x=W<650?13:24;
-
- let y=H-(W<650?111:151);
-
- if(S7.insight>0){
-  vec(
-   "4D / "+S7.insight.toFixed(1),
-   x,y,9,"#add6d8"
-  );
-
-  y-=17;
-
-  for(const e of enemies){
-   if(e.dead||e.age<1)continue;
-
-   if(
-    e.type!=="boss"&&
-    e.type!=="sniper"&&
-    e.type!=="guard"
-   )continue;
-
-   const q=project(e.p);
-   if(!q)continue;
-
-   const s=clamp(q[2]*.56,4,14);
-
-   for(const side of [-1,1]){
-    line(
-     q[0]+side*s,q[1]-s*.43,
-     q[0]+side*s,q[1]+s*.43,
-     "#b5dadb",.88,.73
-    );
-   }
-  }
- }
-
- if(sector>=5){
-  vec(
-   "SIGNAL "+pad(S7.exposure,3),
-   x,y,8,
-   S7.exposure>76?"#d89679":"#8caebc"
-  );
-
-  bar(
-   x,y+5,86,1.7,
-   S7.exposure/100,
-   S7.exposure>76?"#d89679":"#789eae"
-  );
- }
-
- const route=S7.current;
-
- if(route&&route.z<0){
-  const t=-route.z/route.speed;
-
-  const names=[
-   "STATION",
-   "DYSON",
-   "CRYSTAL"
-  ];
-
-  if(W>660){
-   vec(
-    names[route.type]+" / "+t.toFixed(1),
-    W*.5,H*.84,8,
-    "#91b8c4",.5
-   );
-  }
- }
-
- const a=S7.broadcast;
-
- if(a&&!a.fired){
-  const q=project(a.p);
-
-  if(q){
-   vec(
-    (a.warn-a.age).toFixed(1),
-    q[0],
-    q[1]-clamp(q[2]*2.5,20,95),
-    10,"#e1ac7f",.5
-   );
-  }
- }
-}
-
-}
-
-/* -------------------------------------------------
-   真实舰体几何拆分与解体
-   ------------------------------------------------- */
-
-function v7Fracture(){
-
-/*
- * 原始 Mesh.finish() 在上传后会释放 CPU 顶点。
- * Builder 已在重舰与 Boss 网格释放前保留原始顶点。
- * 只对指定巨舰保存，不缓存所有战机或场景。
- */
-
-const S7_PART_CACHE=new Map();
-
-function s7SplitMesh(mesh,key,big){
- if(S7_PART_CACHE.has(key)){
-  return S7_PART_CACHE.get(key);
- }
-
- const data=mesh.s7CPU;
-
- if(!data||data.length<39){
-  throw Error("V7 缺少舰体原始几何数据："+key);
- }
-
- const buckets=new Map();
-
- const cellX=big?1.42:1.19;
- const cellZ=big?1.31:1.36;
-
- for(let i=0;i<data.length;i+=39){
-  const x=(
-   data[i]+data[i+13]+data[i+26]
-  )/3;
-
-  const y=(
-   data[i+1]+data[i+14]+data[i+27]
-  )/3;
-
-  const z=(
-   data[i+2]+data[i+15]+data[i+28]
-  )/3;
-
-  const ix=floor((x+.27)/cellX);
-  const iz=floor((z+.29)/cellZ);
-  const iy=y>1.05?1:0;
-
-  const id=ix+"/"+iy+"/"+iz;
-
-  if(!buckets.has(id)){
-   buckets.set(id,[]);
-  }
-
-  const a=buckets.get(id);
-
-  for(let j=0;j<39;j++){
-   a.push(data[i+j]);
-  }
- }
-
- const pieces=[];
-
- for(const a of buckets.values()){
-  const center=[0,0,0];
-
-  const n=a.length/13;
-
-  for(let i=0;i<a.length;i+=13){
-   center[0]+=a[i]/n;
-   center[1]+=a[i+1]/n;
-   center[2]+=a[i+2]/n;
-  }
-
-  let radius=.01;
-
-  for(let i=0;i<a.length;i+=13){
-   a[i]-=center[0];
-   a[i+1]-=center[1];
-   a[i+2]-=center[2];
-
-   radius=max(
-    radius,
-    hypot(a[i],a[i+1],a[i+2])
-   );
-  }
-
-  const chunk=new Mesh();
-  chunk.a=a;
-
-  pieces.push({
-   mesh:chunk.finish(),
-   center,
-   radius
-  });
- }
-
- S7_PART_CACHE.set(key,pieces);
- return pieces;
-}
-
-/*
- * 补充闭合实体装甲块。
- * 原舰体三角面分片负责结构撕裂；
- * 这些闭合板件负责近景翻滚、厚度与热边缘。
- */
-
-const S7_PLATES=(()=>{
- const result=[];
-
- for(let j=0;j<4;j++){
-  const m=new Mesh();
-
-  const w=.47+j*.048;
-  const l=.71-j*.045;
-
-  m.plate(
-   [
-    [-w,-l*.71],
-    [-w*.61,-l],
-    [w*.87,-l*.79],
-    [w,l*.68],
-    [w*.28,l],
-    [-w*.83,l*.72]
-   ],
-   -.12,.24,
-   j%2?MET:GRAY,.037
-  );
-
-  m.box(
-   0,.121,0,
-   w*1.31,.052,l*1.14,
-   DARK,.013
-  );
-
-  m.box(
-   -.21,.177,-.13,
-   .052,.021,.44,
-   j%2?AMBER:EDGE,.005
-  );
-
-  for(let i=0;i<3;i++){
-   m.box(
-    .14,.175,-.2+i*.19,
-    .19,.024,.052,
-    i===0?GOLD:MET,.004
-   );
-  }
-
-  result.push(m.finish());
- }
-
- return result;
-})();
-
-function s7EnemyRotation(e){
- return rot(
-  .04,
-  sin(e.age*.32)*.09,
-  sin(e.age*.51)*.049
- );
-}
-
-function s7Break(e,kind){
- const big=e.type==="boss";
-
- const n=s7Seed(
-  127+S7.serialKill++*37+
-  (e.rvBoss||0)*31
- );
-
- const r=randomStream(n);
-
- const variant=
-  kind==="gravity"||
-  kind==="core"||
-  kind==="coordinate"?2:
-  kind==="beam"||kind==="ram"?1:
-  floor(r()*3);
-
- const scale=modelScale(e)*
-  (F?1-.35*dimension:1);
-
- const baseR=s7EnemyRotation(e);
-
- const wreck={
-  type:e.type,
-  p:[...e.p],
-  origin:[...e.p],
-  age:0,
-  life:big?3.09:2.32,
-  big,
-  variant,
-  seed:n,
-  pieces:[],
-  events:[],
-  core:0,
-  burst:0,
-  scale,
-  step:0,
-  folded:!!F,
-  rotation:baseR
- };
-
- function attach(mesh,key,R){
-  const parts=s7SplitMesh(mesh,key,big);
-
-  for(const part of parts){
-   const o=transform(R,mul(part.center,scale));
-
-   if(F)o[1]*=max(.1,1-dimension*.91);
-
-   const dir=norm(
-    add(o,[
-     (r()-.5)*1.5,
-     (r()-.5)*1.6,
-     (r()-.5)*1.2
-    ])
-   );
-
-   const speed=
-    (big?2.4:1.61)+r()*(big?5.1:3.8);
-
-   const separation=
-    variant===1?
-     abs(o[0])*.039:
-     abs(o[2])*.043;
-
-   wreck.pieces.push({
-    mesh:part.mesh,
-    offset:o,
-    p:add(e.p,o),
-    last:add(e.p,o),
-    v:mul(dir,speed),
-    R,
-    spin:[
-     (r()-.5)*3.1,
-     (r()-.5)*3.4,
-     (r()-.5)*3.85
-    ],
-    angle:[0,0,0],
-    size:scale,
-    radius:part.radius*scale,
-    delay:.048+r()*.28+separation,
-    heat:.51+r()*.49,
-    phase:r()*T,
-    fire:r()<.35,
-    plate:false
-   });
-  }
- }
-
- attach(
-  models[e.type],
-  "HULL/"+e.type,
-  baseR
- );
-
- if(big&&e.rvBoss&&RV5_CAPITAL[e.rvBoss]){
-  const k=e.rvBoss;
-
-  const R=k===3||k===5?
-   combine(baseR,rot(0,0,world*.081)):
-   baseR;
-
-  attach(
-   RV5_CAPITAL[k],
-   "CAPITAL/"+k,
-   R
-  );
- }
-
- const plateCount=big?16:7;
-
- for(let i=0;i<plateCount;i++){
-  const side=i%2?1:-1;
-
-  const o=[
-   side*(.55+r()*(big?4.8:2.1)),
-   (r()-.5)*1.43,
-   (r()-.5)*(big?6.5:3.8)
-  ];
-
-  const v=[
-   side*(2+r()*5.7),
-   (r()-.36)*5.4,
-   (r()-.5)*5.7
-  ];
-
-  wreck.pieces.push({
-   mesh:S7_PLATES[i%S7_PLATES.length],
-   offset:o,
-   p:add(e.p,o),
-   last:add(e.p,o),
-   v,
-   R:rot(r(),r(),r()),
-   spin:[
-    (r()-.5)*7.4,
-    (r()-.5)*6.7,
-    (r()-.5)*7.2
-   ],
-   angle:[0,0,0],
-   size:.39+r()*.59,
-   radius:.81,
-   delay:.12+r()*.61,
-   heat:.57+r()*.43,
-   phase:r()*T,
-   fire:i%3!==0,
-   plate:true
-  });
- }
-
- const number=big?7:4;
-
- for(let i=0;i<number;i++){
-  const side=i%2?1:-1;
-
-  wreck.events.push({
-   time:.12+i*(big?.22:.24)+r()*.08,
-   offset:[
-    side*(.5+r()*(big?4.1:1.71)),
-    (r()-.5)*1.4,
-    (r()-.5)*(big?4.5:2.35)
-   ],
-   power:(big?1.1:.72)+r()*.67,
-   used:false
-  });
- }
-
- wrecks.push(wreck);
-
- /*
-  * 所有碎片复用缓存网格。
-  * 保留 Boss，限制连续重舰击毁时的并发量。
-  */
-
- if(wrecks.length>4){
-  const i=wrecks.findIndex(a=>!a.big);
-  if(i>=0)wrecks.splice(i,1);
- }
-
- silence=big?.13:.062;
-}
-
-function s7WreckTick(d){
- for(const a of wrecks){
-  a.age+=d;
-
-  const t=a.age/a.life;
-
-  const inward=
-   a.variant===2?
-    smooth((t-.31)/.29):0;
-
-  a.core=
-   smooth((t-.12)/.23)*
-   (1-smooth((t-.68)/.27));
-
-  a.burst=max(0,a.burst-d*3.7);
-
-  for(const e of a.events){
-   if(e.used||a.age<e.time)continue;
-
-   e.used=true;
-
-   const p=add(a.origin,e.offset);
-
-   spark(
-    p,
-    a.big?13:8,
-    a.variant===2?"#b5cbd3":"#d19a69",
-    e.power*.79
-   );
-
-   lights.push({
-    p,
-    life:.39,
-    power:(a.big?10:6)*e.power,
-    col:a.variant===2?
-     [.35,.62,.82]:[1,.34,.085]
-   });
-
-   a.burst=.94;
-
-   if(a.big||e.power>1.04){
-    tone(
-     83+e.power*29,
-     24,.51,.102
-    );
-
-    hiss(.27,.068,930);
-   }
-
-   R6.impact=max(
-    R6.impact,a.big?.48:.24
-   );
-  }
-
-  for(const p of a.pieces){
-   p.last=[...p.p];
-
-   if(a.age<p.delay)continue;
-
-   const time=a.age-p.delay;
-
-   if(a.variant===2){
-    const q=sub(a.origin,p.p);
-
-    const force=
-     (2.8+inward*13.5)/
-     (1+len(q)*.19);
-
-    p.v=add(
-     p.v,mul(norm(q),force*d)
-    );
-   }
-
-   if(a.variant===1){
-    p.v[0]+=sign(p.offset[0]||1)*
-     d*1.41*exp(-time*1.8);
-
-    p.v[2]-=d*.61;
-   }
-
-   if(a.variant===0){
-    p.v[1]-=d*.37;
-    p.v[2]-=d*.54;
-   }
-
-   p.v=mul(p.v,exp(-d*.39));
-   p.p=add(p.p,mul(p.v,d));
-
-   for(let j=0;j<3;j++){
-    p.angle[j]+=p.spin[j]*d*
-     (1+inward*.52);
-   }
-
-   p.heat=max(
-    0,p.heat-d*(p.plate?.39:.54)
-   );
-
-   /*
-    * 防止碎片在普通战斗中飞越玩家近裁面。
-    */
-   if(!a.big&&p.p[2]>-2.2){
-    p.v[2]=min(-.9,p.v[2]);
-   }
-  }
- }
-
- wrecks=wrecks.filter(a=>a.age<a.life);
-}
-
-function s7DrawWrecks(){
- for(const a of wrecks){
-  const t=clamp(a.age/a.life);
-
-  const late=1-smooth((t-.73)/.27);
-
-  const contract=a.variant===2?
-   1-.87*smooth((t-.53)/.4):1;
-
-  const amount=quality<.75?
-   (a.big?57:31):1000;
-
-  let count=0;
-
-  for(const p of a.pieces){
-   if(count>=amount&&p.plate)continue;
-
-   if(p.plate&&a.age<p.delay)continue;
-
-   const q=project(p.p);
-
-   if(!q||q[3]<1.3)continue;
-
-   const radius=p.radius*q[2];
-
-   if(
-    q[0]<-radius||
-    q[0]>W+radius||
-    q[1]<-radius||
-    q[1]>H+radius
-   )continue;
-
-   const R=combine(
-    p.R,
-    rot(
-     p.angle[0],
-     p.angle[1],
-     p.angle[2]
-    )
-   );
-
-   const k=p.size*
-    max(.003,late*contract);
-
-   if(k<.012)continue;
-
-   /*
-    * 以舰体核心及邻接结构的包围球
-    * 计算低成本局部光照遮蔽。
-    */
-
-   gl.uniform4f(
-    U.uS7Shadow,
-    a.origin[0],
-    a.origin[1],
-    a.origin[2],
-    (a.big?2.82:1.29)*
-     (1-smooth((t-.34)/.47))
-   );
-
-   gl.uniform4f(
-    U.uS7Material,
-    p.heat,
-    a.variant,
-    p.phase,
-    p.plate?1:0
-   );
-
-   const sy=a.folded?
-    max(.1,1-dimension*.88):1;
+  if(v>.01){
+   gl.uniform1f(U.uV8Reveal,1-v);
 
    draw(
-    p.mesh,p.p,R,
-    [k,k*sy,k],
-    dimension*.42,
-    100,
-    a.burst*.061,
-    .61+p.heat*.6,
-    .37
+    S7_PROBE,
+    sample.p,
+    rot(visual*.37,visual*.29,visual*.19),
+    1.17,0,100,0,.77
    );
 
-   count++;
-  }
-
-  gl.uniform4f(U.uS7Material,0,0,0,0);
-  gl.uniform4f(U.uS7Shadow,0,0,0,0);
- }
-}
-
-function s7WreckFX(){
- for(const a of wrecks){
-  const t=clamp(a.age/a.life);
-
-  const k=1-smooth((t-.71)/.29);
-
-  for(let i=0;i<a.pieces.length;i++){
-   const p=a.pieces[i];
-
-   if(!p.fire||a.age<p.delay||
-      p.heat<.09)continue;
-
-   if(quality<.78&&i%2)continue;
-
-   const direction=norm(
-    add(p.v,[.01,.16,-.03])
-   );
-
-   const size=
-    (.29+p.heat*.88)*
-    (.83+.17*sin(visual*23+p.phase));
-
-   const tail=sub(
-    p.p,mul(direction,size)
-   );
-
-   const color=a.variant===2?
-    [.37,.61,.76]:[.9,.4,.13];
-
-   rv6Line(
-    p.p,tail,
-    .065*p.size,
-    color,
-    .61*p.heat*k,0
-   );
-
-   rv6Line(
-    p.p,lerp(p.p,tail,.54),
-    .023*p.size,
-    [.91,.71,.44],
-    .71*p.heat*k,0
-   );
-
-   rv6Disc(
-    p.p,
-    .28*p.size,
-    color,
-    p.heat*.35*k,
-    8
-   );
-  }
-
-  const power=a.core;
-
-  if(power<.025)continue;
-
-  const radius=(a.big?1.17:.57)*
-   (.77+.23*sin(a.age*7));
-
-  rv6Disc(
-   a.origin,radius,
-   a.variant===2?
-    [.29,.47,.63]:[.88,.53,.27],
-   .4*power,24
-  );
-
-  /*
-   * 非完整圆形的三维剪切冲击面。
-   */
-  for(let j=0;j<3;j++){
-   const angle=j*2.094+a.seed*.00001;
-
-   const axis=[
-    cos(angle),sin(angle)*.27,sin(angle)
-   ];
-
-   const other=norm(
-    cross(axis,[0,1,.21])
-   );
-
-   const r=(a.big?7.8:3.4)*
-    smooth((t-.16-j*.068)/.53);
-
-   if(r<.1)continue;
-
-   rv6Loop(
-    a.origin,
-    axis,other,r,
-    [.69,.54,.37],
-    .018,
-    .27*power,
-    angle,
-    1.91,22
-   );
+   gl.uniform1f(U.uV8Reveal,0);
   }
  }
 }
 
-function s7PostCore(){
- let best=null;
- let value=0;
-
- for(const a of wrecks){
-  const v=a.core*(a.big?1:.44);
-
-  if(v>value){
-   value=v;
-   best=a;
-  }
- }
-
- if(!best)return [0,0,0,0];
-
- const q=project(best.origin);
-
- if(!q||q[3]<2)return [0,0,0,0];
-
- const radius=clamp(
-  q[2]*(best.big?6.9:3.3)/H,
-  .023,.31
+`
  );
 
- return [
-  q[0]/W,
-  1-q[1]/H,
-  radius,
-  value*(best.variant===2?1:.58)
- ];
-}
+ log("✓ -150 深空航道");
+ log("✓ 分段装甲、错层舱段与暴露横梁");
+ log("✓ 距离渐进显现与速度过渡");
 
-}
+ progress(67);
 
-/* -------------------------------------------------
-   V7 视界三维速度场
-   ------------------------------------------------- */
+ /* ---------- 原创音乐与混音 ---------- */
 
-function v7Horizon(){
-
-function s7PassMode(){
- const t=sectorTheme(sector);
-
- return (
-  t.structure+
-  floor(t.nebula*7)+
-  sector
- )%3;
-}
-
-function s7PassEnergy(){
- const t=horizonProgress();
-
- return smooth(t/.33)*
-  (1-smooth((t-.69)/.31));
-}
-
-function s7TunnelGeometry(){
- if(mode!=="tunnel")return;
-
- const t=horizonProgress();
- const k=s7PassEnergy();
-
- if(k<.006)return;
-
- const variant=s7PassMode();
- const theme=sectorTheme(sector);
-
- const count=quality<.77?43:84;
-
- for(let i=0;i<count;i++){
-  const st=dust[i+25];
-
-  const speed=1.16+st.k*.73;
-
-  const z=-119+(
-   (travel*speed+st.z*126)%126
-  );
-
-  const start=st.a+theme.tilt;
-
-  const radius=4.2+st.k*16.5;
-
-  function path(depth){
-   const bend=
-    variant===0?
-     .59*sin(depth*.03+t*2.1):
-    variant===1?
-     .23*sin(depth*.055+t*2.8):
-     .43*cos(depth*.036-t*3.3);
-
-   const angle=start+bend*k;
-
-   const stretch=1+.0048*depth;
-
-   let x=cos(angle)*radius*stretch;
-   let y=sin(angle)*radius*.67*stretch;
-
-   if(variant===1){
-    y*=.49+st.x*.61;
-
-    x+=sin(
-     depth*.061+st.a+t*2.8
-    )*.97*k;
-   }
-
-   if(variant===2){
-    x+=(st.x>.5?1:-1)*
-     sin(t*PI)*1.47;
-
-    y+=sin(depth*.05+st.a)*.75*k;
-   }
-
-   return [x,y,depth];
-  }
-
-  const span=
-   (2.1+st.k*6.4)*(1+k*1.57);
-
-  let previous=path(z);
-
-  const fade=
-   smooth((z+119)/18)*
-   (1-smooth((z-1)/6));
-
-  const color=i%9===0?
-   [.78,.58,.36]:
-   i%5===0?
-    [.46,.65,.77]:
-    [.58,.71,.78];
-
-  for(let j=1;j<=6;j++){
-   const a=j/6;
-
-   const p=path(z-span*a);
-
-   rv6Line(
-    previous,p,
-    .009+st.k*.016,
-    color,
-    k*fade*(1-a+.16)*.49,
-    k*fade*(1-a)*.41
-   );
-
-   previous=p;
-  }
- }
-}
-
-function s7Flight(d){
- cinematicAge+=d;
-
- const t=horizonProgress();
- const k=s7PassEnergy();
- const mode7=s7PassMode();
-
- const approach=smooth(t/.59);
- const exit=smooth((t-.59)/.41);
-
- const z=-7.6*approach+7.6*exit;
-
- const sweep=
-  mode7===0?1.17:
-  mode7===1?.73:1.41;
-
- const target=[
-  horizonSide*sweep*
-   sin(t*PI)*sin(t*PI*1.17+.5),
-  .74*sin(t*PI)+
-   .24*k*sin(t*PI*2.3),
-  z
- ];
-
- P.p=lerp(
-  cinemaOrigin,target,smooth(t/.31)
+ one(
+  '$("sound").textContent=muted?"MUTE":"SFX";',
+  '$("sound").textContent=muted?"MUTE":V8.musicEnabled?"MIX":"SFX";'
  );
 
- P.x=P.p[0];
- P.y=P.p[1];
+ one(
+  '$("sound").onclick=()=>{muted=!muted;db.mute=muted;persist();audio();ui()};',
+`$("sound").onclick=()=>{
+ audio();
 
- P.bank=damp(
-  P.bank,
-  -horizonSide*
-   (.17+.09*mode7)*
-   sin(t*PI*1.8)*k,
-  4.2,d
- );
-
- P.pitch=damp(
-  P.pitch,
-  .13*k*sin(t*PI*1.37),
-  3.9,d
- );
-
- P.boost=.17+.83*k;
- shake=0;
-
- travel+=d*(
-  17+
-  65*k+
-  55*exp(-pow((t-.59)/.125,2))
- );
-
- if(stage>=7.3){
-  P.bank=0;
-  P.pitch=0;
-  P.boost=0;
-  P.p=V();
-
-  enterSector();
- }
-}
-
-}
-
-/* -------------------------------------------------
-   着色器源代码变换
-   ------------------------------------------------- */
-
-function patchSky(src){
-
- /*
-  * 从旧版有限半径视界，改为整屏射线空间畸变。
-  */
-
- src=once(
-  src,
-  "uniform vec4 uHorizon;",
-  `uniform vec4 uHorizon;
-uniform vec4 uS7Pass;
-uniform vec3 uS7Tint;`,
-  "天空新增统一变量"
- );
-
- src=cut(
-  src,
-  " vec2 horizonUV=vec2(",
-  " vec3 ray=normalize(",
-  `
- vec2 uvScreen=(vScreen-uOffset)/uFocal;
-
- float s7T=clamp(uS7Pass.x,0.,1.);
- float s7Mode=uS7Pass.y;
- float s7Energy=uS7Pass.z;
- float s7Lean=uS7Pass.w;
-
- vec2 s7Coord=vec2(
-  vScreen.x*uAspect,
-  vScreen.y-.045
- );
-
- vec2 s7Plane=rvTurn(
-  s7Coord,
-  s7Lean
- );
-
- float s7Dist=length(s7Plane);
- float s7Cross=s7Plane.y+
-  .085*sin(s7Plane.x*2.3+s7T*3.1);
-
- float s7Mass=
-  .14+.56*smoothstep(.13,.61,s7T);
-
- float s7Lens=
-  s7Energy*s7Mass/
-  (.18+dot(s7Plane,s7Plane));
-
- float s7Shear=
-  s7Energy*.17/
-  (.23+abs(s7Cross));
-
- if(s7Mode<.5){
-  uvScreen+=rvTurn(
-   s7Plane*s7Lens*.28,
-   -s7Lean
-  );
-
-  uvScreen=rvTurn(
-   uvScreen,
-   .19*s7Energy*exp(-s7Dist*1.15)
-  );
- }else if(s7Mode<1.5){
-  uvScreen.x+=s7Cross*s7Shear*.53;
-
-  uvScreen.y*=1.-
-   .35*s7Energy*
-   exp(-abs(s7Cross)*1.35);
-
-  uvScreen=rvTurn(
-   uvScreen,
-   s7Energy*.075*sin(s7Plane.x*1.7)
-  );
+ if(muted){
+  muted=false;
+  V8.musicEnabled=true;
+ }else if(V8.musicEnabled){
+  V8.musicEnabled=false;
  }else{
-  float s7Seam=tanh(
-   s7Plane.x*4.7+
-   .33*sin(s7Plane.y*3.)
-  );
-
-  uvScreen.x+=
-   s7Seam*s7Energy*.17;
-
-  uvScreen.y+=
-   .12*s7Energy*
-   sin(s7Plane.x*2.5+s7T*3.14159265);
+  muted=true;
  }
 
- uvScreen*=1.-
-  .21*s7Energy*
-  exp(-.41*s7Dist);
+ db.mute=muted;
+ db.music=V8.musicEnabled;
 
-`,
-  "替换旧版视界射线"
+ persist();
+ ui();
+};`
+ );
+
+ one(
+  "if(beat<0){beat=mode===\"boss\"?1.82:3.5;tone(55,38,1.25,.083);tone(82,66,.88,.042)}",
+  "if(beat<0)beat=mode===\"boss\"?1.82:3.5;"
+ );
+
+ one(
+  "const low=choosing||slow>0||!!F||blackTime>0;\n  filter.frequency.setTargetAtTime(low?540:15100,ac.currentTime,.045);",
+`const low=choosing||slow>0||!!F||blackTime>0;
+
+  const cutoff=choosing?1850:
+   slow>0?1450:
+   F?3900:
+   blackTime>0?2750:13800;
+
+  filter.frequency.setTargetAtTime(
+   cutoff,ac.currentTime,.057
+  );
+
+  v8MusicFrame();`
+ );
+
+ one(
+  "if(silence>0)bus.gain.setTargetAtTime(.002,ac.currentTime,.018);",
+  "if(silence>0)bus.gain.setTargetAtTime(muted?0:.12,ac.currentTime,.018);"
+ );
+
+ one(
+  'if(ac){if(ac.state==="suspended"&&!paused)ac.resume().catch(()=>{});return}',
+  'if(ac){if(ac.state!=="running"&&ac.state!=="closed"&&!paused)ac.resume().catch(()=>{});return}'
+ );
+
+ log("✓ 原创动态和声、低音、鼓组与主题");
+ log("✓ MIX / SFX / MUTE 三态控制");
+
+ progress(75);
+
+ /* ---------- 防止在降维动画中重启战斗 ---------- */
+
+ scoped(
+  "function update(d){",
+  "function renderSkyPass(",
+  "if(choosing||!battle())return;\n if(F&&F.state!==\"run\")",
+  'if(choosing||!battle())return;\n if(F&&F.state!=="run")'
  );
 
  /*
-  * GLSL ES 1.00 不依赖 tanh。
+  * 提前处理二向箔过渡，避免旧版导演在有限的
+  * 空间转换窗口继续生成新敌人。
   */
 
- src=once(
-  src,
-  `float s7Seam=tanh(
-   s7Plane.x*4.7+
-   .33*sin(s7Plane.y*3.)
-  );`,
-  `float s7Seam=2.*smoothstep(
-   -.64,.64,
-   s7Plane.x*2.4+
-   .21*sin(s7Plane.y*3.)
-  )-1.;`,
-  "WebGL1 平滑剪切"
+ one(
+  'if(mode==="battle")waveDirector(d);else bossDirector(d);',
+  'if(!F){if(mode==="battle")waveDirector(d);else bossDirector(d);}'
  );
 
- /*
-  * 彻底删除原先黑洞遮罩与旧双层吸积圈。
-  */
+ /* ---------- 存档补充 ---------- */
 
- src=cut(
-  src,
-  " if(uWarp>.001){",
-  " rgb*=1.-.145*dot(vScreen,vScreen);",
-  "\n",
-  "移除旧圆形黑洞遮罩"
+ one(
+  "voyageSeed,resonance,coreHarvest,grazeCount,\n    version:8,",
+`voyageSeed,resonance,coreHarvest,grazeCount,
+    v8Archive:{
+     energy:V8.energy,
+     cooldown:V8.cooldown
+    },
+    version:8,`
  );
 
- src=cut(
-  src,
-  " float rv65Travel=uRV6Event.z;",
-  "gl_FragColor=vec4(",
-  `
- if(s7Energy>.0001){
-
-  float s7Bend=
-   (.047+.087*s7Energy)/
-   (.27+abs(s7Plane.x)*1.65);
-
-  float s7Braid=
-   s7Plane.y-
-   .072*sin(
-    s7Plane.x*2.7+s7T*4.2
-   );
-
-  float s7Upper=
-   s7Braid-s7Bend;
-
-  float s7Lower=
-   s7Braid+s7Bend*.73;
-
-  float s7Grain=rvNoise(
-   vec2(
-    s7Plane.x*.16+s7T*.19,
-    s7Braid*.63+.37
-   )
+ one(
+  'announce("黑匣子已恢复 · 航程继续",2.4);ui();',
+`if(a.v8Archive){
+  V8.energy=clamp(
+   Number(a.v8Archive.energy)||0,0,100
   );
 
-  float s7Fine=rvNoise(
-   vec2(
-    s7Plane.x*.59-s7T*.37,
-    s7Braid*2.17+.12
-   )
-  );
-
-  float s7Arc=
-   exp(-abs(s7Upper)*31.)+
-   .44*exp(-abs(s7Lower)*42.);
-
-  float s7Dust=
-   exp(-abs(s7Braid)*7.8)*
-   (.33+.67*s7Grain);
-
-  float s7Sheet=
-   exp(-abs(s7Cross)*12.);
-
-  float s7Split=abs(
-   s7Plane.x+
-   .16*sin(s7Plane.y*2.8+s7T*2.)
-  );
-
-  vec3 s7Gold=vec3(.74,.48,.29);
-
-  vec3 s7Blue=vec3(.31,.52,.67);
-
-  vec3 s7Color=mix(
-   s7Gold,s7Blue,
-   smoothstep(-.68,.61,s7Plane.x)
-  );
-
-  s7Color=mix(s7Color,uS7Tint,.27);
-
-  float s7Profile=0.;
-
-  if(s7Mode<.5){
-   s7Profile=
-    s7Arc*(.15+.21*s7Fine)
-    +s7Dust*.15;
-  }else if(s7Mode<1.5){
-   s7Profile=
-    s7Sheet*(.16+.24*s7Grain)
-    +.09*exp(-abs(s7Upper)*17.);
-
-   s7Color=mix(
-    s7Color,
-    vec3(.73,.32,.19),.46
-   );
-  }else{
-   s7Profile=
-    exp(-s7Split*23.)*
-    (.18+.23*s7Fine)+
-    .11*s7Dust;
-  }
-
-  rgb*=1.-
-   .17*s7Energy*
-   smoothstep(.23,1.55,s7Dist);
-
-  rgb+=s7Color*s7Profile*s7Energy;
-
-  /*
-   * 视界交接使用整幅光学遮蔽。
-   * 遮蔽不依赖半径，不存在肥皂泡扩大。
-   */
-
-  float s7Occlusion=
-   smoothstep(.485,.563,s7T)*
-   (1.-smoothstep(.63,.755,s7T));
-
-  float s7Flow=
-   .5+.5*sin(
-    s7Plane.x*3.1+
-    s7Plane.y*1.8-
-    s7T*7.
-   );
-
-  vec3 s7Transit=
-   vec3(.012,.023,.039)+
-   s7Color*(
-    .045+.07*s7Flow+
-    .16*s7Profile
-   );
-
-  rgb=mix(
-   rgb,s7Transit,
-   s7Occlusion
+  V8.cooldown=clamp(
+   Number(a.v8Archive.cooldown)||0,0,8
   );
  }
 
- float rvOpacity=1.;
-
-`,
-  "单天空视界合成"
+ announce("黑匣子已恢复 · 航程继续",2.4);ui();`
  );
 
- src=once(
-  src,
-  "uRV6Event u65Archive u65Fold\");",
-  "uRV6Event u65Archive u65Fold uS7Pass uS7Tint\");",
-  "天空 uniform 注册"
+ /* ---------- 验证保护区 ---------- */
+
+ log("");
+ log("—— 不可变源码锁定检查 ——");
+
+ validateLocks(locks,s);
+
+ const currentSpace=uniqueRegion(
+  s,
+  "function makeSpace(){",
+  "const spaceTexture=makeSpace();"
  );
 
- src=once(
-  src,
-  "gl.uniform1i(SU.uSpace,0);setCamera(SU);",
-  `gl.uniform1i(SU.uSpace,0);setCamera(SU);
-
- const s7Original=sectorTheme(sector);
-
- gl.uniform4f(
-  SU.uS7Pass,
-  mode==="tunnel"?horizonProgress():0,
-  s7PassMode(),
-  mode==="tunnel"?s7PassEnergy():0,
-  s7Original.tilt*.73+s7Original.jetAngle*.17
+ check(
+  currentSpace===makeSpaceOriginal,
+  "makeSpace() 发生变化"
  );
 
- gl.uniform3fv(
-  SU.uS7Tint,
-  s7Original.amb
- );`,
-  "天空 uniform 绑定"
+ check(
+  currentSpace.includes(
+   "data[i+3]=floor(255*noise(x*.027,y*.027));"
+  ),
+  "原始 Alpha 噪声通道不存在"
  );
 
- /*
-  * 不再渲染两个天空。
-  */
+ check(
+  currentSpace.includes(
+   "gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,data"
+  ),
+  "星空纹理格式错误"
+ );
 
- src=cut(
-  src,
-  "function renderSky(){",
-  "function lighting(){",
-  `function renderSky(){
+ log("✓ makeSpace() 完整逐字符锁定");
+ log("✓ 原始 RGBA Alpha 噪声通道");
+
+ const capture=region(
+  s,
+  "function rv65ArchiveTexture(){",
+  "function rv65BindArchive(){"
+ );
+
+ const post=region(
+  s,
+  "function rv6Optics(){",
+  "const rv6Nozzle="
+ );
+
+ check(
+  capture.includes(
+   "gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null"
+  ),
+  "捕获纹理不再是 RGB"
+ );
+
+ check(
+  post.includes(
+   "gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null"
+  ),
+  "后处理纹理不再是 RGB"
+ );
+
+ check(
+  !capture.includes("gl.RGBA"),
+  "捕获路径出现 RGBA 纹理"
+ );
+
+ check(
+  !post.includes("gl.RGBA"),
+  "后处理路径出现 RGBA 纹理"
+ );
+
+ log("✓ 捕获和后处理均保持 gl.RGB");
+
+ check(
+  s.includes('const KEY="RV8.THE.RESONANT.ABYSS.1"'),
+  "独立 V8 存档键缺失"
+ );
+
+ check(
+  !/localStorage\.(?:setItem|removeItem)\s*\(\s*["']RV(?:7|65|6|5|4|3)\./.test(s),
+  "发现写入旧版存档的操作"
+ );
+
+ check(
+  !s.includes("localStorage.clear("),
+  "禁止清空共享存储"
+ );
+
+ log("✓ 未发现旧档写入或清空操作");
+ log("✓ 共应用 "+changes+" 处源码级变更");
+
+ progress(81);
+
+ return s;
+}
+
+/* =================================================
+   JavaScript 语法检查
+   ================================================= */
+
+function validateJS(html){
+ const parser=new DOMParser();
+ const doc=parser.parseFromString(html,"text/html");
+
+ const scripts=Array.from(
+  doc.querySelectorAll("script")
+ );
+
+ check(scripts.length===1,
+  "目标游戏应只有一个内联脚本");
+
+ const js=scripts[0].textContent;
+
+ check(js.length>20000,"游戏脚本长度异常");
+
+ try{
+  new Function(js);
+ }catch(e){
+  throw Error(
+   "完整 JavaScript 语法检查失败："+
+   e.message
+  );
+ }
+
+ check(
+  js.includes("function v8BeginMorph(")&&
+  js.includes("function v8MusicFrame(")&&
+  js.includes("function v8WorldFX(")&&
+  js.includes("const V8_RUINS="),
+  "V8 核心模块不完整"
+ );
+
+ log("✓ 完整 JavaScript 语法检查");
+ log("✓ 游戏脚本 "+bytes(js)+" bytes");
+
+ return js;
+}
+
+/* =================================================
+   提取实际游戏中的着色器源码
+   ================================================= */
+
+function shaderSource(js,name){
+ const re=new RegExp(
+  "\\bconst\\s+"+name+
+  "\\s*=\\s*\\x60([\\s\\S]*?)\\x60\\s*;"
+ );
+
+ const m=js.match(re);
+
+ check(m,"无法提取着色器："+name);
+
+ const source=m[1];
+
+ check(
+  !/\bflat\b/.test(source),
+  name+" 使用了禁止的 GLSL 标识符 flat"
+ );
+
+ check(
+  !source.includes("${"),
+  name+" 包含未解析模板表达式"
+ );
+
+ return source;
+}
+
+function compileShader(gl,type,source,label){
+ const sh=gl.createShader(type);
+
+ check(sh,"无法创建着色器："+label);
+
+ gl.shaderSource(sh,source);
+ gl.compileShader(sh);
+
+ if(!gl.getShaderParameter(
+    sh,gl.COMPILE_STATUS
+  )){
+  const info=gl.getShaderInfoLog(sh);
+  gl.deleteShader(sh);
+
+  throw Error(
+   label+" 编译失败：\n"+info
+  );
+ }
+
+ return sh;
+}
+
+function linkProgram(gl,vs,fs,label){
+ const v=compileShader(
+  gl,gl.VERTEX_SHADER,vs,label+" / VS"
+ );
+
+ const f=compileShader(
+  gl,gl.FRAGMENT_SHADER,fs,label+" / FS"
+ );
+
+ const p=gl.createProgram();
+
+ check(p,"无法创建程序："+label);
+
+ gl.attachShader(p,v);
+ gl.attachShader(p,f);
+ gl.linkProgram(p);
+
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
+  throw Error(
+   label+" 链接失败：\n"+
+   gl.getProgramInfoLog(p)
+  );
+ }
+
+ gl.deleteShader(v);
+ gl.deleteShader(f);
+
+ return p;
+}
+
+/* =================================================
+   真实 RGB 捕获、清屏与重采样检查
+   ================================================= */
+
+function rgbTest(gl,label,unit,actualPost=null){
+ const w=32,h=32;
+
+ const source=[
+  [211,47,81],
+  [36,189,104],
+  [58,98,218],
+  [204,172,41]
+ ];
+
+ const centers=[
+  [7,7],[24,7],[7,24],[24,24]
+ ];
+
+ const tex=gl.createTexture();
+
+ check(tex,"RGB 纹理创建失败");
+
+ gl.activeTexture(gl.TEXTURE0+unit);
+ gl.bindTexture(gl.TEXTURE_2D,tex);
+
+ gl.texParameteri(
+  gl.TEXTURE_2D,
+  gl.TEXTURE_MIN_FILTER,
+  gl.LINEAR
+ );
+
+ gl.texParameteri(
+  gl.TEXTURE_2D,
+  gl.TEXTURE_MAG_FILTER,
+  gl.LINEAR
+ );
+
+ gl.texParameteri(
+  gl.TEXTURE_2D,
+  gl.TEXTURE_WRAP_S,
+  gl.CLAMP_TO_EDGE
+ );
+
+ gl.texParameteri(
+  gl.TEXTURE_2D,
+  gl.TEXTURE_WRAP_T,
+  gl.CLAMP_TO_EDGE
+ );
+
+ gl.texImage2D(
+  gl.TEXTURE_2D,0,
+  gl.RGB,w,h,0,
+  gl.RGB,gl.UNSIGNED_BYTE,null
+ );
+
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.viewport(0,0,w,h);
+
+ gl.disable(gl.DEPTH_TEST);
  gl.disable(gl.BLEND);
+ gl.disable(gl.DITHER);
+ gl.colorMask(true,true,true,true);
 
- const n=
-  mode==="tunnel"&&stage>=4.35?
-   sector+1:sector;
+ gl.enable(gl.SCISSOR_TEST);
 
- renderSkyPass(
-  sectorTheme(n),0,0
- );
-}
-`,
-  "单天空渲染管线"
- );
+ for(let i=0;i<4;i++){
+  const col=source[i];
 
- return src;
-}
-
-function patchMeshShader(src){
-
- src=once(
-  src,
-  "uniform float uTime,uWire,uScan,uHit,uPower,uFog,uMirror;",
-  `uniform float uTime,uWire,uScan,uHit,uPower,uFog,uMirror;
-uniform vec4 uS7Material;
-uniform vec4 uS7Shadow;`,
-  "装甲材质参数"
- );
-
- src=once(
-  src,
-  "rgb+=vec3(1.,.64,.36)*uHit;",
-  `
- if(uS7Material.x>.0001){
-
-  float s7Heat=uS7Material.x;
-
-  vec3 s7ToCore=
-   uS7Shadow.xyz-vWorld;
-
-  float s7Along=max(
-   0.,dot(s7ToCore,l)
+  gl.scissor(
+   (i%2)*16,
+   Math.floor(i/2)*16,
+   16,16
   );
 
-  float s7Occluder=length(
-   s7ToCore-l*s7Along
+  gl.clearColor(
+   col[0]/255,
+   col[1]/255,
+   col[2]/255,
+   1
   );
 
-  float s7ShadowMask=
-   (1.-smoothstep(
-    uS7Shadow.w*.48,
-    uS7Shadow.w+.17,
-    s7Occluder
-   ))*
-   smoothstep(.02,.36,s7Along);
-
-  rgb*=1.-.44*s7ShadowMask;
-
-  vec2 s7Panel=
-   vLocal.xz*vec2(3.7,5.1);
-
-  float s7Crack=rvHash(
-   floor(s7Panel*4.3)
-  );
-
-  float s7Edge=
-   1.-smoothstep(
-    .015,.19,
-    min(vBary.x,min(vBary.y,vBary.z))
-   );
-
-  float s7Flicker=
-   .88+.12*sin(
-    uTime*17.+
-    uS7Material.z+
-    vLocal.z*5.2
-   );
-
-  vec3 s7Fire=mix(
-   vec3(.91,.28,.047),
-   vec3(.26,.53,.75),
-   step(1.5,uS7Material.y)
-  );
-
-  rgb+=s7Fire*s7Heat*
-   s7Flicker*
-   (.062+
-    .36*s7Edge*
-    smoothstep(.36,.95,s7Crack));
-
-  rgb+=s7Fire*
-   pow(s7Heat,3.)*
-   .081;
+  gl.clear(gl.COLOR_BUFFER_BIT);
  }
 
- rgb+=vec3(1.,.64,.36)*uHit;`,
-  "装甲热裂纹与局部遮蔽"
+ gl.disable(gl.SCISSOR_TEST);
+
+ gl.copyTexSubImage2D(
+  gl.TEXTURE_2D,0,
+  0,0,0,0,w,h
  );
 
- src=once(
-  src,
-  'uLampColor[0] uKeyDirection");',
-  'uLampColor[0] uKeyDirection uS7Material uS7Shadow");',
-  "装甲 uniform 注册"
+ check(
+  gl.getError()===gl.NO_ERROR,
+  label+" RGB 捕获失败"
  );
 
- return src;
-}
+ /*
+  * 必须先把原画面清成黑色。
+  * 不允许直接读取尚未清除的原始颜色。
+  */
+ gl.clearColor(0,0,0,1);
+ gl.clear(gl.COLOR_BUFFER_BIT);
 
-function patchPost(src){
+ const pixel=new Uint8Array(4);
 
- src=once(
-  src,
-  " uniform float uHit;\n uniform float uTime;",
-  ` uniform float uHit;
- uniform float uTime;
- uniform vec4 uS7Core;
- uniform vec2 uS7Aspect;`,
-  "后处理核心参数"
+ for(const p of centers){
+  gl.readPixels(
+   p[0],p[1],1,1,
+   gl.RGBA,
+   gl.UNSIGNED_BYTE,
+   pixel
+  );
+
+  check(
+   pixel[0]===0&&
+   pixel[1]===0&&
+   pixel[2]===0,
+   label+" 清屏确认失败"
+  );
+ }
+
+ const vs=
+  "precision highp float;"+
+  "attribute vec2 aScreen;"+
+  "varying vec2 vUV;"+
+  "void main(){"+
+  "vUV=aScreen*.5+.5;"+
+  "gl_Position=vec4(aScreen,0.,1.);"+
+  "}";
+
+ const fs=
+  "precision highp float;"+
+  "uniform sampler2D uScene;"+
+  "varying vec2 vUV;"+
+  "void main(){"+
+  "gl_FragColor=vec4(texture2D(uScene,vUV).rgb,1.);"+
+  "}";
+
+ const testProgram=actualPost||
+  linkProgram(gl,vs,fs,label+" 采样器");
+
+ gl.useProgram(testProgram);
+
+ const quad=gl.createBuffer();
+
+ gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+
+ gl.bufferData(
+  gl.ARRAY_BUFFER,
+  new Float32Array([
+   -1,-1,3,-1,-1,3
+  ]),
+  gl.STATIC_DRAW
  );
 
- src=once(
-  src,
-  "  vec2 uv=vUV;\n  vec2 p=uv-.5;",
-  `  vec2 uv=vUV;
-
-  if(uS7Core.w>.0001){
-
-   vec2 s7Delta=
-    (uv-uS7Core.xy)*uS7Aspect;
-
-   float s7D=length(s7Delta);
-
-   float s7Radius=max(
-    .0001,uS7Core.z
-   );
-
-   float s7Q=s7D/s7Radius;
-
-   float s7Falloff=
-    1.-smoothstep(.11,1.38,s7Q);
-
-   float s7Gravity=
-    uS7Core.w*s7Falloff;
-
-   float s7Pulse=
-    exp(-abs(s7Q-.74)*10.);
-
-   vec2 s7Tangent=
-    vec2(-s7Delta.y,s7Delta.x);
-
-   vec2 s7Offset=
-    s7Delta*(
-     .16*s7Gravity-
-     .042*s7Pulse*uS7Core.w
-    )+
-    s7Tangent*.063*s7Gravity;
-
-   uv=clamp(
-    uv+s7Offset/uS7Aspect,
-    vec2(.001),vec2(.999)
-   );
-  }
-
-  vec2 p=uv-.5;`,
-  "核心内爆场景扭曲"
+ const attr=gl.getAttribLocation(
+  testProgram,"aScreen"
  );
 
- src=once(
-  src,
-  '"uScene uPixel uHit uTime"',
-  '"uScene uPixel uHit uTime uS7Core uS7Aspect"',
-  "后处理 uniform 注册"
+ check(attr>=0,label+" 缺少屏幕顶点属性");
+
+ gl.enableVertexAttribArray(attr);
+
+ gl.vertexAttribPointer(
+  attr,2,gl.FLOAT,false,0,0
  );
 
- src=once(
-  src,
-  "gl.uniform1f(rv6PU.uTime,visual);",
-  `gl.uniform1f(rv6PU.uTime,visual);
+ gl.uniform1i(
+  gl.getUniformLocation(
+   testProgram,"uScene"
+  ),
+  unit
+ );
 
-  gl.uniform4fv(
-   rv6PU.uS7Core,
-   s7PostCore()
+ if(actualPost){
+  gl.uniform2f(
+   gl.getUniformLocation(
+    testProgram,"uPixel"
+   ),
+   1/w,1/h
+  );
+
+  gl.uniform1f(
+   gl.getUniformLocation(
+    testProgram,"uHit"
+   ),
+   0
+  );
+
+  gl.uniform4f(
+   gl.getUniformLocation(
+    testProgram,"uS7Core"
+   ),
+   0,0,0,0
   );
 
   gl.uniform2f(
-   rv6PU.uS7Aspect,A,1
-  );`,
-  "核心内爆 uniform 绑定"
+   gl.getUniformLocation(
+    testProgram,"uS7Aspect"
+   ),
+   1,1
+  );
+ }
+
+ gl.drawArrays(gl.TRIANGLES,0,3);
+
+ check(
+  gl.getError()===gl.NO_ERROR,
+  label+" RGB 重采样绘制错误"
  );
 
- src=once(
-  src,
-  "if(quality<.69&&R6.impact<.01)return;",
-  "if(quality<.69&&R6.impact<.01&&!wrecks.length)return;",
-  "解体时保留内爆后处理"
+ let worst=0;
+
+ for(let i=0;i<4;i++){
+  const p=centers[i];
+
+  gl.readPixels(
+   p[0],p[1],1,1,
+   gl.RGBA,
+   gl.UNSIGNED_BYTE,
+   pixel
+  );
+
+  for(let c=0;c<3;c++){
+   worst=Math.max(
+    worst,
+    Math.abs(pixel[c]-source[i][c])
+   );
+  }
+ }
+
+ check(
+  gl.getError()===gl.NO_ERROR,
+  label+" RGB 像素回读发生错误"
  );
 
- return src;
+ check(
+  worst<=(actualPost?35:3),
+  label+" 颜色偏差过大："+worst
+ );
+
+ gl.disableVertexAttribArray(attr);
+ gl.deleteBuffer(quad);
+ gl.deleteTexture(tex);
+
+ if(!actualPost){
+  gl.deleteProgram(testProgram);
+ }
+
+ gl.activeTexture(gl.TEXTURE0);
+
+ log(
+  "✓ "+label+
+  " / 捕获 → 清黑确认 → 重采样 → RGB 回读"+
+  " / 最大偏差 "+worst
+ );
 }
 
-/* -------------------------------------------------
-   版本、存档与内部调用点
-   ------------------------------------------------- */
+/* =================================================
+   WebGL 验证入口
+   ================================================= */
 
-function transformSource(original){
+function validateGL(js){
+ const canvas=document.createElement("canvas");
 
- let src=original;
+ canvas.width=32;
+ canvas.height=32;
 
- check(
-  src.includes('const KEY="'+oldKey+'";'),
-  "输入必须是原始 V6.5，不能是之前失败的 V7"
- );
-
- check(
-  src.includes("/* RV65 RUNTIME BEGIN */"),
-  "缺少 V6.5 原始运行时"
- );
+ const gl=canvas.getContext("webgl",{
+  alpha:false,
+  antialias:true,
+  preserveDrawingBuffer:true
+ });
 
  check(
-  !src.includes("const S7={"),
-  "检测到重复升级"
+  gl,
+  "无法创建 WebGL 1 上下文，构建已禁止导出"
  );
 
- /*
-  * 在 LF 规范化副本上变换。
-  * 最终恢复原文件换行形式。
-  */
-
- const crlf=src.includes("\r\n");
-
- if(crlf){
-  check(
-   !/(^|[^\r])\n/.test(src),
-   "源码含混合换行，请先统一为 LF 或 CRLF"
-  );
-
-  src=src.replace(/\r\n/g,"\n");
- }
-
- src=once(
-  src,
-  'const KEY="'+oldKey+'";',
-  'const KEY="'+newKey+'";',
-  "V7 独立存档"
- );
-
- src=once(
-  src,
-  'localStorage.getItem(KEY)||',
-  'localStorage.getItem(KEY)||\n    localStorage.getItem("'+oldKey+'")||',
-  "继承 V6.5 存档"
- );
-
- src=once(
-  src,
-  "<title>RIFT VECTOR V6.5 — THE LAST DIMENSION · 最后的维度</title>",
-  "<title>RIFT VECTOR V7 — THE SILENT GEOMETRY · 沉默的几何</title>",
-  "网页标题"
- );
-
- src=once(
-  src,
-  "RV6.5 / LAST DIMENSION",
-  "RV7 / THE SILENT GEOMETRY",
-  "主页版本铭牌"
- );
-
- src=once(
-  src,
-  'vec("V6.5",',
-  'vec("V7",',
-  "主页版本数字"
- );
-
- src=once(
-  src,
-  'vec("THE LAST DIMENSION",',
-  'vec("THE SILENT GEOMETRY",',
-  "主页英文标题"
- );
-
- src=once(
-  src,
-  "裂 隙 航 迹  ·  最 后 的 维 度",
-  "裂 隙 航 迹  ·  沉 默 的 几 何",
-  "主页中文标题"
- );
-
- src=src.replace(/version:6\.5/g,"version:7");
-
- src=once(
-  src,
-  'title:"THE LAST DIMENSION",',
-  'title:"THE SILENT GEOMETRY",',
-  "内部版本标题"
- );
-
- /* 原始几何的 CPU 数据仅在重型船体上保留。 */
-
- src=once(
-  src,
-  "this.count=this.a.length/13;this.buffer=gl.createBuffer();",
-  `if(this.s7Retain){
-   this.s7CPU=new Float32Array(this.a);
-  }
-  this.count=this.a.length/13;this.buffer=gl.createBuffer();`,
-  "保留重型网格原始顶点"
- );
-
- src=once(
-  src,
-  'cargo=kind==="cargo",guard=kind==="guard";',
-  `cargo=kind==="cargo",guard=kind==="guard";
- if(heavy)m.s7Retain=true;`,
-  "重舰几何标记"
- );
-
- src=once(
-  src,
-  `function rvCapitalMesh(level){
-  const m=new Mesh();`,
-  `function rvCapitalMesh(level){
-  const m=new Mesh();
-  m.s7Retain=true;`,
-  "Boss 扩展结构几何标记"
- );
-
- /* 着色器直接替换 */
-
- src=patchSky(src);
- src=patchMeshShader(src);
- src=patchPost(src);
-
- /* 相机只修改跃迁分支，不修改实战驾驶。 */
-
- src=once(
-  src,
-  "horizonSide*.105*sin(PI*passage)",
-  `horizonSide*(
-   .135*sin(PI*passage)+
-   .075*sin(PI*passage*2.)*s7PassEnergy()
-  )`,
-  "跃迁横向运镜"
- );
-
- src=once(
-  src,
-  "cinema?.255-.062*sin(PI*passage)",
-  `cinema?.255-
-   .114*sin(PI*passage)+
-   .043*sin(PI*passage*2.)`,
-  "跃迁俯仰运镜"
- );
-
- src=once(
-  src,
-  "const tilt=cinema?0:-camBank*.061",
-  `const tilt=cinema?
-   horizonSide*.076*sin(PI*passage*2.)*
-   s7PassEnergy():-camBank*.061`,
-  "跃迁倾角"
- );
-
- src=once(
-  src,
-  "cinema?54+5.4*sin(PI*passage):54+camBoost*5",
-  `cinema?
-  54+17.8*s7PassEnergy()+
-  4.2*exp(-pow((passage-.59)/.13,2)):
-  54+camBoost*5`,
-  "跃迁焦距"
- );
-
- src=once(
-  src,
-  "if(cinema){range-=2.17*sin(PI*passage);",
-  `if(cinema){
-     center[2]+=P.p[2]*.72;
-     range-=1.68*sin(PI*passage);`,
-  "跃迁相机纵深跟随"
- );
-
- /* 源码内模块注入，不覆盖 update/boom 等原函数。 */
-
- const systems=
-  "\n/* RIFT VECTOR V7 SYSTEMS */\n"+
-  v7Deterministic.toString()+"\n"+
-  v7Sweep.toString()+"\n"+
-  runtimeBody(v7Systems)+"\n"+
-  runtimeBody(v7Fracture)+"\n"+
-  runtimeBody(v7Horizon)+"\n";
-
- src=insertBefore(
-  src,
-  "/* RV65 RUNTIME BEGIN */",
-  systems,
-  "V7 内部实体系统"
- );
-
- /* ---------------- 真实巨舰解体 ---------------- */
-
- src=once(
-  src,
-  'if(heavy){wrecks.push({...e,p:[...e.p],age:0,step:0,life:e.type==="boss"?3.05:2.12});silence=.19}',
-  'if(heavy){s7Break(e,kind)}',
-  "替换巨舰死亡入口"
- );
-
- src=cut(
-  src,
-  " for(const a of wrecks){\n  a.age+=d;const big=",
-  "\n}\n\nfunction waveDirector(d){",
-  " s7WreckTick(d);",
-  "替换旧版巨舰下沉更新"
- );
-
- src=cut(
-  src,
-  " for(const a of wrecks){\n  const k=a.age/a.life;",
-  " for(const e of enemies){\n  if(e.dead||e.age<0)continue;\n  let R=rot(",
-  ` s7DrawRoute();
- s7DrawWrecks();
-`,
-  "替换整舰缩小渲染"
- );
-
- src=cut(
-  src,
-  " for(const a of wrecks)if(a.age<.18){",
-  " for(const a of sparks)wline(",
-  "\n",
-  "删除旧版二维死亡细线"
- );
-
- src=once(
-  src,
-  "  rv6SpaceDust();\n  rv6Topology();",
-  `  rv6SpaceDust();
-  rv6Topology();
-  s7WreckFX();
-  s7RouteFX();`,
-  "三维残骸与战术空间流"
- );
-
- /* ---------------- 跃迁 ---------------- */
-
- src=once(
-  src,
-  "function cinematicFlight(d){rvFlight(d)}",
-  "function cinematicFlight(d){s7Flight(d)}",
-  "新跃迁飞行动力"
- );
-
- src=once(
-  src,
-  "function rv6TunnelGeometry(){rv65Tunnel()}",
-  "function rv6TunnelGeometry(){s7TunnelGeometry()}",
-  "三维跃迁速度场"
- );
-
- src=once(
-  src,
-  "function rvHorizon(){rv65HorizonHUD()}",
-  "function rvHorizon(){}",
-  "移除遗留二维视界"
- );
-
- /*
-  * 删除旧版 collapse 中的中央叠加光斑。
-  */
-
- src=cut(
-  src,
-  ' if(mode==="collapse"){\n  const k=smooth(stage/3.15),center=horizonCenter()',
-  "\n}\n\nfunction renderThreats()",
-  "\n",
-  "删除旧中央光斑"
- );
-
- /*
-  * 防止故事广播事件在跃迁时继续产生旧波纹。
-  */
-
- src=once(
-  src,
-  "   R6.eventType,\n   R6.event,",
-  `   mode==="tunnel"?0:R6.eventType,
-   mode==="tunnel"?0:R6.event,`,
-  "阻断跃迁期间背景圆形广播事件"
- );
-
- /* ---------------- 生命周期 ---------------- */
-
- src=once(
-  src,
-  " rv65Reset();\n mode=\"ready\";",
-  ` rv65Reset();
- s7Reset();
- mode="ready";`,
-  "V7 新航程清理"
- );
-
- src=once(
-  src,
-  "rvBeginWave();saveRun();ui();",
-  "rvBeginWave();s7Begin();saveRun();ui();",
-  "V7 波次初始化"
- );
-
- src=once(
-  src,
-  'rvBossBegin();sound("alert");saveRun();ui();',
-  'rvBossBegin();s7Begin();sound("alert");saveRun();ui();',
-  "V7 Boss 初始化"
- );
-
- src=once(
-  src,
-  "function beginCollapse(e){\n rvCollapse();",
-  `function beginCollapse(e){
- s7ClearRoute();
- rvCollapse();`,
-  "Boss 击破后清理战术空间"
- );
-
- src=once(
-  src,
-  "function openCards(destination,saved=null){\n rvCardEntry();",
-  `function openCards(destination,saved=null){
- s7ClearRoute();
- rvCardEntry();`,
-  "强化阶段清理航道"
- );
-
- src=once(
-  src,
-  " rv65PrepareArchive();\n const duration=",
-  ` rv65PrepareArchive();
- s7ClearRoute();
- const duration=`,
-  "二向箔切换前清理航道"
- );
-
- src=once(
-  src,
-  " rv65Tick(d);\n rv6Tick(d);",
-  ` rv65Tick(d);
- rv6Tick(d);
- s7Tick(d);`,
-  "战术状态固定步长更新"
- );
-
- src=once(
-  src,
-  " player(d);\n if(!battle())return;",
-  ` const s7Previous=[...P.p];
-
- player(d);
- if(!battle())return;
-
- if(!F){
-  s7RouteTick(d,s7Previous);
-  if(!battle())return;
- }`,
-  "玩家相对运动连续碰撞"
- );
-
- src=once(
-  src,
-  "hudDraw();rvHUD();skillsUI();cardUI();",
-  "hudDraw();rvHUD();s7HUD();skillsUI();cardUI();",
-  "战术 HUD"
- );
-
- /* ---------------- 战斗规则 ---------------- */
-
- src=once(
-  src,
-  "blackTime=seconds;domainUsed=true;sound(\"fold\");",
-  `blackTime=seconds;domainUsed=true;sound("fold");
- s7DomainStart(seconds);`,
-  "动态低光速场"
- );
-
- src=once(
-  src,
-  'announce("低光速黑域 · 敌我弹道与机动同时受限",3.4);',
-  `if(sector<3){
-  announce("低光速黑域 · 敌我弹道与机动同时受限",3.4);
- }`,
-  "黑域提示分流"
- );
-
- src=once(
-  src,
-  "    const guardian=guardOf(e);",
-  `    const s7Pierce=s7HighDimension(e,kind);
-    if(s7Pierce){
-     n*=e.type==="boss"?1.19:1.36;
-     e.coreFlash=.13;
-    }
-    const guardian=s7Pierce?null:guardOf(e);`,
-  "四维空间绕防"
- );
-
- src=once(
-  src,
-  'if(!folded()&&e.shield>0&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<3.3){',
-  'if(!s7Pierce&&!folded()&&e.shield>0&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<3.3){',
-  "四维绕过正面护盾"
- );
-
- src=once(
-  src,
-  'if(!folded()&&e.type==="drop"&&kind==="gun"){',
-  'if(!s7Pierce&&!folded()&&e.type==="drop"&&kind==="gun"){',
-  "高维采样抑制偏转"
- );
-
- src=once(
-  src,
-  "const old=[...a.p];a.p=add(a.p,mul(a.v,flight));a.age+=flight;",
-  `const old=[...a.p];
-
-  const s7ShotStep=s7Flight(a.p,d);
-
-  a.p=add(a.p,mul(a.v,s7ShotStep));
-  a.age+=s7ShotStep;
-
-  const s7Wall=plane?null:
-   s7ObstacleHit(old,a.p,.025);
-
-  const s7Stop=s7Wall?
-   s7Wall.time:1;
-
-  if(s7Wall&&!stats.rail&&S7.insight<=0){
-   a.p=s7Wall.p;
-  }`,
-  "普通主炮与实体建筑"
- );
-
- /*
-  * 先处理障碍前的敌人，再终止没有穿甲能力的脉冲。
-  */
-
- src=once(
-  src,
-  "   if(a.pierce--<=0){a.dead=true;break}\n  }\n }\n shots=shots.filter",
-  `   if(a.pierce--<=0){a.dead=true;break}
-  }
-
-  if(
-   s7Wall&&!a.dead&&
-   !stats.rail&&S7.insight<=0
-  ){
-   a.dead=true;
-
-   if(s7Wall.obstacle.hot<.05){
-    s7Wall.obstacle.hot=.15;
-    spark(s7Wall.p,2,"#8ca6ad",.21);
-   }
-  }
- }
- shots=shots.filter`,
-  "实体建筑截断普通主炮"
- );
-
- src=once(
-  src,
-  "const old=[...b.p];b.age+=flight;b.p=add(b.p,mul(b.v,flight));",
-  `const old=[...b.p];
-
-  const s7BulletStep=s7Flight(b.p,d);
-
-  b.age+=s7BulletStep;
-
-  b.p=add(b.p,mul(b.v,s7BulletStep));
-
-  if(!plane){
-   const wall=s7ObstacleHit(old,b.p,.061);
-
-   if(wall){
-    /*
-     * 只在建筑先于玩家交点时拦截。
-     */
-    const playerT=v7Sweep(
-     old,b.p,P.p,P.p,
-     [.58,.58,.58],
-     [0,0,0],0
-    );
-
-    if(playerT<0||wall.time<=playerT){
-     b.dead=true;
-     wall.obstacle.hot=.39;
-
-     if(quality>.72){
-      spark(wall.p,3,"#c09b73",.25);
-     }
-
-     continue;
-    }
-   }
-  }`,
-  "敌弹实体掩体与局部传播"
- );
-
- src=once(
-  src,
-  "const v=mul(b.v,propagation());",
-  `const v=mul(
-   b.v,
-   propagation()*s7FieldFactor(b.p)
-  );`,
-  "局部黑域危险度预测"
- );
-
- /*
-  * 保持二向箔、存档和操控区不变。
-  * 三维航道可进入 RGB 环境捕获。
-  */
-
- src=once(
-  src,
-  "distantUniverse();rv65Near();rv65Capture();bound=null;",
-  "distantUniverse();rv65Near();s7DrawRoute();rv65Capture();bound=null;",
-  "折叠前捕获实体航道"
- );
-
- /*
-  * V7 档案状态。
-  * 仅保存持久进度，不保存 GPU 网格对象。
-  */
-
- src=once(
-  src,
-  "version:7,rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},",
-  `version:7,
-    s7Archive:{
-     exposure:S7.exposure,
-     serialKill:S7.serialKill
-    },
-    rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},`,
-  "V7 战术存档扩展"
- );
-
- src=once(
-  src,
-  'announce("黑匣子已恢复 · 航程继续",2.4);ui();',
-  `if(a.s7Archive){
-  S7.exposure=clamp(
-   Number(a.s7Archive.exposure)||0,0,100
-  );
-  S7.serialKill=max(
-   0,Number(a.s7Archive.serialKill)||0
-  );
- }
- announce("黑匣子已恢复 · 航程继续",2.4);ui();`,
-  "V7 战术档案恢复"
- );
-
- if(crlf)src=src.replace(/\n/g,"\r\n");
-
- return src;
-}
-
-/* -------------------------------------------------
-   输出结构审计
-   ------------------------------------------------- */
-
-function verifyOutput(input,out){
-
- const oldSpace=take(
-  input,
-  "function makeSpace(){",
-  "const spaceTexture=makeSpace();",
-  "旧版星空纹理"
- );
-
- const newSpace=take(
-  out,
-  "function makeSpace(){",
-  "const spaceTexture=makeSpace();",
-  "新版星空纹理"
+ const precision=gl.getShaderPrecisionFormat(
+  gl.FRAGMENT_SHADER,
+  gl.HIGH_FLOAT
  );
 
  check(
-  oldSpace===newSpace,
-  "spaceTexture 生成代码被改变"
+  precision&&precision.precision>0,
+  "当前设备不支持片元高精度浮点"
  );
 
- check(
-  /data\[i\+3\]\s*=\s*floor\(255\*noise/.test(newSpace),
-  "星空 Alpha 噪声通道缺失"
- );
+ log("");
+ log("—— WebGL 真实编译与链接 ——");
 
- check(
-  newSpace.includes("gl.RGBA"),
-  "星空纹理不再保留 Alpha"
- );
+ const programs={};
 
- const textureCalls=
-  out.match(/gl\.texImage2D\s*\([^;]*\);/g)||[];
-
- check(textureCalls.length>=4,
-  "纹理分配路径不完整");
-
- const rgbCalls=textureCalls.filter(a=>
-  /gl\.RGB\b/.test(a)
- );
-
- const rgbaCalls=textureCalls.filter(a=>
-  /gl\.RGBA\b/.test(a)
- );
-
- check(rgbCalls.length>=3,
-  "RGB 后处理或捕获纹理不足");
-
- check(rgbaCalls.length===1,
-  "检测到星空以外的 RGBA 纹理分配");
-
- for(const call of rgbCalls){
-  check(
-   (call.match(/gl\.RGB\b/g)||[]).length===2,
-   "RGB internalFormat / format 不一致"
-  );
- }
-
- const archive=take(
-  out,
-  "function rv65Capture(){",
-  "function rv65BindArchive(){",
-  "环境捕获"
- );
-
- const post=take(
-  out,
-  "function rv6Optics(){",
-  "const rv6Nozzle=",
-  "RGB 后处理"
- );
-
- for(const [name,path] of [
-  ["环境捕获",archive],
-  ["RGB 后处理",post]
- ]){
-  check(
-   path.includes("gl.copyTexSubImage2D"),
-   name+" 缺少复制路径"
-  );
-
-  check(
-   /gl\.RGB\b/.test(path),
-   name+" 未保持 RGB"
-  );
-
-  check(
-   !/gl\.RGBA\b/.test(path),
-   name+" 含不允许的 RGBA 分配"
-  );
- }
-
- log("✓ 原始 spaceTexture RGBA 与 Alpha 噪声逐字符保持","ok");
- log("✓ 后处理和环境捕获纹理保持 RGB","ok");
-
- const dbBlock=take(
-  out,
-  "const KEY=",
-  "function persist(){",
-  "存档继承链"
- );
-
- const keys=[
-  "localStorage.getItem(KEY)",
-  'localStorage.getItem("RV65.THE.LAST.DIMENSION.1")',
-  'localStorage.getItem("RV6.THE.UNFOLDING.1")',
-  'localStorage.getItem("RV5.LAST.SIGNAL.1")',
-  'localStorage.getItem("RV4.SILENT.TIDES.1")',
-  'localStorage.getItem("RV3.FOLDING.LIGHT.1")'
+ const pairs=[
+  ["实体舰体","meshVS","meshFS"],
+  ["单天空","skyVS","skyFS"],
+  ["世界特效","rv6FXVS","rv6FXFS"],
+  ["RGB 后处理","rv6PostVS","rv6PostFS"]
  ];
-
- let index=-1;
-
- for(const key of keys){
-  const pos=dbBlock.indexOf(key);
-
-  check(
-   pos>index,
-   "存档继承顺序错误："+key
-  );
-
-  index=pos;
- }
-
- check(
-  dbBlock.includes('const KEY="'+newKey+'";'),
-  "V7 存档键不正确"
- );
-
- const writes=
-  out.match(/localStorage\.setItem\s*\([^;]*/g)||[];
-
- check(writes.length>0,"找不到存档写入");
-
- for(const write of writes){
-  check(
-   /^localStorage\.setItem\s*\(\s*KEY\s*,/.test(write),
-   "发现对非 V7 存档键的写入"
-  );
- }
-
- check(
-  !/localStorage\.(removeItem|clear)\s*\(/.test(out),
-  "发现旧存档删除操作"
- );
-
- log("✓ RV7 → RV65 → RV6 → RV5 → RV4 → RV3","ok");
- log("✓ 所有存档写入仅指向 V7 KEY","ok");
-
- const sky=shaderSource(out,"skyFS");
-
- check(!sky.includes("rv65RingRadius"),
-  "旧视界半径仍存在");
-
- check(!sky.includes("rvVoidWeight"),
-  "旧黑洞遮罩仍存在");
-
- check(sky.includes("s7Occlusion"),
-  "新视界交接遮蔽缺失");
-
- const renderSky=take(
-  out,
-  "function renderSky(){",
-  "function lighting(){",
-  "天空渲染入口"
- );
-
- check(
-  (renderSky.match(/renderSkyPass\s*\(/g)||[]).length===1,
-  "天空仍然存在多重渲染交接"
- );
-
- check(
-  !renderSky.includes("gl.enable(gl.BLEND)"),
-  "检测到旧版双天空透明叠加"
- );
-
- const required=[
-  "function s7SplitMesh(",
-  "function s7Break(",
-  "function s7DrawWrecks(",
-  "function s7WreckTick(",
-  "function s7PostCore(",
-  "function s7DrawRoute(",
-  "function s7RouteTick(",
-  "function s7ObstacleHit(",
-  "function s7BroadcastTick(",
-  "function s7FieldFactor(",
-  "function s7Flight(",
-  "function v7Sweep(",
-  "s7Break(e,kind)",
-  "s7DrawWrecks();",
-  "s7WreckTick(d);",
-  "s7RouteTick(d,s7Previous);",
-  "s7RouteFX();",
-  "s7WreckFX();",
-  "uS7Shadow",
-  "uS7Material",
-  "uS7Core",
-  "uS7Pass"
- ];
-
- for(const item of required){
-  check(
-   out.includes(item),
-   "V7 核心实现缺失："+item
-  );
- }
-
- check(
-  !out.includes("V7_OLD_UPDATE"),
-  "检测到不允许的末尾覆盖式外挂"
- );
-
- check(
-  !out.includes('vec("V6.5",'),
-  "标题仍显示旧版本"
- );
-
- check(
-  out.includes('vec("V7",'),
-  "主页 V7 版本缺失"
- );
-
- log("✓ 单天空渲染，旧版视界双重遮罩已移除","ok");
- log("✓ 实体网格、碰撞、战斗、后处理调用点完整","ok");
-}
-
-/* -------------------------------------------------
-   构建流程
-   ------------------------------------------------- */
-
-async function startBuild(loader){
-
- if(busy)return;
-
- busy=true;
- invalidate();
-
- $("fetch").disabled=true;
- $("build").disabled=true;
-
- $("log").textContent="";
 
  try{
-  progress(3,"正在载入原始源码");
+  for(const [label,v,f] of pairs){
+   const vs=shaderSource(js,v);
+   const fs=shaderSource(js,f);
 
-  const input=await loader();
+   const p=linkProgram(
+    gl,vs,fs,label
+   );
 
-  check(
-   typeof input==="string"&&input.length>30000,
-   "输入文件过短或不是完整游戏源码"
-  );
+   programs[v]=p;
 
-  check(
-   /<!doctype html>/i.test(input),
-   "输入不是完整 HTML 文档"
-  );
-
-  log(
-   "载入源码："+input.length.toLocaleString()+" 字符"
-  );
-
-  await nextFrame();
-
-  progress(10,"检查原始 JavaScript");
-  syntaxCheck(input);
-
-  log("✓ 原始 V6.5 JavaScript 语法通过","ok");
-
-  const locks=captureLocks(input);
-
-  log("✓ 八个原始源码保护区已建立","ok");
-
-  const originalSpace=take(
-   input,
-   "function makeSpace(){",
-   "const spaceTexture=makeSpace();",
-   "原始星空纹理"
-  );
-
-  check(originalSpace.length>500,
-   "原始星空纹理结构异常");
-
-  await nextFrame();
-
-  progress(24,"执行 V7 源码结构级升级");
-
-  const result=transformSource(input);
-
-  log("✓ 游戏内部实现替换完成","ok");
-
-  await nextFrame();
-
-  progress(44,"执行八区源码逐字符校验");
-
-  compareLocks(locks,captureLocks(result));
-
-  await nextFrame();
-
-  progress(55,"检查最终 JavaScript 与纹理路径");
-
-  syntaxCheck(result);
-
-  log("✓ 最终游戏完整 JavaScript 静态语法通过","ok");
-
-  verifyOutput(input,result);
-
-  await nextFrame();
-
-  progress(69,"执行确定性与 3D 连续碰撞回归");
-
-  regressionTests();
-
-  await nextFrame();
-
-  progress(82,"正在当前设备编译 GLSL 与测试 RGB");
-
-  gpuTests(result);
-
-  await nextFrame();
-
-  output=result;
-
-  $("copy").disabled=false;
-  $("download").disabled=false;
-
-  progress(100,"构建完成 · 所有 Builder 门禁通过");
-
-  log("");
-  log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  log("RIFT VECTOR V7 / BUILD READY","ok");
-  log(
-   "输出字符："+result.length.toLocaleString(),
-   "ok"
-  );
-
-  log(
-   "UTF-8："+new Blob([result]).size.toLocaleString()+
-   " bytes",
-   "ok"
-  );
-
-  log(
-   "可复制完整源码，或者下载 HTML。",
-   "ok"
-  );
-
-  log(
-   "注意：GPU 编译与自动回归通过不等于完整航程实机验收。",
-   "warn"
-  );
-
- }catch(e){
-  invalidate();
-
-  progress(0,"构建停止 · 未生成可导出结果");
-
-  log("");
-  log("✗ "+(e.message||String(e)),"err");
-
-  if(e.stack){
-   log(e.stack,"muted");
+   log("✓ "+label+" / 编译与链接");
   }
 
- }finally{
-  busy=false;
+  progress(92);
 
-  $("fetch").disabled=false;
-  $("build").disabled=false;
+  check(
+   gl.getError()===gl.NO_ERROR,
+   "四组程序编译后出现 WebGL 错误"
+  );
+
+  log("");
+  log("—— RGB 捕获与重采样 ——");
+
+  rgbTest(
+   gl,
+   "降维 RGB 捕获纹理",
+   1
+  );
+
+  rgbTest(
+   gl,
+   "实际游戏 RGB 后处理",
+   0,
+   programs.rv6PostVS
+  );
+
+  check(
+   !gl.isContextLost(),
+   "测试期间 WebGL 上下文丢失"
+  );
+
+ }finally{
+  for(const p of Object.values(programs)){
+   gl.deleteProgram(p);
+  }
+
+  const lose=gl.getExtension(
+   "WEBGL_lose_context"
+  );
+
+  if(lose)lose.loseContext();
  }
 }
 
-/* -------------------------------------------------
-   iPad 文件与剪贴板兼容
-   ------------------------------------------------- */
+/* =================================================
+   构建生命周期
+   ================================================= */
 
-$("fetch").onclick=()=>startBuild(async()=>{
+function invalidate(){
+ result="";
+ $("copy").disabled=true;
+ $("download").disabled=true;
+ $("output").value="";
+ $("size").textContent="等待构建完成。";
+}
 
- const res=await fetch(
-  "./astra.html?t="+Date.now()
+function start(){
+ check(!busy,"已有构建任务正在执行");
+
+ busy=true;
+
+ invalidate();
+
+ $("fetchBuild").disabled=true;
+ $("file").disabled=true;
+
+ logBox.textContent="";
+
+ progress(0);
+ status("正在构建 V8…");
+}
+
+function end(){
+ busy=false;
+ $("fetchBuild").disabled=false;
+ $("file").disabled=false;
+}
+
+function fail(e){
+ invalidate();
+
+ status("构建失败 · 已禁止导出","bad");
+
+ log("");
+ log("✗ "+(e&&e.message||String(e)));
+
+ console.error(e);
+}
+
+async function build(source,name){
+ $("name").textContent=name;
+
+ check(
+  typeof source==="string"&&source.length>20000,
+  "输入 HTML 不完整"
  );
 
- if(!res.ok){
-  throw Error(
-   "无法拉取 ./astra.html，HTTP "+res.status
+ log("输入："+name);
+ log("原始大小："+bytes(source)+" bytes");
+ log("");
+
+ await new Promise(r=>setTimeout(r,20));
+
+ const output=upgrade(source);
+
+ progress(83);
+
+ await new Promise(r=>setTimeout(r,20));
+
+ const js=validateJS(output);
+
+ progress(86);
+
+ await new Promise(r=>setTimeout(r,20));
+
+ validateGL(js);
+
+ progress(98);
+
+ check(
+  output.includes("</html>"),
+  "输出 HTML 结束标记缺失"
+ );
+
+ result=output;
+
+ $("output").value=result;
+
+ $("copy").disabled=false;
+ $("download").disabled=false;
+
+ $("size").textContent=
+  "完整源码："+bytes(result).toLocaleString()+
+  " bytes / astra-v8.html";
+
+ progress(100);
+
+ status("构建与内置检查通过","good");
+
+ log("");
+ log("================================");
+ log("RIFT VECTOR V8");
+ log("THE RESONANT ABYSS");
+ log("================================");
+ log("✓ 八组不可变源码逐字符校验");
+ log("✓ makeSpace 原始 Alpha 噪声");
+ log("✓ 完整 JavaScript 语法");
+ log("✓ 四组着色器编译与链接");
+ log("✓ RGB 捕获清屏重采样测试");
+ log("✓ 允许复制与下载");
+ log("");
+ log("注意：以上检查不等于完整多周目实机测试。");
+}
+
+$("fetchBuild").onclick=async()=>{
+ if(busy)return;
+
+ try{
+  start();
+
+  log("正在读取 ./astra.html");
+
+  const res=await fetch("./astra.html",{
+   cache:"no-store"
+  });
+
+  check(
+   res.ok,
+   "读取失败 HTTP "+res.status
   );
- }
 
- return await res.text();
-});
+  const text=await res.text();
 
-$("build").onclick=()=>startBuild(async()=>{
+  await build(text,"./astra.html");
+ }catch(e){
+  fail(e);
 
- const file=$("file").files[0];
-
- check(file,"请先选择原始 V6.5 HTML 文件");
-
- if(typeof file.text==="function"){
-  return await file.text();
- }
-
- return await new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-
-  reader.onload=()=>resolve(reader.result);
-
-  reader.onerror=()=>reject(
-   Error("文件读取失败")
-  );
-
-  reader.readAsText(file,"UTF-8");
- });
-});
-
-$("file").onchange=()=>{
- if(!busy){
-  invalidate();
-  progress(0,"已选择新源码，请重新构建");
+  if(location.protocol==="file:"){
+   log("当前为 file:// 页面。");
+   log("请尝试使用本地文件选择按钮，或通过同源 HTTP/HTTPS 打开。");
+  }
+ }finally{
+  end();
  }
 };
 
-function manualSelection(text){
- const box=$("manual");
+$("file").onchange=async e=>{
+ const file=e.target.files[0];
 
- box.value=text;
- box.style.display="block";
-
- box.focus();
-
- box.select();
+ if(!file||busy)return;
 
  try{
-  box.setSelectionRange(0,text.length);
- }catch(e){}
+  start();
 
- return box;
-}
+  const source=await file.text();
 
-function legacyCopy(text){
- const box=manualSelection(text);
-
- let success=false;
-
- try{
-  success=!!document.execCommand("copy");
- }catch(e){
-  success=false;
- }
-
- if(success){
-  box.style.display="none";
- }
-
- return success;
-}
-
-$("copy").onclick=async()=>{
-
- if(!output||busy)return;
-
- /*
-  * 直接在按钮触发阶段发起剪贴板写入。
-  * 不在这里重新构建，避免丢失用户手势。
-  */
-
- if(
-  navigator.clipboard&&
-  typeof navigator.clipboard.writeText==="function"
- ){
-  try{
-   await navigator.clipboard.writeText(output);
-
-   log("✓ V7 完整 HTML 已复制到剪贴板","ok");
-
-   return;
-  }catch(e){
-   log("系统剪贴板不可用，尝试兼容复制。","warn");
-  }
- }
-
- if(legacyCopy(output)){
-  log("✓ 已通过兼容路径复制完整源码","ok");
- }else{
-  manualSelection(output);
-
-  log(
-   "Safari 阻止自动写入。源码已显示并尝试全选，请长按选择复制。",
-   "warn"
-  );
+  await build(source,file.name);
+ }catch(err){
+  fail(err);
+ }finally{
+  e.target.value="";
+  end();
  }
 };
 
 $("download").onclick=()=>{
-
- if(!output||busy)return;
+ if(!result)return;
 
  const blob=new Blob(
-  [output],
+  [result],
   {type:"text/html;charset=utf-8"}
  );
 
@@ -4288,8 +2861,7 @@ $("download").onclick=()=>{
  const a=document.createElement("a");
 
  a.href=url;
- a.download="rift-vector-v7.html";
- a.rel="noopener";
+ a.download="astra-v8.html";
 
  document.body.appendChild(a);
  a.click();
@@ -4300,12 +2872,50 @@ $("download").onclick=()=>{
   60000
  );
 
- log("✓ 已发起 V7 HTML 下载","ok");
+ log("✓ 已请求下载 astra-v8.html");
 };
 
-log("RIFT VECTOR V7 / LOCAL BUILDER");
-log("等待原始 V6.5 文件……","muted");
+$("copy").onclick=async()=>{
+ if(!result)return;
 
+ try{
+  if(!navigator.clipboard||
+     !navigator.clipboard.writeText){
+   throw Error("剪贴板接口不可用");
+  }
+
+  await navigator.clipboard.writeText(result);
+
+  status("完整游戏源码已复制","good");
+
+  log("✓ 剪贴板复制完成");
+ }catch(e){
+  const area=$("output");
+
+  area.focus();
+  area.select();
+  area.setSelectionRange(
+   0,area.value.length
+  );
+
+  let ok=false;
+
+  try{
+   ok=document.execCommand("copy");
+  }catch(err){}
+
+  if(ok){
+   status("完整游戏源码已复制","good");
+   log("✓ 兼容复制完成");
+  }else{
+   status("源码已全选，请手动复制","bad");
+   log("浏览器限制自动复制，请使用系统复制操作。");
+  }
+ }
+};
+
+log("RIFT VECTOR V8 BUILDER READY");
+log("等待原始 astra.html");
 })();
 </script>
 </body>
