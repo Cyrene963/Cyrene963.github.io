@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#030710">
-<title>RIFT VECTOR V6 — THE UNFOLDING · 展开的宇宙</title>
+<title>RIFT VECTOR V6.5 — THE LAST DIMENSION · 最后的维度</title>
 <style>
 @font-face{
  font-family:Smiley;
@@ -295,6 +295,12 @@ button:focus-visible{
    }
   }
   
+
+  #rv5Edition{color:#a0b3b9;letter-spacing:2.7px}
+  #rv5Radio{border-left-color:#b6ac9296;background:linear-gradient(90deg,#07121dcc,#08131c5c,transparent)}
+  #sector{border-top:1px solid #a0b8bd17}
+  .card strong{letter-spacing:1.5px}
+  @media(max-height:550px){#rv5Radio{font-size:12px}}
 </style>
 </head>
 <body>
@@ -348,7 +354,7 @@ button:focus-visible{
 <button id="back">返回主界面</button>
 </div>
 <div id="rv5Radio"><small></small><b></b></div>
-<div id="rv5Edition">RV6.0 / THE UNFOLDING</div>
+<div id="rv5Edition">RV6.5 / LAST DIMENSION</div>
 <div id="failure"></div>
 <script>
 "use strict";
@@ -454,11 +460,12 @@ function vec(s,x,y,h=12,col="#d2e7ee",align=0,k=.81){
  for(const ch of s){if(paths[ch])c.stroke(paths[ch]);c.translate(k*10,0)}
  c.restore();
 }
-const KEY="RV6.THE.UNFOLDING.1";
+const KEY="RV65.THE.LAST.DIMENSION.1";
 let db={best:0,axes:null,run:null,seen:{},auto:true,mute:false},storageOK=true;
 try{
  const a=JSON.parse(
     localStorage.getItem(KEY)||
+    localStorage.getItem("RV6.THE.UNFOLDING.1")||
     localStorage.getItem("RV5.LAST.SIGNAL.1")||
     localStorage.getItem("RV4.SILENT.TIDES.1")||
     localStorage.getItem("RV3.FOLDING.LIGHT.1")||
@@ -631,6 +638,8 @@ uniform float uTime,uTheme,uWarp,uDark,uMap,uAspect;
 uniform float uRvPass;
 uniform float uRvGate;
 uniform vec4 uRV6Event;
+uniform sampler2D u65Archive;
+  uniform vec4 u65Fold;
 
 uniform vec4 uPlanetStyle;
 uniform vec4 uOrbitStyle;
@@ -691,19 +700,19 @@ float rv6Travel=uRV6Event.z;
   float rv6Pull=length(uvScreen);
 
   float rv6Twist=
-   rv6Passage*.31*
+   rv6Passage*.115*
    exp(-rv6Pull*1.48);
 
   uvScreen=rvTurn(uvScreen,rv6Twist);
 
   uvScreen*=1.-
-   rv6Passage*.34*
+   rv6Passage*.23*
    exp(-rv6Pull*1.23);
 
   uvScreen+=vec2(
    sin(vScreen.y*4.+uTime*.8),
    cos(vScreen.x*3.-uTime*.7)
-  )*.013*rv6Passage;
+  )*.0045*rv6Passage;
 
  float lens=uWarp*.095*radiusH/
   (rH*rH+radiusH*.23+.008);
@@ -1013,79 +1022,66 @@ float rv6Travel=uRV6Event.z;
 
  rgb*=1.-.145*dot(vScreen,vScreen);
 
- float rv6Map=uRV6Event.w;
-
-  if(rv6Map>.001){
-   vec2 uv6=vec2(
-    vScreen.x*uAspect,
-    vScreen.y
-   );
-
-   float f6=rvCloud(
-    uv6*.16+
-    vec2(.18,.37)
-   );
-
-   float g6=rvCloud(
-    rvTurn(uv6,.34)*.29+
-    vec2(.64,.12)
-   );
-
-   float height6=f6*.71+g6*.29;
-
-   float contours6=
-    abs(fract(height6*27.)-.5);
-
-   float contour6=
-    1.-smoothstep(.014,.063,contours6);
-
-   float ridges6=
-    abs(fract(height6*7.)-.5);
-
-   float mainContour6=
-    1.-smoothstep(.008,.027,ridges6);
-
-   vec3 ink6=vec3(.014,.035,.055);
-
-   vec3 atlas6=ink6+
-    mix(
-     vec3(.026,.071,.099),
-     vec3(.078,.17,.21),
-     height6
-    );
-
-   atlas6+=vec3(.12,.32,.37)*
-    contour6*.33;
-
-   atlas6+=vec3(.51,.43,.27)*
-    mainContour6*.31;
-
-   float front6=
-    abs(
-     vScreen.y-1.+rv6Map*2.
-    );
-
-   float edge6=exp(-front6*94.);
-
-   atlas6+=rgb*.47;
-
-   rgb=mix(
-    rgb,
-    atlas6,
-    smoothstep(.01,.93,rv6Map)
-   );
-
-   rgb+=vec3(.85,.74,.53)*
-    edge6*sin(rv6Map*RVPI)*.65;
-  }else{
-   rgb=mix(
-    rgb,
-    vec3(.012,.025,.041)+rgb*.21,
-    uMap*.92
-   );
+ 
+ float rv65K=u65Fold.x;
+ if(rv65K>.0001){
+  vec2 rv65UV=vScreen*.5+.5;
+  vec2 rv65Size=max(u65Fold.zw,vec2(1.));
+  vec2 rv65Pixel=1./rv65Size;
+  float rv65Front=1.13-2.26*rv65K;
+  float rv65Axis=vScreen.y+vScreen.x*.085;
+  float rv65Done=smoothstep(rv65Front-.078,rv65Front+.078,rv65Axis);
+  float rv65Distance=abs(rv65Axis-rv65Front);
+  float rv65Pulse=sin(rv65K*3.14159265);
+  float rv65Edge=exp(-rv65Distance*105.)*rv65Pulse;
+  vec2 rv65Adjusted=rv65UV;
+  rv65Adjusted.x+=.008*rv65Pulse*exp(-rv65Distance*11.)*sin(vScreen.y*3.1);
+  rv65Adjusted.y+=.018*rv65Pulse*exp(-rv65Distance*13.);
+  rv65Adjusted=clamp(rv65Adjusted,vec2(.001),vec2(.999));
+  vec3 rv65Original=rgb;
+  if(u65Fold.y>.5)rv65Original=texture2D(u65Archive,rv65Adjusted).rgb;
+  vec3 rv65Luma=vec3(.2126,.7152,.0722);
+  float rv65Y=dot(rv65Original,rv65Luma);
+  float rv65Gradient=0.;
+  float rv65Wide=0.;
+  if(u65Fold.y>.5){
+   vec2 dx=vec2(rv65Pixel.x*1.4,0.);
+   vec2 dy=vec2(0.,rv65Pixel.y*1.4);
+   vec3 ax=texture2D(u65Archive,clamp(rv65Adjusted+dx,0.,1.)).rgb;
+   vec3 bx=texture2D(u65Archive,clamp(rv65Adjusted-dx,0.,1.)).rgb;
+   vec3 ay=texture2D(u65Archive,clamp(rv65Adjusted+dy,0.,1.)).rgb;
+   vec3 by=texture2D(u65Archive,clamp(rv65Adjusted-dy,0.,1.)).rgb;
+   float gx=dot(ax-bx,rv65Luma);
+   float gy=dot(ay-by,rv65Luma);
+   rv65Gradient=length(vec2(gx,gy));
+   vec3 farA=texture2D(u65Archive,clamp(rv65Adjusted+dx*3.6,0.,1.)).rgb;
+   vec3 farB=texture2D(u65Archive,clamp(rv65Adjusted-dx*3.6,0.,1.)).rgb;
+   rv65Wide=abs(dot(farA-farB,rv65Luma));
   }
+  float rv65Ink=smoothstep(.022,.135,rv65Gradient);
+  float rv65Rim=smoothstep(.034,.23,rv65Wide);
+  vec3 rv65Shadow=vec3(.011,.022,.037);
+  vec3 rv65Silver=vec3(.53,.65,.70);
+  vec3 rv65Gold=vec3(.83,.65,.39);
+  float rv65Tone=pow(clamp(rv65Y*1.71,0.,1.),.81);
+  vec3 rv65Paper=mix(rv65Shadow,rv65Silver,rv65Tone*.53);
+  rv65Paper+=rv65Original*vec3(.26,.27,.29);
+  rv65Paper+=mix(rv65Silver,rv65Gold,smoothstep(.08,.43,rv65Y))*rv65Ink*.34;
+  rv65Paper+=rv65Gold*rv65Rim*.13;
+  rv65Paper+=vec3(.29,.26,.20)*smoothstep(.43,.9,rv65Y)*.36;
+  float rv65Grain=fract(sin(dot(floor(rv65UV*rv65Size),vec2(12.9898,78.233)))*43758.5453);
+  rv65Paper+=(rv65Grain-.5)*.006;
+  float rv65Deep=length((rv65UV-.5)*vec2(1.12,1.));
+  rv65Paper*=1.-.17*smoothstep(.18,.79,rv65Deep);
+  vec3 rv65Source=mix(rgb,rv65Original,smoothstep(.0,.16,rv65K));
+  rgb=mix(rv65Source,rv65Paper,rv65Done);
+  rgb+=vec3(.92,.78,.52)*rv65Edge*.72;
+  rgb+=vec3(.32,.39,.45)*exp(-rv65Distance*23.)*rv65Pulse*.13;
+ }else{
+  rgb=mix(rgb,vec3(.012,.025,.041)+rgb*.21,uMap*.92);
+ }
 
-  if(uRV6Event.x>1.5&&
+if(uRV6Event.x>1.5&&
      uRV6Event.x<2.5&&
      uRV6Event.y>0.){
    float ev6=1.-uRV6Event.y/5.8;
@@ -1117,65 +1113,31 @@ float rv6Travel=uRV6Event.z;
   }
 
  
- float rv6Transit=uRV6Event.z;
+ 
+ float rv65Travel=uRV6Event.z;
+ if(rv65Travel>.0001){
+  float rv65Power=sin(rv65Travel*3.14159265);
+  vec2 rv65Lens=vec2(vScreen.x*uAspect,vScreen.y-.045);
+  float rv65Radius=length(rv65Lens);
+  float rv65Angle=atan(rv65Lens.y,rv65Lens.x+.00001);
+  float rv65RingRadius=.148+.55*smoothstep(.08,.88,rv65Travel);
+  float rv65RingDelta=abs(rv65Radius-rv65RingRadius);
+  float rv65Einstein=exp(-rv65RingDelta*69.);
+  float rv65Halo=exp(-rv65RingDelta*13.);
+  vec2 rv65Disk=rvTurn(rv65Lens,.095);
+  float rv65Bend=.081*rv65Power/(.17+abs(rv65Disk.x)*2.7);
+  float rv65Upper=rv65Disk.y-rv65Bend;
+  float rv65Lower=rv65Disk.y+rv65Bend;
+  float rv65Veil=exp(-abs(rv65Upper)*26.)+.48*exp(-abs(rv65Lower)*34.);
+  float rv65Dust=rvNoise(vec2(rv65Angle/6.283+.5,rv65Radius*.29-uTime*.047));
+  float rv65Ribbon=rvNoise(vec2(rv65Disk.x*.23+uTime*.018,rv65Upper*.91+.32));
+  float rv65Window=smoothstep(.055,.23,rv65Radius)*(1.-smoothstep(.81,1.72,rv65Radius));
+  vec3 rv65Warm=mix(vec3(.79,.57,.36),vec3(.43,.64,.75),smoothstep(.09,1.1,rv65Radius));
+  rgb+=rv65Warm*rv65Power*(rv65Einstein*(.16+.10*rv65Dust)+rv65Halo*.064+rv65Veil*rv65Window*(.073+.19*rv65Ribbon));
+  rgb*=1.-.085*rv65Power*smoothstep(.82,1.89,rv65Radius);
+ }
+ float rvOpacity=mix(1.,smoothstep(.04,.96,uRvGate),uRvPass);
 
-  float rv6Energy=sin(
-   RVPI*rv6Transit
-  );
-
-  if(rv6Transit>.001){
-   vec2 rv6Lens=vec2(
-    vScreen.x*uAspect,
-    vScreen.y
-   );
-
-   float rv6D=length(rv6Lens);
-
-   float rv6Ring=exp(
-    -abs(rv6D-(.16+.48*rv6Transit))*68.
-   );
-
-   float rv6Fine=exp(
-    -abs(rv6D-(.18+.48*rv6Transit))*145.
-   );
-
-   float rv6Axis=atan(
-    rv6Lens.y,
-    rv6Lens.x+.00001
-   );
-
-   float rv6Stream=rvNoise(vec2(
-    rv6Axis/6.283+.5+
-     .075*sin(rv6D*3.+uTime),
-    rv6D*.42-uTime*.24
-   ));
-
-   float rv6Filament=pow(
-    max(0.,rv6Stream-.36),
-    2.
-   );
-
-   vec3 rv6Warm=mix(
-    vec3(.84,.61,.39),
-    vec3(.45,.68,.82),
-    smoothstep(.1,.83,rv6D)
-   );
-
-   rgb+=rv6Warm*rv6Energy*(
-    rv6Ring*.29+
-    rv6Fine*.29+
-    rv6Filament*.53
-   );
-
-   rgb*=1.-.17*rv6Energy*
-    smoothstep(.72,1.65,rv6D);
-  }
-
-  float rvOpacity=mix(
-   1.,
-   smoothstep(.04,.96,uRvGate),
-   uRvPass
-  );
 gl_FragColor=vec4(
   max(rgb,vec3(0.)),
   rvOpacity
@@ -1188,7 +1150,7 @@ function uniforms(p,names){
  const u={};for(const k of names.split(" "))u[k]=gl.getUniformLocation(p,k);return u;
 }
 const U=uniforms(mp,"uRotation uPosition uScale uEye uRight uUp uForward uFocal uOffset uFlat uRange uAmbient uSun uTime uWire uScan uHit uPower uFog uMirror uLamp[0] uLampColor[0] uKeyDirection");
-const SU=uniforms(sp,"uSpace uRight uUp uForward uEye uPlanet uSun uAmbient uFocal uOffset uTime uTheme uWarp uDark uMap uAspect uPlanetStyle uOrbitStyle uStarStyle uCloudStyle uDetailStyle uHorizon uRvPass uRvGate uRV6Event");
+const SU=uniforms(sp,"uSpace uRight uUp uForward uEye uPlanet uSun uAmbient uFocal uOffset uTime uTheme uWarp uDark uMap uAspect uPlanetStyle uOrbitStyle uStarStyle uCloudStyle uDetailStyle uHorizon uRvPass uRvGate uRV6Event u65Archive u65Fold");
 const attrs=["aPosition","aNormal","aColor","aBary"].map(k=>gl.getAttribLocation(mp,k));
 const screenAttr=gl.getAttribLocation(sp,"aScreen");
 const quad=gl.createBuffer();
@@ -1861,7 +1823,7 @@ function saveRun(phase="battle"){
  db.best=max(db.best,score);
  db.run={sector,wave,score,phase,next,
     voyageSeed,resonance,coreHarvest,grazeCount,
-    version:6,rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},
+    version:6.5,rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},
   cards:phase==="cards"?cardList.map(m=>m[0]):[],
   ship:{hp:P.hp,shield:P.shield,maxShield:P.maxShield,meter:P.meter,ammo:P.ammo}};
  persist();
@@ -1872,6 +1834,7 @@ function newRock(z){
 function reset(){
  rvReset();
  rv6ResetState();
+ rv65Reset();
  mode="ready";paused=choosing=false;sector=1;wave=0;
     voyageSeed=newVoyageSeed();
     sectorCache.clear();themes.length=0;
@@ -2374,6 +2337,7 @@ function guardOf(e){
 
 function harvestCore(e){
  if(e.coreBroken)return;
+ rv65Harvest();
  e.coreBroken=true;
  coreHarvest++;
  if(F)F.harvest++;
@@ -2738,12 +2702,14 @@ function restoreSpace(){
 
 function startFold(){
  if(F||!battle()||P.over>0||foldCooldown>0)return false;
+ rv65PrepareArchive();
  const duration=mode==="boss"?13.8:11.8;
  F={state:"in",time:0,elapsed:0,duration,harvest:0,old:[P.x,P.y],oldP:[...P.p],
   source:mode,cuts:[],cutClock:2.1,lastPos:[P.x,-8],entered:false};
- foldCount++;foldCooldown=duration+9;clearInput();
+ rv65BeginFold(F);
+ foldCount++;foldCooldown=F.duration+9;clearInput();
  P.dash=P.boost=0;P.inv=max(P.inv,1.25);silence=.14;sound("fold");
- announce("二向箔展开 · 三维装甲正在失效",2.65);ui();return true;
+ announce("二向箔已抵达 · 空间正在失去厚度",2.65);ui();return true;
 }
 
 function addPlanarCut(origin,angle,delay=0){
@@ -2788,6 +2754,7 @@ function updateCuts(d){
 
 function finishFold(){
  if(!folded())return;
+ rv65FinishCleanup(F);
  const f=F;f.state="out";f.time=0;f.exit=[...P.p];f.cuts=[];
  P.dash=0;P.inv=max(P.inv,1.65);record.folds++;
  const before=resonance;resonance=min(8,resonance+min(4,f.harvest));
@@ -2807,7 +2774,8 @@ function updateFold(d){
    f.state="run";f.time=0;f.entered=true;
    P.x=P.tx=f.old[0];P.y=P.ty=-8;P.p=[P.x,0,8];P.vx=P.vy=0;
    moveToPlane();P.cool=0;P.inv=1;dimension=1;clearInput();
-   announce("二维剖面战争 · 追击金色核心，避开切割线",3.4);ui();
+   if(f.rv65)f.rv65.last=[...P.p];
+   announce("解开三个空间锚 · 冲刺可直接贯穿",3.4);ui();
   }
   return;
  }
@@ -2829,7 +2797,9 @@ function updateFold(d){
  }
  updateCuts(d);
  if(!F||!battle())return;
- if(f.elapsed>=f.duration)finishFold();
+ rv65FoldTick(d);
+ if(!F||!battle()||!folded())return;
+ if(f.elapsed>=f.duration&&(!f.rv65||!f.rv65.complete))finishFold();
 }
 
 
@@ -2920,6 +2890,17 @@ function updatePlanarEnemy(e,d){
  const big=e.type==="boss",heavy=e.type==="sniper",passive=e.type==="cargo"||e.type==="crystal",md=d*mobility();
  e.p[1]=0;
  if(e.type==="drop"&&updateDroplet(e,d))return;
+
+ if(e.rv65Hunter&&F&&F.rv65){
+  const node=rv65CurrentNode();
+  if(node){
+   const a=e.a+world*1.11,x=clamp(mix(P.p[0],node.p[0],.42)+cos(a)*2.8,-12,12),z=clamp(mix(P.p[2],node.p[2],.42)+sin(a)*2.4,-10,10);
+   e.p[0]=damp(e.p[0],x,2.35,md);e.p[2]=damp(e.p[2],z,2.35,md);e.fire-=d;
+   if(e.fire<=0){enemyBurst(e,true);e.fire=max(e.fire,1.68)}
+   if(dist(P.p,e.p)<.91){if(P.dash>0)damage(e,48,"shock",P.p,false);else hurt(12)}
+   return;
+  }
+ }
  const a=e.a+world*(big?.36:heavy?.43:.67);let x,z;
  if(big){x=sin(a)*6.1;z=-8.3+cos(a*.61)*1.5}
  else if(passive){x=clamp(e.x,-10,10);z=clamp(-4.6+sin(a)*4.5,-9,8)}
@@ -3193,6 +3174,7 @@ function bossDirector(d){
 
 function update(d){
  rvTick(d);
+ rv65Tick(d);
  rv6Tick(d);
  world+=d;stage+=d;fireSound=max(0,fireSound-d);
  if(mode==="ready")return;
@@ -3241,9 +3223,10 @@ function renderSkyPass(rvTheme,rvPass,rvGate){
  gl.vertexAttribPointer(screenAttr,2,gl.FLOAT,false,0,0);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,spaceTexture);
  gl.uniform1i(SU.uSpace,0);setCamera(SU);
+ rv65BindArchive();
  gl.uniform3fv(SU.uPlanet,t.planet);gl.uniform3fv(SU.uSun,t.sun);gl.uniform3fv(SU.uAmbient,t.amb);
  gl.uniform1f(SU.uTime,visual);gl.uniform1f(SU.uTheme,id);
- gl.uniform1f(SU.uWarp,horizonPresence()*(rvPass?.32:1));
+ gl.uniform1f(SU.uWarp,horizonPresence()*(mode==="tunnel"?.34:1)*(rvPass?.32:1));
  gl.uniform1f(SU.uRvPass,rvPass);
  gl.uniform1f(SU.uRvGate,rvGate);
  gl.uniform4f(
@@ -3335,14 +3318,14 @@ function modelScale(e){
  return e.type==="boss"?1.88:e.type==="sniper"?1.04:e.type==="guard"?1.07:e.type==="cargo"?1.12:e.type==="crystal"?1.17:e.type==="drop"?1.09:.83;
 }
 function renderWorld(){
- gl.clear(gl.DEPTH_BUFFER_BIT);
+ gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
  renderSky();
  gl.useProgram(mp);
  attrs.forEach(a=>gl.enableVertexAttribArray(a));
  bound=null;
  setCamera(U);gl.uniform1f(U.uFlat,dimension);gl.uniform1f(U.uRange,range);gl.uniform1f(U.uTime,visual);
  lighting();
- if(dimension<.99&&mode!=="tunnel"){
+ if(dimension<.99&&mode!=="tunnel"&&(!F||!RV65.archiveReady)){
   for(const a of rocks){
    const q=project(a.p);
    if(!q||q[3]<7||q[0]<-75||q[0]>W+75||q[1]<-75||q[1]>H+75)continue;
@@ -3419,20 +3402,10 @@ function renderFoldWorld(){
  if(mode==="ready"||mode==="launch"||mode==="breach"){renderLaunch();return}
  if(!F||dimension<.005)return;
  const alpha=dimension;
- for(let i=-12;i<=12;i+=3)wline([i,-.2,-14],[i,-.2,14],"#365667",.55,alpha*.25);
- for(let j=-12;j<=12;j+=3)wline([-14,-.2,j],[14,-.2,j],"#365667",.55,alpha*.25);
- for(const s of [-1,1]){
-  wline([s*13.35,0,-11.45],[s*13.35,0,11.45],"#7296a5",.81,alpha*.47);
-  wline([-13.35,0,s*11.45],[13.35,0,s*11.45],"#7296a5",.81,alpha*.47);
- }
- if(F.state!=="run"){
-  const z=mix(-28,13,dimension);
-  wline([-24,.1,z],[24,.1,z],"#c2dce5",1.55,sin(PI*dimension));
-  const q=project([0,.1,z]);
-  if(q)haze(q[0],q[1],S*.23,"#a7cbd9",.27*sin(PI*dimension),S*.016);
-  return;
- }
- for(const e of enemies)drawCore(e);
+
+if(F.state!=="run")return;
+
+for(const e of enemies)drawCore(e);
  for(const cut of F.cuts){
   if(cut.age<0)continue;
   const active=cut.age>=cut.warn,progress=clamp(cut.age/cut.warn);
@@ -3569,10 +3542,10 @@ function hudDraw(){
  const small=W<650,x=small?13:24,y=small?21:29;
  if(mode==="ready"){
   const h=min(W*.07,S*.068,54);
-  vec("THE UNFOLDING",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
+  vec("THE LAST DIMENSION",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
   vec("RIFT VECTOR",W/2,H*.14+h*1.35,h,"#d9ebf0",.5,.79);
-  vec("V6",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
-  txt("裂 隙 航 迹  ·  展 开 的 宇 宙",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
+  vec("V6.5",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
+  txt("裂 隙 航 迹  ·  最 后 的 维 度",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
   if(H>500)txt("拖动驾驶  /  重力体感  /  本地自动存档",W/2,H*.95,12,"#86a7b7","center");
   return;
  }
@@ -3736,8 +3709,8 @@ addEventListener("resize",()=>{resize();render()});
 
 
  const V5={
-  version:6,
-  title:"THE UNFOLDING",
+  version:6.5,
+  title:"THE LAST DIMENSION",
   radio:[],
   message:null,
   messageAge:0,
@@ -3933,6 +3906,7 @@ addEventListener("resize",()=>{resize();render()});
  }
 
  function rvBeginWave(){
+  if(wave===3&&sector>=2){rvRadio("DEEP SPACE / 维度干涉","不是星图在改变。是星图上的世界，正在失去厚度。",5.6)}
   V5.mines.length=0;
   V5.trail.length=0;
   V5.introClock=0;
@@ -5689,119 +5663,13 @@ addEventListener("resize",()=>{resize();render()});
  /* ---------- two-dimensional foil ---------- */
 
  function rvFoldArt(){
-  if(!F||dimension<.015)return;
-
-  const k=dimension;
-  const transition=F.state!=="run";
-  const pulse=sin(k*PI);
-
-  if(transition){
-   const scanY=H*(.09+.82*k);
-
-   for(let i=0;i<11;i++){
-    const y=scanY+(i-5)*5.2;
-
-    const alpha=
-     (.055+.16*(1-abs(i-5)/6))*pulse;
-
-    line(
-     W*.075,y,
-     W*.925,y,
-     "#9bbecb",
-     i===5?1.15:.51,
-     alpha
-    );
-   }
-
-   for(let i=0;i<30;i++){
-    const x=(i+.5)*W/30;
-
-    line(
-     x,scanY-4,
-     x,scanY+(i%5===0?12:5),
-     "#b4d0d9",
-     .61,
-     pulse*.45
-    );
-   }
-
-   const title=F.state==="in"?
-    "DIMENSION / 03 - 02":
-    "DIMENSION / 02 - 03";
-
-   c.save();
-   c.globalAlpha=pulse*.78;
-
-   vec(
-    title,
-    W*.5,
-    clamp(scanY-21,32,H-35),
-    clamp(S*.018,9,13),
-    "#c1d8df",.5
-   );
-
-   c.restore();
-
-   for(const e of enemies){
-    if(e.dead||e.age<0)continue;
-
-    const a=project(e.p);
-    const b=project([e.p[0],0,e.p[2]]);
-
-    if(!a||!b)continue;
-
-    line(
-     a[0],a[1],
-     b[0],b[1],
-     "#a6c5cf",.66,pulse*.46
-    );
-
-    const r=clamp(a[2]*e.r*.82,3,28);
-
-    rvArcPath(
-     b[0],b[1],r,r*.35,
-     0,T,
-     "#93adbd",.63,pulse*.48
-    );
-   }
-  }else{
-   for(const s of [-1,1]){
-    for(let i=-10;i<=10;i++){
-     const major=i%5===0;
-
-     wline(
-      [s*13.35,0,i],
-      [s*(13.35+(major?.38:.17)),0,i],
-      "#8baebb",
-      .61,
-      major?.59:.27
-     );
-    }
-   }
-
-   for(const e of enemies){
-    if(e.dead||e.age<.6||e.coreBroken||
-      e.type==="cargo"||e.type==="crystal")
-     continue;
-
-    const cp=corePoint(e);
-    const a=project(e.p);
-    const b=project(cp);
-
-    if(!a||!b)continue;
-
-    line(
-     a[0],a[1],
-     b[0],b[1],
-     "#c5a777",.55,.31
-    );
-   }
-  }
+  if(!F||dimension<.01)return;
+  if(F.state==="run"){rv65HUD();return}
+  const k=sin(dimension*PI);c.save();c.globalAlpha=k*.78;
+  vec(F.state==="in"?"DIMENSION / 03 - 02":"DIMENSION / 02 - 03",W*.5,H*.23,clamp(S*.018,9,13),"#dcc7a4",.5);
+  c.restore();
  }
-
- /* ---------- event horizon ---------- */
-
- function rvCollapse(){
+function rvCollapse(){
   R6.well=null;R6.impact=.72;
   V5.radio.length=0;
   V5.message=null;
@@ -5834,107 +5702,9 @@ addEventListener("resize",()=>{resize();render()});
   rvSound("arrival");
  }
 
- function rvHorizon(){
-  if(mode!=="collapse"&&mode!=="tunnel")return;
+ function rvHorizon(){rv65HorizonHUD()}
 
-  const center=horizonCenter();
-
-  const hx=(center[0]+1)*W*.5;
-  const hy=(1-center[1])*H*.5;
-
-  const tunnelMode=mode==="tunnel";
-
-  const t=tunnelMode?horizonProgress():0;
-  const build=tunnelMode?1:smooth(stage/3.15);
-
-  const strength=tunnelMode?
-   (1-smooth((t-.69)/.29)):
-   build;
-
-  const radius=
-   max(2,horizonRadius()*H*.5);
-
-  if(strength>.01){
-   for(let i=0;i<6;i++){
-    const r=radius*(1.11+i*.104);
-
-    const a=
-     visual*(i%2?.09:-.065)+i*.87;
-
-    rvArcPath(
-     hx,hy,
-     r,r*(.21+i*.028),
-     a,a+1.27+i*.19,
-     i%2?"#b1c4d1":"#d0b18b",
-     i%3?.55:.86,
-     strength*(.34-i*.027)
-    );
-   }
-  }
-
-  if(mode==="collapse"){
-   for(let i=0;i<78;i++){
-    const st=dust[i];
-
-    const u=(st.z+stage*(.15+.08*st.k))%1;
-    const a=st.a+build*(.52+u*.87);
-
-    const r=
-     (1-u)*
-     S*(.04+.28*st.k)*
-     (.24+.76*build);
-
-    const x=hx+cos(a)*r;
-    const y=hy+sin(a)*r*.62;
-
-    const next=a+.04+build*.044;
-
-    line(
-     x,y,
-     hx+cos(next)*r*.92,
-     hy+sin(next)*r*.92*.62,
-     i%7?"#91afbf":"#d0ad83",
-     .55+st.k*.31,
-     sin(u*PI)*build*.47
-    );
-   }
-   return;
-  }
-
-  const intensity=sin(PI*t);
-
-  const count=quality<.78?72:120;
-
-  for(let i=0;i<count;i++){
-   const st=dust[i];
-
-   const z=
-    (st.z+stage*(.18+.23*st.k))%1;
-
-   const a=
-    st.a+
-    .22*sin(PI*t)*(1-z)+
-    .071*stage*(1-z);
-
-   const r=(.035+z*z*.83)*S;
-   const l=(2+st.k*25)*intensity*z;
-
-   const x=hx+cos(a)*r;
-   const y=hy+sin(a)*r*.85;
-
-   line(
-    x,y,
-    x+cos(a+.035)*l,
-    y+sin(a+.035)*l*.85,
-    i%8?"#9ab5c7":"#ccaf89",
-    .48+st.k*.39,
-    .34*intensity*smooth(z*3)
-   );
-  }
-
- }
-
- function rvFlight(d){
+function rvFlight(d){
   cinematicAge+=d;
 
   const t=horizonProgress();
@@ -6400,11 +6170,7 @@ function rv6Optics(){
   if(w!==rv6TW||h!==rv6TH){
    rv6TW=w;rv6TH=h;
 
-   gl.texImage2D(
-    gl.TEXTURE_2D,0,gl.RGB,
-    w,h,0,gl.RGB,
-    gl.UNSIGNED_BYTE,null
-   );
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null);
   }
 
   gl.copyTexSubImage2D(
@@ -6426,7 +6192,7 @@ function rv6Optics(){
 
   gl.uniform1i(rv6PU.uScene,0);
   gl.uniform2f(rv6PU.uPixel,1/w,1/h);
-  gl.uniform1f(rv6PU.uHit,clamp(R6.impact));
+  gl.uniform1f(rv6PU.uHit,clamp(max(R6.impact,RV65.flash*.44)));
   gl.uniform1f(rv6PU.uTime,visual);
 
   gl.drawArrays(gl.TRIANGLES,0,3);
@@ -7004,67 +6770,9 @@ function rv6Optics(){
   return m.finish();
  })();
 
- function rv6NearWorld(){
-  if(mode==="ready"||mode==="launch"||
-   mode==="tunnel"||dimension>.92||
-   choosing)return;
+ function rv6NearWorld(){rv65Near()}
 
-  const t=activeTheme();
-
-  const random=randomStream(t.seed^0x6142a3);
-
-  const n=quality<.78?8:13;
-
-  for(let i=0;i<n;i++){
-   const side=i%2?1:-1;
-
-   const x=side*(12.6+random()*9.6);
-   const y=(random()-.5)*20;
-
-   const z=-121+
-    ((travel*.91+i*17.77+random()*13)%136);
-
-   const k=.58+random()*.94;
-
-   const q=[x,y,z];
-   const projectQ=project(q);
-
-   if(!projectQ||projectQ[3]<3)continue;
-
-   if(projectQ[0]<-W*.48||
-    projectQ[0]>W*1.48||
-    projectQ[1]<-H*.62||
-    projectQ[1]>H*1.62)continue;
-
-   const scl=k*max(.05,1-dimension);
-
-   draw(
-    rv6Ruin,
-    q,
-    rot(
-     random()*.65,
-     random()*1.23,
-     random()*T+visual*.018
-    ),
-    [scl,scl,scl],
-    0,100,0,1,1
-   );
-  }
-
-  const z=-105+(travel*.79)%142;
-
-  if(z<7){
-   draw(
-    station,
-    [0,12.9,z],
-    rot(.18,.32,.11),
-    [.84,.72,.82],
-    0,100,0,1,1
-   );
-  }
- }
-
- function rv6SpaceDust(){
+function rv6SpaceDust(){
   if(dimension>.92||choosing||
    mode==="ready"||mode==="launch")return;
 
@@ -7123,237 +6831,11 @@ function rv6Optics(){
     三维虫洞通道
     ---------------------------------------------- */
 
- function rv6TunnelGeometry(){
-  if(mode!=="tunnel")return;
+ function rv6TunnelGeometry(){rv65Tunnel()}
 
-  const t=horizonProgress();
+function rv6Topology(){rv65PlanarArt()}
 
-  const intensity=
-   smooth(t/.24)*
-   (1-smooth((t-.68)/.32));
-
-  if(intensity<.002)return;
-
-  const n=quality<.78?17:29;
-  const segments=quality<.78?28:52;
-
-  const center=(z)=>{
-   const bend=
-    .62*sin(z*.086+visual*.64)*
-    intensity;
-
-   return [
-    bend*1.6,
-    .37*cos(z*.093+visual*.51)*intensity,
-    z
-   ];
-  };
-
-  function tunnelPoint(z,a,r){
-   const p=center(z);
-
-   const u=a+.061*z+
-    .27*sin(z*.12+visual*.8);
-
-   const radius=r*(
-    1+.029*sin(a*5+z*.24+visual*2)
-   );
-
-   return [
-    p[0]+cos(u)*radius,
-    p[1]+sin(u)*radius*.86,
-    z
-   ];
-  }
-
-  for(let i=0;i<n;i++){
-   const z=-96+
-    ((i*104/n+travel*1.35)%104);
-
-   const r=6.4+
-    1.7*sin(z*.1+visual*.36);
-
-   const fade=
-    intensity*
-    smooth((z+96)/13)*
-    (1-smooth((z-2)/6));
-
-   for(let j=0;j<segments;j++){
-    if((i+j)%13===0)continue;
-
-    const a=j*T/segments;
-    const b=(j+1)*T/segments;
-
-    const p=tunnelPoint(z,a,r);
-    const q=tunnelPoint(z,b,r);
-
-    const gold=(i+j)%11===0;
-
-    rv6Line(
-     p,q,
-     gold?.031:.019,
-     gold?RV6_GOLD:RV6_ICE,
-     fade*(gold?.46:.24)
-    );
-
-    if(j%5===0){
-     const e=tunnelPoint(z-3.1,a,r*.98);
-
-     rv6Line(
-      p,e,.018,
-      RV6_BLUE,
-      fade*.36,fade*.04
-     );
-    }
-   }
-  }
-
-  for(let i=0;i<48;i++){
-   const a=i*T/48+visual*.07;
-
-   const z=-79+
-    ((travel*1.9+i*19.73)%82);
-
-   const p=tunnelPoint(z,a,5.8+i%4*.39);
-   const q=tunnelPoint(z-4.8,a,5.75+i%4*.39);
-
-   rv6Line(
-    p,q,.018,
-    i%7?RV6_ICE:RV6_GOLD,
-    intensity*.49,0
-   );
-  }
- }
-
- /* ----------------------------------------------
-    维度坍缩：拓扑星图
-    ---------------------------------------------- */
-
- function rv6Topology(){
-  if(!F||dimension<.01)return;
-
-  const k=dimension;
-
-  const rows=quality<.78?19:31;
-  const columns=quality<.78?25:45;
-
-  const t=activeTheme();
-
-  for(let j=0;j<rows;j++){
-   const z0=-15+j*30/(rows-1);
-
-   let prev=null;
-
-   for(let i=0;i<columns;i++){
-    const x=-17+i*34/(columns-1);
-
-    const da=hypot(
-     x-t.side*5.1,
-     z0+3.1
-    );
-
-    const db=hypot(
-     x+t.side*7.3,
-     z0-5.4
-    );
-
-    const field=
-     sin(da*1.13-.26*visual)*
-      exp(-da*.084)*1.45+
-     cos(db*.91+.12*visual)*
-      exp(-db*.12)*.89;
-
-    const p=[
-     x,
-     -.53+field*(1-k)*1.35,
-     z0+field*.29*k
-    ];
-
-    if(prev){
-     rv6Line(
-      prev,p,
-      j%5?.010:.017,
-      j%5?[.21,.43,.51]:[.35,.59,.65],
-      k*(j%5?.29:.49)
-     );
-    }
-
-    prev=p;
-   }
-  }
-
-  for(let body=0;body<3;body++){
-   const center=[
-    body===0?t.side*5.1:
-     body===1?-t.side*7.3:1.2,
-    -.41,
-    body===0?-3.1:body===1?5.4:-9.2
-   ];
-
-   const size=body===0?3.4:body===1?1.84:.93;
-
-   for(let i=0;i<7;i++){
-    const r=size*(.52+i*.137);
-
-    rv6Loop(
-     center,
-     [1,0,0],
-     [0,0,1],
-     r,
-     i===4?RV6_GOLD:RV6_ICE,
-     i===4?.024:.011,
-     k*(i===4?.49:.23),
-     visual*.04+i*.19,
-     i%2?T*.81:T,
-     54
-    );
-   }
-
-   const q=add(center,[0,.015,0]);
-
-   rv6Disc(
-    q,.27,
-    RV6_GOLD,.73*k,12
-   );
-  }
-
-  if(F.state!=="run"){
-   const z=mix(-21,15,k);
-   const power=sin(k*PI);
-
-   for(let i=0;i<7;i++){
-    const u=z+(i-3)*.081;
-
-    rv6Line(
-     [-30,.24,u],
-     [30,.24,u],
-     i===3?.042:.019,
-     i===3?RV6_WHITE:RV6_GOLD,
-     power*(i===3?.93:.17)
-    );
-   }
-
-   for(const e of enemies){
-    if(e.dead||e.age<0)continue;
-
-    const destination=[
-     e.p[0],0,e.p[2]+8
-    ];
-
-    rv6Line(
-     e.p,destination,
-     .018,RV6_GOLD,
-     power*.46,0
-    );
-   }
-  }
- }
-
- /* ----------------------------------------------
-    组合进化
-    ---------------------------------------------- */
-
- function rv6BuildFlags(){
+function rv6BuildFlags(){
   return {
    split:stats.spread>=2&&stats.rail>=1,
    net:stats.drone>=2&&stats.arc>=1,
@@ -7981,6 +7463,317 @@ function rv6Optics(){
   return m[3]+" · "+extra[key];
  }
 
+
+
+/* RV65 RUNTIME BEGIN */
+
+ const RV65={
+  cache:new Map(),seed:-1,archive:null,archiveW:0,archiveH:0,archiveReady:false,
+  archiveFailed:false,flash:0,alert:0,resonance:0,captureAt:0,completed:0,warning:0,cutEcho:0,lastZone:-1
+ };
+ const RV65_INK=[.17,.24,.30],RV65_PAPER=[.75,.81,.81],RV65_COPPER=[.82,.63,.40],RV65_LIGHT=[.95,.83,.61];
+
+ function rv65Reset(){
+  RV65.cache.clear();RV65.seed=-1;RV65.archiveReady=false;RV65.archiveFailed=false;
+  RV65.flash=0;RV65.alert=0;RV65.resonance=0;RV65.completed=0;RV65.warning=0;RV65.cutEcho=0;RV65.lastZone=-1;
+ }
+
+ function rv65Fragment(index,t){
+  if(RV65.seed!==t.seed){RV65.seed=t.seed;RV65.cache.clear()}
+  if(RV65.cache.has(index))return RV65.cache.get(index);
+  const source=hash32(t.seed^Math.imul(index+1,0x9e3779b1)^0x6142a3),r=randomStream(source),side=index%2?1:-1;
+  const item={
+   x:side*(13.1+r()*9.8),y:(r()-.5)*20,offset:index*17.77+r()*13,size:.59+r()*.91,
+   rx:r()*.65,ry:r()*1.23,rz:r()*T,spin:(r()-.5)*.031,variant:r(),length:.74+r()*.68
+  };
+  RV65.cache.set(index,item);return item;
+ }
+
+ function rv65Near(){
+  if(mode==="ready"||mode==="launch"||mode==="tunnel"||dimension>.015||choosing)return;
+  const t=activeTheme(),count=13;
+  for(let i=0;i<count;i++){
+   const a=rv65Fragment(i,t),z=-125+((travel*.91+a.offset)%143),p=[a.x,a.y,z],v=sub(p,eye),depth=dot(v,forward),radius=a.size*7.4;
+   if(depth+radius<.25)continue;
+   const overX=abs(dot(v,right)),overY=abs(dot(v,up)),halfX=max(0,depth)*W/(2*focal),halfY=max(0,depth)*H/(2*focal);
+   if(overX>halfX+radius*1.7||overY>halfY+radius*1.7)continue;
+   const k=a.size*smooth((z+125)/10)*(1-smooth((z-12)/6));
+   if(k<.012)continue;
+   draw(rv6Ruin,p,rot(a.rx,a.ry,a.rz+visual*a.spin),[k,k,k*a.length],0,100,0,1,1);
+  }
+  const z=-119+(travel*.79)%140,emergence=smooth((z+119)/12)*(1-smooth((z-8)/12));
+  if(emergence>.02)draw(station,[0,13.8,z],rot(.18,.32,.11),[.84*emergence,.72*emergence,.82*emergence],0,100,0,1,1);
+ }
+
+ function rv65ArchiveTexture(){
+  if(RV65.archive)return RV65.archive;
+  const tex=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,null);
+  gl.activeTexture(gl.TEXTURE0);RV65.archive=tex;return tex;
+ }
+
+ function rv65Capture(){
+  RV65.archiveReady=false;
+  if(RV65.archiveFailed||gl.isContextLost()||canvas.width<2||canvas.height<2)return;
+  const w=canvas.width,h=canvas.height;
+  try{
+   const archive=rv65ArchiveTexture();
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,archive);
+   if(RV65.archiveW!==w||RV65.archiveH!==h){
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null);
+    RV65.archiveW=w;RV65.archiveH=h;
+   }
+   gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);
+   if(gl.getError()===gl.NO_ERROR){RV65.archiveReady=true;RV65.captureAt=visual}else RV65.archiveFailed=true;
+  }catch(e){RV65.archiveReady=false;RV65.archiveFailed=true}
+  finally{gl.activeTexture(gl.TEXTURE0)}
+ }
+
+ function rv65BindArchive(){
+  const tex=rv65ArchiveTexture();
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.uniform1i(SU.u65Archive,1);
+  gl.uniform4f(SU.u65Fold,F?dimension:0,F&&RV65.archiveReady?1:0,max(1,RV65.archiveW),max(1,RV65.archiveH));
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,spaceTexture);
+ }
+
+ function rv65PrepareArchive(){
+  if(!battle()||F||choosing)return;
+  camera();gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);renderSky();
+  gl.useProgram(mp);attrs.forEach(a=>gl.enableVertexAttribArray(a));
+  bound=null;setCamera(U);gl.uniform1f(U.uFlat,0);gl.uniform1f(U.uRange,range);gl.uniform1f(U.uTime,visual);
+  lighting();
+  for(const a of rocks){
+   const q=project(a.p);
+   if(!q||q[3]<7||q[0]<-100||q[0]>W+100||q[1]<-100||q[1]>H+100)continue;
+   draw(a.mesh,a.p,rot(a.a,a.a*.7,a.a*.43),a.r,0,100,0,1,1);
+  }
+  distantUniverse();rv65Near();rv65Capture();bound=null;
+ }
+
+ function rv65BeginFold(f){
+  const seed65=hash32(voyageSeed^Math.imul(sector,7919)^Math.imul(wave,65537)^Math.imul(foldCount+1,919));
+  const r=randomStream(seed65),side=r()<.5?1:-1;
+  const nodes=[
+   {p:[clamp(P.x+side*(3.4+r()*1.4),-9.4,9.4),0,3.2+r()*1.5],k:0},
+   {p:[-side*(5.2+r()*2.2),0,-1.1-r()*2.1],k:0},
+   {p:[side*(1.2+r()*3.5),0,-6.5-r()*1.3],k:0}
+  ];
+  f.rv65={
+   nodes,index:0,seed:seed65,last:[...P.p],boundary:15.7,hazard:0,reinforcement:1.7,director:0,
+   strike:2.2,complete:false,bonus:0,chain:0,harvested:0,grace:1.15,pulse:0,pressure:0,sectorSide:side
+  };
+  f.duration=mode==="boss"?20.8:18.4;
+  RV65.flash=.65;RV65.alert=0;RV65.warning=0;RV65.lastZone=-1;
+ }
+
+ function rv65CurrentNode(){
+  if(!F||!F.rv65)return null;
+  return F.rv65.nodes[F.rv65.index]||null;
+ }
+
+ function rv65AnchorGain(amount,reason){
+  if(!folded()||!F.rv65)return;
+  const state=F.rv65;if(state.complete)return;
+  const node=rv65CurrentNode();if(!node)return;
+  node.k=clamp(node.k+amount);
+  if(node.k<.9999)return;
+  node.k=1;state.index++;state.pulse=.65;state.chain++;state.bonus+=170+state.index*65;
+  RV65.flash=max(RV65.flash,.41);RV65.cutEcho=.34;
+  rvRing(node.p,"#ddbf8c",1.43,.59);spark(node.p,15,"#dfc38d",.77);
+  tone(247*pow(1.2599,state.index-1),494*pow(1.2599,state.index-1),.47,.078);
+  tone(93,42,.41,.084);
+  P.meter=min(100,P.meter+4.5);P.shield=min(P.maxShield,P.shield+3.5);
+  bullets=bullets.filter(b=>dist(b.p,node.p)>3.1);
+  if(state.index>=state.nodes.length){
+   state.complete=true;state.bonus+=floor(max(0,F.duration-F.elapsed)*37);state.finalDelay=.29;
+   RV65.completed++;announce("空间闭合链已切断 · 三维出口开启",1.9);rvSound("arrival");
+   P.inv=max(P.inv,1.2);return;
+  }
+  announce(reason+" · 空间锚 "+state.index+" / 3",1.2);P.inv=max(P.inv,.29);
+ }
+
+ function rv65Harvest(){
+  if(!folded()||!F.rv65)return;
+  F.rv65.harvested++;rv65AnchorGain(.25,"核心解剖");
+ }
+
+ function rv65SpawnHunter(state){
+  const node=rv65CurrentNode();if(!node||!folded())return;
+  const a=state.director*2.39996+state.seed*.00001;
+  const x=clamp(node.p[0]+cos(a)*5.8,-11.5,11.5),z=clamp(node.p[2]+sin(a)*5.6,-9.8,9.8);
+  if(hypot(x-P.p[0],z-P.p[2])<3)return;
+  const e=spawn("swarm",x,0,z);
+  e.p=[x,0,z];e.x=x;e.y=0;e.z=z;e.foldY=0;e.age=.57;e.scale=1;e.role="hunter";e.rv65Hunter=true;
+  e.hp=e.max=30+min(34,sector*3.2);e.fire=1.07;e.planarClock=1.9;e.planarAngle=a;
+  e.coreBroken=false;e.foldCore=0;e.coreFlash=0;
+  rvRing(e.p,"#b69376",.77,.42);state.director++;
+ }
+
+ function rv65FoldTick(d){
+  if(!folded()||!F.rv65)return;
+  const f=F,a=f.rv65;
+  a.pulse=max(0,a.pulse-d);a.grace=max(0,a.grace-d);
+  if(a.complete){
+   a.finalDelay-=d;
+   if(a.finalDelay<=0){
+    score+=a.bonus;P.shield=min(P.maxShield,P.shield+9);P.meter=min(100,P.meter+8);finishFold();
+   }
+   return;
+  }
+  const target=rv65CurrentNode();if(!target)return;
+  const old=a.last,current=[...P.p],distanceToPath=segment(old,current,target.p),distanceCurrent=dist(current,target.p);
+  const dashCross=(P.dash>0||a.previousDash)&&distanceToPath<1.58;
+  a.previousDash=P.dash>0;a.last=current;
+  if(dashCross)rv65AnchorGain(1,"冲刺贯穿");
+  else if(distanceCurrent<1.51)rv65AnchorGain(d*(1.03+(1-clamp(distanceCurrent/1.51))*.64),"空间解析");
+  if(a.complete)return;
+  for(const cut of f.cuts){
+   if(cut.rv65Used||cut.age<cut.warn||cut.age>cut.life)continue;
+   const node=rv65CurrentNode();if(!node)break;
+   if(segment(cut.a,cut.b,node.p)<.83){cut.rv65Used=true;rv65AnchorGain(.41,"借势切割");RV65.cutEcho=.21}
+  }
+  if(a.complete)return;
+  const ratio=clamp(f.elapsed/f.duration);
+  a.pressure=smooth(ratio);a.boundary=mix(16.3,10.3,smooth((ratio-.17)/.83));
+  const edge=max(abs(P.p[0])/a.boundary,abs(P.p[2])/(a.boundary*.89));
+  if(edge>.91)RV65.warning=max(RV65.warning,clamp((edge-.91)/.14));
+  a.hazard=max(0,a.hazard-d);
+  if(edge>1&&a.grace<=0&&a.hazard<=0){
+   a.hazard=1.15;
+   if(P.dash<=0){hurt(6+min(3,sector));if(!battle()||!F)return}
+   tone(96,44,.31,.047);
+  }
+  a.strike-=d;
+  if(a.strike<=0&&f.cuts.length<4){
+   a.strike=max(2.85,4.43-a.index*.37-ratio*.43);
+   const n=rv65CurrentNode();
+   if(n){
+    addPlanarCut(lerp(P.p,n.p,.4),atan2(n.p[2]-P.p[2],n.p[0]-P.p[0])+PI*.5+sin(world*.71+a.index)*.46);
+    tone(361,536,.28,.03);
+   }
+  }
+  a.reinforcement-=d;
+  if(a.reinforcement<=0){
+   const live=enemies.filter(e=>!e.dead&&e.type!=="cargo"&&e.type!=="crystal").length;
+   if(live<2&&a.director<5)rv65SpawnHunter(a);
+   a.reinforcement=2.35;
+  }
+ }
+
+ function rv65FinishCleanup(f){
+  const a=f&&f.rv65;if(!a)return;
+  enemies=enemies.filter(e=>!e.rv65Hunter);
+  if(!a.complete)score+=floor(a.bonus*.55);
+  RV65.flash=.47;RV65.warning=0;
+ }
+
+ function rv65PlanarArt(){
+  if(!F||dimension<.005)return;
+  const k=dimension,d=F.rv65;if(!d)return;
+  if(F.state!=="run"){
+   const energy=sin(k*PI);
+   for(const e of enemies){
+    if(e.dead||e.age<0)continue;
+    rv6Line(e.p,[e.p[0],0,e.p[2]+(F.state==="in"?8:0)],.017,RV65_COPPER,energy*.47,0);
+   }
+   return;
+  }
+  const bx=d.boundary,bz=bx*.89;
+  for(const s of [-1,1]){
+   const danger=RV65.warning,col=danger>.15?[.87,.38,.25]:RV65_COPPER;
+   for(let i=0;i<18;i++){
+    const t0=i/18,t1=(i+.78)/18;
+    rv6Line([s*bx,.08,mix(-bz,bz,t0)],[s*bx,.08,mix(-bz,bz,t1)],.021,col,.38+.4*danger);
+    rv6Line([mix(-bx,bx,t0),.08,s*bz],[mix(-bx,bx,t1),.08,s*bz],.021,col,.38+.4*danger);
+   }
+  }
+  for(let i=0;i<d.nodes.length;i++){
+   const node=d.nodes[i],enabled=i===d.index,complete=i<d.index;
+   const color=complete?[.45,.68,.66]:enabled?RV65_LIGHT:RV65_INK;
+   const alpha=complete?.29:enabled?.92:.48,radius=enabled?1.43:.87,center=add(node.p,[0,.11,0]);
+   for(let side=0;side<3;side++){
+    rv6Loop(center,[1,0,0],[0,0,1],radius,color,enabled?.025:.015,alpha,side*T/3+visual*(enabled?.24:.07),1.64,17);
+   }
+   if(enabled){
+    rv6Loop(center,[1,0,0],[0,0,1],radius*1.12,RV65_LIGHT,.037,.97,-PI*.5,T*node.k,36);
+    const pulse=.5+.5*sin(visual*3.3);
+    rv6Disc(center,.79+pulse*.16,RV65_COPPER,.24+pulse*.13,18);
+    const delta=sub(center,P.p),l=len(delta);
+    if(l>2.4){
+     const direction=norm(delta),count=min(16,floor((l-1.4)/.59));
+     for(let j=0;j<count;j++){
+      const t=(j+(visual*1.34)%1)*.59+.61;if(t>l-1.47)break;
+      const p=add(P.p,mul(direction,t));
+      rv6Line(p,add(p,mul(direction,.17)),.014,RV65_LIGHT,.32,.19);
+     }
+    }
+   }
+   if(i>0)rv6Line(d.nodes[i-1].p,node.p,.012,complete?RV65_COPPER:RV65_INK,complete?.41:.15);
+  }
+ }
+
+ function rv65HUD(){
+  if(!folded()||!F.rv65||choosing||paused)return;
+  const a=F.rv65,node=rv65CurrentNode(),small=W<700,y=H*.752,done=a.index;
+  if(node){
+   const q=project(node.p);
+   if(q)vec("A"+pad(done+1)+" / "+pad(floor(node.k*100),3),clamp(q[0],55,W-55),clamp(q[1]-clamp(q[2]*1.52,12,53)-9,110,H-140),8,"#dec699",.5);
+  }
+  c.save();c.globalAlpha=.87;
+  txt(a.complete?"空间重构已启动":"驶入金色锚点 · 冲刺贯穿可立即解锁",W*.5,y,small?12:14,"#d7c7aa","center");
+  c.restore();
+  for(let i=0;i<3;i++){
+   const n=a.nodes[i],x=W*.5+(i-1)*43;
+   rect(x-17,y+9,34,2,"#29404b",.76);rect(x-17,y+9,34*(i<done?1:n.k),2,"#d6b77c",.94);
+  }
+  if(RV65.warning>.13){c.save();c.globalAlpha=RV65.warning;txt("空间边界正在剥离",W*.5,H*.695,14,"#d98d79","center");c.restore()}
+ }
+
+ function rv65Tunnel(){
+  if(mode!=="tunnel")return;
+  const t=horizonProgress(),energy=smooth(t/.27)*(1-smooth((t-.65)/.35));
+  if(energy<.003)return;
+  const n=quality<.78?19:34;
+  for(let i=0;i<n;i++){
+   const st=dust[i+45],angle=st.a+.11*sin(t*PI)+.024*sin(visual*.29+i),radius=4.9+st.k*6.8;
+   const z=-84+((travel*(.68+st.k*.43)+st.z*91)%91),span=1.8+st.k*4.7;
+   const path=d=>{
+    const depth=z-d,a=angle+.11*sin(depth*.057+visual*.23)+.0035*depth,mag=radius*(1+.035*sin(depth*.043+i));
+    return [cos(a)*mag+sin(depth*.05)*.27,sin(a)*mag*.79+cos(depth*.04)*.17,depth];
+   };
+   let previous=path(0);const fade=smooth((z+84)/15)*(1-smooth((z-2)/5));
+   for(let j=1;j<=5;j++){
+    const k=j/5,p=path(span*k);
+    rv6Line(previous,p,.009+st.k*.008,i%9?RV65_PAPER:RV65_COPPER,energy*fade*(1-k+.2)*.31,energy*fade*(1-k)*.29);
+    previous=p;
+   }
+  }
+ }
+
+ function rv65HorizonHUD(){
+  if(mode!=="collapse")return;
+  const t=smooth(stage/3.15),p=horizonCenter(),x=(p[0]+1)*W*.5,y=(1-p[1])*H*.5,radius=S*(.011+.037*t);
+  haze(x,y,radius*2.4,"#b79b7b",t*.19,radius*.32);
+  for(let i=0;i<25;i++){
+   const st=dust[i+11],u=(st.z+stage*.22)%1,a=st.a+t*.46+u*.47,r=(1-u)*S*(.037+.21*st.k);
+   line(x+cos(a)*r,y+sin(a)*r*.56,x+cos(a+.041)*r*.92,y+sin(a+.041)*r*.56*.92,i%7?"#9ab4c1":"#cfb18a",.64,sin(u*PI)*t*.31);
+  }
+ }
+
+ function rv65Tick(d){
+  RV65.flash=max(0,RV65.flash-d*2.25);RV65.warning=max(0,RV65.warning-d*1.8);
+  RV65.alert=max(0,RV65.alert-d);RV65.cutEcho=max(0,RV65.cutEcho-d);
+  if(!folded()||!F.rv65)return;
+  if(RV65.warning>.66&&RV65.alert<=0){RV65.alert=.84;tone(147,98,.23,.057);tone(294,196,.19,.023,"triangle")}
+ }
+
+/* RV65 RUNTIME END */
 
 /* END RV6 */
 
