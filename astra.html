@@ -2156,7 +2156,7 @@ function beginCollapse(e){
  sectorTheme(sector+1);db.best=max(db.best,score);persist();announce("曲率锚失效 · 逃逸航道形成",2.8);tone(63,31,3.1,.16);ui();
 }
 
-function cinematicFlight(d){s7Flight(d)}
+function cinematicFlight(d){s7TunnelFlight(d)}
 
 function tunnel(){
  rvTunnelStart();
@@ -9618,7 +9618,7 @@ function s7TunnelGeometry(){
  }
 }
 
-function s7Flight(d){
+function s7TunnelFlight(d){
  cinematicAge+=d;
 
  const t=horizonProgress();
