@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#030710">
-<title>RIFT VECTOR V10 — THE SOUND OF LIGHT · 光之声</title>
+<title>RIFT VECTOR V11 — THE SOUND OF LIGHT · 光之声</title>
 <style>
 @font-face{
  font-family:Smiley;
@@ -381,7 +381,7 @@ button:focus-visible{
 <button id="back">返回主界面</button>
 </div>
 <div id="rv5Radio"><small></small><b></b></div>
-<div id="rv5Edition">RV10 / THE SOUND OF LIGHT</div>
+<div id="rv5Edition">RV11 / THE SOUND OF LIGHT</div>
 <div id="failure"></div>
 <script>
 "use strict";
@@ -489,7 +489,7 @@ function vec(s,x,y,h=12,col="#d2e7ee",align=0,k=.81){
 }
 
 
-const KEY="RV10.THE.SOUND.OF.LIGHT.1";
+const KEY="RV11.THE.SOUND.OF.LIGHT.1";
 
 let db={
  best:0,
@@ -499,7 +499,7 @@ let db={
  auto:true,
  mute:false,
  music:true,
- version:10,
+ version:11,
  inheritedFrom:null
 };
 
@@ -2383,7 +2383,7 @@ function saveRun(phase="battle"){
      energy:V8.energy,
      cooldown:V8.cooldown
     },
-    version:10,
+    version:11,
     s7Archive:{
      exposure:S7.exposure,
      serialKill:S7.serialKill
@@ -4480,7 +4480,7 @@ addEventListener("resize",()=>{resize();render()});
 
 
  const V5={
-  version:10,
+  version:11,
   title:"THE SOUND OF LIGHT",
   radio:[],
   message:null,
@@ -8884,7 +8884,7 @@ function v8RouteVisibility(g){
 
 
 
-/* RV10 / THE SOUND OF LIGHT / ADAPTIVE ELECTRO SYMPHONY */
+/* RV11 / THE SOUND OF LIGHT / ADAPTIVE ELECTRO SYMPHONY */
 
 const V10_SCORE={
  graph:null,
@@ -13719,6 +13719,404 @@ function s7TunnelFlight(d){
 
 /* RV65 RUNTIME END */
 
+
+
+/* =====================================================
+   RV11 AUDIO OVERRIDE / MINIMAL DEEP-SPACE SOUND
+   ===================================================== */
+
+/* =========================================================
+   RIFT VECTOR V11 / MINIMAL DEEP-SPACE AUDIO
+   No melody. No drum kit. No bright MIDI lead.
+   Master bus routing corrected.
+   ========================================================= */
+
+const V11_AUDIO={
+  started:false,
+  lastMode:"",
+  lastSector:-1,
+  pad:[],
+  motion:[],
+  master:null,
+  eventGate:0
+};
+
+function v11Clamp(x,a=0,b=1){
+  return Math.max(a,Math.min(b,x));
+}
+
+function v11Filter(type,freq,Q=0.7){
+  const n=ac.createBiquadFilter();
+  n.type=type;
+  n.frequency.value=freq;
+  n.Q.value=Q;
+  return n;
+}
+
+function v11Gain(value){
+  const g=ac.createGain();
+  g.gain.value=value;
+  return g;
+}
+
+function v11Start(){
+  if(!ac||V11_AUDIO.started)return;
+
+  V11_AUDIO.started=true;
+
+  const master=v11Gain(.0001);
+  const low=v11Filter("lowpass",520,.52);
+  const air=v11Filter("lowpass",2650,.48);
+  const comp=ac.createDynamicsCompressor();
+
+  comp.threshold.value=-18;
+  comp.knee.value=13;
+  comp.ratio.value=2.1;
+  comp.attack.value=.035;
+  comp.release.value=.42;
+
+  low.connect(air);
+  air.connect(comp);
+  comp.connect(master);
+  master.connect(V10_AUDIO.master);
+  V11_AUDIO.master=master;
+
+  const frequencies=[37,46.25,55,69.3];
+
+  for(let i=0;i<frequencies.length;i++){
+    const o=ac.createOscillator();
+    const g=v11Gain(.0001);
+    const lfo=ac.createOscillator();
+    const lg=v11Gain(.0001);
+
+    o.type=i%2?"sine":"triangle";
+    o.frequency.value=frequencies[i];
+    o.detune.value=(i-1.5)*3.7;
+
+    lfo.type="sine";
+    lfo.frequency.value=.035+i*.011;
+    lg.gain.value=.018+i*.006;
+
+    lfo.connect(lg);
+    lg.connect(g.gain);
+    o.connect(g);
+    g.connect(low);
+
+    o.start();
+    lfo.start();
+
+    V11_AUDIO.pad.push({o,g,lfo,lg,index:i});
+  }
+
+  for(let i=0;i<2;i++){
+    const o=ac.createOscillator();
+    const g=v11Gain(.0001);
+    const lfo=ac.createOscillator();
+    const lg=v11Gain(.0001);
+
+    o.type="sine";
+    o.frequency.value=110*(i?1.498:1);
+    o.detune.value=i?5:-4;
+
+    lfo.frequency.value=.019+i*.009;
+    lg.gain.value=.009;
+
+    lfo.connect(lg);
+    lg.connect(g.gain);
+    o.connect(g);
+    g.connect(air);
+
+    o.start();
+    lfo.start();
+
+    V11_AUDIO.motion.push({o,g,lfo,lg,index:i});
+  }
+}
+
+function v11Theme(){
+  const t=activeTheme();
+  const hue=(t.colorShift||0)*.18;
+  return {
+    root:36+Math.round(hue*7),
+    density:.72+.28*(t.dust||0),
+    brightness:.18+.17*(t.gas||0),
+    tension:.18+.28*(t.nebula||0)
+  };
+}
+
+function v11Frame(){
+  if(!ac||paused||muted||!V8.musicEnabled)return;
+
+  v11Start();
+
+  const now=ac.currentTime;
+  const t=v11Theme();
+
+  const battleState=battle()&&!choosing&&!paused;
+  const bossState=mode==="boss"&&boss&&!boss.dead;
+  const darkState=blackTime>0;
+  const foldState=!!F;
+  const wakeState=P&&P.over>0;
+  const driveState=V8.boost>0;
+
+  const silence=
+    mode==="ready"||
+    mode==="dead"||
+    mode==="collapse"||
+    mode==="tunnel"||
+    choosing;
+
+  const target=
+    silence?.18:
+    bossState?.95:
+    darkState?.72:
+    foldState?.62:
+    battleState?.48:.28;
+
+  V11_AUDIO.master.gain.setTargetAtTime(
+    target,
+    now,
+    silence?.75:.42
+  );
+
+  for(const p of V11_AUDIO.pad){
+    const base=37+p.index*8.8+t.root*.08;
+    const pressure=bossState?.06:darkState?.035:0;
+    p.o.detune.setTargetAtTime(
+      (base-37)*2.4+pressure*100,
+      now,.7
+    );
+    p.g.gain.setTargetAtTime(
+      (.014+p.index*.0024)*
+      (1+.34*t.density)*
+      (wakeState?1.12:1)*
+      (driveState?1.08:1),
+      now,.8
+    );
+  }
+
+  for(const p of V11_AUDIO.motion){
+    p.o.detune.setTargetAtTime(
+      (t.tension*17)+(bossState?18:0)+(foldState?-13:0),
+      now,1.1
+    );
+    p.g.gain.setTargetAtTime(
+      (.006+p.index*.002)*
+      (darkState?1.32:1)*
+      (bossState?1.27:1),
+      now,1.1
+    );
+  }
+
+  if(mode!==V11_AUDIO.lastMode||
+     sector!==V11_AUDIO.lastSector){
+    V11_AUDIO.lastMode=mode;
+    V11_AUDIO.lastSector=sector;
+    v11Event(mode==="boss"?"boss":"state",.72);
+  }
+}
+
+function v11Pulse(frequency=42,duration=.8,amount=.12){
+  if(!ac||muted)return;
+
+  const now=ac.currentTime;
+  const o=ac.createOscillator();
+  const g=v11Gain(.0001);
+  const lp=v11Filter("lowpass",420,.7);
+
+  o.type="sine";
+  o.frequency.setValueAtTime(frequency,now);
+  o.frequency.exponentialRampToValueAtTime(
+    Math.max(19,frequency*.62),
+    now+duration
+  );
+
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(amount,now+.035);
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+  o.connect(g);
+  g.connect(lp);
+  lp.connect(V10_AUDIO.master);
+
+  o.start(now);
+  o.stop(now+duration+.04);
+}
+
+function v11NoiseBurst(duration=.16,amount=.08,freq=920){
+  if(!ac||muted||!noiseBuf)return;
+
+  const now=ac.currentTime;
+  const src=ac.createBufferSource();
+  const f=v11Filter("bandpass",freq,.62);
+  const g=v11Gain(.0001);
+
+  src.buffer=noiseBuf;
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(amount,now+.006);
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+  src.connect(f);
+  f.connect(g);
+  g.connect(V10_AUDIO.master);
+
+  src.start(now);
+  src.stop(now+duration+.02);
+}
+
+function v11Impact(kind="hit",power=1){
+  if(!ac||muted)return;
+
+  const p=v11Clamp(power,.25,2.2);
+
+  if(kind==="shot"){
+    v11Pulse(108,.095,.055*p);
+    v11NoiseBurst(.032,.018*p,2400);
+  }
+
+  if(kind==="armor"){
+    v11Pulse(82,.24,.12*p);
+    v11NoiseBurst(.11,.034*p,870);
+  }
+
+  if(kind==="shield"){
+    v11Pulse(154,.19,.09*p);
+    v11NoiseBurst(.09,.027*p,1900);
+  }
+
+  if(kind==="break"){
+    v11Pulse(69,.62,.22*p);
+    v11NoiseBurst(.24,.062*p,520);
+  }
+
+  if(kind==="water"){
+    v11Pulse(221,.55,.115*p);
+    v11Pulse(333,.34,.058*p);
+  }
+
+  if(kind==="crystal"){
+    v11Pulse(248,.32,.082*p);
+    v11Pulse(371,.48,.052*p);
+  }
+
+  if(kind==="fold"){
+    v11Pulse(31,1.72,.24*p);
+    v11Pulse(19,2.8,.14*p);
+    v11NoiseBurst(.8,.034*p,330);
+  }
+
+  if(kind==="burn"){
+    v11Pulse(47,.96,.19*p);
+    v11NoiseBurst(.38,.045*p,610);
+  }
+}
+
+function v11Event(kind="state",power=1){
+  if(!ac||muted)return;
+
+  const now=ac.currentTime;
+  if(now-V11_AUDIO.eventGate<.12)return;
+  V11_AUDIO.eventGate=now;
+
+  if(kind==="boss"){
+    v11Pulse(34,1.45,.23*power);
+    v11Pulse(51,2.4,.14*power);
+  }else if(kind==="state"){
+    v11Pulse(43,.88,.08*power);
+  }else if(kind==="wake"){
+    v11Pulse(72,.72,.11*power);
+    v11Pulse(108,.44,.052*power);
+  }else if(kind==="sector"){
+    v11Pulse(29,1.8,.14*power);
+  }
+}
+
+function sound(kind,n=1){
+  if(!ac||muted)return;
+
+  switch(kind){
+    case "gun":
+      v11Impact("shot",.82);
+      break;
+    case "boom":
+      v11Impact("armor",1.5*n);
+      break;
+    case "laser":
+      v11Impact("shot",.66);
+      break;
+    case "missile":
+      v11Impact("armor",.9);
+      break;
+    case "shield":
+      v11Impact("shield",n);
+      break;
+    case "armor":
+      v11Impact("armor",n);
+      break;
+    case "perfect":
+      v11Impact("shield",.8);
+      v11Pulse(197,.23,.055);
+      break;
+    case "fold":
+      v11Impact("fold",n);
+      break;
+    case "warp":
+      v11Impact("fold",.76);
+      break;
+    case "over":
+      v11Event("wake",n);
+      break;
+    case "node":
+    case "core":
+      v11Impact("crystal",n);
+      break;
+    case "door":
+    case "arrival":
+      v11Event("sector",n);
+      break;
+    case "alert":
+      v11Pulse(58,.32,.067);
+      break;
+    case "lock":
+      v11Pulse(176,.075,.025*n);
+      break;
+    case "dash":
+      v11Pulse(94,.16,.065);
+      break;
+    case "kill":
+      v11Impact("armor",.45+.015*n);
+      break;
+    case "card":
+      v11Pulse(41,.42,.047);
+      break;
+  }
+}
+
+function tone(f,g,d,v=.1,type="sine",delay=0){
+  if(!ac||muted)return;
+  v11Pulse(Math.max(22,Math.min(240,f)),Math.min(1.8,d),Math.min(.13,v*.45));
+}
+
+function hiss(d,v,f){
+  v11NoiseBurst(Math.min(1.2,d),Math.min(.045,v*.35),Math.max(240,Math.min(1800,f)));
+}
+
+function v8MusicFrame(){
+  v11Frame();
+}
+
+function v10MusicState(){
+  return 0;
+}
+
+function v10InitMusic(){
+  v11Start();
+}
+
+function v10Duck(){
+}
+
+/* RV11 AUDIO END */
 /* END RV6 */
 
 /* END RV5 */
