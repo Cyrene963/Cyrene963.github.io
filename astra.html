@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#030710">
-<title>RIFT VECTOR V8 — THE RESONANT ABYSS · 深渊共鸣</title>
+<title>RIFT VECTOR V9 — THE GRAVITY OF SILENCE · 寂静引力</title>
 <style>
 @font-face{
  font-family:Smiley;
@@ -354,7 +354,7 @@ button:focus-visible{
 <button id="back">返回主界面</button>
 </div>
 <div id="rv5Radio"><small></small><b></b></div>
-<div id="rv5Edition">RV8 / THE RESONANT ABYSS</div>
+<div id="rv5Edition">RV9 / THE GRAVITY OF SILENCE</div>
 <div id="failure"></div>
 <script>
 "use strict";
@@ -460,7 +460,7 @@ function vec(s,x,y,h=12,col="#d2e7ee",align=0,k=.81){
  for(const ch of s){if(paths[ch])c.stroke(paths[ch]);c.translate(k*10,0)}
  c.restore();
 }
-const KEY="RV8.THE.RESONANT.ABYSS.1";
+const KEY="RV9.THE.GRAVITY.OF.SILENCE.1";
 
 let db={
  best:0,axes:null,run:null,seen:{},
@@ -472,6 +472,7 @@ let storageOK=true;
 {
  const history=[
   KEY,
+  "RV8.THE.RESONANT.ABYSS.1",
   "RV7.THE.SILENT.GEOMETRY.1",
   "RV65.THE.LAST.DIMENSION.1",
   "RV6.THE.UNFOLDING.1",
@@ -479,6 +480,40 @@ let storageOK=true;
   "RV4.SILENT.TIDES.1",
   "RV3.FOLDING.LIGHT.1"
  ];
+
+ try{
+  const previousKeys=[];
+
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+
+   if(!k||history.includes(k))continue;
+
+   const match=/^RV(\d+(?:\.\d+)?)\./i.exec(k);
+
+   if(!match)continue;
+
+   const raw=Number(match[1]);
+
+   const versionNumber=
+    raw>=10&&raw<90?raw/10:raw;
+
+   if(versionNumber>0&&versionNumber<9){
+    previousKeys.push({
+     key:k,version:versionNumber
+    });
+   }
+  }
+
+  previousKeys.sort(
+   (a,b)=>b.version-a.version
+  );
+
+  for(const item of previousKeys){
+   history.push(item.key);
+  }
+ }catch(e){}
+
 
  let selected=false;
 
@@ -515,7 +550,7 @@ let storageOK=true;
     Number(a.best)||0
    );
 
-   if(key===KEY)break;
+   if(key===KEY&&selected)break;
   }
 
   if(!db.seen||typeof db.seen!=="object"||
@@ -1975,10 +2010,23 @@ function sound(k,n=1){
  case "warp":tone(285,31,2.6,.22,"triangle");tone(48,113,4.6,.17);hiss(1.8,.14,1150);break;
  case "card":[330,495,660].forEach((f,i)=>tone(f,f*1.015,.61,.08,"sine",i*.071));break;
  case "kill":{
-  const pitches=[0,3,5,7,10,12];
-  const h=220*pow(2,pitches[n%6]/12);
-  tone(h,h*1.005,.21,.042);
-  if(n%4===0)tone(h*1.5,h*1.5,.31,.037,"sine",.047);
+  const weight=clamp(n/18);
+
+  tone(
+   132+weight*28,
+   57,.24,.039,
+   "triangle"
+  );
+
+  tone(
+   81+weight*11,
+   39,.36,.041
+  );
+
+  if(n%4===0){
+   tone(193,126,.38,.018,"sine",.047);
+  }
+
   break;
  }
  case "laser":tone(1300,145,.35,.16,"triangle");hiss(.2,.11,3400);break;
@@ -2077,7 +2125,7 @@ function saveRun(phase="battle"){
      energy:V8.energy,
      cooldown:V8.cooldown
     },
-    version:8,
+    version:9,
     s7Archive:{
      exposure:S7.exposure,
      serialKill:S7.serialKill
@@ -2170,6 +2218,7 @@ function resumeRun(){
  }
 
  announce("黑匣子已恢复 · 航程继续",2.4);ui();
+ saveRun(choosing?"cards":"battle");
 }
 function beginWave(n){
  /* V5 wave initialization */
@@ -2756,7 +2805,13 @@ function damage(e,n,kind="gun",source=P.p,chain=true){
   const heavy=e.type==="boss"||e.type==="sniper";
   score+=floor(({swarm:150,guard:380,sniper:760,cargo:1400,crystal:330,drop:1600,boss:8500}[e.type])*(1+combo*.065));
   sound("kill",combo);
-  if(heavy){s7Break(e,kind)}
+  if(heavy){
+   if(e.type==="boss"&&folded()){
+    V9_ORBIT.pendingBoss={e,kind};
+   }else{
+    s7Break(e,kind);
+   }
+  }
   else boom(e.p,e.type==="swarm"?.74:1.12);
   if(e.type==="boss"){
    if(folded()){
@@ -3052,6 +3107,8 @@ function startFold(){
  if(F||!battle()||P.over>0||foldCooldown>0)return false;
  rv65PrepareArchive();
  s7ClearRoute();
+ wrecks=wrecks.filter(a=>!a.v9Orbit);
+
  const duration=mode==="boss"?13.8:11.8;
  F={state:"in",time:0,elapsed:0,duration,harvest:0,old:[P.x,P.y],oldP:[...P.p],
   source:mode,cuts:[],cutClock:2.1,lastPos:[P.x,-8],entered:false};
@@ -3145,6 +3202,16 @@ function updateFold(d){
    if(V8.handoff){
     const deadBoss=V8.handoff;
     V8.handoff=null;
+
+    if(V9_ORBIT.pendingBoss){
+     const pending9=V9_ORBIT.pendingBoss;
+     V9_ORBIT.pendingBoss=null;
+
+     s7Break(
+      deadBoss,pending9.kind
+     );
+    }
+
     beginCollapse(deadBoss);
    }
   }
@@ -3620,7 +3687,16 @@ function update(d){
  }
  effects(d);
  if(mode==="collapse"){
-  cinematicAge+=d;dimension=damp(dimension,0,3.3,d);P.bank=damp(P.bank,0,3.5,d);P.pitch=damp(P.pitch,0,3.1,d);P.boost=damp(P.boost,.19,3,d);if(stage>1.55)shake*=exp(-8*d);if(stage>=3.15)tunnel();return;
+  cinematicAge+=d;dimension=damp(dimension,0,3.3,d);P.bank=damp(P.bank,0,3.5,d);P.pitch=damp(P.pitch,0,3.1,d);P.boost=damp(P.boost,.19,3,d);if(stage>1.55)shake*=exp(-8*d);const fallingCapital=wrecks.find(
+   a=>a.big&&a.v9Orbit
+  );
+
+  const waitForOrbit=fallingCapital?
+   max(3.15,fallingCapital.life+.12):3.15;
+
+  if(stage>=waitForOrbit)tunnel();
+
+  return;
  }
  if(mode==="dead")return;
  if(!battle())return;
@@ -3958,10 +4034,10 @@ function hudDraw(){
  const small=W<650,x=small?13:24,y=small?21:29;
  if(mode==="ready"){
   const h=min(W*.07,S*.068,54);
-  vec("THE RESONANT ABYSS",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
+  vec("THE GRAVITY OF SILENCE",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
   vec("RIFT VECTOR",W/2,H*.14+h*1.35,h,"#d9ebf0",.5,.79);
-  vec("V8",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
-  txt("裂 隙 航 迹  ·  深 渊 共 鸣",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
+  vec("V9",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
+  txt("裂 隙 航 迹  ·  寂 静 引 力",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
   if(H>500)txt("拖动驾驶  /  重力体感  /  本地自动存档",W/2,H*.95,12,"#86a7b7","center");
   return;
  }
@@ -4125,8 +4201,8 @@ addEventListener("resize",()=>{resize();render()});
 
 
  const V5={
-  version:8,
-  title:"THE RESONANT ABYSS",
+  version:9,
+  title:"THE GRAVITY OF SILENCE",
   radio:[],
   message:null,
   messageAge:0,
@@ -7939,7 +8015,7 @@ function rv6BuildFlags(){
 
 
 
-/* RIFT VECTOR V8 / RESONANT ABYSS */
+/* RIFT VECTOR V9 / THE GRAVITY OF SILENCE */
 
 
 const V8={
@@ -7962,6 +8038,8 @@ const V8={
 };
 
 function v8ResetState(){
+ v9ScoreReset();
+ v9OrbitReset();
  V8.energy=0;
  V8.boost=0;
  V8.cooldown=0;
@@ -8522,376 +8600,916 @@ function v8RouteVisibility(g){
 
 /* ---------- 动态程序配乐 ---------- */
 
-function v8MusicInit(){
- if(!ac||V8.music)return;
 
- const master=ac.createGain();
- const depth=ac.createBiquadFilter();
- const delay=ac.createDelay(.8);
- const feedback=ac.createGain();
- const wet=ac.createGain();
+/* RV9 / CONTINUOUS ADAPTIVE SCORE */
 
- master.gain.value=.0001;
 
- depth.type="lowpass";
- depth.frequency.value=3200;
- depth.Q.value=.33;
+const V9_SCORE={
+ graph:null,
+ next:0,
+ step:0,
+ bar:0,
+ beatSeconds:60/76,
+ voices:0,
+ profile:null,
+ pending:null,
+ themeStart:0,
+ lastKey:"",
+ lastVoyage:-1,
+ root:38,
+ mixClock:0,
+ dark:0,
+ plane:0,
+ awake:0,
+ capital:0,
+ drive:0,
+ quiet:0,
+ pressure:0,
+ interrupted:false,
+ voiceLimit:38
+};
 
- delay.delayTime.value=.375;
- feedback.gain.value=.19;
- wet.gain.value=.14;
+const V9_MOVEMENTS=[
+ {
+  name:"THE LAST ORBIT",
+  root:38,
+  roots:[
+   0,-2,-5,0,-4,-5,-2,0,
+   -7,-5,-2,0,-4,-2,-5,0
+  ],
+  motif:[0,7,14,15,12,7,2,0],
+  answer:[12,10,7,5,2,3,2,0],
+  chord:[0,7,14,15,22],
+  rhythm:[0,7,12],
+  color:0,
+  air:720
+ },
+ {
+  name:"ASHES OF TWO SUNS",
+  root:36,
+  roots:[
+   0,3,-2,-5,0,-4,3,-2,
+   -5,0,3,5,-4,-2,-5,0
+  ],
+  motif:[7,12,15,14,7,10,5,3],
+  answer:[19,17,15,12,10,12,7,5],
+  chord:[0,7,12,15,19],
+  rhythm:[0,6,11,14],
+  color:1,
+  air:920
+ },
+ {
+  name:"LIGHT CANNOT ESCAPE",
+  root:35,
+  roots:[
+   0,1,0,-5,-2,0,1,-4,
+   0,-5,1,0,-2,-4,-5,0
+  ],
+  motif:[0,1,7,8,7,1,0,-5],
+  answer:[12,13,8,7,6,7,1,0],
+  chord:[0,7,12,13,19],
+  rhythm:[0,5,10],
+  color:2,
+  air:510
+ },
+ {
+  name:"A WORLD WITHOUT HEIGHT",
+  root:40,
+  roots:[
+   0,-5,2,0,5,2,-5,-2,
+   0,2,5,-5,2,0,-2,0
+  ],
+  motif:[0,2,7,14,19,14,7,2],
+  answer:[12,19,17,14,12,7,5,2],
+  chord:[0,7,14,19,24],
+  rhythm:[0,3,9,14],
+  color:3,
+  air:1150
+ },
+ {
+  name:"COORDINATES OF DEATH",
+  root:34,
+  roots:[
+   0,0,-1,-5,0,6,0,-1,
+   -5,0,0,6,-1,-5,0,0
+  ],
+  motif:[0,6,7,12,6,1,0,-5],
+  answer:[12,7,6,1,0,6,7,0],
+  chord:[0,7,12,18,19],
+  rhythm:[0,8,13],
+  color:4,
+  air:470
+ },
+ {
+  name:"AFTER HUMANITY",
+  root:38,
+  roots:[
+   0,-5,-2,3,0,-4,-5,0,
+   3,5,-2,-5,0,-4,-2,0
+  ],
+  motif:[0,3,7,10,14,15,19,12],
+  answer:[19,17,15,14,10,7,3,2],
+  chord:[0,7,12,15,22],
+  rhythm:[0,7,14],
+  color:5,
+  air:860
+ }
+];
 
- master.connect(depth);
- depth.connect(bus);
-
- depth.connect(delay);
- delay.connect(feedback);
- feedback.connect(delay);
- delay.connect(wet);
- wet.connect(bus);
-
- V8.music={
-  master,depth,delay,feedback,wet
- };
-
- V8.musicNext=ac.currentTime+.05;
- V8.musicStep=0;
+function v9Hz(note){
+ return 440*pow(2,(note-69)/12);
 }
 
-function v8Note(
- hz,duration,volume,time,
- waveType="sine",attack=.016,
- endHz=0,detune=0
+function v9Movement(n){
+ const index=(max(1,n)-1)%6;
+
+ const source=V9_MOVEMENTS[index];
+
+ const seed9=hash32(
+  voyageSeed^Math.imul(n,0x51f15e)
+ );
+
+ const r=randomStream(seed9);
+
+ const extra=n<=6?0:
+  [-3,-2,0,2,3][floor(r()*5)];
+
+ const shift=n<=6?0:floor(r()*8);
+
+ const root=source.root+extra;
+
+ const motif=source.motif.map(
+  (_,i)=>source.motif[(i+shift)%8]
+ );
+
+ const roots=source.roots.map(
+  (_,i)=>source.roots[(i+shift*2)%16]
+ );
+
+ return {
+  ...source,
+  root,motif,roots,
+  seed:seed9,
+  sector:n,
+  air:source.air*(.95+r()*.12)
+ };
+}
+
+function v9Wave(real,imag){
+ const a=new Float32Array(real);
+ const b=new Float32Array(imag);
+
+ return ac.createPeriodicWave(a,b);
+}
+
+function v9MusicInit(){
+ if(!ac||V9_SCORE.graph)return;
+
+ const gain=value=>{
+  const g=ac.createGain();
+  g.gain.value=value;
+  return g;
+ };
+
+ const lp=(hz,q=.42)=>{
+  const a=ac.createBiquadFilter();
+  a.type="lowpass";
+  a.frequency.value=hz;
+  a.Q.value=q;
+  return a;
+ };
+
+ const master=gain(.0001);
+ const body=gain(.75);
+ const theme=gain(.64);
+ const bass=gain(.83);
+ const pulse=gain(.4);
+ const halo=gain(.05);
+ const air=gain(.16);
+ const confrontation=gain(.0001);
+
+ const spectral=lp(3200);
+ const low=lp(270);
+ const bright=lp(1700);
+ const voiceColor=lp(1100);
+
+ const dry=gain(.9);
+ const wet=gain(.19);
+ const send=gain(.24);
+
+ const feedbackA=gain(.37);
+ const feedbackB=gain(.31);
+
+ const delayA=ac.createDelay(2.5);
+ const delayB=ac.createDelay(2.5);
+
+ delayA.delayTime.value=.713;
+ delayB.delayTime.value=1.079;
+
+ const dampA=lp(1670);
+ const dampB=lp(1180);
+
+ const stereo=typeof ac.createStereoPanner==="function";
+
+ const sideA=stereo?
+  ac.createStereoPanner():gain(1);
+
+ const sideB=stereo?
+  ac.createStereoPanner():gain(1);
+
+ if(stereo){
+  sideA.pan.value=-.64;
+  sideB.pan.value=.64;
+ }
+
+ body.connect(voiceColor);
+ theme.connect(voiceColor);
+ voiceColor.connect(spectral);
+
+ bass.connect(low);
+ low.connect(spectral);
+
+ pulse.connect(spectral);
+ confrontation.connect(spectral);
+
+ halo.connect(bright);
+ bright.connect(spectral);
+
+ air.connect(spectral);
+
+ spectral.connect(dry);
+ dry.connect(master);
+
+ spectral.connect(send);
+
+ send.connect(delayA);
+ send.connect(delayB);
+
+ delayA.connect(dampA);
+ dampA.connect(feedbackA);
+ feedbackA.connect(delayB);
+
+ delayB.connect(dampB);
+ dampB.connect(feedbackB);
+ feedbackB.connect(delayA);
+
+ dampA.connect(sideA);
+ dampB.connect(sideB);
+
+ sideA.connect(wet);
+ sideB.connect(wet);
+
+ wet.connect(master);
+ master.connect(bus);
+
+ const waves={
+  brass:v9Wave(
+   [0,0,0,0,0,0,0,0,0,0],
+   [0,1,.57,.39,.22,.135,.074,.045,.022,.012]
+  ),
+
+  string:v9Wave(
+   [0,0,0,0,0,0,0,0,0,0,0,0],
+   [0,1,.29,.23,.105,.091,.054,.036,
+    .022,.018,.009,.005]
+  ),
+
+  hollow:v9Wave(
+   [0,0,0,0,0,0,0,0,0],
+   [0,1,.034,.29,.018,.11,.012,.037,.008]
+  ),
+
+  weight:v9Wave(
+   [0,0,0,0,0,0],
+   [0,1,.39,.185,.055,.018]
+  )
+ };
+
+ V9_SCORE.graph={
+  master,body,theme,bass,pulse,
+  halo,air,confrontation,
+  spectral,low,bright,voiceColor,
+  dry,wet,send,
+  delayA,delayB,
+  dampA,dampB,
+  feedbackA,feedbackB,
+  sideA,sideB,stereo,waves
+ };
+
+ V9_SCORE.next=ac.currentTime+.065;
+}
+
+function v9Note(
+ lane,note,time,duration,volume,
+ timbre="string",attack=.48,
+ cents=0,endNote=null
 ){
- if(!ac||!V8.music||muted||
-    !V8.musicEnabled||
-    V8.musicVoices>=28)return;
+ const s=V9_SCORE;
 
+ if(
+  !ac||!s.graph||muted||
+  !V8.musicEnabled||
+  s.voices>=s.voiceLimit
+ )return;
+
+ const g=s.graph;
  const o=ac.createOscillator();
- const g=ac.createGain();
+ const e=ac.createGain();
 
- const t=max(ac.currentTime+.002,time);
- const d=max(.025,duration);
- const a=min(d*.38,attack);
+ const t=max(ac.currentTime+.004,time);
+ const d=max(.15,duration);
+ const a=clamp(attack,.025,d*.46);
 
- o.type=waveType;
- o.detune.value=detune;
+ const peak=max(.0003,volume);
 
- o.frequency.setValueAtTime(max(1,hz),t);
+ if(g.waves[timbre]){
+  o.setPeriodicWave(g.waves[timbre]);
+ }else{
+  o.type="sine";
+ }
 
- if(endHz>0){
+ o.frequency.setValueAtTime(
+  max(20,v9Hz(note)),t
+ );
+
+ if(endNote!==null){
   o.frequency.exponentialRampToValueAtTime(
-   max(1,endHz),t+d
+   max(20,v9Hz(endNote)),t+d
   );
  }
 
+ o.detune.setValueAtTime(cents,t);
+
+ o.detune.linearRampToValueAtTime(
+  cents+(cents<0?1.4:-1.4),
+  t+d*.82
+ );
+
+ e.gain.setValueAtTime(.0001,t);
+
+ e.gain.linearRampToValueAtTime(
+  peak,t+a
+ );
+
+ e.gain.linearRampToValueAtTime(
+  peak*.77,t+max(a,d*.63)
+ );
+
+ e.gain.exponentialRampToValueAtTime(
+  .0001,t+d
+ );
+
+ o.connect(e);
+ e.connect(g[lane]);
+
+ s.voices++;
+
+ o.onended=()=>{
+  s.voices=max(0,s.voices-1);
+  try{
+   o.disconnect();
+   e.disconnect();
+  }catch(err){}
+ };
+
+ o.start(t);
+ o.stop(t+d+.04);
+}
+
+function v9Breath(time,duration,volume,freq){
+ const s=V9_SCORE;
+
+ if(
+  !ac||!noiseBuf||!s.graph||
+  muted||!V8.musicEnabled||
+  s.voices>=s.voiceLimit
+ )return;
+
+ const o=ac.createBufferSource();
+ const g=ac.createGain();
+ const f=ac.createBiquadFilter();
+
+ const t=max(ac.currentTime+.006,time);
+ const d=max(.45,duration);
+
+ o.buffer=noiseBuf;
+ o.loop=true;
+
+ o.playbackRate.value=.54;
+
+ f.type="bandpass";
+ f.frequency.value=freq;
+ f.Q.value=.49;
+
  g.gain.setValueAtTime(.0001,t);
 
- g.gain.exponentialRampToValueAtTime(
-  max(.0002,volume),t+a
+ g.gain.linearRampToValueAtTime(
+  volume,t+d*.43
  );
 
  g.gain.exponentialRampToValueAtTime(
   .0001,t+d
  );
 
- o.connect(g);
- g.connect(V8.music.master);
+ o.connect(f);
+ f.connect(g);
+ g.connect(s.graph.air);
 
- V8.musicVoices++;
+ s.voices++;
 
  o.onended=()=>{
-  V8.musicVoices=max(0,V8.musicVoices-1);
-  try{o.disconnect();g.disconnect()}catch(e){}
+  s.voices=max(0,s.voices-1);
+  try{
+   o.disconnect();
+   f.disconnect();
+   g.disconnect();
+  }catch(err){}
  };
 
  o.start(t);
- o.stop(t+d+.012);
+ o.stop(t+d+.03);
 }
 
-function v8NoiseBeat(time,duration,volume,freq){
- if(!ac||!noiseBuf||!V8.music||
-    muted||!V8.musicEnabled||
-    V8.musicVoices>=28)return;
+function v9MusicProfile(){
+ const n=sector+
+  (mode==="tunnel"&&stage>=4.35?1:0);
 
- const s=ac.createBufferSource();
- const g=ac.createGain();
- const f=ac.createBiquadFilter();
+ const capital=mode==="boss"&&
+  boss&&!boss.dead;
 
- const t=max(ac.currentTime+.002,time);
-
- s.buffer=noiseBuf;
-
- f.type="bandpass";
- f.frequency.value=freq;
- f.Q.value=.64;
-
- g.gain.setValueAtTime(.0001,t);
-
- g.gain.linearRampToValueAtTime(
-  volume,t+.004
- );
-
- g.gain.exponentialRampToValueAtTime(
-  .0001,t+duration
- );
-
- s.connect(f);
- f.connect(g);
- g.connect(V8.music.master);
-
- V8.musicVoices++;
-
- s.onended=()=>{
-  V8.musicVoices=max(0,V8.musicVoices-1);
-  try{
-   s.disconnect();
-   f.disconnect();
-   g.disconnect();
-  }catch(e){}
+ return {
+  n,
+  capital:!!capital,
+  key:n+"/"+(capital?"B":"S")
  };
-
- s.start(t);
- s.stop(t+duration+.02);
 }
 
-function v8MusicBar(step,time){
+function v9CommitProfile(profile,time){
+ const s=V9_SCORE;
+
+ const previous=s.profile;
+
+ const p=v9Movement(profile.n);
+
+ p.capital=profile.capital;
+ p.key=profile.key;
+
+ s.profile=p;
+ s.pending=null;
+ s.lastKey=p.key;
+ s.themeStart=floor(s.step/16);
+
+ if(previous){
+  const pivot=previous.root;
+
+  v9Note(
+   "body",pivot+12,time,
+   6.1,.038,"hollow",1.03,-3
+  );
+
+  v9Note(
+   "body",pivot+19,time+.12,
+   6.6,.028,"string",1.16,3
+  );
+ }
+}
+
+function v9Compose(step,time){
+ const s=V9_SCORE;
+
  const bar=floor(step/16);
  const pos=step%16;
 
- const ambient=mode==="ready"||
-  mode==="tunnel"||choosing||
-  mode==="collapse"||mode==="dead";
+ if(!s.profile)return;
 
- const planar=!!F;
- const dark=blackTime>0;
- const capital=mode==="boss";
+ if(pos===0&&s.pending){
+  v9CommitProfile(s.pending,time);
+ }
 
- const intensity=clamp(
-  (capital?.35:.08)+
-  min(combo,12)*.036+
-  (V8.boost>0?.31:0)+
-  (P.over>0?.26:0)
+ const p=s.profile;
+
+ const relative=max(0,bar-s.themeStart);
+
+ const phrase=floor(relative/8);
+ const lineIndex=relative%8;
+
+ const r=randomStream(
+  hash32(p.seed^Math.imul(phrase+1,7919))
  );
 
- /*
-  * 原创四小节和声骨架：
-  * Dm(add9) / Bbmaj7 / F(add9) / C(sus2)
-  */
- const roots=[38,34,41,36,38,34,36,33];
- const chords=[
-  [0,7,14,15],
-  [0,7,11,14],
-  [0,7,12,14],
-  [0,7,12,14],
-  [0,7,14,15],
-  [0,7,11,14],
-  [0,7,12,14],
-  [0,7,12,15]
+ const variation=floor(r()*4);
+
+ const harmonicIndex=relative%16;
+
+ const battleRoot=[
+  0,0,-1,0,-5,-1,0,-2,
+  0,3,-1,0,-5,0,-2,0
  ];
 
- const root=roots[bar%8];
+ const root=p.root+
+  (p.capital?
+   battleRoot[harmonicIndex]:
+   p.roots[harmonicIndex]);
 
- const hz=n=>440*pow(2,(n-69)/12);
+ const beat=s.beatSeconds;
+ const length=beat*4;
 
- const notes=chords[bar%8];
+ s.root=root;
+ s.bar=bar;
 
  if(pos===0){
-  for(let i=0;i<notes.length;i++){
-   const n=root+notes[i]+12;
+  const notes=p.capital?
+   [0,7,12,13,19]:p.chord;
 
-   v8Note(
-    hz(n),
-    ambient?3.95:2.44,
-    ambient?.039:.031,
-    time+i*.024,
-    "sine",
-    ambient?.42:.21,
-    0,
-    i%2?3:-3
+  const color=p.color===2||
+   p.color===4?"hollow":"string";
+
+  v9Note(
+   "bass",root,time,
+   length*1.28,.105,
+   "weight",.43,-2
+  );
+
+  v9Note(
+   "bass",root+12,time+.057,
+   length*1.33,.052,
+   "brass",.61,2
+  );
+
+  for(let i=0;i<4;i++){
+   const pitch=root+notes[i]+12;
+
+   v9Note(
+    "body",pitch,time+.038*i,
+    length*(1.28+.07*i),
+    i===0?.048:.036,
+    color,.74+i*.081,
+    i%2?-4:3
+   );
+
+   if(i===1||i===3){
+    v9Note(
+     "body",pitch,time+.13+i*.04,
+     length*1.29,.019,
+     "string",.87,
+     i===1?5:-6
+    );
+   }
+  }
+
+  v9Note(
+   "halo",root+notes[4]+12,
+   time+.27,length*1.54,
+   .039,"string",1.14,4
+  );
+
+  v9Note(
+   "halo",root+31,
+   time+.41,length*1.42,
+   .024,"hollow",1.27,-5
+  );
+
+  if(relative%4===0){
+   v9Breath(
+    time+.15,length*2.6,.16,p.air
+   );
+  }
+
+  if(relative%8===0){
+   v9Note(
+    "body",p.root+7,
+    time,length*2.65,
+    .036,"hollow",1.3,-4
+   );
+  }
+
+  const statement=
+   relative%16<7||
+   (relative%16>=9&&relative%16<14);
+
+  if(statement){
+   const themeNote=p.capital?
+    [0,1,7,6,0,-5,1,0][lineIndex]:
+    p.motif[lineIndex];
+
+   const octave=phrase%3===2?12:0;
+
+   const mainPitch=
+    p.root+12+themeNote+
+    (p.capital?0:octave);
+
+   v9Note(
+    "theme",mainPitch,time+.17,
+    length*(lineIndex===7?1.9:1.12),
+    p.capital?.073:.062,
+    p.capital?"brass":
+     p.color===4?"hollow":"string",
+    .51,-3
+   );
+
+   v9Note(
+    "theme",mainPitch+12,time+.31,
+    length*.99,.018,
+    "string",.66,4
    );
   }
  }
 
- if(ambient){
-  if(pos===0&&bar%2===0){
-   v8Note(
-    hz(root+31),3.2,.029,
-    time+.17,"sine",.27
-   );
-  }
-  return;
- }
+ if(pos===8&&
+    relative%16<14&&
+    (lineIndex%2===1||variation===2)){
 
- const bassPattern=capital?
-  [0,3,6,8,10,14]:
-  [0,6,8,14];
+  const pitch=p.root+12+
+   p.answer[(lineIndex+variation)%8];
 
- if(bassPattern.includes(pos)&&
-    (!planar||pos===0||pos===8)){
-  const pitch=root+
-   (pos===14?7:pos===6?12:0);
-
-  v8Note(
-   hz(pitch),
-   dark?.54:.31,
-   .081+intensity*.028,
-   time,"triangle",.015,
-   hz(pitch)*.994
-  );
-
-  v8Note(
-   hz(pitch-12),
-   .37,.063,
-   time,"sine",.013
+  v9Note(
+   "theme",pitch,
+   time+.08,length*.91,
+   .034,"hollow",.42,3
   );
  }
 
- const kick=capital?
-  [0,4,6,8,12,14]:
-  [0,4,8,12];
+ const rhythm=p.capital?
+  [0,3,7,10,13]:p.rhythm;
 
- if(!planar&&!dark&&kick.includes(pos)){
-  v8Note(
-   128,.185,
-   .13+intensity*.055,
-   time,"sine",.005,43
+ if(rhythm.includes(pos)){
+  const low=root+
+   (pos===0?0:pos>=12?7:12);
+
+  v9Note(
+   "pulse",low,
+   time,beat*1.47,
+   pos===0?.086:.057,
+   "weight",.105,-2,
+   low-.17
   );
 
-  v8Note(
-   56,.245,.071,
-   time+.009,"sine",.009,36
-  );
- }
-
- if(!dark&&!planar&&
-    (pos===4||pos===12)){
-  v8NoiseBeat(time,.145,.067,1560);
-
-  v8Note(
-   183,.108,.04,
-   time,"triangle",.005,119
-  );
- }
-
- if(!dark&&!planar&&
-    pos%4===2&&intensity>.22){
-  v8NoiseBeat(
-   time,.061,.026,4800
-  );
- }
-
- /*
-  * 八小节主题，局部休止避免循环疲劳。
-  */
- const motif=[
-  74,null,77,null,
-  81,null,79,null,
-  77,null,76,null,
-  74,null,69,null,
-
-  70,null,74,null,
-  77,null,null,79,
-  77,null,74,null,
-  72,null,null,null,
-
-  69,null,72,null,
-  77,null,81,null,
-  79,null,77,null,
-  72,null,69,null,
-
-  67,null,72,null,
-  74,null,79,null,
-  76,null,74,null,
-  72,null,null,null
- ];
-
- const note=motif[step%motif.length];
-
- if(note!==null&&
-    (planar?pos%4===0:
-     intensity>.26||pos%4===0)){
-  const f=hz(note-(dark?12:0));
-
-  v8Note(
-   f,
-   planar?.91:.49,
-   planar?.044:.039,
-   time,"sine",.024
-  );
-
-  v8Note(
-   f*2.002,
-   .19,.009,
-   time+.006,"sine",.011
-  );
-
-  if(intensity>.69&&pos%4===0){
-   v8Note(
-    f*.5,.58,.026,
-    time+.035,"triangle",.043
+  if(pos===0){
+   v9Note(
+    "pulse",root+12,
+    time,beat*1.65,
+    .065,"brass",.13,1,
+    root+5
    );
   }
  }
+
+ if(p.capital){
+  if(pos===0||pos===7||pos===11){
+   const degrees=[0,1,0,-5,0,6,7,1];
+
+   const pitch=
+    p.root+degrees[
+     (relative+(pos===7?2:pos===11?4:0))%8
+    ];
+
+   v9Note(
+    "confrontation",pitch,
+    time,beat*(pos===0?3.1:1.79),
+    .105,"brass",.21,-3
+   );
+
+   v9Note(
+    "confrontation",pitch+7,
+    time+.049,beat*2.08,
+    .051,"hollow",.29,4
+   );
+  }
+
+  if(pos===0&&relative%2===0){
+   v9Breath(time,3.7,.19,330);
+  }
+ }
+}
+
+function v9ScoreReset(){
+ const s=V9_SCORE;
+
+ s.profile=null;
+ s.pending=null;
+ s.lastKey="";
+ s.lastVoyage=-1;
+
+ s.next=ac?ac.currentTime+.075:0;
+ s.step=0;
+ s.bar=0;
+ s.themeStart=0;
+
+ s.dark=0;
+ s.plane=0;
+ s.awake=0;
+ s.capital=0;
+ s.drive=0;
+ s.quiet=0;
+ s.pressure=0;
+
+ s.mixClock=ac?ac.currentTime:0;
 }
 
 function v8MusicFrame(){
- if(!ac||paused||
-    ac.state!=="running")return;
+ if(!ac||paused||ac.state!=="running")return;
 
- v8MusicInit();
+ v9MusicInit();
 
- const m=V8.music;
- const t=ac.currentTime;
+ const s=V9_SCORE;
+ const g=s.graph;
 
- const ambient=mode==="ready"||
-  mode==="dead"||choosing||
-  mode==="tunnel"||mode==="collapse";
+ const now=ac.currentTime;
 
- const volume=muted||!V8.musicEnabled?
-  .0001:
-  ambient?.52:
-  V8.duck>0?.39:
-  P.over>0?.53:.72;
+ if(!g)return;
 
- m.master.gain.setTargetAtTime(
-  volume,t,V8.duck>0?.019:.13
- );
-
- const freq=blackTime>0?
-  940:F?1750:ambient?2180:3650;
-
- m.depth.frequency.setTargetAtTime(
-  freq,t,.15
- );
-
- if(muted||!V8.musicEnabled){
-  V8.musicNext=t+.05;
-  return;
+ if(s.lastVoyage!==voyageSeed){
+  s.lastVoyage=voyageSeed;
+  s.profile=null;
+  s.pending=null;
+  s.lastKey="";
+  s.next=now+.065;
+  s.step=0;
+  s.themeStart=0;
  }
 
- if(!V8.musicNext||
-    V8.musicNext<t-.15){
-  V8.musicNext=t+.035;
+ const dt=clamp(
+  now-(s.mixClock||now),0,.15
+ );
+
+ s.mixClock=now;
+
+ const event=(key,target,enter,leave)=>{
+  s[key]=damp(
+   s[key],target,
+   target>s[key]?enter:leave,
+   dt
+  );
+ };
+
+ event("dark",blackTime>0?1:0,2.8,1.18);
+
+ event(
+  "plane",
+  F?clamp(dimension):0,
+  3.15,1.48
+ );
+
+ event(
+  "awake",
+  P&&P.over>0?1:0,
+  3.1,1.27
+ );
+
+ event(
+  "capital",
+  mode==="boss"&&boss&&!boss.dead?1:0,
+  1.25,.8
+ );
+
+ event(
+  "drive",
+  V8.boost>0?1:0,
+  3.4,1.48
+ );
+
+ event(
+  "quiet",
+  choosing||mode==="ready"||
+  mode==="collapse"||
+  mode==="tunnel"||
+  mode==="dead"?1:0,
+  2.15,1.31
+ );
+
+ event(
+  "pressure",
+  mode==="boss"&&boss&&!boss.dead?
+   clamp(1-boss.hp/boss.max):
+   clamp(combo/19)*.43,
+  1.18,.86
+ );
+
+ const D9=s.dark;
+ const F9=s.plane;
+ const A9=s.awake;
+ const B9=s.capital;
+ const C9=s.drive;
+ const Q9=s.quiet;
+ const I9=s.pressure;
+
+ const set=(param,value,tau)=>{
+  param.setTargetAtTime(
+   value,now,tau
+  );
+ };
+
+ const enabled=!muted&&V8.musicEnabled;
+
+ const duck=V8.duck>0?.76:1;
+
+ const master=enabled?
+  (.75-.16*Q9)*duck:.0001;
+
+ set(
+  g.master.gain,
+  master,
+  V8.duck>0?.035:.21
+ );
+
+ set(g.body.gain,
+  .73+.13*F9+.1*D9,.32);
+
+ set(g.theme.gain,
+  .69-.16*D9-.075*F9+.085*A9,.34);
+
+ set(g.bass.gain,
+  .76+.19*B9+.12*D9+.1*I9,.28);
+
+ set(g.pulse.gain,
+  (.44+.18*B9+.22*C9+.12*I9)*
+  (1-.86*Q9)*
+  (1-.73*F9)*
+  (1-.63*D9),.24);
+
+ set(g.halo.gain,
+  .073+.58*A9+.16*C9+.13*F9,.31);
+
+ set(g.confrontation.gain,
+  .035+.68*B9*(1-.62*Q9),.34);
+
+ set(g.air.gain,
+  .13+.11*D9+.13*Q9,.46);
+
+ set(g.spectral.frequency,
+  clamp(
+   3450-2380*D9-910*F9+
+   1440*A9+320*C9-520*Q9,
+   510,5600
+  ),.29);
+
+ set(g.voiceColor.frequency,
+  1080+590*A9+310*B9-
+  390*D9-190*F9,.37);
+
+ set(g.low.frequency,
+  230+170*B9+95*C9,.31);
+
+ set(g.bright.frequency,
+  1450+1620*A9-560*D9,.39);
+
+ set(g.send.gain,
+  .21+.16*D9+.09*F9+.11*Q9,.47);
+
+ set(g.wet.gain,
+  .19+.12*D9+.075*Q9,.54);
+
+ set(g.feedbackA.gain,
+  .34+.09*D9+.04*Q9,.63);
+
+ set(g.feedbackB.gain,
+  .29+.075*F9+.035*D9,.63);
+
+ if(g.stereo){
+  const width=.67*(1-.85*F9);
+
+  set(g.sideA.pan,-width,.37);
+  set(g.sideB.pan,width,.37);
  }
 
- const bpm=112;
- const stepDuration=60/bpm/4;
+ const wanted=v9MusicProfile();
 
- let guard=0;
+ if(!s.profile){
+  v9CommitProfile(wanted,now+.04);
+ }else if(wanted.key!==s.lastKey){
+  s.pending=wanted;
+ }else{
+  s.pending=null;
+ }
 
- while(
-  V8.musicNext<t+.145&&
-  guard++<5
- ){
-  v8MusicBar(
-   V8.musicStep++,
-   V8.musicNext
+ const duration=s.beatSeconds/4;
+
+ if(!s.next)s.next=now+.055;
+
+ if(s.next<now-.22){
+  const missed=max(
+   0,Math.ceil((now+.035-s.next)/duration)
   );
 
-  V8.musicNext+=stepDuration;
+  s.step+=missed;
+  s.next+=missed*duration;
+ }
+
+ let safety=0;
+
+ while(s.next<now+.21&&safety++<8){
+  if(enabled){
+   v9Compose(s.step,s.next);
+  }else if(s.step%16===0&&s.pending){
+   v9CommitProfile(s.pending,s.next);
+  }
+
+  s.step++;
+  s.next+=duration;
  }
 }
+
+
 
 /* ---------- 受限目标运动预测 ---------- */
 
@@ -10226,6 +10844,800 @@ function s7EnemyRotation(e){
  );
 }
 
+
+/* RV9 / ORBITAL CAPTURE */
+
+
+const V9_ORBIT={
+ captures:0,
+ lastRadio:-100,
+ lastCapture:-100,
+ pendingBoss:null,
+ smokeBudget:0,
+ frameBudget:0
+};
+
+function v9OrbitReset(){
+ V9_ORBIT.captures=0;
+ V9_ORBIT.lastRadio=-100;
+ V9_ORBIT.lastCapture=-100;
+ V9_ORBIT.pendingBoss=null;
+ V9_ORBIT.smokeBudget=0;
+ V9_ORBIT.frameBudget=0;
+}
+
+function v9PlanetCenter(t){
+ return add(
+  eye,
+  sub(t.planet,mul(eye,.085))
+ );
+}
+
+function v9CaptureEligible(e,kind,n){
+ if(!e)return false;
+
+ if(e.type!=="boss"&&e.type!=="sniper"){
+  return false;
+ }
+
+ if(F&&e.type!=="boss")return false;
+
+ if(mode==="tunnel"||
+    mode==="ready"||
+    mode==="dead")return false;
+
+ const t=sectorTheme(sector);
+
+ const r=randomStream(hash32(n^0x59a91));
+
+ const big=e.type==="boss";
+
+ if(!big&&world-V9_ORBIT.lastCapture<3.6){
+  return false;
+ }
+
+ const scale=clamp(
+  (t.radius-.105)/.121
+ );
+
+ let chance=big?.49:.24;
+
+ chance+=scale*.22;
+
+ if(t.gas>.62)chance+=.07;
+
+ if(kind==="gravity")chance+=.28;
+ if(kind==="ram")chance+=.12;
+ if(kind==="beam")chance+=.075;
+ if(kind==="core")chance-=.09;
+
+ if(sector===1&&big&&
+    V9_ORBIT.captures===0){
+  chance=max(chance,.79);
+ }
+
+ return r()<clamp(chance,.12,.91);
+}
+
+function v9LimbSolution(origin,seed9){
+ const t=sectorTheme(sector);
+
+ const C=v9PlanetCenter(t);
+
+ const axis=norm(sub(C,eye));
+
+ const d=dist(C,eye);
+
+ const radius=d*t.radius;
+
+ const sx=norm(cross(axis,[0,1,0]));
+ const sy=norm(cross(sx,axis));
+
+ const r=randomStream(hash32(seed9^0x61dac));
+
+ const initial=sub(origin,C);
+ const r0=len(initial);
+
+ if(r0<=radius*1.3)return null;
+
+ const radial=norm(initial);
+
+ const tangentScale=radius*
+  sqrt(max(.0001,1-t.radius*t.radius));
+
+ const nearShift=radius*t.radius;
+
+ const startAngle=r()*T;
+
+ let best=null;
+ let cost=Infinity;
+
+ for(let i=0;i<32;i++){
+  const a=startAngle+i*T/32;
+
+  const side=add(
+   mul(sx,cos(a)),mul(sy,sin(a))
+  );
+
+  const edge=add(
+   sub(C,mul(axis,nearShift)),
+   mul(side,tangentScale)
+  );
+
+  const q=project(edge);
+
+  if(!q)continue;
+
+  const n=norm(sub(edge,C));
+
+  const cosine=clamp(dot(radial,n),-.96,.96);
+
+  const theta=Math.acos(cosine);
+
+  if(theta<.42||theta>2.8)continue;
+
+  const x=q[0]/W;
+  const y=q[1]/H;
+
+  const outside=
+   max(0,.055-x)+max(0,x-.945)+
+   max(0,.07-y)+max(0,y-.89);
+
+  const nearCenter=
+   max(0,.16-abs(x-.5));
+
+  const grade=
+   outside*18+
+   nearCenter*.74+
+   abs(theta-1.33)*.29+
+   abs(y-.42)*.21+
+   r()*.135;
+
+  if(grade<cost){
+   cost=grade;
+
+   best={
+    edge,radial,n,theta,
+    center:C,r0,radius,
+    a,planet:t
+   };
+  }
+ }
+
+ if(!best)return null;
+
+ const cosTheta=cos(best.theta);
+
+ const e=clamp(
+  (r0-radius)/
+  max(.001,r0-radius*cosTheta),
+  .01,.999
+ );
+
+ const major=r0/(1+e);
+
+ const tangent=norm(
+  sub(best.n,mul(radial,cosTheta))
+ );
+
+ const uEnd=Math.acos(
+  clamp((radius/major-1)/e,-1,1)
+ );
+
+ const meanEnd=uEnd+e*sin(uEnd);
+
+ return {
+  ...best,
+  e,major,tangent,uEnd,meanEnd,
+  minor:major*sqrt(max(.000001,1-e*e))
+ };
+}
+
+function v9OrbitPosition(o,progress9){
+ const f=clamp(progress9);
+
+ const M=o.meanEnd*f;
+
+ let u=o.uEnd*f;
+
+ for(let i=0;i<6;i++){
+  const slope=max(
+   .001,1+o.e*cos(u)
+  );
+
+  u=clamp(
+   u-(u+o.e*sin(u)-M)/slope,
+   0,o.uEnd
+  );
+ }
+
+ const radial=o.major*(cos(u)+o.e);
+ const along=o.minor*sin(u);
+
+ const centerShift=sub(
+  v9PlanetCenter(o.planet),
+  o.center
+ );
+
+ return add(
+  add(
+   o.center,
+   add(
+    mul(o.radial,radial),
+    mul(o.tangent,along)
+   )
+  ),
+  mul(centerShift,smooth(f))
+ );
+}
+
+function v9CaptureSetup(a){
+ const o=v9LimbSolution(a.origin,a.seed);
+
+ if(!o)return false;
+
+ const r=randomStream(hash32(a.seed^0xb7185));
+
+ a.v9Orbit=o;
+ a.variant=3;
+
+ a.life=a.big?4.58+r()*.42:3.52+r()*.6;
+ a.captureDelay=a.big?.63:.43;
+
+ a.v9Fire=0;
+ a.v9Previous=[...a.origin];
+ a.v9Center=[...a.origin];
+ a.v9Trail=[];
+ a.v9TrailClock=0;
+ a.v9Announced=false;
+ a.v9End=false;
+ a.v9Whisper=false;
+
+ for(let i=0;i<a.pieces.length;i++){
+  const p=a.pieces[i];
+
+  p.v9Delay=r()*(p.plate?.14:.055);
+  p.v9Spread=.66+r()*.75;
+
+  p.v9Drift=[
+   (r()-.5)*(a.big?4.1:2.7),
+   (r()-.5)*(a.big?3.6:2.1),
+   (r()-.5)*3.3
+  ];
+
+  p.v9Roll=.61+r()*.84;
+  p.v9Burn=.63+r()*.34;
+  p.v9Mass=clamp(
+   p.radius*(p.plate?.57:1),
+   .18,3.9
+  );
+
+  p.v9Wake=(i%3===0||p.plate&&i%2===0);
+  p.v9Vapor=0;
+  p.v9Heat=0;
+ }
+
+ V9_ORBIT.lastCapture=world;
+ V9_ORBIT.captures++;
+
+ return true;
+}
+
+function v9CaptureRadio(a){
+ if(a.v9Announced)return;
+
+ a.v9Announced=true;
+
+ if(world-V9_ORBIT.lastRadio<19&&!a.big)return;
+
+ if(!a.big&&V5.radio.length>1)return;
+
+ const lines=[
+  "无动力目标。轨道正在衰减。",
+  "最后一份遥测已经停止。",
+  "行星正在收回它失去的质量。",
+  "那不是新的恒星。那是他们的舰队。",
+  "再入信号消失。没有收到逃生舱广播。"
+ ];
+
+ const n=hash32(a.seed^0x8703)%lines.length;
+
+ if(a.big){
+  V5.radio.length=0;
+
+  if(V5.message){
+   V5.message=null;
+   V5.messageAge=0;
+  }
+ }
+
+ rvRadio(
+  a.big?
+   "ORBITAL DECAY / 最后一次通信":
+   "PASSIVE TELEMETRY / 轨道衰减",
+  lines[n],
+  a.big?3.4:3.1
+ );
+
+ V9_ORBIT.lastRadio=world;
+}
+
+function v9CaptureTick(a,d){
+ a.age+=d;
+
+ const o=a.v9Orbit;
+
+ const duration=max(
+  .25,a.life-a.captureDelay
+ );
+
+ const t=clamp(
+  (a.age-a.captureDelay)/duration
+ );
+
+ const center=v9OrbitPosition(o,t);
+
+ a.v9Previous=a.v9Center.slice();
+ a.v9Center=center;
+ a.p=center.slice();
+
+ const localCenter=v9PlanetCenter(o.planet);
+
+ const height=max(
+  0,dist(center,localCenter)-o.radius
+ );
+
+ const altitude=height/max(.01,o.radius);
+
+ const density=exp(-altitude*6.1);
+
+ const burn=clamp(
+  density*1.52+
+  .18*smooth((t-.78)/.18)
+ );
+
+ a.v9Fire=burn;
+ a.core=
+  smooth(a.age/.41)*
+  (1-smooth((a.age-.72)/1.05));
+
+ a.burst=max(0,a.burst-d*3.4);
+
+ for(const e of a.events){
+  if(e.used||a.age<e.time)continue;
+
+  e.used=true;
+
+  const p=add(
+   center,mul(e.offset,1-.42*t)
+  );
+
+  spark(
+   p,a.big?9:5,
+   "#d39c70",e.power*.61
+  );
+
+  lights.push({
+   p,life:.31,
+   power:(a.big?7:4)*e.power,
+   col:[.94,.33,.095]
+  });
+
+  a.burst=.72;
+
+  if(a.big||e.power>1.09){
+   tone(99+e.power*12,28,.68,.092);
+   hiss(.31,.045,710);
+  }
+
+  R6.impact=max(
+   R6.impact,a.big?.33:.19
+  );
+ }
+
+ a.v9TrailClock-=d;
+
+ if(t>.13&&a.v9TrailClock<=0){
+  a.v9TrailClock=quality<.77?.069:.044;
+
+  a.v9Trail.unshift({
+   p:center.slice(),
+   burn,
+   time:a.age
+  });
+
+  const cap=quality<.77?14:25;
+
+  if(a.v9Trail.length>cap){
+   a.v9Trail.length=cap;
+  }
+ }
+
+ const separation=smooth(
+  (a.age-.09)/.86
+ );
+
+ const hotZone=smooth(
+  (t-.82)/.18
+ );
+
+ for(const p of a.pieces){
+  p.last=p.p.slice();
+
+  const age=max(0,a.age-p.delay);
+
+  const lag=p.v9Delay*
+   sin(PI*t);
+
+  const progress9=clamp(t-lag);
+
+  const base=progress9===t?
+   center:v9OrbitPosition(o,progress9);
+
+  const spread=separation*
+   p.v9Spread;
+
+  const structural=mul(
+   p.offset,
+   1+.58*spread
+  );
+
+  const inertia=mul(
+   p.v,
+   (1-exp(-age*1.22))*.69
+  );
+
+  const lateral=mul(
+   p.v9Drift,
+   spread*sin(t*PI)
+  );
+
+  const disperse=add(
+   structural,add(inertia,lateral)
+  );
+
+  const collapse=1-.78*
+   smooth((progress9-.77)/.23);
+
+  p.p=add(
+   base,mul(disperse,collapse)
+  );
+
+  const velocity=mul(
+   sub(p.p,p.last),
+   1/max(d,.0001)
+  );
+
+  p.v9Velocity=velocity;
+
+  for(let j=0;j<3;j++){
+   p.angle[j]+=p.spin[j]*d*
+    p.v9Roll*(.54+.71*spread);
+  }
+
+  const lowMass=1/max(.4,p.v9Mass);
+
+  const fire=clamp(
+   burn*(.83+.19*lowMass)
+  );
+
+  p.v9Heat=fire;
+
+  p.heat=clamp(
+   .69*exp(-age*1.23)+fire*.97
+  );
+
+  const threshold=.885+
+   .078*p.v9Burn;
+
+  p.v9Vapor=smooth(
+   (progress9-threshold)/
+   max(.008,1-threshold)
+  );
+
+  if(
+   hotZone>.5&&
+   p.plate&&
+   !p.v9Spark&&
+   p.v9Heat>.39
+  ){
+   p.v9Spark=true;
+
+   if(quality>.76){
+    spark(
+     p.p,2,"#deb184",.44
+    );
+   }
+  }
+ }
+
+ if(t>.33&&!a.v9Announced){
+  v9CaptureRadio(a);
+ }
+
+ if(t>.78&&!a.v9Whisper){
+  a.v9Whisper=true;
+
+  tone(
+   a.big?84:98,
+   32,a.big?1.8:1.32,
+   a.big?.083:.047,
+   "triangle"
+  );
+
+  hiss(
+   a.big?1.56:1.06,
+   a.big?.049:.027,
+   510
+  );
+ }
+
+ if(t>.975&&!a.v9End){
+  a.v9End=true;
+
+  tone(69,29,.96,a.big?.065:.032);
+
+  if(quality>.73){
+   spark(
+    center,a.big?7:4,
+    "#dcb58d",.54
+   );
+  }
+ }
+}
+
+function v9DrawCapture(a){
+ const t=clamp(
+  (a.age-a.captureDelay)/
+  max(.1,a.life-a.captureDelay)
+ );
+
+ const fade=1-smooth((t-.944)/.056);
+
+ let count=0;
+
+ const budget=quality<.73?
+  (a.big?39:24):
+  quality<.88?
+   (a.big?68:39):120;
+
+ for(const p of a.pieces){
+  if(p.plate&&a.age<p.delay)continue;
+
+  if(count>=budget&&
+     (p.plate||p.radius<.56))continue;
+
+  const q=project(p.p);
+
+  if(!q||q[3]<1.2)continue;
+
+  const radius=max(
+   2,p.radius*q[2]
+  );
+
+  if(
+   q[0]<-radius||
+   q[0]>W+radius||
+   q[1]<-radius||
+   q[1]>H+radius
+  )continue;
+
+  const heat=p.v9Heat||0;
+
+  const dissolve=1-(p.v9Vapor||0);
+
+  const k=p.size*
+   max(.001,dissolve*fade);
+
+  if(k<.015)continue;
+
+  const R=combine(
+   p.R,
+   rot(
+    p.angle[0],
+    p.angle[1],
+    p.angle[2]
+   )
+  );
+
+  gl.uniform4f(
+   U.uS7Shadow,
+   a.v9Center[0],
+   a.v9Center[1],
+   a.v9Center[2],
+   (a.big?2.4:1.14)*
+   (1-smooth((t-.22)/.54))
+  );
+
+  gl.uniform4f(
+   U.uS7Material,
+   p.heat,
+   1,
+   p.phase,
+   p.plate?1:0
+  );
+
+  draw(
+   p.mesh,p.p,R,
+   [k,k,k],
+   0,100,
+   a.burst*.048+heat*.09,
+   .55+p.heat*.54,
+   .43
+  );
+
+  count++;
+ }
+
+ gl.uniform4f(U.uS7Material,0,0,0,0);
+ gl.uniform4f(U.uS7Shadow,0,0,0,0);
+}
+
+function v9CaptureFX(a){
+ const t=clamp(
+  (a.age-a.captureDelay)/
+  max(.1,a.life-a.captureDelay)
+ );
+
+ const burn=a.v9Fire||0;
+
+ const fade=1-smooth(
+  (t-.967)/.033
+ );
+
+ const scale=a.big?1:.71;
+
+ const trail=a.v9Trail;
+
+ for(let i=1;i<trail.length;i++){
+  const u=trail[i-1];
+  const v=trail[i];
+
+  const life=1-i/trail.length;
+
+  const oldness=1-life;
+
+  const heat=max(
+   u.burn,
+   burn*life*.62
+  );
+
+  const smoke=clamp(
+   (t-.2)/.61
+  );
+
+  const width=scale*
+   (.12+.32*oldness+.18*heat);
+
+  const alpha=life*life*fade;
+
+  if(alpha<.01)continue;
+
+  rv6Line(
+   u.p,v.p,
+   width*1.92,
+   [.19,.22,.25],
+   alpha*smoke*.19,
+   alpha*smoke*.105
+  );
+
+  if(heat>.025){
+   rv6Line(
+    u.p,v.p,
+    width,
+    [.78,.36,.135],
+    alpha*heat*.51,
+    alpha*heat*.21
+   );
+
+   rv6Line(
+    u.p,v.p,
+    width*.32,
+    [.97,.72,.41],
+    alpha*heat*.71,
+    alpha*heat*.25
+   );
+  }
+ }
+
+ const budget=quality<.75?8:
+  quality<.89?14:23;
+
+ let used=0;
+
+ for(let i=0;i<a.pieces.length;i++){
+  const p=a.pieces[i];
+
+  if(!p.v9Wake||!p.v9Velocity)continue;
+
+  if(a.age<p.delay)continue;
+
+  if(used>=budget)break;
+
+  const heat=p.v9Heat||0;
+
+  const early=p.heat*
+   (1-smooth((t-.21)/.4));
+
+  const power=clamp(
+   early*.48+heat
+  )*fade;
+
+  if(power<.045)continue;
+
+  const dir=norm(p.v9Velocity);
+
+  if(len(dir)<.1)continue;
+
+  const size=clamp(
+   p.v9Mass*.35,.14,.83
+  );
+
+  const length=(
+   .43+heat*3.6+
+   (a.big?.36:.06)
+  )*size;
+
+  const end=sub(
+   p.p,mul(dir,length)
+  );
+
+  rv6Line(
+   p.p,end,
+   size*(.11+heat*.12),
+   [.91,.41,.15],
+   power*.63,0
+  );
+
+  rv6Line(
+   p.p,lerp(p.p,end,.63),
+   size*.083,
+   [.98,.78,.49],
+   power*.77,0
+  );
+
+  if(quality>.78){
+   rv6Disc(
+    p.p,
+    size*(.22+heat*.48),
+    [.93,.52,.24],
+    power*.47,8
+   );
+  }
+
+  used++;
+ }
+
+ if(burn>.09){
+  const glow=burn*fade;
+
+  rv6Disc(
+   a.v9Center,
+   scale*(.47+burn*.76),
+   [.96,.51,.21],
+   glow*.47,14
+  );
+
+  rv6Disc(
+   a.v9Center,
+   scale*(.17+burn*.27),
+   [.98,.78,.52],
+   glow*.79,10
+  );
+ }
+
+ if(a.core>.03){
+  rv6Disc(
+   a.v9Center,
+   scale*.81,
+   [.84,.41,.18],
+   a.core*.38,14
+  );
+ }
+}
+
+
+
 function s7Break(e,kind){
  const big=e.type==="boss";
 
@@ -10392,6 +11804,15 @@ function s7Break(e,kind){
   });
  }
 
+ 
+ if(
+  !F&&
+  !wreck.folded&&
+  v9CaptureEligible(e,kind,n)
+ ){
+  v9CaptureSetup(wreck);
+ }
+
  wrecks.push(wreck);
 
  /*
@@ -10409,6 +11830,11 @@ function s7Break(e,kind){
 
 function s7WreckTick(d){
  for(const a of wrecks){
+  if(a.v9Orbit){
+   v9CaptureTick(a,d);
+   continue;
+  }
+
   a.age+=d;
 
   const t=a.age/a.life;
@@ -10518,6 +11944,11 @@ function s7WreckTick(d){
 
 function s7DrawWrecks(){
  for(const a of wrecks){
+  if(a.v9Orbit){
+   v9DrawCapture(a);
+   continue;
+  }
+
   const t=clamp(a.age/a.life);
 
   const late=1-smooth((t-.73)/.27);
@@ -10607,6 +12038,11 @@ function s7DrawWrecks(){
 
 function s7WreckFX(){
  for(const a of wrecks){
+  if(a.v9Orbit){
+   v9CaptureFX(a);
+   continue;
+  }
+
   const t=clamp(a.age/a.life);
 
   const k=1-smooth((t-.71)/.29);
@@ -10708,6 +12144,8 @@ function s7PostCore(){
  let value=0;
 
  for(const a of wrecks){
+  if(a.v9Orbit&&a.age>.81)continue;
+
   const v=a.core*(a.big?1:.44);
 
   if(v>value){
