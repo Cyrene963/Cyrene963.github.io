@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#030710">
-<title>RIFT VECTOR V6.5 — THE LAST DIMENSION · 最后的维度</title>
+<title>RIFT VECTOR V7 — THE SILENT GEOMETRY · 沉默的几何</title>
 <style>
 @font-face{
  font-family:Smiley;
@@ -354,7 +354,7 @@ button:focus-visible{
 <button id="back">返回主界面</button>
 </div>
 <div id="rv5Radio"><small></small><b></b></div>
-<div id="rv5Edition">RV6.5 / LAST DIMENSION</div>
+<div id="rv5Edition">RV7 / THE SILENT GEOMETRY</div>
 <div id="failure"></div>
 <script>
 "use strict";
@@ -460,11 +460,12 @@ function vec(s,x,y,h=12,col="#d2e7ee",align=0,k=.81){
  for(const ch of s){if(paths[ch])c.stroke(paths[ch]);c.translate(k*10,0)}
  c.restore();
 }
-const KEY="RV65.THE.LAST.DIMENSION.1";
+const KEY="RV7.THE.SILENT.GEOMETRY.1";
 let db={best:0,axes:null,run:null,seen:{},auto:true,mute:false},storageOK=true;
 try{
  const a=JSON.parse(
     localStorage.getItem(KEY)||
+    localStorage.getItem("RV65.THE.LAST.DIMENSION.1")||
     localStorage.getItem("RV6.THE.UNFOLDING.1")||
     localStorage.getItem("RV5.LAST.SIGNAL.1")||
     localStorage.getItem("RV4.SILENT.TIDES.1")||
@@ -526,6 +527,8 @@ uniform vec3 uEye,uAmbient,uSun;
 uniform vec4 uLamp[4];
 uniform vec3 uLampColor[4];
 uniform float uTime,uWire,uScan,uHit,uPower,uFog,uMirror;
+uniform vec4 uS7Material;
+uniform vec4 uS7Shadow;
 float rvHash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.7)))*43758.54);}
 void main(){
  vec3 n=normalize(vNormal);
@@ -608,7 +611,70 @@ void main(){
     uHit*smoothstep(.68,.99,fracture);
   }
 
-  rgb+=vec3(1.,.64,.36)*uHit;
+  
+ if(uS7Material.x>.0001){
+
+  float s7Heat=uS7Material.x;
+
+  vec3 s7ToCore=
+   uS7Shadow.xyz-vWorld;
+
+  float s7Along=max(
+   0.,dot(s7ToCore,l)
+  );
+
+  float s7Occluder=length(
+   s7ToCore-l*s7Along
+  );
+
+  float s7ShadowMask=
+   (1.-smoothstep(
+    uS7Shadow.w*.48,
+    uS7Shadow.w+.17,
+    s7Occluder
+   ))*
+   smoothstep(.02,.36,s7Along);
+
+  rgb*=1.-.44*s7ShadowMask;
+
+  vec2 s7Panel=
+   vLocal.xz*vec2(3.7,5.1);
+
+  float s7Crack=rvHash(
+   floor(s7Panel*4.3)
+  );
+
+  float s7Edge=
+   1.-smoothstep(
+    .015,.19,
+    min(vBary.x,min(vBary.y,vBary.z))
+   );
+
+  float s7Flicker=
+   .88+.12*sin(
+    uTime*17.+
+    uS7Material.z+
+    vLocal.z*5.2
+   );
+
+  vec3 s7Fire=mix(
+   vec3(.91,.28,.047),
+   vec3(.26,.53,.75),
+   step(1.5,uS7Material.y)
+  );
+
+  rgb+=s7Fire*s7Heat*
+   s7Flicker*
+   (.062+
+    .36*s7Edge*
+    smoothstep(.36,.95,s7Crack));
+
+  rgb+=s7Fire*
+   pow(s7Heat,3.)*
+   .081;
+ }
+
+ rgb+=vec3(1.,.64,.36)*uHit;
  rgb=pow(max(vec3(0.),rgb/(1.+rgb*.67)),vec3(.79));
  float edge=1.-smoothstep(.008,.028,min(vBary.x,min(vBary.y,vBary.z)));
  vec3 bp=vec3(.014,.075,.12)+vec3(.21,.64,.76)*(.09+.65*edge+.14*fr);
@@ -647,6 +713,8 @@ uniform vec4 uStarStyle;
 uniform vec4 uCloudStyle;
 uniform vec4 uDetailStyle;
 uniform vec4 uHorizon;
+uniform vec4 uS7Pass;
+uniform vec3 uS7Tint;
 
 const float RVPI=3.14159265359;
 
@@ -683,41 +751,78 @@ vec3 rvStar(vec3 ray,vec3 axis,vec3 color,float k){
 }
 
 void main(){
- vec2 horizonUV=vec2(
-  (vScreen.x-uHorizon.x)*uAspect,
-  vScreen.y-uHorizon.y
- );
-
- float rH=length(horizonUV);
- float radiusH=max(.0001,uHorizon.z);
 
  vec2 uvScreen=(vScreen-uOffset)/uFocal;
-float rv6Travel=uRV6Event.z;
 
-  float rv6Passage=
-   sin(3.14159265*rv6Travel);
+ float s7T=clamp(uS7Pass.x,0.,1.);
+ float s7Mode=uS7Pass.y;
+ float s7Energy=uS7Pass.z;
+ float s7Lean=uS7Pass.w;
 
-  float rv6Pull=length(uvScreen);
+ vec2 s7Coord=vec2(
+  vScreen.x*uAspect,
+  vScreen.y-.045
+ );
 
-  float rv6Twist=
-   rv6Passage*.115*
-   exp(-rv6Pull*1.48);
+ vec2 s7Plane=rvTurn(
+  s7Coord,
+  s7Lean
+ );
 
-  uvScreen=rvTurn(uvScreen,rv6Twist);
+ float s7Dist=length(s7Plane);
+ float s7Cross=s7Plane.y+
+  .085*sin(s7Plane.x*2.3+s7T*3.1);
 
-  uvScreen*=1.-
-   rv6Passage*.23*
-   exp(-rv6Pull*1.23);
+ float s7Mass=
+  .14+.56*smoothstep(.13,.61,s7T);
 
-  uvScreen+=vec2(
-   sin(vScreen.y*4.+uTime*.8),
-   cos(vScreen.x*3.-uTime*.7)
-  )*.0045*rv6Passage;
+ float s7Lens=
+  s7Energy*s7Mass/
+  (.18+dot(s7Plane,s7Plane));
 
- float lens=uWarp*.095*radiusH/
-  (rH*rH+radiusH*.23+.008);
+ float s7Shear=
+  s7Energy*.17/
+  (.23+abs(s7Cross));
 
- uvScreen+=horizonUV*lens;
+ if(s7Mode<.5){
+  uvScreen+=rvTurn(
+   s7Plane*s7Lens*.28,
+   -s7Lean
+  );
+
+  uvScreen=rvTurn(
+   uvScreen,
+   .19*s7Energy*exp(-s7Dist*1.15)
+  );
+ }else if(s7Mode<1.5){
+  uvScreen.x+=s7Cross*s7Shear*.53;
+
+  uvScreen.y*=1.-
+   .35*s7Energy*
+   exp(-abs(s7Cross)*1.35);
+
+  uvScreen=rvTurn(
+   uvScreen,
+   s7Energy*.075*sin(s7Plane.x*1.7)
+  );
+ }else{
+  float s7Seam=2.*smoothstep(
+   -.64,.64,
+   s7Plane.x*2.4+
+   .21*sin(s7Plane.y*3.)
+  )-1.;
+
+  uvScreen.x+=
+   s7Seam*s7Energy*.17;
+
+  uvScreen.y+=
+   .12*s7Energy*
+   sin(s7Plane.x*2.5+s7T*3.14159265);
+ }
+
+ uvScreen*=1.-
+  .21*s7Energy*
+  exp(-.41*s7Dist);
 
  vec3 ray=normalize(
   uForward+uRight*uvScreen.x+uUp*uvScreen.y
@@ -982,43 +1087,6 @@ float rv6Travel=uRV6Event.z;
    uDark*exp(-abs(length(vScreen)-.91)*9.);
  }
 
- if(uWarp>.001){
-  float h=rH/radiusH;
-
-  vec2 diskUV=rvTurn(horizonUV,.092);
-
-  float diskD=length(
-   vec2(diskUV.x,diskUV.y*4.9)
-  )/radiusH;
-
-  float photon=exp(-abs(h-1.)*86.);
-  float glow=exp(-abs(h-1.075)*13.);
-
-  float disk=exp(-abs(diskD-1.86)*3.9);
-
-  float grain=rvNoise(
-   vec2(
-    atan(diskUV.y,diskUV.x)/6.283+.5,
-    diskD*.21+uTime*.004
-   )
-  );
-
-  vec3 warm=mix(
-   vec3(.86,.64,.43),
-   vec3(.61,.76,.85),
-   clamp((diskD-1.)*.48,0.,1.)
-  );
-
-  rgb+=warm*uWarp*(
-   photon*.83+glow*.22+
-   disk*(.14+.25*grain)
-  );
-
-  float voidMask=1.-smoothstep(.955,1.012,h);
-
-  float rvVoidWeight=voidMask*uWarp*mix(.63,.045,uRvGate);
-  rgb=mix(rgb,vec3(.008,.016,.028),rvVoidWeight*(1.-uRvPass));
- }
 
  rgb*=1.-.145*dot(vScreen,vScreen);
 
@@ -1114,29 +1182,124 @@ if(uRV6Event.x>1.5&&
 
  
  
- float rv65Travel=uRV6Event.z;
- if(rv65Travel>.0001){
-  float rv65Power=sin(rv65Travel*3.14159265);
-  vec2 rv65Lens=vec2(vScreen.x*uAspect,vScreen.y-.045);
-  float rv65Radius=length(rv65Lens);
-  float rv65Angle=atan(rv65Lens.y,rv65Lens.x+.00001);
-  float rv65RingRadius=.148+.55*smoothstep(.08,.88,rv65Travel);
-  float rv65RingDelta=abs(rv65Radius-rv65RingRadius);
-  float rv65Einstein=exp(-rv65RingDelta*69.);
-  float rv65Halo=exp(-rv65RingDelta*13.);
-  vec2 rv65Disk=rvTurn(rv65Lens,.095);
-  float rv65Bend=.081*rv65Power/(.17+abs(rv65Disk.x)*2.7);
-  float rv65Upper=rv65Disk.y-rv65Bend;
-  float rv65Lower=rv65Disk.y+rv65Bend;
-  float rv65Veil=exp(-abs(rv65Upper)*26.)+.48*exp(-abs(rv65Lower)*34.);
-  float rv65Dust=rvNoise(vec2(rv65Angle/6.283+.5,rv65Radius*.29-uTime*.047));
-  float rv65Ribbon=rvNoise(vec2(rv65Disk.x*.23+uTime*.018,rv65Upper*.91+.32));
-  float rv65Window=smoothstep(.055,.23,rv65Radius)*(1.-smoothstep(.81,1.72,rv65Radius));
-  vec3 rv65Warm=mix(vec3(.79,.57,.36),vec3(.43,.64,.75),smoothstep(.09,1.1,rv65Radius));
-  rgb+=rv65Warm*rv65Power*(rv65Einstein*(.16+.10*rv65Dust)+rv65Halo*.064+rv65Veil*rv65Window*(.073+.19*rv65Ribbon));
-  rgb*=1.-.085*rv65Power*smoothstep(.82,1.89,rv65Radius);
+
+ if(s7Energy>.0001){
+
+  float s7Bend=
+   (.047+.087*s7Energy)/
+   (.27+abs(s7Plane.x)*1.65);
+
+  float s7Braid=
+   s7Plane.y-
+   .072*sin(
+    s7Plane.x*2.7+s7T*4.2
+   );
+
+  float s7Upper=
+   s7Braid-s7Bend;
+
+  float s7Lower=
+   s7Braid+s7Bend*.73;
+
+  float s7Grain=rvNoise(
+   vec2(
+    s7Plane.x*.16+s7T*.19,
+    s7Braid*.63+.37
+   )
+  );
+
+  float s7Fine=rvNoise(
+   vec2(
+    s7Plane.x*.59-s7T*.37,
+    s7Braid*2.17+.12
+   )
+  );
+
+  float s7Arc=
+   exp(-abs(s7Upper)*31.)+
+   .44*exp(-abs(s7Lower)*42.);
+
+  float s7Dust=
+   exp(-abs(s7Braid)*7.8)*
+   (.33+.67*s7Grain);
+
+  float s7Sheet=
+   exp(-abs(s7Cross)*12.);
+
+  float s7Split=abs(
+   s7Plane.x+
+   .16*sin(s7Plane.y*2.8+s7T*2.)
+  );
+
+  vec3 s7Gold=vec3(.74,.48,.29);
+
+  vec3 s7Blue=vec3(.31,.52,.67);
+
+  vec3 s7Color=mix(
+   s7Gold,s7Blue,
+   smoothstep(-.68,.61,s7Plane.x)
+  );
+
+  s7Color=mix(s7Color,uS7Tint,.27);
+
+  float s7Profile=0.;
+
+  if(s7Mode<.5){
+   s7Profile=
+    s7Arc*(.15+.21*s7Fine)
+    +s7Dust*.15;
+  }else if(s7Mode<1.5){
+   s7Profile=
+    s7Sheet*(.16+.24*s7Grain)
+    +.09*exp(-abs(s7Upper)*17.);
+
+   s7Color=mix(
+    s7Color,
+    vec3(.73,.32,.19),.46
+   );
+  }else{
+   s7Profile=
+    exp(-s7Split*23.)*
+    (.18+.23*s7Fine)+
+    .11*s7Dust;
+  }
+
+  rgb*=1.-
+   .17*s7Energy*
+   smoothstep(.23,1.55,s7Dist);
+
+  rgb+=s7Color*s7Profile*s7Energy;
+
+  /*
+   * 视界交接使用整幅光学遮蔽。
+   * 遮蔽不依赖半径，不存在肥皂泡扩大。
+   */
+
+  float s7Occlusion=
+   smoothstep(.485,.563,s7T)*
+   (1.-smoothstep(.63,.755,s7T));
+
+  float s7Flow=
+   .5+.5*sin(
+    s7Plane.x*3.1+
+    s7Plane.y*1.8-
+    s7T*7.
+   );
+
+  vec3 s7Transit=
+   vec3(.012,.023,.039)+
+   s7Color*(
+    .045+.07*s7Flow+
+    .16*s7Profile
+   );
+
+  rgb=mix(
+   rgb,s7Transit,
+   s7Occlusion
+  );
  }
- float rvOpacity=mix(1.,smoothstep(.04,.96,uRvGate),uRvPass);
+
+ float rvOpacity=1.;
 
 gl_FragColor=vec4(
   max(rgb,vec3(0.)),
@@ -1149,8 +1312,8 @@ const mp=program(meshVS,meshFS),sp=program(skyVS,skyFS);
 function uniforms(p,names){
  const u={};for(const k of names.split(" "))u[k]=gl.getUniformLocation(p,k);return u;
 }
-const U=uniforms(mp,"uRotation uPosition uScale uEye uRight uUp uForward uFocal uOffset uFlat uRange uAmbient uSun uTime uWire uScan uHit uPower uFog uMirror uLamp[0] uLampColor[0] uKeyDirection");
-const SU=uniforms(sp,"uSpace uRight uUp uForward uEye uPlanet uSun uAmbient uFocal uOffset uTime uTheme uWarp uDark uMap uAspect uPlanetStyle uOrbitStyle uStarStyle uCloudStyle uDetailStyle uHorizon uRvPass uRvGate uRV6Event u65Archive u65Fold");
+const U=uniforms(mp,"uRotation uPosition uScale uEye uRight uUp uForward uFocal uOffset uFlat uRange uAmbient uSun uTime uWire uScan uHit uPower uFog uMirror uLamp[0] uLampColor[0] uKeyDirection uS7Material uS7Shadow");
+const SU=uniforms(sp,"uSpace uRight uUp uForward uEye uPlanet uSun uAmbient uFocal uOffset uTime uTheme uWarp uDark uMap uAspect uPlanetStyle uOrbitStyle uStarStyle uCloudStyle uDetailStyle uHorizon uRvPass uRvGate uRV6Event u65Archive u65Fold uS7Pass uS7Tint");
 const attrs=["aPosition","aNormal","aColor","aBary"].map(k=>gl.getAttribLocation(mp,k));
 const screenAttr=gl.getAttribLocation(sp,"aScreen");
 const quad=gl.createBuffer();
@@ -1264,6 +1427,9 @@ class Mesh{
   return this;
  }
  finish(){
+  if(this.s7Retain){
+   this.s7CPU=new Float32Array(this.a);
+  }
   this.count=this.a.length/13;this.buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.a),gl.STATIC_DRAW);
@@ -1340,6 +1506,7 @@ function makeShip(){
 const ship=makeShip();
 function makeEnemy(kind){
  const m=new Mesh(),big=kind==="boss",heavy=big||kind==="sniper",cargo=kind==="cargo",guard=kind==="guard";
+ if(heavy)m.s7Retain=true;
  if(!heavy){
   m.plate([[0,-1.48],[.49,-.14],[.34,.67],[0,1.13],[-.34,.67],[-.49,-.14]],-.2,.43,DARK,.065);
   for(const s of [-1,1]){
@@ -1823,7 +1990,12 @@ function saveRun(phase="battle"){
  db.best=max(db.best,score);
  db.run={sector,wave,score,phase,next,
     voyageSeed,resonance,coreHarvest,grazeCount,
-    version:6.5,rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},
+    version:7,
+    s7Archive:{
+     exposure:S7.exposure,
+     serialKill:S7.serialKill
+    },
+    rvArchiveUsed:V5.entry,record:{...record},stats:{...stats},
   cards:phase==="cards"?cardList.map(m=>m[0]):[],
   ship:{hp:P.hp,shield:P.shield,maxShield:P.maxShield,meter:P.meter,ammo:P.ammo}};
  persist();
@@ -1835,6 +2007,7 @@ function reset(){
  rvReset();
  rv6ResetState();
  rv65Reset();
+ s7Reset();
  mode="ready";paused=choosing=false;sector=1;wave=0;
     voyageSeed=newVoyageSeed();
     sectorCache.clear();themes.length=0;
@@ -1884,6 +2057,14 @@ function resumeRun(){
   openCards(a.next,list.length===3?list:null);
  }else if(wave===4)beginBoss();
  else beginWave(wave);
+ if(a.s7Archive){
+  S7.exposure=clamp(
+   Number(a.s7Archive.exposure)||0,0,100
+  );
+  S7.serialKill=max(
+   0,Number(a.s7Archive.serialKill)||0
+  );
+ }
  announce("黑匣子已恢复 · 航程继续",2.4);ui();
 }
 function beginWave(n){
@@ -1895,7 +2076,7 @@ function beginWave(n){
     blackTime=0;foldCount=0;
     P.inv=max(P.inv,1.3);clearInput();
  announce("第 "+pad(wave)+" 波  /  "+["星尘前锋","引力防线","黑暗森林"][wave-1],2.5);
- rvBeginWave();saveRun();ui();
+ rvBeginWave();s7Begin();saveRun();ui();
 }
 function beginBoss(){
  mode="boss";wave=4;stage=0;F=null;dimension=0;foldCount=0;foldCooldown=0;waveDone=false;foldDone=false;clearInput();
@@ -1906,9 +2087,10 @@ function beginBoss(){
     blackTime=foldCooldown=0;
     boss.reinforce=7.2;boss.phaseIndex=0;
  boss.fire=1.7;boss.laser=4;boss.pattern=0;
- rvBossBegin();sound("alert");saveRun();ui();
+ rvBossBegin();s7Begin();sound("alert");saveRun();ui();
 }
 function openCards(destination,saved=null){
+ s7ClearRoute();
  rvCardEntry();
  choosing=true;next=destination;cardAge=0;clearInput();
  const pool=modules.filter(m=>{
@@ -1962,6 +2144,7 @@ function choose(i){
 let cinemaOrigin=[0,0,0];
 
 function beginCollapse(e){
+ s7ClearRoute();
  rvCollapse();
  const projected=project(e.p);
  horizonPoint=[...e.p];horizonWorld=[...e.p];horizonSide=e.p[0]<0?-1:1;
@@ -1973,7 +2156,7 @@ function beginCollapse(e){
  sectorTheme(sector+1);db.best=max(db.best,score);persist();announce("曲率锚失效 · 逃逸航道形成",2.8);tone(63,31,3.1,.16);ui();
 }
 
-function cinematicFlight(d){rvFlight(d)}
+function cinematicFlight(d){s7Flight(d)}
 
 function tunnel(){
  rvTunnelStart();
@@ -2173,23 +2356,35 @@ if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.ad
 let eye=V(),right=V(),up=V(),forward=V(),focal=1,range=1,offX=0,offY=0;
 function camera(){
  const cinema=mode==="tunnel",passage=cinema?horizonProgress():0;
-    const side=cinema?horizonSide*.105*sin(PI*passage):-camBank*.105*(1-dimension)+view*(1.48+.105*sin(visual*.34));
- const elevation=cinema?.255-.062*sin(PI*passage):mix(mix(.255,PI/2,dimension),.31,view);
+    const side=cinema?horizonSide*(
+   .135*sin(PI*passage)+
+   .075*sin(PI*passage*2.)*s7PassEnergy()
+  ):-camBank*.105*(1-dimension)+view*(1.48+.105*sin(visual*.34));
+ const elevation=cinema?.255-
+   .114*sin(PI*passage)+
+   .043*sin(PI*passage*2.):mix(mix(.255,PI/2,dimension),.31,view);
  const back=[sin(side)*cos(elevation),sin(elevation),cos(side)*cos(elevation)];
  const follow=.76*(1-dimension);
  let center=[camX*follow,camY*follow+.94*(1-dimension),mix(-3.6,F?0:-7.5,dimension)];
  center=lerp(center,add(P.p,[0,.12,-.05]),view);
  range=mix(13.6*max(1,.69/A),F?38*max(1,.91/A):32*max(1,.76/A),dimension)+camBoost*1.4;
  range=mix(range,A>.9?9.5:13.4,view);
-    if(cinema){range-=2.17*sin(PI*passage);center[0]+=horizonSide*.43*sin(PI*passage);center[1]+=.31*sin(PI*passage)}
+    if(cinema){
+     center[2]+=P.p[2]*.72;
+     range-=1.68*sin(PI*passage);center[0]+=horizonSide*.43*sin(PI*passage);center[1]+=.31*sin(PI*passage)}
  if(mode==="ready")range=25*max(1,.72/A);
  eye=add(center,mul(back,range));forward=norm(sub(center,eye));
  const ref=[-sin(side)*sin(elevation),cos(elevation),-cos(side)*sin(elevation)];
  right=norm(cross(forward,ref));up=norm(cross(right,forward));
- const tilt=cinema?0:-camBank*.061*(1-dimension)*(1-view),old=right;
+ const tilt=cinema?
+   horizonSide*.076*sin(PI*passage*2.)*
+   s7PassEnergy():-camBank*.061*(1-dimension)*(1-view),old=right;
  right=add(mul(right,cos(tilt)),mul(up,sin(tilt)));
  up=add(mul(up,cos(tilt)),mul(old,-sin(tilt)));
- const cinemaFov=cinema?54+5.4*sin(PI*passage):54+camBoost*5;
+ const cinemaFov=cinema?
+  54+17.8*s7PassEnergy()+
+  4.2*exp(-pow((passage-.59)/.13,2)):
+  54+camBoost*5;
     focal=H*.5/Math.tan(cinemaFov*PI/360);
  offX=(paused?0:sin(visual*171)*shake)+view*(A>.9?-W*.2:0);
  offY=(paused?0:cos(visual*213)*shake*.68)+view*(A<=.9?-H*.2:0);
@@ -2296,7 +2491,10 @@ function pressure(){
 function startDomain(seconds){
  if(blackTime>0)return;
  blackTime=seconds;domainUsed=true;sound("fold");
- announce("低光速黑域 · 敌我弹道与机动同时受限",3.4);
+ s7DomainStart(seconds);
+ if(sector<3){
+  announce("低光速黑域 · 敌我弹道与机动同时受限",3.4);
+ }
 }
 
 
@@ -2377,7 +2575,12 @@ function bolt(a,b){
 }
 function damage(e,n,kind="gun",source=P.p,chain=true){
  if(!e||e.dead||e.age<.48)return;
-    const guardian=guardOf(e);
+    const s7Pierce=s7HighDimension(e,kind);
+    if(s7Pierce){
+     n*=e.type==="boss"?1.19:1.36;
+     e.coreFlash=.13;
+    }
+    const guardian=s7Pierce?null:guardOf(e);
     if(guardian&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<4.6){
      guardian.shield=max(0,guardian.shield-n*.52);
      guardian.deflect=.17;
@@ -2403,12 +2606,12 @@ function damage(e,n,kind="gun",source=P.p,chain=true){
      }else if(kind==="gun")n*=.28;
      else if(kind==="beam")n*=.56;
     }
-    if(!folded()&&e.shield>0&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<3.3){
+    if(!s7Pierce&&!folded()&&e.shield>0&&kind==="gun"&&!stats.rail&&abs(source[0]-e.p[0])<3.3){
   e.shield=max(0,e.shield-n*.22);e.deflect=.15;
   if(e.shield<=0){rvShield(e.p,true);spark(e.p,12,"#95b9ce");sound("shield")}
   teach("guard","正面偏转 · 绕侧、导弹或磁轨破防",3.7);return;
  }
- if(!folded()&&e.type==="drop"&&kind==="gun"){
+ if(!s7Pierce&&!folded()&&e.type==="drop"&&kind==="gun"){
   n*=e.attack>0?.16:.42;e.deflect=.12;
   teach("probe","水滴偏转主炮 · 诱导突刺贯穿敌舰",3.8);
  }
@@ -2421,7 +2624,7 @@ function damage(e,n,kind="gun",source=P.p,chain=true){
   const heavy=e.type==="boss"||e.type==="sniper";
   score+=floor(({swarm:150,guard:380,sniper:760,cargo:1400,crystal:330,drop:1600,boss:8500}[e.type])*(1+combo*.065));
   sound("kill",combo);
-  if(heavy){wrecks.push({...e,p:[...e.p],age:0,step:0,life:e.type==="boss"?3.05:2.12});silence=.19}
+  if(heavy){s7Break(e,kind)}
   else boom(e.p,e.type==="swarm"?.74:1.12);
   if(e.type==="boss"){
    beginCollapse(e);
@@ -2703,6 +2906,7 @@ function restoreSpace(){
 function startFold(){
  if(F||!battle()||P.over>0||foldCooldown>0)return false;
  rv65PrepareArchive();
+ s7ClearRoute();
  const duration=mode==="boss"?13.8:11.8;
  F={state:"in",time:0,elapsed:0,duration,harvest:0,old:[P.x,P.y],oldP:[...P.p],
   source:mode,cuts:[],cutClock:2.1,lastPos:[P.x,-8],entered:false};
@@ -3010,7 +3214,22 @@ function entities(d){
  for(const e of enemies.slice()){updateEnemy(e,d);if(!battle())return;rvEnemyUpdate(e,d);if(!battle())return}
  for(const a of shots){
   if(a.dead)continue;
-  const old=[...a.p];a.p=add(a.p,mul(a.v,flight));a.age+=flight;
+  const old=[...a.p];
+
+  const s7ShotStep=s7Flight(a.p,d);
+
+  a.p=add(a.p,mul(a.v,s7ShotStep));
+  a.age+=s7ShotStep;
+
+  const s7Wall=plane?null:
+   s7ObstacleHit(old,a.p,.025);
+
+  const s7Stop=s7Wall?
+   s7Wall.time:1;
+
+  if(s7Wall&&!stats.rail&&S7.insight<=0){
+   a.p=s7Wall.p;
+  }
   if(plane)a.p[1]=0;
   const hits=[];
   for(const e of enemies){
@@ -3029,6 +3248,18 @@ function entities(d){
    a.hit.add(e.id);damage(e,a.power,hit.coreHit?"core":"gun",a.source);
    if(!battle())return;
    if(a.pierce--<=0){a.dead=true;break}
+  }
+
+  if(
+   s7Wall&&!a.dead&&
+   !stats.rail&&S7.insight<=0
+  ){
+   a.dead=true;
+
+   if(s7Wall.obstacle.hot<.05){
+    s7Wall.obstacle.hot=.15;
+    spark(s7Wall.p,2,"#8ca6ad",.21);
+   }
   }
  }
  shots=shots.filter(a=>!a.dead&&a.age<1.58&&(!plane||(abs(a.p[0])<35&&abs(a.p[2])<40)));
@@ -3055,7 +3286,39 @@ function entities(d){
  missiles=missiles.filter(m=>!m.dead&&m.age<4.1);
  for(const b of bullets){
   if(b.dead)continue;
-  const old=[...b.p];b.age+=flight;b.p=add(b.p,mul(b.v,flight));
+  const old=[...b.p];
+
+  const s7BulletStep=s7Flight(b.p,d);
+
+  b.age+=s7BulletStep;
+
+  b.p=add(b.p,mul(b.v,s7BulletStep));
+
+  if(!plane){
+   const wall=s7ObstacleHit(old,b.p,.061);
+
+   if(wall){
+    /*
+     * 只在建筑先于玩家交点时拦截。
+     */
+    const playerT=v7Sweep(
+     old,b.p,P.p,P.p,
+     [.58,.58,.58],
+     [0,0,0],0
+    );
+
+    if(playerT<0||wall.time<=playerT){
+     b.dead=true;
+     wall.obstacle.hot=.39;
+
+     if(quality>.72){
+      spark(wall.p,3,"#c09b73",.25);
+     }
+
+     continue;
+    }
+   }
+  }
   if(plane)b.p[1]=0;
   if(blackTime>0){b.trail.unshift([...b.p]);if(b.trail.length>10)b.trail.pop()}
   else if(b.trail.length)b.trail.length=0;
@@ -3102,15 +3365,7 @@ function effects(d){
  for(const a of ghosts)a.age+=d;ghosts=ghosts.filter(a=>a.age<.31);
  for(const a of lights)a.life-=d;lights=lights.filter(a=>a.life>0).slice(-12);
  for(const a of lasers)a.life-=d;lasers=lasers.filter(a=>a.life>0);
- for(const a of wrecks){
-  a.age+=d;const big=a.type==="boss";
-  if(a.age>.18&&a.step===0){a.step=1;boom(a.p,big?2.75:1.63)}
-  if(a.age>.55&&a.step===1){a.step=2;boom(add(a.p,[-a.r*.6,.35,.75]),big?1.7:.86)}
-  if(a.age>.95&&a.step===2){a.step=3;boom(add(a.p,[a.r*.69,-.2,1]),big?1.48:.76)}
-  if(a.age>1.45&&a.step===3&&big){a.step=4;boom(add(a.p,[0,1,1]),1.83)}
-  if(a.age>.18){a.p[1]-=d*(.35+a.age*.7);a.p[2]-=d*1.4}
- }
- wrecks=wrecks.filter(a=>a.age<a.life);
+ s7WreckTick(d);
 }
 
 function waveDirector(d){
@@ -3176,6 +3431,7 @@ function update(d){
  rvTick(d);
  rv65Tick(d);
  rv6Tick(d);
+ s7Tick(d);
  world+=d;stage+=d;fireSound=max(0,fireSound-d);
  if(mode==="ready")return;
  if(mode==="launch"){
@@ -3208,8 +3464,15 @@ blackTime=max(0,blackTime-d);
  if(mode==="battle")waveDirector(d);else bossDirector(d);
  if(choosing||!battle())return;
  if(F&&F.state!=="run"){updateFold(d);return}
+ const s7Previous=[...P.p];
+
  player(d);
  if(!battle())return;
+
+ if(!F){
+  s7RouteTick(d,s7Previous);
+  if(!battle())return;
+ }
  if(folded()){updateFold(d);if(!battle()||!folded())return}
  entities(d);
 }
@@ -3223,6 +3486,21 @@ function renderSkyPass(rvTheme,rvPass,rvGate){
  gl.vertexAttribPointer(screenAttr,2,gl.FLOAT,false,0,0);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,spaceTexture);
  gl.uniform1i(SU.uSpace,0);setCamera(SU);
+
+ const s7Original=sectorTheme(sector);
+
+ gl.uniform4f(
+  SU.uS7Pass,
+  mode==="tunnel"?horizonProgress():0,
+  s7PassMode(),
+  mode==="tunnel"?s7PassEnergy():0,
+  s7Original.tilt*.73+s7Original.jetAngle*.17
+ );
+
+ gl.uniform3fv(
+  SU.uS7Tint,
+  s7Original.amb
+ );
  rv65BindArchive();
  gl.uniform3fv(SU.uPlanet,t.planet);gl.uniform3fv(SU.uSun,t.sun);gl.uniform3fv(SU.uAmbient,t.amb);
  gl.uniform1f(SU.uTime,visual);gl.uniform1f(SU.uTheme,id);
@@ -3231,8 +3509,8 @@ function renderSkyPass(rvTheme,rvPass,rvGate){
  gl.uniform1f(SU.uRvGate,rvGate);
  gl.uniform4f(
    SU.uRV6Event,
-   R6.eventType,
-   R6.event,
+   mode==="tunnel"?0:R6.eventType,
+   mode==="tunnel"?0:R6.event,
    mode==="tunnel"?horizonProgress():0,
    F?dimension:0
   );
@@ -3271,36 +3549,14 @@ function renderSkyPass(rvTheme,rvPass,rvGate){
 
 function renderSky(){
  gl.disable(gl.BLEND);
- if(mode!=="tunnel"){
-  renderSkyPass(activeTheme(),0,0);
-  return;
- }
 
- const t=horizonProgress();
- const gate=smooth((t-.19)/.54);
+ const n=
+  mode==="tunnel"&&stage>=4.35?
+   sector+1:sector;
 
- if(gate>=.9999){
-  renderSkyPass(sectorTheme(sector+1),0,1);
-  return;
- }
-
- renderSkyPass(sectorTheme(sector),0,gate);
-
- if(gate>.0001){
-  gl.enable(gl.BLEND);
-  gl.blendFunc(
-   gl.SRC_ALPHA,
-   gl.ONE_MINUS_SRC_ALPHA
-  );
-
-  renderSkyPass(
-   sectorTheme(sector+1),
-   1,
-   gate
-  );
-
-  gl.disable(gl.BLEND);
- }
+ renderSkyPass(
+  sectorTheme(n),0,0
+ );
 }
 function lighting(){
  const t=activeTheme(),pos=[],colors=[];
@@ -3334,10 +3590,8 @@ function renderWorld(){
   distantUniverse();
   rv6NearWorld();
  }
- for(const a of wrecks){
-  const k=a.age/a.life;
-  draw(models[a.type],a.p,rot(.1+k*.67,.15*k,k*.93),modelScale(a)*max(.035,1-k*k),dimension*.56,100,a.age<.15?.28:0);
- }
+ s7DrawRoute();
+ s7DrawWrecks();
  for(const e of enemies){
   if(e.dead||e.age<0)continue;
   let R=rot(sin(e.age)*.07,sin(e.age*.63)*.14,sin(e.age*.91+e.a)*.23);
@@ -3500,21 +3754,13 @@ for(const a of drops){
    }
   }
  }
- for(const a of wrecks)if(a.age<.18){
-  const q=project(a.p);if(!q)continue;
-  for(let i=0;i<13;i++){
-   const v=i*T/13,r=q[2]*a.r*(1-a.age*5.1);
-   line(q[0]+cos(v)*r,q[1]+sin(v)*r,q[0]+cos(v)*r*.57,q[1]+sin(v)*r*.57,"#d7c3a5",.88,.65);
-  }
- }
+
  for(const a of sparks)wline(a.p,sub(a.p,mul(a.v,.042)),a.col,a.w,a.life/a.max);
  /* RV6: hostile lasers rendered in WebGL */
 
 
- if(mode==="collapse"){
-  const k=smooth(stage/3.15),center=horizonCenter(),x=(center[0]+1)*W*.5,y=(1-center[1])*H*.5,w=S*(.014+.052*k);
-  haze(x,y,w*2.3,"#bea98d",k*.24,w*.3);line(x-w,y,x+w,y,"#d5c5ac",.62,.52*k);
- }
+
+
 }
 
 function renderThreats(){rv6Guide()}
@@ -3542,10 +3788,10 @@ function hudDraw(){
  const small=W<650,x=small?13:24,y=small?21:29;
  if(mode==="ready"){
   const h=min(W*.07,S*.068,54);
-  vec("THE LAST DIMENSION",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
+  vec("THE SILENT GEOMETRY",W/2,H*.14,h*.25,"#91afbf",.5,1.02);
   vec("RIFT VECTOR",W/2,H*.14+h*1.35,h,"#d9ebf0",.5,.79);
-  vec("V6.5",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
-  txt("裂 隙 航 迹  ·  最 后 的 维 度",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
+  vec("V7",W/2,H*.14+h*2.04,h*.4,"#d3b38d",.5);
+  txt("裂 隙 航 迹  ·  沉 默 的 几 何",W/2,H*.14+h*2.04+28,clamp(S*.021,13,19),"#9abaca","center");
   if(H>500)txt("拖动驾驶  /  重力体感  /  本地自动存档",W/2,H*.95,12,"#86a7b7","center");
   return;
  }
@@ -3633,7 +3879,7 @@ function render(){
   const g=c.createLinearGradient(0,0,W,0);
   g.addColorStop(0,"#06111b00");g.addColorStop(1,"#03091486");c.fillStyle=g;c.fillRect(0,0,W,H);
  }
- hudDraw();rvHUD();skillsUI();cardUI();
+ hudDraw();rvHUD();s7HUD();skillsUI();cardUI();
 }
 function skill(id,fn){
  $(id).addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();audio();fn()});
@@ -3709,8 +3955,8 @@ addEventListener("resize",()=>{resize();render()});
 
 
  const V5={
-  version:6.5,
-  title:"THE LAST DIMENSION",
+  version:7,
+  title:"THE SILENT GEOMETRY",
   radio:[],
   message:null,
   messageAge:0,
@@ -5232,6 +5478,7 @@ addEventListener("resize",()=>{resize();render()});
 
  function rvCapitalMesh(level){
   const m=new Mesh();
+  m.s7Retain=true;
 
   if(level===1){
    for(const s of [-1,1]){
@@ -5702,7 +5949,7 @@ function rvCollapse(){
   rvSound("arrival");
  }
 
- function rvHorizon(){rv65HorizonHUD()}
+ function rvHorizon(){}
 
 function rvFlight(d){
   cinematicAge+=d;
@@ -5920,6 +6167,8 @@ function rvFlight(d){
  uniform vec2 uPixel;
  uniform float uHit;
  uniform float uTime;
+ uniform vec4 uS7Core;
+ uniform vec2 uS7Aspect;
 
  vec3 rvBright(vec2 q){
   vec3 a=texture2D(uScene,clamp(q,0.,1.)).rgb;
@@ -5930,6 +6179,45 @@ function rvFlight(d){
 
  void main(){
   vec2 uv=vUV;
+
+  if(uS7Core.w>.0001){
+
+   vec2 s7Delta=
+    (uv-uS7Core.xy)*uS7Aspect;
+
+   float s7D=length(s7Delta);
+
+   float s7Radius=max(
+    .0001,uS7Core.z
+   );
+
+   float s7Q=s7D/s7Radius;
+
+   float s7Falloff=
+    1.-smoothstep(.11,1.38,s7Q);
+
+   float s7Gravity=
+    uS7Core.w*s7Falloff;
+
+   float s7Pulse=
+    exp(-abs(s7Q-.74)*10.);
+
+   vec2 s7Tangent=
+    vec2(-s7Delta.y,s7Delta.x);
+
+   vec2 s7Offset=
+    s7Delta*(
+     .16*s7Gravity-
+     .042*s7Pulse*uS7Core.w
+    )+
+    s7Tangent*.063*s7Gravity;
+
+   uv=clamp(
+    uv+s7Offset/uS7Aspect,
+    vec2(.001),vec2(.999)
+   );
+  }
+
   vec2 p=uv-.5;
 
   vec2 shift=p*uHit*.0035;
@@ -5979,7 +6267,7 @@ function rvFlight(d){
 
  const rv6PU=uniforms(
   rv6PostProgram,
-  "uScene uPixel uHit uTime"
+  "uScene uPixel uHit uTime uS7Core uS7Aspect"
  );
 
  const rv6AP=gl.getAttribLocation(rv6FXProgram,"aP");
@@ -6157,7 +6445,7 @@ function rvFlight(d){
  }
 
 function rv6Optics(){
-  if(quality<.69&&R6.impact<.01)return;
+  if(quality<.69&&R6.impact<.01&&!wrecks.length)return;
 
   const w=canvas.width;
   const h=canvas.height;
@@ -6194,6 +6482,15 @@ function rv6Optics(){
   gl.uniform2f(rv6PU.uPixel,1/w,1/h);
   gl.uniform1f(rv6PU.uHit,clamp(max(R6.impact,RV65.flash*.44)));
   gl.uniform1f(rv6PU.uTime,visual);
+
+  gl.uniform4fv(
+   rv6PU.uS7Core,
+   s7PostCore()
+  );
+
+  gl.uniform2f(
+   rv6PU.uS7Aspect,A,1
+  );
 
   gl.drawArrays(gl.TRIANGLES,0,3);
 
@@ -6497,7 +6794,10 @@ function rv6Optics(){
     ---------------------------------------------- */
 
  function rv6Risk(b){
-  const v=mul(b.v,propagation());
+  const v=mul(
+   b.v,
+   propagation()*s7FieldFactor(b.p)
+  );
   const playerVelocity=folded()?
    [clamp(P.vx,-11,11),0,-clamp(P.vy,-10,10)]:
    [clamp(P.vx,-11,11),clamp(P.vy,-8,8),0];
@@ -6831,7 +7131,7 @@ function rv6SpaceDust(){
     三维虫洞通道
     ---------------------------------------------- */
 
- function rv6TunnelGeometry(){rv65Tunnel()}
+ function rv6TunnelGeometry(){s7TunnelGeometry()}
 
 function rv6Topology(){rv65PlanarArt()}
 
@@ -7427,6 +7727,8 @@ function rv6BuildFlags(){
 
   rv6SpaceDust();
   rv6Topology();
+  s7WreckFX();
+  s7RouteFX();
   rv6TunnelGeometry();
 
   if(mode!=="dead"&&
@@ -7462,6 +7764,1923 @@ function rv6BuildFlags(){
 
   return m[3]+" · "+extra[key];
  }
+
+
+
+
+/* RIFT VECTOR V7 SYSTEMS */
+function v7Deterministic(n){
+ n=n|0;
+ n=Math.imul(n^(n>>>16),0x7feb352d);
+ n=Math.imul(n^(n>>>15),0x846ca68b);
+ return ((n^(n>>>16))>>>0)/4294967296;
+}
+function v7Sweep(a,b,g0,g1,half,ext,shape=0){
+ const p=[
+  a[0]-g0[0],
+  a[1]-g0[1],
+  a[2]-g0[2]
+ ];
+
+ const v=[
+  b[0]-g1[0]-p[0],
+  b[1]-g1[1]-p[1],
+  b[2]-g1[2]-p[2]
+ ];
+
+ let lo=0;
+ let hi=1;
+
+ function plane(x,y,z,h){
+  const q=x*p[0]+y*p[1]+z*p[2];
+
+  const speed=x*v[0]+y*v[1]+z*v[2];
+
+  const bound=h+
+   Math.abs(x)*ext[0]+
+   Math.abs(y)*ext[1]+
+   Math.abs(z)*ext[2];
+
+  const gap=bound-q;
+
+  if(Math.abs(speed)<1e-10){
+   return gap>=-1e-8;
+  }
+
+  const t=gap/speed;
+
+  if(speed>0)hi=Math.min(hi,t);
+  else lo=Math.max(lo,t);
+
+  return lo<=hi+1e-9;
+ }
+
+ for(let i=0;i<3;i++){
+  const n=[0,0,0];
+  n[i]=1;
+
+  if(!plane(n[0],n[1],n[2],half[i]))return -1;
+  if(!plane(-n[0],-n[1],-n[2],half[i]))return -1;
+ }
+
+ if(shape===1){
+  const x=1/half[0];
+  const y=1/half[1];
+  const z=1/half[2];
+
+  for(const i of [-1,1]){
+   for(const j of [-1,1]){
+    if(!plane(i*x,j*y,0,1))return -1;
+    if(!plane(i*x,0,j*z,1))return -1;
+    if(!plane(0,i*y,j*z,1))return -1;
+
+    for(const k of [-1,1]){
+     if(!plane(i*x,j*y,k*z,1))return -1;
+    }
+   }
+  }
+ }
+
+ if(hi<0||lo>1)return -1;
+
+ return Math.max(0,lo);
+}
+
+
+const S7={
+ gates:[],
+ current:null,
+ timer:0,
+ serial:0,
+ age:0,
+ field:null,
+ sample:null,
+ insight:0,
+ exposure:0,
+ broadcast:null,
+ quiet:0,
+ cool:0,
+ sector:0,
+ wave:0,
+ serialKill:0,
+ pathMode:0,
+ side:1,
+ prism:0,
+ shock:0,
+ explanation:0,
+ prev:[0,0,0]
+};
+
+function s7Seed(n=0){
+ return hash32(
+  voyageSeed^
+  Math.imul(sector,0x9e3779b1)^
+  Math.imul(wave+1,65537)^
+  Math.imul(n+19,7919)
+ );
+}
+
+function s7ClearRoute(){
+ S7.gates.length=0;
+ S7.current=null;
+ S7.field=null;
+ S7.sample=null;
+ S7.broadcast=null;
+ S7.timer=2.8;
+ S7.prev=P?[...P.p]:[0,0,0];
+}
+
+function s7Reset(){
+ s7ClearRoute();
+ S7.age=0;
+ S7.serial=0;
+ S7.exposure=0;
+ S7.insight=0;
+ S7.quiet=0;
+ S7.cool=0;
+ S7.sector=0;
+ S7.wave=0;
+ S7.serialKill=0;
+ S7.pathMode=0;
+ S7.side=1;
+ S7.prism=0;
+ S7.shock=0;
+ S7.explanation=0;
+}
+
+function s7Begin(){
+ s7ClearRoute();
+
+ S7.serial=0;
+ S7.sector=sector;
+ S7.wave=wave;
+ S7.age=0;
+
+ S7.exposure*=.36;
+ S7.insight=0;
+ S7.cool=0;
+ S7.timer=sector===1?5.6:2.9;
+
+ if(sector===2&&wave===1){
+  rvRadioOnce(
+   "s7Route",
+   "NAVIGATION / 失去轨道的城市",
+   "建筑残骸仍保有质量。穿过空隙，或让它替你挡住追击。"
+  );
+ }
+
+ if(sector===3&&wave===1){
+  rvRadioOnce(
+   "s7Prism",
+   "OBSERVATORY / 第四个方向",
+   "银蓝色采样体并非障碍。穿过它，我们就能看见装甲内部。"
+  );
+ }
+
+ if(sector===5&&wave===1){
+  rvRadioOnce(
+   "s7Forest",
+   "LISTENING ARRAY / 寂静公约",
+   "每一次高能释放，都在宇宙中重新写下我们的坐标。"
+  );
+ }
+}
+
+/* -------------------------------------------------
+   独立建筑实体模型
+   ------------------------------------------------- */
+
+const S7_ARCH=(()=>{
+ const m=new Mesh();
+
+ m.box(
+  0,-1,0,
+  2,2,2,
+  [.085,.125,.17,0],.022
+ );
+
+ for(const s of [-1,1]){
+  for(let j=0;j<6;j++){
+   const z=-.85+j*.338;
+
+   m.box(
+    s*.78,.935,z,
+    .32,.062,.26,
+    j%3?MET:GRAY,.008
+   );
+
+   m.box(
+    s*.986,-.76,z,
+    .019,1.47,.21,
+    j%2?DARK:MET,.004
+   );
+
+   if(j===1||j===4){
+    m.box(
+     s*.989,.13,z,
+     .015,.15,.13,
+     j===1?CYAN:AMBER,.002
+    );
+   }
+  }
+ }
+
+ m.box(0,.96,0,1.08,.035,1.87,MET,.006);
+
+ return m.finish();
+})();
+
+const S7_ARMOR=(()=>{
+ const m=new Mesh();
+
+ m.box(
+  0,-1,0,2,2,2,
+  [.11,.15,.19,0],.015
+ );
+
+ for(let i=0;i<7;i++){
+  const z=-.84+i*.28;
+
+  m.box(
+   0,.934,z,
+   1.84,.061,.218,
+   i%3?MET:GRAY,.012
+  );
+ }
+
+ for(const s of [-1,1]){
+  m.box(
+   s*.956,-.81,0,
+   .055,1.64,1.82,
+   DARK,.008
+  );
+
+  m.box(
+   s*.979,-.21,0,
+   .025,.096,1.51,
+   [.23,.39,.43,3],.003
+  );
+ }
+
+ return m.finish();
+})();
+
+/* 八面体采用与碰撞体相同的标准化几何 */
+
+const S7_OCT=(()=>{
+ const m=new Mesh();
+
+ for(const x of [-1,1]){
+  for(const y of [-1,1]){
+   for(const z of [-1,1]){
+    const a=[x,0,0];
+    const b=[0,y,0];
+    const d=[0,0,z];
+
+    m.tri(
+     a,b,d,
+     x*y*z>0?
+      [.19,.27,.34,0]:
+      [.29,.37,.42,1]
+    );
+   }
+  }
+ }
+
+ return m.finish();
+})();
+
+const S7_PROBE=(()=>{
+ const m=new Mesh();
+
+ for(let i=0;i<4;i++){
+  const a=i*PI*.5;
+  const b=(i+1)*PI*.5;
+
+  const p=[cos(a),sin(a),0];
+  const q=[cos(b),sin(b),0];
+
+  m.beam(p,q,.032,CYAN,5);
+  m.beam(p,[0,0,1.15],.019,EDGE,4);
+  m.beam(p,[0,0,-1.15],.019,EDGE,4);
+ }
+
+ m.box(0,-.12,0,.22,.24,.23,ICE,.01);
+
+ return m.finish();
+})();
+
+function s7SpawnRoute(){
+ if(!battle()||F||choosing||mode==="boss")return;
+ if(S7.current||S7.gates.length)return;
+
+ const serial=S7.serial++;
+ const seed7=s7Seed(serial);
+ const r=randomStream(seed7);
+
+ let type=sector===1?0:
+  sector===2?floor(r()*2):
+  floor(r()*3);
+
+ const side=r()<.5?-1:1;
+
+ const centerX=side*(1.4+r()*2.5);
+ const centerY=(r()-.5)*2.7;
+
+ const speed=min(17.8,10.6+sector*.52+r()*1.8);
+
+ const route={
+  type,seed:seed7,
+  age:0,
+  z:-63,
+  speed,
+  cx:centerX,
+  cy:centerY,
+  hit:false,
+  passed:false,
+  drift:sector>=3?.65+r()*.63:0,
+  phase:r()*T,
+  side
+ };
+
+ S7.current=route;
+ S7.pathMode=type;
+
+ function block(x,y,z,hx,hy,hz,shape=0,style=0){
+  const p=[x,y,route.z+z];
+
+  S7.gates.push({
+   x,y,z,
+   p:[...p],
+   old:[...p],
+   half:[hx,hy,hz],
+   shape,
+   style,
+   hit:false,
+   route,
+   hot:0
+  });
+ }
+
+ if(type===0){
+  /*
+   * 破碎空间站峡谷。
+   * 中央安全通道随星域偏移。
+   */
+  const gap=sector<3?4.25:3.62;
+
+  for(const s of [-1,1]){
+   const x=centerX+s*(gap+2.9);
+
+   block(
+    x,centerY,0,
+    2.9,7.1,3.6,0,0
+   );
+
+   block(
+    x+s*2.8,centerY+.7,-8.1,
+    3.7,8.9,4.1,0,1
+   );
+
+   block(
+    x+s*3.2,centerY-.8,7.7,
+    3.2,7.9,3.3,0,1
+   );
+  }
+
+  block(
+   centerX,centerY+5.65,-1.5,
+   gap,1.75,2.73,0,1
+  );
+
+  block(
+   centerX,centerY-5.65,1.5,
+   gap,1.75,2.73,0,1
+  );
+ }
+
+ if(type===1){
+  /*
+   * 断裂戴森风道：
+   * 上下分层，保留足够大的通行开口。
+   */
+  const y=centerY;
+
+  block(centerX,y+5.2,0,12,2.3,3.7,0,1);
+  block(centerX,y-5.2,0,12,2.3,3.7,0,1);
+
+  block(
+   centerX-side*5.9,y,-5.7,
+   2.05,2.88,2.1,0,0
+  );
+
+  block(
+   centerX+side*7.6,y,5.1,
+   1.22,2.88,2.5,0,0
+  );
+
+  for(const s of [-1,1]){
+   block(
+    centerX+s*10.8,y,0,
+    1.1,5.1,6.4,0,0
+   );
+  }
+ }
+
+ if(type===2){
+  /*
+   * 有实际八面体碰撞体的破碎晶体阵。
+   * 中间保留连续安全窗口。
+   */
+  for(let i=0;i<10;i++){
+   const s=i%2?1:-1;
+   const j=floor(i/2);
+
+   block(
+    centerX+s*(4.9+r()*3.1),
+    centerY+(j-2)*2.48,
+    (r()-.5)*12,
+    1.14+r()*.71,
+    1.65+r()*1.5,
+    1.5+r()*1.51,
+    1,2
+   );
+  }
+ }
+
+ if(sector>=3&&serial%2===0){
+  S7.sample={
+   route,
+   p:[centerX,centerY,-63],
+   old:[centerX,centerY,-63],
+   taken:false
+  };
+ }
+
+ if(!db.seen.s7RouteHint){
+  teach(
+   "s7RouteHint",
+   "实体航道 · 对准蓝色通行标记，建筑可截断敌弹",
+   4.1
+  );
+ }
+}
+
+function s7RouteOffset(route){
+ return [
+  sin(route.age*.78+route.phase)*route.drift,
+  cos(route.age*.63+route.phase)*route.drift*.48
+ ];
+}
+
+function s7ObstacleHit(old,p,radius=0){
+ if(F||!S7.gates.length)return null;
+
+ const ext=[radius,radius,radius];
+
+ let first=2;
+ let target=null;
+
+ for(const g of S7.gates){
+  const t=v7Sweep(
+   old,p,g.old,g.p,g.half,ext,g.shape
+  );
+
+  if(t>=0&&t<first){
+   first=t;
+   target=g;
+  }
+ }
+
+ if(!target)return null;
+
+ return {
+  obstacle:target,
+  p:lerp(old,p,first),
+  time:first
+ };
+}
+
+function s7RouteTick(d,previous){
+ if(!battle()||F||choosing)return;
+ if(mode==="boss")return;
+
+ S7.timer-=d;
+
+ if(
+  !S7.current&&
+  S7.timer<=0&&
+  (sector>=2||wave>=3)
+ ){
+  s7SpawnRoute();
+ }
+
+ const route=S7.current;
+
+ if(!route)return;
+
+ route.age+=d;
+
+ const speed=route.speed*
+  (P.boost>.28?1.12:1);
+
+ route.z+=speed*d;
+
+ const shift=s7RouteOffset(route);
+
+ const ext=[.46,.34,.53];
+
+ for(const g of S7.gates){
+  g.old=[...g.p];
+
+  g.p=[
+   g.x+shift[0],
+   g.y+shift[1],
+   route.z+g.z
+  ];
+
+  g.hot=max(0,g.hot-d*3.2);
+
+  if(route.hit||g.hit)continue;
+
+  const t=v7Sweep(
+   previous,P.p,g.old,g.p,
+   g.half,ext,g.shape
+  );
+
+  if(t<0)continue;
+
+  g.hit=true;
+  route.hit=true;
+  g.hot=1;
+
+  if(P.dash>0||P.inv>.25){
+   spark(P.p,7,"#a7ccd3",.61);
+   score+=65;
+  }else{
+   hurt(8+min(7,sector));
+
+   if(!battle())return;
+
+   spark(P.p,10,"#d1a67d",.72);
+   tone(117,36,.33,.075);
+  }
+ }
+
+ if(S7.sample&&!S7.sample.taken){
+  const a=S7.sample;
+
+  a.old=[...a.p];
+
+  a.p=[
+   route.cx+shift[0],
+   route.cy+shift[1],
+   route.z
+  ];
+
+  const t=v7Sweep(
+   previous,P.p,a.old,a.p,
+   [1.26,1.24,1.25],
+   [.26,.21,.23],1
+  );
+
+  if(t>=0){
+   a.taken=true;
+   S7.insight=7.2+min(2.8,sector*.26);
+
+   P.meter=min(100,P.meter+8);
+   score+=240;
+
+   rvSound("core");
+
+   announce(
+    "四维采样完成 · 主炮可绕过护卫屏障",
+    2.8
+   );
+  }
+ }
+
+ if(!route.passed&&route.z>12.5){
+  route.passed=true;
+
+  if(!route.hit){
+   score+=180+sector*25;
+
+   P.shield=min(P.maxShield,P.shield+5);
+
+   S7.exposure=max(0,S7.exposure-14);
+
+   tone(392,587,.21,.04);
+  }
+ }
+
+ if(route.z>26){
+  S7.gates.length=0;
+  S7.current=null;
+  S7.sample=null;
+
+  S7.timer=max(2.6,5.9-sector*.29);
+ }
+}
+
+/* -------------------------------------------------
+   演化黑域。
+   原驾驶动力学不改；新增局部弹道传播机制。
+   ------------------------------------------------- */
+
+function s7DomainStart(seconds){
+ const r=randomStream(s7Seed(309+S7.serial));
+
+ S7.field={
+  mode:sector<3?0:sector<5?1:2,
+  age:0,
+  life:seconds,
+  phase:r()*T,
+  cx:(r()-.5)*5.4,
+  cy:(r()-.5)*2.5
+ };
+
+ if(sector>=3){
+  announce(
+   sector<5?
+    "黑域潮汐 · 银蓝窗口内弹道传播恢复":
+    "双层黑域 · 两条光速边界正在交错",
+   3.2
+  );
+ }
+}
+
+function s7FieldCenter(){
+ const a=S7.field;
+
+ if(!a)return [0,0];
+
+ return [
+  a.cx+sin(a.phase+a.age*.75)*2.75,
+  a.cy+cos(a.phase+a.age*.53)*1.18
+ ];
+}
+
+function s7FieldFactor(p){
+ const a=S7.field;
+
+ if(!a||blackTime<=0||F||a.mode===0)return 1;
+
+ const q=s7FieldCenter();
+
+ const x=p[0]-q[0];
+ const y=p[1]-q[1];
+
+ const first=hypot(x*.82,y*1.2);
+
+ const second=hypot(
+  (p[0]+q[0])*.81,
+  (p[1]+q[1])*1.18
+ );
+
+ const radius=a.mode===2?
+  min(first,second):first;
+
+ const windowStrength=1-smooth((radius-1.5)/2.1);
+
+ const depthWave=.5+.5*sin(
+  a.age*1.4+p[2]*.17+a.phase
+ );
+
+ return mix(
+  .75+.12*depthWave,
+  2.28,
+  windowStrength
+ );
+}
+
+function s7Flight(p,d){
+ return d*propagation()*s7FieldFactor(p);
+}
+
+/* -------------------------------------------------
+   黑暗森林广播危机
+   ------------------------------------------------- */
+
+function s7BroadcastTick(d){
+ if(sector<5||F||!battle())return;
+
+ S7.cool=max(0,S7.cool-d);
+
+ const loud=P.over>0||locking;
+
+ const emitted=
+  (P.heat>.015?4.8:0)+
+  (P.over>0?13.1:0)+
+  (locking?3.4:0);
+
+ const decay=loud?1.4:
+  S7.insight>0?8.5:
+  P.heat>.015?1.3:6.2;
+
+ S7.exposure=clamp(
+  S7.exposure+(emitted-decay)*d,
+  0,100
+ );
+
+ if(S7.exposure>=99.99&&
+    !S7.broadcast&&S7.cool<=0){
+
+  const p=predictedPlayer(.18);
+
+  S7.broadcast={
+   p:[p[0],p[1],-.1],
+   age:0,
+   warn:2.65,
+   radius:2.32,
+   fired:false,
+   life:3.24
+  };
+
+  S7.exposure=31;
+  S7.cool=10.2;
+
+  sound("alert");
+
+  announce(
+   "坐标暴露 · 离开被锁定的空间",
+   2.3
+  );
+ }
+
+ const a=S7.broadcast;
+
+ if(!a)return;
+
+ a.age+=d;
+
+ if(!a.fired&&a.age>=a.warn){
+  a.fired=true;
+
+  if(
+   hypot(
+    P.p[0]-a.p[0],
+    P.p[1]-a.p[1]
+   )<a.radius&&P.dash<=0
+  ){
+   hurt(16+min(6,sector));
+
+   if(!battle())return;
+  }
+
+  for(const e of enemies.slice()){
+   if(e.dead||e.age<.65)continue;
+
+   const x=e.p[0]-a.p[0];
+   const y=e.p[1]-a.p[1];
+
+   if(hypot(x,y)<a.radius+e.r*.57){
+    damage(
+     e,e.type==="boss"?121:196,
+     "coordinate",a.p,false
+    );
+
+    if(!battle())return;
+   }
+  }
+
+  bullets=bullets.filter(b=>
+   hypot(
+    b.p[0]-a.p[0],
+    b.p[1]-a.p[1]
+   )>a.radius
+  );
+
+  tone(82,22,.82,.13);
+  R6.impact=max(R6.impact,.39);
+ }
+
+ if(a.age>a.life)S7.broadcast=null;
+}
+
+function s7Tick(d){
+ if(!battle()||choosing)return;
+
+ S7.age+=d;
+ S7.insight=max(0,S7.insight-d);
+ S7.shock=max(0,S7.shock-d*1.8);
+
+ if(F)return;
+
+ if(S7.field){
+  S7.field.age+=d;
+
+  if(blackTime<=0)S7.field=null;
+ }
+
+ s7BroadcastTick(d);
+}
+
+function s7HighDimension(e,kind){
+ return (
+  S7.insight>0&&
+  !F&&
+  (kind==="gun"||kind==="beam")&&
+  e.type!=="crystal"
+ );
+}
+
+/* -------------------------------------------------
+   三维建筑渲染。
+   近机区域压低装饰细节，不改变碰撞体。
+   ------------------------------------------------- */
+
+function s7DrawRoute(){
+ if(!battle()||F||choosing)return;
+
+ for(const g of S7.gates){
+  const q=project(g.p);
+
+  if(!q&&g.p[2]>16)continue;
+
+  const mesh=g.shape===1?
+   S7_OCT:g.style===1?S7_ARMOR:S7_ARCH;
+
+  draw(
+   mesh,g.p,ID,g.half,
+   0,100,g.hot*.17,.81,1
+  );
+ }
+
+ const sample=S7.sample;
+
+ if(sample&&!sample.taken){
+  draw(
+   S7_PROBE,
+   sample.p,
+   rot(visual*.37,visual*.29,visual*.19),
+   1.17,
+   0,100,0,.77
+  );
+ }
+}
+
+/* -------------------------------------------------
+   三维空间导航标记、窗口和广播切面
+   ------------------------------------------------- */
+
+function s7RouteFX(){
+ if(!battle()||F||choosing)return;
+
+ const route=S7.current;
+
+ if(route&&route.z<-2){
+  const offset=s7RouteOffset(route);
+
+  const p=[
+   route.cx+offset[0],
+   route.cy+offset[1],
+   route.z+.07
+  ];
+
+  const a=smooth((-route.z-2)/6);
+
+  for(const s of [-1,1]){
+   for(const t of [-1,1]){
+    const x=p[0]+s*2.05;
+    const y=p[1]+t*1.59;
+    const z=p[2];
+
+    rv6Line(
+     [x,y,z],
+     [x-s*.53,y,z],
+     .024,RV6_ICE,.67*a
+    );
+
+    rv6Line(
+     [x,y,z],
+     [x,y-t*.41,z],
+     .024,RV6_ICE,.67*a
+    );
+   }
+  }
+ }
+
+ if(S7.field&&blackTime>0&&S7.field.mode>0){
+  const q=s7FieldCenter();
+
+  const total=S7.field.mode===2?2:1;
+
+  for(let j=0;j<total;j++){
+   const s=j?-1:1;
+
+   for(let i=0;i<14;i++){
+    const z=-34+i*2.5;
+
+    const d=.11*sin(
+     S7.field.phase+
+     S7.field.age*1.3+
+     i*.27
+    );
+
+    for(const edge of [-1,1]){
+     const p=[
+      q[0]*s+edge*(2.36+d),
+      q[1]*s-.86,
+      z
+     ];
+
+     const b=[
+      p[0],p[1]+1.72,z-.65
+     ];
+
+     rv6Line(
+      p,b,.016,
+      [.49,.69,.73],
+      .23,.04
+     );
+    }
+   }
+  }
+ }
+
+ const a=S7.broadcast;
+
+ if(a){
+  const ratio=clamp(a.age/a.warn);
+
+  const radius=a.radius;
+
+  const color=a.fired?
+   [.91,.46,.29]:[.78,.61,.41];
+
+  for(let j=0;j<12;j++){
+   const theta=j*T/12;
+
+   const x=a.p[0]+cos(theta)*radius;
+
+   const y=a.p[1]+sin(theta)*radius;
+
+   const z=mix(-44,-.2,ratio);
+
+   rv6Line(
+    [x,y,-48],
+    [x,y,1.8],
+    a.fired?.035:.015,
+    color,
+    a.fired?.57:.12,
+    a.fired?.31:.24
+   );
+
+   rv6Line(
+    [x,y,z],
+    [
+     a.p[0]+cos(theta+.26)*radius,
+     a.p[1]+sin(theta+.26)*radius,
+     z
+    ],
+    .025,color,.71
+   );
+  }
+
+  if(a.fired){
+   rv6Disc(
+    a.p,2.25,
+    [.75,.47,.29],
+    .22*(1-clamp((a.age-a.warn)/.59)),
+    20
+   );
+  }
+ }
+}
+
+function s7HUD(){
+ if(!battle()||F||choosing||paused)return;
+
+ const x=W<650?13:24;
+
+ let y=H-(W<650?111:151);
+
+ if(S7.insight>0){
+  vec(
+   "4D / "+S7.insight.toFixed(1),
+   x,y,9,"#add6d8"
+  );
+
+  y-=17;
+
+  for(const e of enemies){
+   if(e.dead||e.age<1)continue;
+
+   if(
+    e.type!=="boss"&&
+    e.type!=="sniper"&&
+    e.type!=="guard"
+   )continue;
+
+   const q=project(e.p);
+   if(!q)continue;
+
+   const s=clamp(q[2]*.56,4,14);
+
+   for(const side of [-1,1]){
+    line(
+     q[0]+side*s,q[1]-s*.43,
+     q[0]+side*s,q[1]+s*.43,
+     "#b5dadb",.88,.73
+    );
+   }
+  }
+ }
+
+ if(sector>=5){
+  vec(
+   "SIGNAL "+pad(S7.exposure,3),
+   x,y,8,
+   S7.exposure>76?"#d89679":"#8caebc"
+  );
+
+  bar(
+   x,y+5,86,1.7,
+   S7.exposure/100,
+   S7.exposure>76?"#d89679":"#789eae"
+  );
+ }
+
+ const route=S7.current;
+
+ if(route&&route.z<0){
+  const t=-route.z/route.speed;
+
+  const names=[
+   "STATION",
+   "DYSON",
+   "CRYSTAL"
+  ];
+
+  if(W>660){
+   vec(
+    names[route.type]+" / "+t.toFixed(1),
+    W*.5,H*.84,8,
+    "#91b8c4",.5
+   );
+  }
+ }
+
+ const a=S7.broadcast;
+
+ if(a&&!a.fired){
+  const q=project(a.p);
+
+  if(q){
+   vec(
+    (a.warn-a.age).toFixed(1),
+    q[0],
+    q[1]-clamp(q[2]*2.5,20,95),
+    10,"#e1ac7f",.5
+   );
+  }
+ }
+}
+
+
+
+
+/*
+ * 原始 Mesh.finish() 在上传后会释放 CPU 顶点。
+ * Builder 已在重舰与 Boss 网格释放前保留原始顶点。
+ * 只对指定巨舰保存，不缓存所有战机或场景。
+ */
+
+const S7_PART_CACHE=new Map();
+
+function s7SplitMesh(mesh,key,big){
+ if(S7_PART_CACHE.has(key)){
+  return S7_PART_CACHE.get(key);
+ }
+
+ const data=mesh.s7CPU;
+
+ if(!data||data.length<39){
+  throw Error("V7 缺少舰体原始几何数据："+key);
+ }
+
+ const buckets=new Map();
+
+ const cellX=big?1.42:1.19;
+ const cellZ=big?1.31:1.36;
+
+ for(let i=0;i<data.length;i+=39){
+  const x=(
+   data[i]+data[i+13]+data[i+26]
+  )/3;
+
+  const y=(
+   data[i+1]+data[i+14]+data[i+27]
+  )/3;
+
+  const z=(
+   data[i+2]+data[i+15]+data[i+28]
+  )/3;
+
+  const ix=floor((x+.27)/cellX);
+  const iz=floor((z+.29)/cellZ);
+  const iy=y>1.05?1:0;
+
+  const id=ix+"/"+iy+"/"+iz;
+
+  if(!buckets.has(id)){
+   buckets.set(id,[]);
+  }
+
+  const a=buckets.get(id);
+
+  for(let j=0;j<39;j++){
+   a.push(data[i+j]);
+  }
+ }
+
+ const pieces=[];
+
+ for(const a of buckets.values()){
+  const center=[0,0,0];
+
+  const n=a.length/13;
+
+  for(let i=0;i<a.length;i+=13){
+   center[0]+=a[i]/n;
+   center[1]+=a[i+1]/n;
+   center[2]+=a[i+2]/n;
+  }
+
+  let radius=.01;
+
+  for(let i=0;i<a.length;i+=13){
+   a[i]-=center[0];
+   a[i+1]-=center[1];
+   a[i+2]-=center[2];
+
+   radius=max(
+    radius,
+    hypot(a[i],a[i+1],a[i+2])
+   );
+  }
+
+  const chunk=new Mesh();
+  chunk.a=a;
+
+  pieces.push({
+   mesh:chunk.finish(),
+   center,
+   radius
+  });
+ }
+
+ S7_PART_CACHE.set(key,pieces);
+ return pieces;
+}
+
+/*
+ * 补充闭合实体装甲块。
+ * 原舰体三角面分片负责结构撕裂；
+ * 这些闭合板件负责近景翻滚、厚度与热边缘。
+ */
+
+const S7_PLATES=(()=>{
+ const result=[];
+
+ for(let j=0;j<4;j++){
+  const m=new Mesh();
+
+  const w=.47+j*.048;
+  const l=.71-j*.045;
+
+  m.plate(
+   [
+    [-w,-l*.71],
+    [-w*.61,-l],
+    [w*.87,-l*.79],
+    [w,l*.68],
+    [w*.28,l],
+    [-w*.83,l*.72]
+   ],
+   -.12,.24,
+   j%2?MET:GRAY,.037
+  );
+
+  m.box(
+   0,.121,0,
+   w*1.31,.052,l*1.14,
+   DARK,.013
+  );
+
+  m.box(
+   -.21,.177,-.13,
+   .052,.021,.44,
+   j%2?AMBER:EDGE,.005
+  );
+
+  for(let i=0;i<3;i++){
+   m.box(
+    .14,.175,-.2+i*.19,
+    .19,.024,.052,
+    i===0?GOLD:MET,.004
+   );
+  }
+
+  result.push(m.finish());
+ }
+
+ return result;
+})();
+
+function s7EnemyRotation(e){
+ return rot(
+  .04,
+  sin(e.age*.32)*.09,
+  sin(e.age*.51)*.049
+ );
+}
+
+function s7Break(e,kind){
+ const big=e.type==="boss";
+
+ const n=s7Seed(
+  127+S7.serialKill++*37+
+  (e.rvBoss||0)*31
+ );
+
+ const r=randomStream(n);
+
+ const variant=
+  kind==="gravity"||
+  kind==="core"||
+  kind==="coordinate"?2:
+  kind==="beam"||kind==="ram"?1:
+  floor(r()*3);
+
+ const scale=modelScale(e)*
+  (F?1-.35*dimension:1);
+
+ const baseR=s7EnemyRotation(e);
+
+ const wreck={
+  type:e.type,
+  p:[...e.p],
+  origin:[...e.p],
+  age:0,
+  life:big?3.09:2.32,
+  big,
+  variant,
+  seed:n,
+  pieces:[],
+  events:[],
+  core:0,
+  burst:0,
+  scale,
+  step:0,
+  folded:!!F,
+  rotation:baseR
+ };
+
+ function attach(mesh,key,R){
+  const parts=s7SplitMesh(mesh,key,big);
+
+  for(const part of parts){
+   const o=transform(R,mul(part.center,scale));
+
+   if(F)o[1]*=max(.1,1-dimension*.91);
+
+   const dir=norm(
+    add(o,[
+     (r()-.5)*1.5,
+     (r()-.5)*1.6,
+     (r()-.5)*1.2
+    ])
+   );
+
+   const speed=
+    (big?2.4:1.61)+r()*(big?5.1:3.8);
+
+   const separation=
+    variant===1?
+     abs(o[0])*.039:
+     abs(o[2])*.043;
+
+   wreck.pieces.push({
+    mesh:part.mesh,
+    offset:o,
+    p:add(e.p,o),
+    last:add(e.p,o),
+    v:mul(dir,speed),
+    R,
+    spin:[
+     (r()-.5)*3.1,
+     (r()-.5)*3.4,
+     (r()-.5)*3.85
+    ],
+    angle:[0,0,0],
+    size:scale,
+    radius:part.radius*scale,
+    delay:.048+r()*.28+separation,
+    heat:.51+r()*.49,
+    phase:r()*T,
+    fire:r()<.35,
+    plate:false
+   });
+  }
+ }
+
+ attach(
+  models[e.type],
+  "HULL/"+e.type,
+  baseR
+ );
+
+ if(big&&e.rvBoss&&RV5_CAPITAL[e.rvBoss]){
+  const k=e.rvBoss;
+
+  const R=k===3||k===5?
+   combine(baseR,rot(0,0,world*.081)):
+   baseR;
+
+  attach(
+   RV5_CAPITAL[k],
+   "CAPITAL/"+k,
+   R
+  );
+ }
+
+ const plateCount=big?16:7;
+
+ for(let i=0;i<plateCount;i++){
+  const side=i%2?1:-1;
+
+  const o=[
+   side*(.55+r()*(big?4.8:2.1)),
+   (r()-.5)*1.43,
+   (r()-.5)*(big?6.5:3.8)
+  ];
+
+  const v=[
+   side*(2+r()*5.7),
+   (r()-.36)*5.4,
+   (r()-.5)*5.7
+  ];
+
+  wreck.pieces.push({
+   mesh:S7_PLATES[i%S7_PLATES.length],
+   offset:o,
+   p:add(e.p,o),
+   last:add(e.p,o),
+   v,
+   R:rot(r(),r(),r()),
+   spin:[
+    (r()-.5)*7.4,
+    (r()-.5)*6.7,
+    (r()-.5)*7.2
+   ],
+   angle:[0,0,0],
+   size:.39+r()*.59,
+   radius:.81,
+   delay:.12+r()*.61,
+   heat:.57+r()*.43,
+   phase:r()*T,
+   fire:i%3!==0,
+   plate:true
+  });
+ }
+
+ const number=big?7:4;
+
+ for(let i=0;i<number;i++){
+  const side=i%2?1:-1;
+
+  wreck.events.push({
+   time:.12+i*(big?.22:.24)+r()*.08,
+   offset:[
+    side*(.5+r()*(big?4.1:1.71)),
+    (r()-.5)*1.4,
+    (r()-.5)*(big?4.5:2.35)
+   ],
+   power:(big?1.1:.72)+r()*.67,
+   used:false
+  });
+ }
+
+ wrecks.push(wreck);
+
+ /*
+  * 所有碎片复用缓存网格。
+  * 保留 Boss，限制连续重舰击毁时的并发量。
+  */
+
+ if(wrecks.length>4){
+  const i=wrecks.findIndex(a=>!a.big);
+  if(i>=0)wrecks.splice(i,1);
+ }
+
+ silence=big?.13:.062;
+}
+
+function s7WreckTick(d){
+ for(const a of wrecks){
+  a.age+=d;
+
+  const t=a.age/a.life;
+
+  const inward=
+   a.variant===2?
+    smooth((t-.31)/.29):0;
+
+  a.core=
+   smooth((t-.12)/.23)*
+   (1-smooth((t-.68)/.27));
+
+  a.burst=max(0,a.burst-d*3.7);
+
+  for(const e of a.events){
+   if(e.used||a.age<e.time)continue;
+
+   e.used=true;
+
+   const p=add(a.origin,e.offset);
+
+   spark(
+    p,
+    a.big?13:8,
+    a.variant===2?"#b5cbd3":"#d19a69",
+    e.power*.79
+   );
+
+   lights.push({
+    p,
+    life:.39,
+    power:(a.big?10:6)*e.power,
+    col:a.variant===2?
+     [.35,.62,.82]:[1,.34,.085]
+   });
+
+   a.burst=.94;
+
+   if(a.big||e.power>1.04){
+    tone(
+     83+e.power*29,
+     24,.51,.102
+    );
+
+    hiss(.27,.068,930);
+   }
+
+   R6.impact=max(
+    R6.impact,a.big?.48:.24
+   );
+  }
+
+  for(const p of a.pieces){
+   p.last=[...p.p];
+
+   if(a.age<p.delay)continue;
+
+   const time=a.age-p.delay;
+
+   if(a.variant===2){
+    const q=sub(a.origin,p.p);
+
+    const force=
+     (2.8+inward*13.5)/
+     (1+len(q)*.19);
+
+    p.v=add(
+     p.v,mul(norm(q),force*d)
+    );
+   }
+
+   if(a.variant===1){
+    p.v[0]+=sign(p.offset[0]||1)*
+     d*1.41*exp(-time*1.8);
+
+    p.v[2]-=d*.61;
+   }
+
+   if(a.variant===0){
+    p.v[1]-=d*.37;
+    p.v[2]-=d*.54;
+   }
+
+   p.v=mul(p.v,exp(-d*.39));
+   p.p=add(p.p,mul(p.v,d));
+
+   for(let j=0;j<3;j++){
+    p.angle[j]+=p.spin[j]*d*
+     (1+inward*.52);
+   }
+
+   p.heat=max(
+    0,p.heat-d*(p.plate?.39:.54)
+   );
+
+   /*
+    * 防止碎片在普通战斗中飞越玩家近裁面。
+    */
+   if(!a.big&&p.p[2]>-2.2){
+    p.v[2]=min(-.9,p.v[2]);
+   }
+  }
+ }
+
+ wrecks=wrecks.filter(a=>a.age<a.life);
+}
+
+function s7DrawWrecks(){
+ for(const a of wrecks){
+  const t=clamp(a.age/a.life);
+
+  const late=1-smooth((t-.73)/.27);
+
+  const contract=a.variant===2?
+   1-.87*smooth((t-.53)/.4):1;
+
+  const amount=quality<.75?
+   (a.big?57:31):1000;
+
+  let count=0;
+
+  for(const p of a.pieces){
+   if(count>=amount&&p.plate)continue;
+
+   if(p.plate&&a.age<p.delay)continue;
+
+   const q=project(p.p);
+
+   if(!q||q[3]<1.3)continue;
+
+   const radius=p.radius*q[2];
+
+   if(
+    q[0]<-radius||
+    q[0]>W+radius||
+    q[1]<-radius||
+    q[1]>H+radius
+   )continue;
+
+   const R=combine(
+    p.R,
+    rot(
+     p.angle[0],
+     p.angle[1],
+     p.angle[2]
+    )
+   );
+
+   const k=p.size*
+    max(.003,late*contract);
+
+   if(k<.012)continue;
+
+   /*
+    * 以舰体核心及邻接结构的包围球
+    * 计算低成本局部光照遮蔽。
+    */
+
+   gl.uniform4f(
+    U.uS7Shadow,
+    a.origin[0],
+    a.origin[1],
+    a.origin[2],
+    (a.big?2.82:1.29)*
+     (1-smooth((t-.34)/.47))
+   );
+
+   gl.uniform4f(
+    U.uS7Material,
+    p.heat,
+    a.variant,
+    p.phase,
+    p.plate?1:0
+   );
+
+   const sy=a.folded?
+    max(.1,1-dimension*.88):1;
+
+   draw(
+    p.mesh,p.p,R,
+    [k,k*sy,k],
+    dimension*.42,
+    100,
+    a.burst*.061,
+    .61+p.heat*.6,
+    .37
+   );
+
+   count++;
+  }
+
+  gl.uniform4f(U.uS7Material,0,0,0,0);
+  gl.uniform4f(U.uS7Shadow,0,0,0,0);
+ }
+}
+
+function s7WreckFX(){
+ for(const a of wrecks){
+  const t=clamp(a.age/a.life);
+
+  const k=1-smooth((t-.71)/.29);
+
+  for(let i=0;i<a.pieces.length;i++){
+   const p=a.pieces[i];
+
+   if(!p.fire||a.age<p.delay||
+      p.heat<.09)continue;
+
+   if(quality<.78&&i%2)continue;
+
+   const direction=norm(
+    add(p.v,[.01,.16,-.03])
+   );
+
+   const size=
+    (.29+p.heat*.88)*
+    (.83+.17*sin(visual*23+p.phase));
+
+   const tail=sub(
+    p.p,mul(direction,size)
+   );
+
+   const color=a.variant===2?
+    [.37,.61,.76]:[.9,.4,.13];
+
+   rv6Line(
+    p.p,tail,
+    .065*p.size,
+    color,
+    .61*p.heat*k,0
+   );
+
+   rv6Line(
+    p.p,lerp(p.p,tail,.54),
+    .023*p.size,
+    [.91,.71,.44],
+    .71*p.heat*k,0
+   );
+
+   rv6Disc(
+    p.p,
+    .28*p.size,
+    color,
+    p.heat*.35*k,
+    8
+   );
+  }
+
+  const power=a.core;
+
+  if(power<.025)continue;
+
+  const radius=(a.big?1.17:.57)*
+   (.77+.23*sin(a.age*7));
+
+  rv6Disc(
+   a.origin,radius,
+   a.variant===2?
+    [.29,.47,.63]:[.88,.53,.27],
+   .4*power,24
+  );
+
+  /*
+   * 非完整圆形的三维剪切冲击面。
+   */
+  for(let j=0;j<3;j++){
+   const angle=j*2.094+a.seed*.00001;
+
+   const axis=[
+    cos(angle),sin(angle)*.27,sin(angle)
+   ];
+
+   const other=norm(
+    cross(axis,[0,1,.21])
+   );
+
+   const r=(a.big?7.8:3.4)*
+    smooth((t-.16-j*.068)/.53);
+
+   if(r<.1)continue;
+
+   rv6Loop(
+    a.origin,
+    axis,other,r,
+    [.69,.54,.37],
+    .018,
+    .27*power,
+    angle,
+    1.91,22
+   );
+  }
+ }
+}
+
+function s7PostCore(){
+ let best=null;
+ let value=0;
+
+ for(const a of wrecks){
+  const v=a.core*(a.big?1:.44);
+
+  if(v>value){
+   value=v;
+   best=a;
+  }
+ }
+
+ if(!best)return [0,0,0,0];
+
+ const q=project(best.origin);
+
+ if(!q||q[3]<2)return [0,0,0,0];
+
+ const radius=clamp(
+  q[2]*(best.big?6.9:3.3)/H,
+  .023,.31
+ );
+
+ return [
+  q[0]/W,
+  1-q[1]/H,
+  radius,
+  value*(best.variant===2?1:.58)
+ ];
+}
+
+
+
+
+function s7PassMode(){
+ const t=sectorTheme(sector);
+
+ return (
+  t.structure+
+  floor(t.nebula*7)+
+  sector
+ )%3;
+}
+
+function s7PassEnergy(){
+ const t=horizonProgress();
+
+ return smooth(t/.33)*
+  (1-smooth((t-.69)/.31));
+}
+
+function s7TunnelGeometry(){
+ if(mode!=="tunnel")return;
+
+ const t=horizonProgress();
+ const k=s7PassEnergy();
+
+ if(k<.006)return;
+
+ const variant=s7PassMode();
+ const theme=sectorTheme(sector);
+
+ const count=quality<.77?43:84;
+
+ for(let i=0;i<count;i++){
+  const st=dust[i+25];
+
+  const speed=1.16+st.k*.73;
+
+  const z=-119+(
+   (travel*speed+st.z*126)%126
+  );
+
+  const start=st.a+theme.tilt;
+
+  const radius=4.2+st.k*16.5;
+
+  function path(depth){
+   const bend=
+    variant===0?
+     .59*sin(depth*.03+t*2.1):
+    variant===1?
+     .23*sin(depth*.055+t*2.8):
+     .43*cos(depth*.036-t*3.3);
+
+   const angle=start+bend*k;
+
+   const stretch=1+.0048*depth;
+
+   let x=cos(angle)*radius*stretch;
+   let y=sin(angle)*radius*.67*stretch;
+
+   if(variant===1){
+    y*=.49+st.x*.61;
+
+    x+=sin(
+     depth*.061+st.a+t*2.8
+    )*.97*k;
+   }
+
+   if(variant===2){
+    x+=(st.x>.5?1:-1)*
+     sin(t*PI)*1.47;
+
+    y+=sin(depth*.05+st.a)*.75*k;
+   }
+
+   return [x,y,depth];
+  }
+
+  const span=
+   (2.1+st.k*6.4)*(1+k*1.57);
+
+  let previous=path(z);
+
+  const fade=
+   smooth((z+119)/18)*
+   (1-smooth((z-1)/6));
+
+  const color=i%9===0?
+   [.78,.58,.36]:
+   i%5===0?
+    [.46,.65,.77]:
+    [.58,.71,.78];
+
+  for(let j=1;j<=6;j++){
+   const a=j/6;
+
+   const p=path(z-span*a);
+
+   rv6Line(
+    previous,p,
+    .009+st.k*.016,
+    color,
+    k*fade*(1-a+.16)*.49,
+    k*fade*(1-a)*.41
+   );
+
+   previous=p;
+  }
+ }
+}
+
+function s7Flight(d){
+ cinematicAge+=d;
+
+ const t=horizonProgress();
+ const k=s7PassEnergy();
+ const mode7=s7PassMode();
+
+ const approach=smooth(t/.59);
+ const exit=smooth((t-.59)/.41);
+
+ const z=-7.6*approach+7.6*exit;
+
+ const sweep=
+  mode7===0?1.17:
+  mode7===1?.73:1.41;
+
+ const target=[
+  horizonSide*sweep*
+   sin(t*PI)*sin(t*PI*1.17+.5),
+  .74*sin(t*PI)+
+   .24*k*sin(t*PI*2.3),
+  z
+ ];
+
+ P.p=lerp(
+  cinemaOrigin,target,smooth(t/.31)
+ );
+
+ P.x=P.p[0];
+ P.y=P.p[1];
+
+ P.bank=damp(
+  P.bank,
+  -horizonSide*
+   (.17+.09*mode7)*
+   sin(t*PI*1.8)*k,
+  4.2,d
+ );
+
+ P.pitch=damp(
+  P.pitch,
+  .13*k*sin(t*PI*1.37),
+  3.9,d
+ );
+
+ P.boost=.17+.83*k;
+ shake=0;
+
+ travel+=d*(
+  17+
+  65*k+
+  55*exp(-pow((t-.59)/.125,2))
+ );
+
+ if(stage>=7.3){
+  P.bank=0;
+  P.pitch=0;
+  P.boost=0;
+  P.p=V();
+
+  enterSector();
+ }
+}
 
 
 
@@ -7553,7 +9772,7 @@ function rv6BuildFlags(){
    if(!q||q[3]<7||q[0]<-100||q[0]>W+100||q[1]<-100||q[1]>H+100)continue;
    draw(a.mesh,a.p,rot(a.a,a.a*.7,a.a*.43),a.r,0,100,0,1,1);
   }
-  distantUniverse();rv65Near();rv65Capture();bound=null;
+  distantUniverse();rv65Near();s7DrawRoute();rv65Capture();bound=null;
  }
 
  function rv65BeginFold(f){
