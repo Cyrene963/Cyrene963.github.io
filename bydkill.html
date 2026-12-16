@@ -2,1707 +2,3306 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>KYD · 铃响之前</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091b20">
+<title>KYD · 放学别走｜毕业纪念特别版</title>
 <style>
+@font-face{
+  font-family:Smiley;
+  src:
+    url("https://cyrene963.github.io/SmileySans-Oblique.ttf.woff2") format("woff2"),
+    url("https://github.com/Cyrene963/Cyrene963.github.io/raw/refs/heads/main/SmileySans-Oblique.ttf.woff2") format("woff2");
+  font-display:swap;
+}
 :root{
-  --gold:#e8c68b;--paper:#f5ebd6;--ink:#10151e;
-  --teal:#60dfd1;--red:#ff8178;--purple:#bca3ff;
-  --line:#e4c58b35;--glass:#101b26e8;
-  --fs:clamp(11px,1.48vmin,17px);
+  --vh:100vh;
+  --gold:#f4d59a;
+  --ink:#10272c;
+  --paper:#f3e7c9;
+  --muted:#a2b9b5;
+  --red:#f08470;
+  --jade:#8fe4c9;
+  --display:Smiley,"PingFang SC","Microsoft YaHei",sans-serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  background:#081018;color:#eee8db;
-  font:var(--fs)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
-  touch-action:manipulation;user-select:none;
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
 }
-button{font:inherit;color:inherit;cursor:pointer;outline:none}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#071316;
+  color:#e5eee5;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  user-select:none;
+  -webkit-user-select:none;
+  overscroll-behavior:none;
+}
+button{
+  font-family:var(--display);
+  color:inherit;
+  cursor:pointer;
+  border:0;
+  touch-action:manipulation;
+}
+button:disabled{opacity:.35;cursor:default}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-button:disabled{opacity:.34;cursor:default}
-button:not(:disabled):active{transform:translateY(2px) scale(.975)}
-h1,h2,h3,p{margin:0}
+button:not(:disabled):active{filter:brightness(1.2)}
 [hidden]{display:none!important}
+svg{display:block;width:100%;height:100%}
+.display{font-family:var(--display)}
 #app{
-  position:relative;isolation:isolate;height:100%;height:100dvh;
-  width:100%;overflow:hidden;
+  position:relative;
+  width:100%;
+  height:var(--vh);
+  overflow:hidden;
+  isolation:isolate;
   background:
-  radial-gradient(ellipse at 48% 45%,#254e52 0%,#152e38 38%,#0b1723 70%,#080e17 100%);
+    radial-gradient(ellipse at 52% 25%,#294642 0%,#112b2e 42%,#071519 88%);
 }
-#app:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+#room{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  perspective:1100px;
+  z-index:0;
+}
+#room:before{
+  content:"";
+  position:absolute;
+  inset:-15%;
   background:
-  repeating-linear-gradient(102deg,transparent 0 3px,#ffffff02 4px 5px),
-  linear-gradient(120deg,#94e7eb0a,transparent 40%),
-  repeating-linear-gradient(0deg,transparent 0 89px,#020a1233 90px 92px);
+    linear-gradient(115deg,transparent 24%,#ffdf9020 29%,transparent 39%),
+    linear-gradient(115deg,transparent 34%,#ffdf9010 40%,transparent 50%);
+  filter:blur(9px);
 }
-#app:after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
-  box-shadow:inset 0 0 13vmin #02071288;
+#table{
+  position:absolute;
+  inset:-13% 2% -24%;
+  transform:rotateX(26deg) translateZ(-55px);
+  transform-origin:center 55%;
+  transform-style:preserve-3d;
+  border:clamp(9px,2vw,28px) solid #503a2c;
+  outline:3px solid #a67f4b;
+  border-radius:12%/9%;
+  background:
+    radial-gradient(ellipse at 50% 34%,#a8c99d20,transparent 65%),
+    repeating-linear-gradient(0deg,#00000004 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 4px),
+    #163c39;
+  box-shadow:
+    0 55px 0 #211711,
+    0 70px 100px #000,
+    inset 0 0 0 3px #ae8a50,
+    inset 0 0 0 10px #102a27,
+    inset 0 0 100px 30px #021a1ac9;
 }
-.screen{position:absolute;inset:0;z-index:6}
-.gold{color:var(--gold)}
-.muted{color:#9aadb7}
-.btn{
-  background:linear-gradient(180deg,#243747,#142330);
-  border:1px solid #7ea8b852;
-  border-radius:7px;padding:.64em 1.25em;
-  box-shadow:0 4px 12px #0003,inset 0 1px #ffffff0c;
-  transition:background .2s,transform .18s,box-shadow .2s;
-  white-space:nowrap;
+#table:before,#table:after{
+  content:"";
+  position:absolute;
+  border:1px solid #e3c89340;
+  pointer-events:none;
 }
-.btn:not(:disabled):hover{
-  border-color:var(--gold);box-shadow:0 0 18px #e8c68b22;
+#table:before{inset:4%;border-radius:10%}
+#table:after{
+  width:min(55vw,52vh);
+  aspect-ratio:1;
+  left:50%;top:47%;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border:2px solid #e3c89318;
+  box-shadow:0 0 0 12px #dfc69608,0 0 0 35px #dfc69605;
 }
-.btn.primary{
-  color:#33271d;font-weight:800;
-  border-color:#ffe8ae;
-  background:linear-gradient(170deg,#ffedbb,#c79b5b);
+#light{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 49% 42%,transparent 24%,#07161944 66%,#02090cbb 108%),
+    linear-gradient(90deg,#0003,transparent 18%,transparent 82%,#0003);
 }
-.btn.skill{color:#95ebe1;border-color:#58cbb27a}
-.btn.danger{color:#ffaaa3;border-color:#ff817866}
-.btn.small{padding:.4em .8em;font-size:.92em}
-.eyebrow{
-  color:var(--gold);font-size:.83em;letter-spacing:.28em;
-  font-weight:600;
+#dust,#fx{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  pointer-events:none;
 }
-#menu{
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:2.4dvh;
-  padding:3dvh max(3vw,env(safe-area-inset-left));
-  background:radial-gradient(ellipse at 50% 30%,#35666844,transparent 68%);
-}
-#menu header{text-align:center}
-#menu h1{
-  font-family:"Songti SC",SimSun,serif;
-  font-size:clamp(28px,7vmin,80px);
-  letter-spacing:.13em;line-height:1.3;
-  color:var(--paper);text-shadow:0 4px 25px #0009;
-}
-#menu header p{letter-spacing:.2em;color:#a2b9be}
-.roster{display:flex;gap:2.5vw;width:min(960px,94vw);height:61dvh}
-.hero{
-  --accent:#58e2c8;
-  position:relative;flex:1;min-width:0;
-  display:flex;flex-direction:column;
-  overflow:hidden;border:1px solid #9cb5b75c;
-  border-radius:15px;padding:0;background:#101c27;
-  text-align:left;
-  box-shadow:0 24px 60px #0007;
-  transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-.hero.old{--accent:#c0a0ff}
-.hero:hover{
-  transform:translateY(-6px);
-  border-color:var(--accent);
-  box-shadow:0 18px 60px #0009,0 0 35px #73e2dc20;
-}
-.heroArt{
-  position:relative;flex:1;min-height:0;
-  background:radial-gradient(ellipse at 55% 60%,#42656f,#11202e 75%);
-}
-.old .heroArt{background:radial-gradient(ellipse at 55% 60%,#584b79,#171a2d 75%)}
-.heroArt svg{width:100%;height:100%;display:block}
-.heroInfo{
-  position:relative;padding:1.4em;
-  background:linear-gradient(#152632,#0d1621);
-  border-top:1px solid var(--line);
-}
-.heroInfo h2{
-  font:700 clamp(18px,3.3vmin,38px)/1.3 "Songti SC",serif;
-  color:var(--accent);letter-spacing:.08em;
-}
-.heroInfo p{font-size:.96em;color:#b9cbd0;margin-top:.5em}
-.heroInfo b{color:var(--paper)}
-.chooseHero{
-  display:flex;justify-content:space-between;
-  margin-top:1em;color:var(--accent);font-weight:700;
-}
-.menuFoot{display:flex;gap:1em;align-items:center}
+#dust{z-index:1}
+#fx{z-index:50}
 #game{
+  position:absolute;
+  z-index:3;
+  inset:
+    max(5px,env(safe-area-inset-top))
+    max(8px,env(safe-area-inset-right))
+    max(5px,env(safe-area-inset-bottom))
+    max(8px,env(safe-area-inset-left));
   display:grid;
-  grid-template-rows:7% 17% 28% 16% 22% 10%;
-  padding:max(4px,env(safe-area-inset-top))
-          max(10px,env(safe-area-inset-right))
-          max(5px,env(safe-area-inset-bottom))
-          max(10px,env(safe-area-inset-left));
+  grid-template-rows:
+    clamp(30px,5.6%,54px)
+    minmax(0,17fr)
+    minmax(0,30fr)
+    minmax(0,17fr)
+    minmax(0,27fr)
+    clamp(40px,7.7%,68px);
+  gap:3px;
+  min-width:0;
+  min-height:0;
 }
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);gap:1em;
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  min-width:0;
+  padding:0 1.1%;
 }
 .brand{
-  font-family:serif;letter-spacing:.14em;color:var(--gold);
-  font-weight:800;font-size:1.25em;
+  font:clamp(15px,2.1vw,27px) var(--display);
+  color:var(--gold);
+  white-space:nowrap;
+  letter-spacing:.04em;
 }
-.roundInfo{display:flex;align-items:center;gap:1.25em}
-#phase{color:#c2f0eb;font-weight:700}
-.topActions{display:flex;gap:.45em}
-.player{
-  display:flex;align-items:center;justify-content:center;
-  min-height:0;gap:1.2em;position:relative;
+.brand small{
+  font:11px sans-serif;
+  color:#c4cfc3;
+  margin-left:12px;
 }
-.playerInner{
-  position:relative;width:min(880px,86vw);height:89%;
-  display:flex;align-items:center;gap:1.2em;
-  padding:0 1.4em 0 0;
-  background:linear-gradient(100deg,#101a26ed,#11232dbb 65%,#12202be0);
-  border:1px solid #8ca7ad38;border-radius:10px;
-  box-shadow:0 8px 25px #0003;
-  transition:.3s;
+.toptools{display:flex;gap:5px;align-items:center}
+.smallbtn{
+  padding:5px 11px;
+  background:#0b2027b8;
+  border:1px solid #afbcaf43;
+  border-radius:6px;
+  white-space:nowrap;
+  font-size:clamp(11px,1.3vw,16px);
 }
-.player.active .playerInner{
-  border-color:#e8c68b9c;
-  box-shadow:0 0 25px #efce8c15,inset 0 0 20px #efce8c0b;
-}
-.portrait{
-  height:100%;aspect-ratio:1.05;
-  flex:none;overflow:hidden;border-radius:9px 0 0 9px;
-  background:linear-gradient(140deg,#39525f,#152532);
-  border-right:1px solid #afc6d143;
-}
-.portrait svg{width:100%;height:100%;display:block}
-.person{min-width:0}
-.person h3{
-  font:700 clamp(16px,2.8vmin,31px)/1.2 "Songti SC",serif;
+.smallbtn:hover{background:#284b4b}
+#roundInfo{
+  font:clamp(12px,1.6vw,20px) var(--display);
+  color:#f3e2b5;
+  text-align:center;
   white-space:nowrap;
 }
-.person small{color:#9db2bc}
-.health{display:flex;gap:4px;margin-top:.4em;align-items:center}
-.hp{
-  width:1.04em;height:1.25em;
-  background:linear-gradient(135deg,#a0f1cb,#3ab997);
-  clip-path:polygon(50% 0,100% 23%,88% 80%,50% 100%,12% 80%,0 23%);
+.person{
+  width:min(97%,870px);
+  justify-self:center;
+  display:flex;
+  align-items:center;
+  min-height:0;
+  position:relative;
+  gap:clamp(5px,1.3vw,17px);
+  padding:3px 10px;
+  border:1px solid #94b1a847;
+  background:linear-gradient(100deg,#081a21ed,#102d30d9 62%,#102e30a8);
+  border-radius:10px;
+  box-shadow:0 10px 20px #0004,inset 0 1px #f3ebcb10;
+  transition:box-shadow .3s,border-color .3s;
 }
-.hp.lost{background:#34434c}
-.health b{font-size:.92em;margin-left:.3em;color:#a8dcce}
-.equipment{
-  display:flex;flex-direction:column;
-  justify-content:center;gap:.28em;min-width:0;
+.person.active{
+  border-color:#f1cf8585;
+  box-shadow:0 0 20px #ffdb7620,inset 0 0 17px #eac3730e;
 }
-.equip{
-  display:flex;align-items:center;gap:.4em;
-  color:#c6d7df;font-size:.89em;white-space:nowrap;
+.portrait{
+  height:100%;
+  aspect-ratio:1;
+  position:relative;
+  flex:none;
+  overflow:hidden;
+  border-radius:6px;
+  background:#173239;
+  box-shadow:inset 0 0 0 1px #fff3;
 }
-.equip.empty{color:#687d89}
-.equip svg{width:1.5em;height:1.5em}
-.stats{margin-left:auto;text-align:right;white-space:nowrap}
-.seals{display:flex;gap:.3em;justify-content:flex-end;margin-bottom:.3em}
-.seal{
-  width:1.35em;height:1.35em;transform:rotate(45deg) scale(.75);
-  border:2px solid #657784;border-radius:3px;
+.person .portrait svg{object-fit:cover}
+.pinfo{
+  flex:1;min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(2px,.5vh,7px);
 }
-.seal.on{
-  background:linear-gradient(135deg,#ffebbc,#ca8e3f);
-  border-color:#ffde99;box-shadow:0 0 11px #f3cc7166;
+.nameRow{
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
 }
-.skillLine{font-size:.89em;color:var(--gold)}
-.backRack{display:flex;align-items:center;margin:.4em 0;justify-content:flex-end}
-.backMini{
-  width:1.2em;height:1.65em;margin-left:-.37em;
-  border-radius:3px;border:1px solid #ad976d;
-  background:
-  linear-gradient(45deg,transparent 40%,#c9a96b45 41% 46%,transparent 47%),
-  linear-gradient(-45deg,transparent 40%,#c9a96b45 41% 46%,transparent 47%),
-  #213b50;
-  background-size:8px 8px;
+.pname{
+  font:clamp(15px,2.7vh,27px) var(--display);
+  color:#f4deaf;
 }
-.backRack span{margin-left:.6em}
-#table{
-  display:grid;grid-template-columns:1fr 1.1fr 1fr;
-  align-items:center;gap:1.4em;
-  min-height:0;position:relative;
-  width:min(1200px,96vw);margin:auto;height:100%;
+.sideTag{
+  font-size:10px;
+  color:#9cb4ad;
 }
-#feed{
-  height:85%;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  gap:.38em;padding:0 .9em;
-  border-left:1px solid var(--line);
-  mask-image:linear-gradient(transparent,#000 18%);
+.hp{display:flex;gap:3px;align-items:center}
+.hp i{
+  width:clamp(9px,1.55vh,16px);
+  height:clamp(11px,1.95vh,22px);
+  background:linear-gradient(145deg,#93e4bf,#328979);
+  clip-path:polygon(50% 0,100% 25%,88% 78%,50% 100%,12% 78%,0 25%);
+  filter:drop-shadow(0 1px 1px #000);
 }
-#feed p{font-size:.9em;color:#a8bdc3}
-#feed p:last-child{color:#f0e5cc}
-#stage{
-  height:100%;position:relative;
-  display:flex;align-items:center;justify-content:center;
+.hp i.empty{background:#3a4b4e}
+.hp i.danger{background:linear-gradient(145deg,#ffb098,#d54438)}
+.hp b{
+  font:clamp(11px,1.6vh,17px) var(--display);
+  color:#d9eee0;margin-left:3px;
+}
+.stats{
+  display:flex;gap:clamp(4px,1vw,14px);
+  font-size:clamp(10px,1.55vh,15px);
+  white-space:nowrap;
+  color:#c1d5c9;
+}
+.stats strong{color:var(--gold);font-family:var(--display);font-weight:400}
+.equips{
+  display:flex;gap:4px;
+  align-items:center;
+  flex-wrap:nowrap;
   min-width:0;
 }
-#stage:before{
-  content:"";position:absolute;width:90%;height:65%;
-  border:1px solid #cbe2db25;border-radius:50%;
-  transform:rotate(-8deg);
-  box-shadow:0 0 0 9px #e0f7ec04,inset 0 0 30px #9affe809;
+.equip{
+  font:clamp(10px,1.55vh,15px) var(--display);
+  background:#264443;
+  border:1px solid #a2bfad40;
+  color:#d0e8d7;
+  padding:2px 6px;
+  border-radius:3px;
+  white-space:nowrap;
 }
-#stageMark{
-  font:italic 800 clamp(28px,8vmin,90px)/1 Georgia,serif;
-  color:#c4e7df0e;letter-spacing:.06em;position:absolute;
+.equip.delay{color:#ffb7a0;background:#5c3234}
+.equip.buff{color:#f4dc8f;background:#504733}
+.paside{
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
 }
-#played{height:84%;display:flex;align-items:center;justify-content:center}
-#played .card{height:100%;aspect-ratio:.69;transform:rotate(-7deg)}
-#offer{
-  position:absolute;inset:0;display:flex;align-items:center;
-  justify-content:center;gap:5px;z-index:4;
+.seals{display:flex;gap:3px}
+.seal{
+  width:clamp(16px,2.8vh,28px);
+  aspect-ratio:1;
+  transform:rotate(-6deg);
+  opacity:.2;
 }
-#offer .card{height:78%;width:30%;max-width:115px}
-#info{
-  padding:1.1em 1.25em;min-width:0;
-  border:1px solid #acc7cd2b;
-  background:linear-gradient(130deg,#101d29aa,#10243055);
-  border-radius:10px;
+.seal.got{opacity:1;filter:drop-shadow(0 0 4px #f6915866)}
+.hiddenHand{
+  display:flex;
+  height:clamp(14px,3.6vh,34px);
+  padding-left:7px;
+  align-items:center;
 }
-#prompt{font-weight:700;font-size:1.15em;color:var(--paper)}
-#detail{color:#a9c4cc;font-size:.93em;margin-top:.45em;line-height:1.6}
-#bellInfo{margin-top:.6em;color:var(--gold);font-size:.9em}
+.backMini{
+  height:100%;aspect-ratio:.69;
+  background:
+    repeating-linear-gradient(45deg,#345558 0 2px,#16373d 2px 4px);
+  border:1px solid #d0b47b;
+  border-radius:2px;
+  margin-left:-6px;
+  box-shadow:0 1px 4px #0005;
+}
+.skillInfo{
+  background:none;
+  border-bottom:1px dotted #91b9b1;
+  color:#a9d1c4;
+  padding:1px;
+  font-size:clamp(10px,1.55vh,15px);
+  white-space:nowrap;
+}
+#arena{
+  min-height:0;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:950px;
+}
+#centerField{
+  width:min(96%,880px);
+  height:100%;
+  display:grid;
+  grid-template-columns:1fr minmax(0,1.25fr) 1fr;
+  align-items:center;
+  justify-items:center;
+  gap:4px;
+  position:relative;
+}
+.fieldSide{
+  display:flex;
+  align-items:center;
+  min-height:0;
+  height:100%;
+  gap:clamp(4px,1.5vw,18px);
+  justify-content:center;
+}
+#piles{flex-direction:column;gap:5px}
+.deck{
+  height:48%;
+  aspect-ratio:.71;
+  position:relative;
+  transform:perspective(600px) rotateX(15deg) rotateZ(-7deg);
+  border:2px solid #cbb282;
+  border-radius:5px;
+  background:
+    linear-gradient(45deg,transparent 44%,#e4d09b30 45% 47%,transparent 48%),
+    repeating-linear-gradient(-45deg,#15353b 0 3px,#22474b 3px 6px);
+  box-shadow:
+    0 2px 0 #efe3c2,0 4px 0 #7c725d,
+    0 6px 0 #d5c49f,0 9px 0 #3d4137,0 14px 16px #0009;
+}
+.deck:after{
+  content:"KYD";
+  position:absolute;inset:13%;
+  display:grid;place-items:center;
+  color:#d9c093;border:1px solid #d9c0939c;
+  font:clamp(11px,2.1vh,20px) var(--display);
+}
+.pileText{
+  font:clamp(11px,1.65vh,16px) var(--display);
+  color:#cfdfcd;
+  white-space:nowrap;
+}
+#centerSpot{
+  width:100%;
+  height:100%;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:4px;
+  min-height:0;
+  pointer-events:none;
+}
+#land{
+  position:relative;
+  height:69%;
+  aspect-ratio:.69;
+  flex:none;
+  display:grid;
+  place-items:center;
+  transform:rotate(-4deg);
+}
+#land:empty:before{
+  content:"KYD";
+  display:grid;
+  place-items:center;
+  width:100%;height:100%;
+  border:1px dashed #e3ce8c4d;
+  border-radius:7px;
+  font:clamp(17px,3vh,34px) var(--display);
+  color:#d8c98645;
+}
+#land .card{
+  width:100%;height:100%;
+  position:relative;
+  transform:none;
+}
+#lastAction{
+  font:clamp(12px,1.9vh,20px) var(--display);
+  color:#eed7a1;
+  text-shadow:0 2px 4px #000;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#deskArea{
+  flex-direction:column;
+  gap:4px;
+}
+.paperRow{display:flex;gap:clamp(6px,2vw,22px);height:51%}
+.paperSlot{
+  height:100%;
+  aspect-ratio:.7;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#132f31aa;
+  border:1px dashed #deca8c6b;
+  border-radius:5px;
+  transform:rotate(5deg);
+  color:#e9d9ab;
+  font:clamp(12px,2vh,22px) var(--display);
+}
+.paperSlot:first-child{transform:rotate(-5deg)}
+.paperSlot.filled{
+  background:
+    repeating-linear-gradient(0deg,#e8ddbc 0 9px,#b4b9a0 9px 10px);
+  color:#263f3d;
+  border:1px solid #f6e9c6;
+  box-shadow:0 4px 0 #ad9d7b,0 8px 10px #0006;
+}
+.paperSlot.filled:before{
+  content:"";position:absolute;
+  top:0;right:0;
+  border-style:solid;
+  border-width:0 0 10px 10px;
+  border-color:transparent transparent #b8ac89 transparent;
+}
+.paperSlot.torn{color:#e18a77;border-color:#bf6655}
+.paperSlot small{
+  font:10px sans-serif;
+  position:absolute;bottom:4px;left:0;right:0;
+  text-align:center;
+}
+#bellRule{
+  font:clamp(11px,1.8vh,18px) var(--display);
+  color:#e7cd90;
+  white-space:nowrap;
+}
+#hint{
+  position:absolute;
+  left:50%;bottom:0;
+  transform:translateX(-50%);
+  background:#091e23db;
+  color:#d7e7df;
+  border:1px solid #78998d40;
+  padding:3px 10px;
+  border-radius:5px;
+  font-size:clamp(10px,1.4vh,14px);
+  max-width:95%;
+  text-align:center;
+  pointer-events:none;
+  z-index:6;
+  white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+#handZone{
+  position:relative;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  perspective:1000px;
+  overflow:visible;
+}
 #hand{
-  display:flex;align-items:center;justify-content:center;
-  position:relative;min-height:0;
-  padding:1.4dvh 2vw .5dvh;
-  perspective:1000px;gap:clamp(3px,.7vw,11px);
+  height:100%;
+  width:min(100%,1250px);
+  position:relative;
+  transform-style:preserve-3d;
 }
 .card{
-  --suit:#24796c;
-  position:relative;height:100%;min-width:0;
-  flex:0 1 auto;aspect-ratio:.69;
-  border:1px solid #f4e4bd;border-radius:8px;
-  padding:0;overflow:hidden;
-  color:#222b31;text-align:left;
+  width:var(--cw);
+  height:var(--ch);
+  position:absolute;
   background:
-  repeating-linear-gradient(105deg,#4c392506 0 1px,transparent 1px 4px),
-  linear-gradient(145deg,#fff9e9,#e6d9bf);
-  box-shadow:0 5px 12px #0007,inset 0 0 0 3px #8e744d35;
+    radial-gradient(ellipse at 42% 28%,#fff9e6 0%,transparent 68%),
+    repeating-linear-gradient(65deg,#00000004 0 1px,transparent 1px 4px),
+    #eaddbc;
+  color:#173635;
+  border:1px solid #ffefd1;
+  border-radius:7%;
+  padding:0;
+  overflow:hidden;
+  box-shadow:
+    0 1px 0 #ad9e7e,
+    0 2px 0 #d3c29b,
+    0 3px 0 #8a795d,
+    0 6px 8px #0006,
+    0 13px 21px #0004;
+  transform-style:preserve-3d;
   transform-origin:50% 100%;
-  transition:transform .29s cubic-bezier(.2,.9,.2,1.32),
-             box-shadow .25s,border-color .25s,filter .25s;
+  transition:transform .23s cubic-bezier(.2,.8,.2,1),
+             box-shadow .23s,filter .23s;
+  will-change:transform;
   isolation:isolate;
 }
 .card:before{
-  content:"";position:absolute;inset:5px;
-  border:1px solid #715b402e;border-radius:4px;
-  pointer-events:none;z-index:2;
+  content:"";
+  position:absolute;
+  inset:3.4%;
+  border:1px solid var(--accent,#6b7463);
+  border-radius:5%;
+  pointer-events:none;
+  opacity:.75;
+  z-index:1;
 }
 .card:after{
-  content:"";position:absolute;inset:-80% -90%;
-  transform:translateX(-70%) rotate(-28deg);
-  background:linear-gradient(90deg,transparent 42%,#fff9 50%,transparent 58%);
-  transition:transform .65s;pointer-events:none;z-index:3;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:
+    linear-gradient(115deg,transparent 12%,#fff9 31%,transparent 49%);
+  transform:translateX(-115%);
+  opacity:.45;
+  pointer-events:none;
 }
-.card.trick{--suit:#774480}
-.card.equipCard{--suit:#9c612d}
-.card.defense{--suit:#2a658d}
-.card.attack{--suit:#a73832}
+.card.trick{--accent:#497d84}
+.card.gear{--accent:#9e7040}
+.card.basic{--accent:#9a4a3b}
+.card .art{
+  position:absolute;
+  left:10%;right:5%;
+  top:21%;bottom:16%;
+  display:grid;place-items:center;
+}
 .card .rank{
-  position:absolute;left:8%;top:4%;font:700 clamp(12px,2.1vmin,23px) Georgia;
-  color:var(--suit);z-index:2;
+  position:absolute;
+  left:6%;top:4%;
+  font:var(--rank,15px)/1 var(--display);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:2;
 }
-.card .type{
-  position:absolute;right:8%;top:6%;
-  color:var(--suit);font-weight:700;font-size:clamp(8px,1.1vmin,13px);
+.card .rank span{font-family:Georgia,serif}
+.card .rank.red{color:#ad392e}
+.card .cardname{
+  position:absolute;
+  top:6%;right:7%;
+  font:var(--name,18px)/1 var(--display);
+  color:#183937;
+  z-index:2;
+  text-shadow:0 1px #fff7;
+  white-space:nowrap;
 }
-.card .picture{
-  position:absolute;inset:19% 5% 24%;
-  display:flex;align-items:center;justify-content:center;
+.card .cardtype{
+  position:absolute;
+  left:8%;right:8%;bottom:5.5%;
+  font:var(--type,10px)/1 var(--display);
+  color:#655b47;
+  text-align:center;
+  letter-spacing:.05em;
 }
-.picture svg{width:100%;height:100%;overflow:visible}
-.card .cardName{
-  position:absolute;bottom:6%;left:0;right:0;
-  text-align:center;font-family:"Songti SC",SimSun,serif;
-  color:var(--suit);font-weight:900;
-  font-size:clamp(12px,2.05vmin,24px);white-space:nowrap;
+.card .sideName{
+  display:none;
+  position:absolute;
+  left:6%;top:30%;
+  writing-mode:vertical-rl;
+  font:var(--side,12px)/1 var(--display);
+  color:#153639;
+  z-index:3;
+  background:#eee2c5dc;
+  padding:2px 0;
 }
-.card.allowed{border-color:#ffe7ac}
-.card.unavailable{filter:brightness(.71) saturate(.65)}
-#hand .card.selected,#offer .card.selected{
-  transform:translateY(-1.6dvh) rotateX(5deg) scale(1.045);
-  border-color:#fff3be;
-  box-shadow:0 14px 24px #0009,0 0 24px #ffe29e78;
-  filter:brightness(1.08);z-index:7;
+.card.crowded .sideName{display:block}
+#hand .card{
+  bottom:5px;
+  transform:translate3d(0,var(--fan),0) rotateZ(var(--rot)) rotateX(7deg);
 }
 @media(hover:hover){
-  #hand .card:hover,#offer .card:hover{
-    transform:translateY(-1.5dvh) rotateX(6deg) scale(1.04);
-    filter:brightness(1.06);z-index:8;
-    box-shadow:0 16px 27px #0009,0 0 21px #ffe29e50;
+  #hand .card:hover{
+    z-index:150!important;
+    transform:translate3d(0,-12%,24px) rotateX(var(--tiltY,0deg))
+              rotateY(var(--tiltX,0deg)) rotateZ(0deg);
+    box-shadow:0 4px 0 #a99a76,0 19px 30px #0008,0 0 18px #faeabc41;
   }
-  .card:hover:after{transform:translateX(70%) rotate(-28deg)}
+  #hand .card:hover:after{animation:shine 1s ease}
 }
-#actions{
-  display:flex;justify-content:center;align-items:center;
-  gap:.65em;min-height:0;
-  border-top:1px solid #d7c39624;
+#hand .card.selected{
+  z-index:160!important;
+  transform:translate3d(0,-15%,22px) rotateX(-3deg) rotateZ(0);
+  outline:2px solid #ffd887;
+  outline-offset:3px;
+  box-shadow:0 3px 0 #9b8d6a,0 16px 30px #0009,0 0 27px #ffe08d73;
 }
-#actions .btn{min-height:2.8em}
-#handEmpty{color:#9dafb9;letter-spacing:.17em}
-#toast{
-  position:absolute;z-index:30;left:50%;top:24%;
-  transform:translateX(-50%);
-  color:#ffedc6;white-space:nowrap;
-  background:#0c1824ec;border:1px solid #f5d09188;
-  padding:.65em 1.5em;border-radius:8px;
-  box-shadow:0 10px 30px #0005;
-  pointer-events:none;opacity:0;
+#hand .card.selected:after{animation:shine 1.5s ease infinite}
+@keyframes shine{
+  from{transform:translateX(-115%)}
+  to{transform:translateX(115%)}
 }
-#toast.show{animation:toast 1.45s ease both}
-@keyframes toast{
-  0%{opacity:0;transform:translate(-50%,12px)}
-  18%,75%{opacity:1;transform:translate(-50%,0)}
-  100%{opacity:0;transform:translate(-50%,-12px)}
+#emptyHand{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  font:20px var(--display);color:#b5c5ae69;
 }
-.hit{animation:hit .38s ease}
-@keyframes hit{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-8px);filter:brightness(1.8)}
-  45%{transform:translateX(6px)}
-  70%{transform:translateX(-3px)}
+#controls{
+  width:min(100%,960px);
+  justify-self:center;
+  display:flex;
+  gap:clamp(4px,1vw,12px);
+  min-width:0;
+  min-height:0;
+  align-items:stretch;
+  padding:2px 0;
 }
-.shock{
-  position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;
-  border:2px solid #f9d99d;border-radius:50%;
+.action{
+  flex:1;
+  min-width:0;
+  border:1px solid #a4b9ad55;
+  border-radius:7px;
+  background:linear-gradient(#315153,#173538);
+  box-shadow:0 3px 0 #061b1e,inset 0 1px #ffffff15;
+  font-size:clamp(13px,2.1vh,20px);
+  white-space:nowrap;
+}
+.action.primary{
+  color:#2c301e;
+  background:linear-gradient(#f7dda4,#c69a53);
+  border-color:#fae6b2;
+  box-shadow:0 3px 0 #78552b,inset 0 1px #fff9;
+}
+.action.danger{
+  color:#f6d1ba;
+  background:linear-gradient(#663b37,#422c2e);
+}
+#statusLine{
+  flex:1.5;
+  align-self:center;
+  font:clamp(11px,1.9vh,19px)/1.15 var(--display);
+  color:#e4d7b0;
+  text-align:center;
+  min-width:0;
+}
+#statusLine small{
+  display:block;
+  font:clamp(9px,1.3vh,13px)/1.2 sans-serif;
+  margin-top:3px;color:#9ab9ae;
+}
+#selection{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:
+    max(10px,env(safe-area-inset-top))
+    max(12px,env(safe-area-inset-right))
+    max(10px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 50% 40%,#284d490d,#041416aa);
+}
+.selectInner{
+  width:min(1050px,98%);
+  height:min(94%,830px);
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:clamp(7px,2vh,22px);
+}
+.selectHead{text-align:center}
+.kicker{
+  color:#b3c9b8;
+  font-size:clamp(10px,1.6vh,15px);
+  letter-spacing:.32em;
+}
+.title{
+  font:clamp(32px,7.6vh,80px)/1.15 var(--display);
+  color:var(--gold);
+  margin:5px 0;
+  text-shadow:0 4px 0 #6b5036,0 8px 24px #0008;
+  letter-spacing:.05em;
+}
+.subtitle{
+  color:#bdcfc1;
+  font-size:clamp(11px,1.7vh,16px);
+}
+#fighters{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(6px,1.5vw,20px);
+  min-height:0;
+  perspective:1000px;
+}
+.fighter{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  border:1px solid #e8d3a35c;
+  border-radius:12px;
+  padding:0;
+  overflow:hidden;
+  background:linear-gradient(160deg,#244944,#10272d);
+  position:relative;
+  min-height:0;
+  min-width:0;
+  box-shadow:0 15px 35px #0006;
+  transition:transform .25s,border-color .25s;
+}
+.fighter:hover,.fighter.picked{
+  border-color:#f1d495;
+  transform:translateY(-4px) rotateX(2deg);
+  box-shadow:0 15px 35px #0008,0 0 24px #f5cf7626;
+}
+.fighter.picked:after{
+  content:"已选";
+  position:absolute;top:9px;right:9px;
+  background:#e7ca89;
+  color:#253b32;
+  font:14px var(--display);
+  padding:4px 10px;border-radius:3px;
+}
+.heroArt{
+  flex:1;
+  min-height:0;
+  width:100%;
+  overflow:hidden;
+  background:#1d3839;
+}
+.heroArt svg{width:100%;height:100%}
+.heroText{
+  padding:clamp(7px,1.6vh,17px);
+  width:100%;
+  background:linear-gradient(transparent,#071b21b0);
+}
+.heroText h2{
+  font:clamp(18px,3vh,30px)/1.1 var(--display);
+  margin:0 0 5px;color:#f4d9a1;
+}
+.heroText h2 small{
+  font-size:12px;color:#9ed9c2;margin-left:6px;
+}
+.heroText p{
+  font:clamp(10px,1.55vh,15px)/1.55 sans-serif;
+  color:#bdcfc2;margin:4px 0;
+}
+.heroText b{color:#e8c88c}
+.selectFoot{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  min-height:40px;
+}
+.selectFoot .action{
+  max-width:230px;
+  min-height:clamp(38px,6vh,56px);
+  padding:5px 12px;
+}
+#enemySelect{
+  background:#102d30;
+  border:1px solid #a5b5a36b;
+  border-radius:6px;
+  color:#e0d4af;
+  font:clamp(12px,2vh,18px) var(--display);
+  padding:8px;
+  min-width:0;
+  max-width:40%;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:#041014a8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  z-index:80;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+}
+.panel{
+  width:min(540px,97%);
+  max-height:94%;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg,#244746,#10282f 66%,#112b2d);
+  border:1px solid #c7b47a95;
+  padding:clamp(12px,3vh,26px);
+  border-radius:14px;
+  box-shadow:0 25px 80px #000b,inset 0 0 30px #92b3930c;
+}
+.panel h2{
+  margin:0;
+  font:clamp(22px,3.7vh,34px)/1.15 var(--display);
+  color:var(--gold);
+}
+.panel p{
+  margin:0;
+  color:#c9dfd2;
+  font-size:clamp(12px,1.8vh,16px);
+  line-height:1.55;
+}
+#choices{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(125px,40%),1fr));
+  gap:7px;
+  min-height:0;
+  overflow:auto;
+  padding:3px;
+}
+.choice{
+  min-height:42px;
+  padding:9px 8px;
+  border:1px solid #b3c7b352;
+  background:#2d5351;
+  border-radius:6px;
+  color:#f1e8c9;
+  font-size:clamp(14px,2.3vh,20px);
+}
+.choice small{
+  display:block;margin-top:4px;
+  color:#b9d1c6;
+  font:11px sans-serif;
+}
+.choice.special{background:#715630;border-color:#d7b272}
+.choice.negative{background:#573738;color:#f2bda9}
+.choice:hover{filter:brightness(1.18)}
+#infoOverlay{z-index:100}
+#infoBody{
+  overflow:auto;min-height:0;
+  font-size:14px;
+  line-height:1.75;
+  color:#cbddd1;
+  padding-right:7px;
+}
+#infoBody h3{
+  font:20px var(--display);
+  color:#e8c787;
+  margin:13px 0 4px;
+}
+#infoBody p{margin:5px 0}
+#infoBody .logEntry{
+  padding:5px 0;border-bottom:1px solid #abc2ae18;
+}
+.panel .action{flex:none;min-height:38px}
+#banner{
+  position:absolute;
+  top:40%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:65;
+  color:#ffe5a5;
+  font:clamp(27px,5.2vw,60px)/1.1 var(--display);
+  text-shadow:0 4px 0 #6f4d2f,0 8px 24px #000;
+  text-align:center;
+  width:95%;
   pointer-events:none;
-  animation:shock .55s ease-out forwards;
+  opacity:0;
 }
-@keyframes shock{
-  from{opacity:.8;transform:translate(-50%,-50%) scale(.4)}
-  to{opacity:0;transform:translate(-50%,-50%) scale(3.4)}
+#banner small{
+  display:block;
+  font:clamp(13px,2.2vh,20px) var(--display);
+  color:#fff2d8;
+  margin-top:9px;
+  text-shadow:0 2px 6px #000;
 }
-#overlay{
-  position:absolute;inset:0;z-index:50;
-  display:flex;align-items:center;justify-content:center;
-  background:#020811c9;backdrop-filter:blur(9px);
-  padding:5vmin;
+.flight{
+  position:fixed!important;
+  z-index:60!important;
+  transform-origin:center!important;
+  pointer-events:none;
 }
-.dialog{
-  width:min(620px,94vw);max-height:88dvh;
-  display:flex;flex-direction:column;
-  border:1px solid #dcb8797a;border-radius:15px;
-  background:linear-gradient(140deg,#1e3340,#101a27);
-  box-shadow:0 30px 100px #0009;padding:2em;
+.damage{
+  font:clamp(35px,6vh,75px) var(--display);
+  position:fixed;
+  color:#ff9b80;
+  -webkit-text-stroke:1px #782c26;
+  text-shadow:0 4px 0 #792e29,0 9px 13px #000a;
+  pointer-events:none;
+  z-index:72;
 }
-.dialog h2{color:var(--gold);font-family:serif;font-size:1.8em}
-#dialogBody{
-  overflow:auto;min-height:0;margin:1.2em 0;
-  color:#c4d4dc;line-height:1.8;user-select:text;
+#toast{
+  position:absolute;bottom:10%;left:50%;
+  transform:translateX(-50%);
+  z-index:75;
+  background:#10272ff2;
+  border:1px solid #d7bb7c;
+  border-radius:6px;
+  color:#ebd7a7;
+  font:16px var(--display);
+  padding:8px 15px;
+  max-width:92%;
+  text-align:center;
+  pointer-events:none;
 }
-#dialogBody h3{color:#f6dfae;margin-top:1em}
-#dialogBody p{margin:.5em 0}
-#dialogButtons{display:flex;justify-content:center;gap:1em}
-.resultTitle{font-size:1.6em;color:#e8c68b;text-align:center}
-@media(max-width:750px) and (orientation:portrait){
-  :root{--fs:clamp(11px,3.1vw,15px)}
-  #menu{gap:2dvh}
-  .roster{gap:8px;height:66dvh}
-  .heroInfo{padding:.85em}
-  .heroInfo p{font-size:.91em}
-  .heroInfo h2{font-size:1.7em}
-  .chooseHero{font-size:.96em}
-  #game{grid-template-rows:7% 15% 28% 15% 22% 13%}
-  .brand{font-size:1.05em;letter-spacing:0}
-  .roundInfo{gap:.55em}
-  .topbar{gap:.45em}
-  .topActions{gap:4px}
-  .topActions .btn{padding:.4em .55em}
-  .playerInner{width:100%;gap:.55em;padding-right:.65em}
-  .portrait{height:82%;aspect-ratio:.78}
-  .person h3{font-size:1.35em}
-  .person small{font-size:.84em}
-  .health{gap:2px}.hp{width:.85em;height:1.1em}
-  .equipment{font-size:.88em}
-  .equip svg{display:none}
-  .skillLine{font-size:.8em}
-  .backMini{width:.85em;height:1.3em}
-  #table{grid-template-columns:40% 60%;gap:0;width:100%}
-  #feed{display:none}
-  #info{padding:.8em}
-  #prompt{font-size:1.05em}
-  #detail{font-size:.9em}
-  #played{height:65%}
-  #offer{flex-wrap:wrap;align-content:center}
-  #offer .card{width:44%;height:43%}
-  #hand{padding:1.5dvh 0 .5dvh;gap:3px}
-  #hand .card{max-height:15dvh}
-  .card .type{font-size:8px}
-  .card .cardName{font-size:clamp(10px,3.2vw,14px)}
-  .card .rank{font-size:14px}
-  #actions{gap:5px;flex-wrap:wrap;align-content:center}
-  #actions .btn{padding:.65em .8em;font-size:.96em}
-  #hand.dense .card .type{display:none}
-  #hand.dense .card .cardName{
-    writing-mode:vertical-rl;left:50%;right:auto;
-    transform:translateX(-50%);bottom:5%;
+@media(max-width:700px){
+  .brand small,.sideTag{display:none}
+  .person{width:100%;padding:3px 5px;gap:6px}
+  .stats{gap:6px}
+  .nameRow{gap:5px}
+  .smallbtn{padding:5px 7px}
+  #topbar{padding:0}
+  .equip{padding:1px 3px}
+  #fighters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fighter{flex-direction:column}
+  .heroText{padding:7px}
+  .heroText p{font-size:11px;line-height:1.35;margin:3px 0}
+  .heroText h2{font-size:19px;margin:0}
+  .heroText h2 small{font-size:10px}
+  .selectHead .title{font-size:clamp(29px,5.5vh,48px)}
+  .selectInner{height:100%;gap:8px}
+  .kicker{letter-spacing:.15em}
+  .selectFoot{gap:6px}
+  .selectFoot .action{padding:4px 6px}
+  #centerField{width:100%;grid-template-columns:.8fr 1.25fr 1fr}
+  .paperRow{gap:6px;height:39%}
+  .deck{height:39%}
+  #land{height:58%}
+  #hint{font-size:10px}
+  .action{font-size:13px}
+  #statusLine{font-size:13px;flex:1.15}
+  #controls{gap:5px}
+}
+@media(max-height:520px){
+  #game{
+    grid-template-rows:26px minmax(0,17fr) minmax(0,29fr)
+      minmax(0,17fr) minmax(0,27fr) 35px;
+    gap:2px;
   }
-  #hand.dense .card .picture{inset:18% 4% 47%}
+  .person{padding:2px 8px;gap:8px}
+  .pinfo{gap:2px;display:grid;grid-template-columns:auto 1fr;align-items:center}
+  .nameRow{grid-column:1}
+  .stats{grid-column:2;grid-row:1}
+  .equips{grid-column:1/-1}
+  .pname{font-size:15px}
+  .skillInfo{font-size:10px}
+  .paside{flex-direction:row;align-items:center;gap:8px}
+  .seal{width:16px}
+  .hiddenHand{display:none}
+  .brand small,.sideTag{display:none}
+  .smallbtn{font-size:11px;padding:3px 7px}
+  .deck{height:46%}
+  #lastAction{font-size:11px}
+  #land{height:65%}
+  #hint{font-size:10px;padding:2px 7px}
+  .paperRow{height:47%}
+  .selectInner{height:100%;gap:6px}
+  .selectHead .title{font-size:29px;margin:2px 0}
+  .kicker{font-size:10px}
+  .subtitle{display:none}
+  #fighters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .heroText{padding:5px 7px}
+  .heroText h2{font-size:17px}
+  .heroText p{font-size:10px;line-height:1.25;margin:3px 0}
+  .selectFoot{min-height:32px}
+  .selectFoot .action{min-height:32px;font-size:14px}
+  #enemySelect{padding:5px}
+  .panel{gap:7px;padding:12px;max-height:98%}
+  .panel h2{font-size:21px}
+  .choice{min-height:34px;padding:6px}
+  #statusLine small{display:none}
+  .action{font-size:13px}
 }
-@media(max-height:500px) and (orientation:landscape){
-  :root{--fs:clamp(10px,2.6dvh,13px)}
-  #menu{gap:1.5dvh;padding:2dvh}
-  #menu h1{font-size:7dvh}
-  #menu header p{display:none}
-  .roster{height:67dvh;width:91vw}
-  .hero{flex-direction:row}
-  .heroArt{width:42%;height:100%;flex:auto}
-  .heroInfo{width:60%;padding:.8em;align-self:center}
-  .heroInfo h2{font-size:1.7em}
-  .heroInfo p{font-size:.9em}
-  #game{grid-template-rows:8% 16% 27% 15% 23% 11%}
-  .playerInner{width:85%;gap:.8em}
-  .person h3{font-size:1.4em}
-  .person small{display:none}
-  .health{margin-top:.15em}
-  .hp{height:1em;width:.85em}
-  .equipment{flex-direction:row;gap:1em}
-  .seals{margin:0}
-  .seal{width:1em;height:1em}
-  .backRack{margin:0}
-  .backMini{height:1.2em;width:.9em}
-  #info{padding:.5em .8em}
-  #detail{line-height:1.35;margin-top:.2em}
-  #bellInfo{margin-top:.2em}
-  #actions .btn,.btn{padding:.4em .9em;min-height:0}
-  .card .cardName{font-size:clamp(10px,3dvh,15px)}
-  .card .rank{font-size:12px}
-  .card .type{font-size:8px}
+@media(max-width:390px) and (min-height:521px){
+  .portrait{height:78%}
+  .stats{font-size:10px;gap:4px}
+  .pname{font-size:16px}
+  .paside{max-width:76px}
+  .skillInfo{font-size:10px}
+  .equip{font-size:10px}
+  .brand{font-size:15px}
+  #roundInfo{font-size:11px}
+  .smallbtn{padding:4px 5px}
+  .heroText p{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{transition-duration:.01ms!important;
-  animation-duration:.01ms!important}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <section id="menu" class="screen">
-    <header>
-      <div class="eyebrow">甲寅年总理中学 · 校园对决</div>
-      <h1>铃响之前</h1>
-      <p>借走的是文具，算计的是人心。</p>
+  <div id="room">
+    <div id="table"></div>
+    <div id="light"></div>
+  </div>
+  <canvas id="dust"></canvas>
+  <canvas id="fx"></canvas>
+
+  <main id="game" hidden>
+    <header id="topbar">
+      <div class="brand">KYD · 放学别走<small>毕业纪念特别版</small></div>
+      <div id="roundInfo"></div>
+      <div class="toptools">
+        <button class="smallbtn" id="soundBtn">声音开</button>
+        <button class="smallbtn" id="logBtn">战报</button>
+        <button class="smallbtn" id="rulesBtn">规则</button>
+      </div>
     </header>
-    <div class="roster">
-      <button class="hero" id="pickYou">
-        <div class="heroArt" id="artYou"></div>
-        <div class="heroInfo">
-          <h2>右灏</h2>
-          <div class="eyebrow">橡筋狂徒 · 资源掠夺</div>
-          <p><b>顺手牵羊</b>　弃一张牌，夺取近桌对手的手牌或装备。</p>
-          <p><b>橡筋文件夹</b>　夺牌积攒橡筋，消耗橡筋追加点名。</p>
-          <span class="chooseHero">选择右灏 <span>进入教室 →</span></span>
+
+    <section id="enemy" class="person"></section>
+
+    <section id="arena">
+      <div id="centerField">
+        <div class="fieldSide" id="piles">
+          <div class="deck"></div>
+          <div class="pileText" id="pileCount"></div>
         </div>
-      </button>
-      <button class="hero old" id="pickOld">
-        <div class="heroArt" id="artOld"></div>
-        <div class="heroInfo">
-          <h2>十年老哥</h2>
-          <div class="eyebrow">百策军师 · 牌序控制</div>
-          <p><b>推演</b>　查看牌堆顶三张牌，留下两张，将一张放回顶端。</p>
-          <p><b>百策百中</b>　预测对方是否有请假，猜对摸牌并无视距离。</p>
-          <span class="chooseHero">选择老哥 <span>进入教室 →</span></span>
+        <div id="centerSpot">
+          <div id="land"></div>
+          <div id="lastAction">等待上课</div>
         </div>
-      </button>
-    </div>
-    <div class="menuFoot">
-      <button class="btn small" onclick="help()">查看规则</button>
-      <span class="muted">单人对战 · 离线可玩</span>
+        <div class="fieldSide" id="deskArea">
+          <div class="paperRow" id="papers"></div>
+          <div id="bellRule"></div>
+        </div>
+      </div>
+      <div id="hint" hidden></div>
+    </section>
+
+    <section id="player" class="person"></section>
+
+    <section id="handZone">
+      <div id="hand"></div>
+    </section>
+
+    <footer id="controls"></footer>
+  </main>
+
+  <section id="selection">
+    <div class="selectInner">
+      <div class="selectHead">
+        <div class="kicker">香港甲寅年总理中学 · 毕业纪念作品</div>
+        <div class="title">KYD · 放学别走</div>
+        <div class="subtitle">最后一节自习课，谁也别想安静毕业。</div>
+      </div>
+      <div id="fighters"></div>
+      <div class="selectFoot">
+        <button class="action" id="startRules">玩法说明</button>
+        <select id="enemySelect" aria-label="选择对手"></select>
+        <button class="action primary" id="startBtn">开始对战</button>
+      </div>
     </div>
   </section>
 
-  <main id="game" class="screen" hidden>
-    <div class="topbar">
-      <div class="brand">KYD · 铃响之前</div>
-      <div class="roundInfo">
-        <span id="round"></span><span id="phase"></span>
-      </div>
-      <div class="topActions">
-        <button class="btn small" id="audioBtn" onclick="toggleSound()">音效开</button>
-        <button class="btn small" onclick="history()">记录</button>
-        <button class="btn small" onclick="help()">规则</button>
-      </div>
-    </div>
-    <section id="enemy" class="player"></section>
-    <section id="table">
-      <div id="feed"></div>
-      <div id="stage">
-        <div id="stageMark">KYD</div>
-        <div id="played"></div>
-        <div id="offer" hidden></div>
-      </div>
-      <div id="info">
-        <div id="prompt"></div>
-        <div id="detail"></div>
-        <div id="bellInfo"></div>
-      </div>
-    </section>
-    <section id="self" class="player"></section>
-    <section id="hand"></section>
-    <nav id="actions"></nav>
-  </main>
-
-  <div id="toast"></div>
-  <div id="overlay" hidden>
-    <div class="dialog" role="dialog" aria-modal="true">
-      <h2 id="dialogTitle"></h2>
-      <div id="dialogBody"></div>
-      <div id="dialogButtons"></div>
+  <div id="promptOverlay" class="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true">
+      <h2 id="promptTitle"></h2>
+      <p id="promptText"></p>
+      <div id="choices"></div>
     </div>
   </div>
+
+  <div id="infoOverlay" class="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true">
+      <h2 id="infoTitle"></h2>
+      <div id="infoBody"></div>
+      <button id="closeInfo" class="action primary">知道了</button>
+    </div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="toast" hidden></div>
 </div>
+
 <script>
 "use strict";
 
-const $=id=>document.getElementById(id);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const random=a=>a[Math.floor(Math.random()*a.length)];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* =====================================================
+   KYD · 放学别走
+   所有游戏资源都由下方状态机真实管理
+   ===================================================== */
 
-/* ---------- 原创矢量人物 ---------- */
-function portrait(who){
-  const y=who==="you";
-  const ink="#101b2b";
-  const accent=y?"#6ce2ca":"#c7acff";
-  const coat=y?"#247b79":"#56437e";
-  const shade=y?"#15474e":"#302b51";
-  return `<svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"
-    preserveAspectRatio="xMidYMid meet">
-    <g fill="none" stroke="${accent}" opacity=".23">
-      <path d="M15 260L115 20M130 302L270 30M16 195L290 87M45 290L290 182"/>
-      <path d="M18 46H280V284H18Z" stroke-dasharray="8 8"/>
-      <path d="M20 240L245 15M52 302L286 68" stroke-width="2"/>
-    </g>
-    <path fill="${shade}" d="M20 320L45 250 106 219 197 220 260 254 290 320Z"/>
-    <path fill="${coat}" d="M5 320L46 247 101 225 139 261 155 320Z"/>
-    <path fill="${coat}" d="M155 320L174 254 195 224 257 248 295 320Z"/>
-    <path fill="#ebdbc1" d="M105 177L111 229 145 257 189 221 191 168Z"/>
-    <path fill="#b88172" d="M106 173L110 210 142 233 185 212 191 168Z"/>
-    <path fill="#e9e5da" d="M96 214L145 247 128 280 79 230Z"/>
-    <path fill="#f7f3e8" d="M192 211L145 247 165 277 211 229Z"/>
-    <path fill="${ink}" d="M137 246L154 246 162 261 154 272 164 320H130L140 270 131 260Z"/>
-    <path fill="${accent}" opacity=".7" d="M142 247L150 248 154 258 143 263Z"/>
-    <path fill="${ink}" d="M79 74L105 37 174 24 224 66 231 130 211 181 175 209 114 196 72 139Z"/>
-    <path fill="#d89f88" d="M83 122Q58 109 64 140Q68 163 91 164L99 148Z"/>
-    <path fill="#f1c7a8" d="M89 80L139 55 201 71 215 111 204 168 178 200 146 215 116 200 91 165 82 114Z"/>
-    <path fill="#d29b85" d="M89 86L107 104 105 154 123 186 151 213 119 201 91 166 82 112Z"/>
-    <path fill="#ffd9b9" d="M118 110L149 97 197 102 199 143 169 181 131 170Z"/>
-    ${y?
-    `<path fill="#142839" d="M65 142L48 86 71 91 55 53 96 66 97 28 126 44 169 9 164 38 221 19 205 50 247 57 219 78 233 111 202 91 194 71 160 100 162 72 117 113 118 83 90 110 84 143Z"/>
-    <path fill="#285061" d="M58 64L101 84 100 48 120 60 160 24 142 68 186 39 167 70 118 95 118 72 87 98Z"/>
-    <path fill="${accent}" opacity=".55" d="M82 62L111 75 104 55 128 63 154 36 134 73 116 83Z"/>
-    <path fill="#142839" d="M71 93L91 129 85 161 74 143Z"/>`
-    :
-    `<path fill="#191f34" d="M69 149L57 98Q46 27 117 25L163 17 210 39Q245 62 224 121L208 142 204 99 174 71 140 62 107 91 87 133Z"/>
-    <path fill="#343454" d="M60 95Q48 48 105 30L162 22 201 42 165 40 124 57 95 85Z"/>
-    <path fill="#514b73" d="M72 77Q75 42 127 34L161 29 112 55Z"/>
-    <path fill="#171e31" d="M87 81L97 106 89 148 74 125Z"/>
-    <path fill="none" stroke="#bda5df" stroke-width="3" opacity=".5"
-      d="M86 65Q125 17 191 42"/>`}
-    <g fill="none" stroke="#473336" stroke-width="5" stroke-linecap="round">
-      <path d="${y?"M105 121L128 116":"M105 119L130 120"}"/>
-      <path d="${y?"M161 114L187 120":"M162 119L188 116"}"/>
-    </g>
-    <g fill="#fff0d9">
-      <path d="M106 131Q118 123 134 132Q119 142 106 131Z"/>
-      <path d="M160 130Q177 122 190 130Q176 140 160 130Z"/>
-    </g>
-    <g fill="#20343e">
-      <ellipse cx="122" cy="131" rx="5" ry="6"/>
-      <ellipse cx="174" cy="130" rx="5" ry="6"/>
-    </g>
-    <g fill="#fff"><circle cx="124" cy="129" r="1.8"/><circle cx="176" cy="128" r="1.8"/></g>
-    <path d="M149 133L144 153 153 154" fill="none" stroke="#bb8675" stroke-width="2"/>
-    ${y?
-    `<path d="M128 172Q153 186 177 164Q150 173 128 172Z" fill="#9a514b"/>
-     <path d="M136 173Q155 177 170 168" stroke="#fff0dc" stroke-width="3" fill="none"/>`
-    :
-    `<g stroke="#2e3145" stroke-width="3.5" fill="#94c8d61a">
-       <rect x="99" y="120" width="39" height="26" rx="8"/>
-       <rect x="157" y="118" width="39" height="26" rx="8"/>
-       <path d="M138 128Q148 123 157 128M99 126L84 119M196 125L210 116" fill="none"/>
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r,ms));
+const rand = n => Math.floor(Math.random()*n);
+const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const delay = ms => wait(reduced ? Math.min(ms,80) : ms);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+
+const HEROES = [
+  {
+    name:"右灏", hp:4,
+    title:"橡皮筋之王",
+    color:"#be714f",
+    dark:"#553931",
+    skills:[
+      ["顺走了","每回合一次，黑色手牌可当顺手牵羊。"],
+      ["橡皮筋风暴","偷牌成功后，首次触发增加2行动点，本回合不限出杀。"]
+    ],
+    quote:"你的东西，先借我毕业再说！"
+  },
+  {
+    name:"十年老哥",hp:3,
+    title:"十年谋略家",
+    color:"#4e91a4",
+    dark:"#213b55",
+    skills:[
+      ["观星","回合开始观看牌堆顶三张，安排两张置顶，其余沉底。"],
+      ["百策百中","置顶的前两张花色相同，本回合增加1行动点。"]
+    ],
+    quote:"十年了，这三张牌我太熟了。"
+  },
+  {
+    name:"学霸",hp:3,
+    title:"判定委员会",
+    color:"#849b70",
+    dark:"#304538",
+    skills:[
+      ["标准答案","每轮一次，可用手牌替换任意一方的判定牌。"],
+      ["划重点","每回合首张成功生效的非延时锦囊结算后摸1张。"]
+    ],
+    quote:"根据评分标准，这个判定不成立。"
+  },
+  {
+    name:"摸鱼王",hp:4,
+    title:"自习课隐士",
+    color:"#aa819c",
+    dark:"#49354e",
+    skills:[
+      ["带薪摸鱼","主动跳过出牌阶段，额外摸2张并获得2条鱼干，上限4。"],
+      ["临时抱佛脚","消耗1条鱼干，可将任意手牌当杀或闪。"]
+    ],
+    quote:"不是没听课，只是在闭眼思考。"
+  }
+];
+
+/* =====================================================
+   矢量角色插画
+   ===================================================== */
+
+let svgSerial=0;
+
+function portrait(index){
+  const h=HEROES[index];
+  const id="portrait"+(++svgSerial);
+  const hair=[
+    "M48 91Q29 43 66 28L59 13L91 24L109 9L122 26L155 18L148 38Q177 54 148 93L140 62L117 48L111 68L87 48L73 67L59 67Z",
+    "M49 92Q24 46 66 32Q94 4 128 27Q168 38 150 95L137 73L135 47Q104 59 76 44L61 61Z",
+    "M46 92Q34 42 65 28Q108 3 145 34Q165 51 150 95L139 63L133 45L117 52L77 44L57 63Z",
+    "M43 96Q24 62 46 43L39 31L69 31L81 12L96 26L134 16L128 30L159 32L151 46Q175 66 147 96L140 62L121 54L108 71L103 51L78 67L74 51L56 72Z"
+  ][index];
+
+  const eyebrows=[
+    "M68 74L88 79M113 79L134 72",
+    "M68 75Q79 70 89 75M113 75Q123 70 134 75",
+    "M67 73L88 74M112 74L133 73",
+    "M68 75L87 76M113 76L132 75"
+  ][index];
+
+  const eyes=index===3?
+    `<path d="M70 87Q78 91 88 86M113 87Q123 91 131 86"
+      fill="none" stroke="#322e32" stroke-width="3.3" stroke-linecap="round"/>`:
+    `<g fill="#f7f1de">
+       <path d="M67 84Q79 77 91 84Q80 94 67 84Z"/>
+       <path d="M110 84Q123 77 135 84Q123 94 110 84Z"/>
      </g>
-     <path d="M101 124L124 122 103 132ZM161 121L185 121 162 130Z" fill="#ffffff66"/>
-     <path d="M132 171Q152 175 171 169" fill="none" stroke="#984e4d" stroke-width="2.5"/>`}
-    ${y?
-    `<g transform="rotate(-15 224 262)">
-      <path d="M164 202H263L267 314H162Z" fill="#193e45" stroke="#83cdbb" stroke-width="3"/>
-      <path d="M173 213H254V300H173Z" fill="#d2ae64"/>
-      <path d="M180 221H246V286H180Z" fill="#e9daba"/>
-      <path d="M187 236H233M187 244H238M187 252H227" stroke="#a0947f" stroke-width="2"/>
-      <path d="M206 197H235V217H206Z" fill="#36494e" stroke="#b7c2bd" stroke-width="3"/>
-      <g fill="none" stroke="#d54c45" stroke-width="3.2">
-       <path d="M161 230L265 248M160 238L263 255M162 249L265 263M162 257L265 273"/>
+     <g fill="#29383b">
+       <ellipse cx="${index===0?82:79}" cy="85" rx="4.5" ry="5.5"/>
+       <ellipse cx="${index===0?125:122}" cy="85" rx="4.5" ry="5.5"/>
+     </g>
+     <g fill="#fff"><circle cx="80" cy="83" r="1.3"/>
+       <circle cx="123" cy="83" r="1.3"/></g>`;
+
+  const mouth=[
+    "M82 109Q104 124 123 104Q106 116 82 109Z",
+    "M87 108Q101 114 115 107",
+    "M89 110L111 109",
+    "M87 109Q101 115 113 109"
+  ][index];
+
+  const props=[
+    `<g transform="translate(127 118) rotate(-17)">
+       <path d="M3 7L48 0L58 57L13 65Z" fill="#c99d54" stroke="#4b372d" stroke-width="2"/>
+       <path d="M8 11L47 5L54 52L15 59Z" fill="#efe5be"/>
+       <path d="M7 13L50 7L57 57L12 62Z" fill="#ce7944" opacity=".78"/>
+       <g fill="none" stroke-width="2.1">
+         <path d="M7 20L53 16M8 26L54 23M9 33L55 30" stroke="#f5db91"/>
+         <path d="M18 7L30 60M27 5L38 59M36 4L46 57" stroke="#804b3a"/>
+       </g>
+       <path d="M20 39L46 36L47 47L22 50Z" fill="#f4e9c5"/>
+     </g>`,
+    `<g transform="translate(29 129) rotate(-26)">
+       <path d="M20 69L9 12Q10 -3 19 0Q24 -11 32 3Q42 -7 47 7Q60 2 59 17L29 70Z"
+             fill="#e8e8d0" stroke="#45625b" stroke-width="2"/>
+       <path d="M25 67L19 7M25 67L32 6M25 67L46 10M25 67L55 18"
+             stroke="#65877b" stroke-width="1.5"/>
+       <path d="M23 60L27 84" stroke="#966638" stroke-width="6" stroke-linecap="round"/>
+     </g>`,
+    `<g transform="translate(129 130) rotate(11)">
+       <rect width="51" height="67" rx="3" fill="#e4ddbf" stroke="#5e735d" stroke-width="3"/>
+       <path d="M8 12H43M8 22H43M8 32H43M8 42H43M8 52H43"
+             stroke="#94a89a" stroke-width="1.6"/>
+       <path d="M14 29L23 38L40 17" fill="none" stroke="#b44338" stroke-width="4"/>
+       <path d="M15 54L42 48" stroke="#b44338" stroke-width="2"/>
+     </g>`,
+    `<g transform="translate(23 137) rotate(-13)">
+       <path d="M0 13Q27 -5 53 17L72 4L68 33L52 24Q23 48 0 13Z"
+         fill="#7bb2af" stroke="#284d50" stroke-width="2.5"/>
+       <path d="M22 7Q34 19 23 31" fill="none" stroke="#497875" stroke-width="2"/>
+       <circle cx="12" cy="13" r="3" fill="#1b363b"/>
+       <path d="M30 12L39 16L29 23" fill="#d9cd92"/>
+     </g>
+     <path d="M150 35Q168 28 176 40L158 52H176"
+        fill="none" stroke="#f3d9a0" stroke-width="5" stroke-linecap="round"/>`
+  ][index];
+
+  return `<svg viewBox="0 0 200 204" preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${id}bg" x2=".8" y2="1">
+        <stop stop-color="${h.color}"/>
+        <stop offset="1" stop-color="${h.dark}"/>
+      </linearGradient>
+      <linearGradient id="${id}skin" x2=".8" y2=".95">
+        <stop stop-color="#f7d4ab"/>
+        <stop offset="1" stop-color="#d79c74"/>
+      </linearGradient>
+      <linearGradient id="${id}coat" x2="1" y2="1">
+        <stop stop-color="#365a64"/>
+        <stop offset="1" stop-color="#10252e"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="204" fill="url(#${id}bg)"/>
+    <g opacity=".23" stroke="#fbe1a5" fill="none">
+      <path d="M-10 154L107 -6L209 73L68 214Z" stroke-width="2"/>
+      <path d="M-10 135L98 -9M20 214L203 22M149 212L210 124"/>
+      <path d="M8 53H192M8 161H192M32 7V197M166 7V197"/>
+      <circle cx="100" cy="91" r="77"/>
+      <circle cx="100" cy="91" r="82"/>
+    </g>
+    <g opacity=".35" fill="#f4e1ae">
+      <path d="M18 24L21 32L28 35L21 38L18 46L15 38L8 35L15 32Z"/>
+      <path d="M174 98L177 106L185 109L177 112L174 120L171 112L163 109L171 106Z"/>
+    </g>
+    <path d="M13 204Q13 158 47 145L78 133H124L156 145Q187 152 193 204Z"
+      fill="url(#${id}coat)" stroke="#14292f" stroke-width="3"/>
+    <path d="M78 111H123V150L101 177L78 150Z" fill="#d59872"/>
+    <path d="M78 134L100 151L122 134L143 147L123 204H77L57 147Z" fill="#e7e8dc"/>
+    <path d="M90 151L110 151L107 163L118 204H83L94 163Z" fill="${h.color}" stroke="#243f48" stroke-width="2"/>
+    <path d="M76 129L100 151L81 169L61 145ZM124 129L100 151L119 169L139 145Z"
+      fill="#f2efdd" stroke="#a6b3aa" stroke-width="1.6"/>
+    <path d="M61 139L39 153L59 165L46 175L71 204H87ZM139 139L161 153L141 165L154 175L129 204H113Z"
+      fill="#25434e" stroke="#49616a" stroke-width="2"/>
+    <g fill="#dfa67e" stroke="#935f4c" stroke-width="1.5">
+      <ellipse cx="51" cy="91" rx="10" ry="15"/>
+      <ellipse cx="149" cy="91" rx="10" ry="15"/>
+    </g>
+    <path d="M51 56Q54 26 100 26Q147 29 149 59L144 99Q140 123 106 136Q100 139 93 135Q60 122 55 102Z"
+      fill="url(#${id}skin)" stroke="#7e5645" stroke-width="2"/>
+    <path d="M55 69L63 98Q75 121 96 133Q57 121 54 97Z" fill="#ba8063" opacity=".46"/>
+    <g fill="#b96859" opacity=".25">
+      <ellipse cx="68" cy="98" rx="11" ry="4"/>
+      <ellipse cx="132" cy="98" rx="11" ry="4"/>
+    </g>
+    <path d="${hair}" fill="#202d34" stroke="#132127" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M53 53Q76 25 106 32L91 38L111 40L81 40L66 52Z"
+      fill="#43535a" opacity=".8"/>
+    <path d="${eyebrows}" fill="none" stroke="#3b302b" stroke-width="3.4" stroke-linecap="round"/>
+    ${eyes}
+    <path d="M101 85L97 98L103 99" fill="none" stroke="#b97e60" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="${mouth}" fill="${index===0?"#f4e4cb":"none"}" stroke="#76473b"
+       stroke-width="2.3" stroke-linecap="round"/>
+    ${index===1||index===2?`
+      <g fill="#c7eeef20" stroke="#263d40" stroke-width="${index===2?3:2}">
+        <rect x="61" y="73" width="34" height="23" rx="${index===1?11:5}"/>
+        <rect x="105" y="73" width="34" height="23" rx="${index===1?11:5}"/>
+        <path d="M95 81Q100 78 105 81M61 80L51 76M139 80L149 76"/>
       </g>
-      <path d="M162 276L265 219M161 287L265 230" stroke="#4079a0" stroke-width="3"/>
-    </g>
-    <path d="M153 297Q144 274 158 267L186 273 197 291 184 311Z" fill="#edbda0"/>`
-    :
-    `<g transform="translate(197 290) rotate(12)">
-      <path d="M0 0Q-118 -43 -98 -106Q-56 -137 13 -138Q78 -122 100 -68Z"
-        fill="#e4ddbe" stroke="#9f865b" stroke-width="2"/>
-      <path d="M0 0L-98 -106M0 0L-72 -121M0 0L-43 -132M0 0L-16 -138M0 0L13 -138M0 0L40 -130M0 0L66 -113M0 0L86 -92M0 0L100 -68"
-        stroke="#ac946d" stroke-width="2" fill="none"/>
-      <path d="M-84 -97Q-39 -63 0 -95Q51 -112 81 -74" fill="none" stroke="#485b59" stroke-width="5"/>
-      <path d="M-47 -82L-64 -103 -35 -89M24 -101L41 -118 38 -96" fill="#596f69"/>
-      <path d="M-4 2L6 2 11 30 -7 30Z" fill="#865638"/>
-    </g>
-    <path d="M175 289Q179 274 191 278L213 286 219 310 177 316Z" fill="#e6b397"/>`}
-    <path d="M18 316H280" stroke="${accent}" opacity=".5" stroke-width="2"/>
+      <path d="M65 83L74 76M109 83L118 76" stroke="#fff" opacity=".62" stroke-width="2"/>`:""}
+    ${index===3?`
+      <path d="M47 72Q36 18 100 18Q162 18 154 77" stroke="#343b4f" stroke-width="8" fill="none"/>
+      <rect x="38" y="68" width="19" height="37" rx="8" fill="#53677b" stroke="#272c3c" stroke-width="3"/>
+      <rect x="143" y="68" width="19" height="37" rx="8" fill="#53677b" stroke="#272c3c" stroke-width="3"/>`:""}
+    ${props}
+    <path d="M0 0H200V204H0Z" fill="none" stroke="#f2d597" stroke-width="3" opacity=".3"/>
   </svg>`;
 }
 
-$("artYou").innerHTML=portrait("you");
-$("artOld").innerHTML=portrait("old");
+function sealSVG(){
+  return `<svg viewBox="0 0 42 42">
+    <path d="M4 4H38V38H4Z" fill="#ae4e3c" stroke="#f4ad81" stroke-width="2"/>
+    <path d="M8 8H34V34H8Z" fill="none" stroke="#f2b790" stroke-width="1.2"/>
+    <g stroke="#f8d2a0" fill="none" stroke-width="2.2" stroke-linecap="square">
+      <path d="M14 12V29M14 21L20 13M15 20L20 29"/>
+      <path d="M23 13L26 19L30 13M26 19V24M23 27H30"/>
+    </g>
+  </svg>`;
+}
 
-/* ---------- 卡牌图案 ---------- */
-const illustrations={
-  call:`<g transform="rotate(-20 50 50)">
-    <path d="M14 20H85V88H14Z" fill="#d1b994"/>
-    <path d="M10 14H81V82H10Z" fill="#fff7de" stroke="#594839" stroke-width="3"/>
-    <path d="M22 31H64M22 42H68M22 53H50M22 64H43" stroke="#9b8a72" stroke-width="3"/>
-    <path d="M51 72L67 53 79 60 64 80 48 84Z" fill="#bc4d3c"/>
-    <path d="M67 53L83 29 94 36 79 60Z" fill="#d85c42"/>
-    <path d="M48 84L51 72 64 80Z" fill="#d6b17a"/>
-    <path d="M47 85L50 78 55 83Z" fill="#343637"/>
-  </g>
-  <path d="M16 57L30 71 61 30" stroke="#b12e28" stroke-width="7" fill="none"/>`,
-  dodge:`<path d="M13 26L75 10 91 74 28 91Z" fill="#d8e1df" stroke="#3d637b" stroke-width="3"/>
-    <path d="M22 34L67 22M26 45L71 33M30 56L62 48" stroke="#7393a4" stroke-width="3"/>
-    <path d="M5 63L46 47 96 49 53 65 50 85 38 68Z" fill="#f6fbf8" stroke="#3d637b" stroke-width="2"/>
-    <path d="M38 68L96 49 50 85 53 65Z" fill="#80b5cb"/>
-    <path d="M5 84H27M2 74H17" stroke="#4187a6" stroke-width="4"/>`,
-  candy:`<g transform="rotate(-27 50 50)">
-    <path d="M30 39L4 22 10 48 3 73 31 61M69 39L94 24 88 48 96 75 69 60"
-      fill="#db8175" stroke="#9e4d4d" stroke-width="2"/>
-    <rect x="23" y="27" width="54" height="46" rx="19" fill="#f8e5bb" stroke="#b56d56" stroke-width="3"/>
-    <path d="M32 31L45 70M47 28L60 70M62 30L72 58" stroke="#da6b67" stroke-width="8"/>
-    <path d="M29 41Q41 27 63 35" stroke="#fff5da" stroke-width="5" fill="none"/>
-    </g>
-    <path d="M18 10V26M10 18H26M77 73V89M69 81H85" stroke="#cda146" stroke-width="3"/>`,
-  deny:`<path d="M22 11H74L85 24V86H22Z" fill="#ede0c6" stroke="#765582" stroke-width="3"/>
-    <path d="M74 11V25H85M32 36H75M32 46H67M32 56H70M32 66H57" stroke="#a889af" stroke-width="3" fill="none"/>
-    <g transform="rotate(-20 50 50)">
-    <rect x="8" y="34" width="84" height="35" rx="3" fill="#f4dbcb" stroke="#9f3b4c" stroke-width="4"/>
-    <path d="M20 43L36 60M36 43L20 60M42 43L58 60M58 43L42 60M64 43L80 60M80 43L64 60"
-      stroke="#b64b59" stroke-width="5"/></g>`,
-  steal:`<path d="M6 59L32 44 49 48 62 35 72 41 54 65 33 79 6 77Z" fill="#d39d78" stroke="#885d46" stroke-width="2"/>
-    <g transform="rotate(24 67 39)">
-    <rect x="48" y="10" width="36" height="56" rx="4" fill="#466e7f" stroke="#274251" stroke-width="3"/>
-    <path d="M54 18H78V59H54Z" fill="none" stroke="#c6a868" stroke-width="2"/>
-    <path d="M66 23L75 39 66 54 57 39Z" fill="#c6a868"/>
-    </g>
-    <path d="M26 63Q44 46 57 52Q64 57 56 63L40 72" fill="#e8bb96" stroke="#a96e4f" stroke-width="2"/>
-    <path d="M8 32H31M15 21H38" stroke="#8b659d" stroke-width="4"/>`,
-  remove:`<g transform="rotate(-12 50 50)">
-    <rect x="15" y="15" width="70" height="66" rx="5" fill="#aebac1" stroke="#495966" stroke-width="3"/>
-    <path d="M20 24H80V47H20ZM20 52H80V75H20Z" fill="#6b828f"/>
-    <path d="M39 33H61M39 61H61" stroke="#dce5e1" stroke-width="5"/>
-    </g>
-    <path d="M65 8L47 36 61 40 33 86 80 43 67 39 88 14Z" fill="#e6b44e" stroke="#9b6b32" stroke-width="2"/>`,
-  draw:`<path d="M8 35L48 19 92 36 50 55Z" fill="#d9b778" stroke="#8a673a" stroke-width="3"/>
-    <path d="M8 35V71L50 91 92 72V36L50 55Z" fill="#b88e55" stroke="#8a673a" stroke-width="3"/>
-    <path d="M50 55V91M8 35L2 49 42 69 50 55 60 68 98 48 92 36" fill="#e9ce96" stroke="#9b7443" stroke-width="2"/>
-    <g transform="rotate(-14 47 30)">
-    <rect x="23" y="8" width="33" height="39" fill="#e8eee3" stroke="#427174" stroke-width="2"/>
-    <path d="M30 19H50M30 26H46" stroke="#7f9e91" stroke-width="3"/>
-    </g>
-    <path d="M62 46L69 7 79 10 71 49Z" fill="#c76548"/>`,
-  extra:`<path d="M20 20H80V79H20Z" fill="#f1e2bd" stroke="#8a643b" stroke-width="3"/>
-    <path d="M13 13H87V25H13ZM13 75H87V87H13Z" fill="#a9753c"/>
-    <path d="M27 25Q29 43 50 50Q71 43 73 25M27 75Q29 57 50 50Q71 57 73 75"
-      fill="#cbe4dd" stroke="#486f73" stroke-width="3"/>
-    <path d="M33 32H67L50 47ZM34 70L50 57 66 70Z" fill="#d9a43a"/>
-    <path d="M78 3V24M67 13H89" stroke="#ab4d47" stroke-width="5"/>`,
-  horn:`<g transform="rotate(-20 50 50)">
-    <path d="M17 40H39L79 17V79L39 58H17Z" fill="#d6a345" stroke="#754c30" stroke-width="3"/>
-    <path d="M17 40H39V58H17Z" fill="#58768a"/>
-    <path d="M28 59L34 82 48 79 42 60Z" fill="#465663" stroke="#263f4a" stroke-width="3"/>
-    <ellipse cx="79" cy="48" rx="10" ry="31" fill="#774e35"/>
-    <ellipse cx="80" cy="48" rx="5" ry="20" fill="#b98543"/>
-    <path d="M94 28Q102 48 94 68" stroke="#bd8534" stroke-width="3" fill="none"/>
-    </g>`,
-  bag:`<path d="M34 29V20Q34 9 50 9Q66 9 66 20V29" fill="none" stroke="#364d5b" stroke-width="7"/>
-    <rect x="15" y="23" width="70" height="67" rx="17" fill="#456477" stroke="#233f50" stroke-width="3"/>
-    <path d="M21 42Q50 55 79 42V30H21Z" fill="#6494a2"/>
-    <rect x="25" y="56" width="50" height="25" rx="6" fill="#2f4e5c" stroke="#98b4ba" stroke-width="2"/>
-    <path d="M31 63H70" stroke="#d0aa67" stroke-width="3"/>
-    <path d="M45 30H55V45H45Z" fill="#d0aa67"/>
-    <path d="M17 34Q8 43 10 74M83 34Q92 43 90 74" stroke="#9e794b" stroke-width="4" fill="none"/>`
+/* =====================================================
+   卡牌资料与原创矢量图案
+   ===================================================== */
+
+const DATA={
+  "杀":{type:"basic",label:"基本 · 进攻",count:22,
+    desc:"对攻击范围内的对手造成1点伤害。通常每回合限一次，可用闪响应。"},
+  "闪":{type:"basic",label:"基本 · 响应",count:15,
+    desc:"受到杀的攻击时打出，抵消本次攻击。"},
+  "桃":{type:"basic",label:"基本 · 回复",count:8,
+    desc:"回复1点体力，亦可在濒死时自救。"},
+  "酒":{type:"basic",label:"基本 · 蓄力",count:5,
+    desc:"每回合一次，使下一张杀的伤害增加1；濒死时也能用于自救。"},
+  "顺手牵羊":{type:"trick",label:"锦囊 · 获取",count:7,
+    desc:"距离1以内，取得对手的一张手牌、装备或判定区牌。"},
+  "过河拆桥":{type:"trick",label:"锦囊 · 控制",count:7,
+    desc:"弃置对手的一张手牌、装备或判定区牌，不受距离限制。"},
+  "无中生有":{type:"trick",label:"锦囊 · 补给",count:5,
+    desc:"从牌堆摸两张牌。"},
+  "决斗":{type:"trick",label:"锦囊 · 交锋",count:5,
+    desc:"从目标开始，双方轮流打出杀，首先无法响应的一方受到1点伤害。"},
+  "乐不思蜀":{type:"trick",label:"延时 · 判定",count:4,
+    desc:"置于对手判定区。其回合开始时判定，非红桃则跳过出牌阶段。"},
+  "无懈可击":{type:"trick",label:"锦囊 · 响应",count:7,
+    desc:"抵消锦囊的效果，也能抵消对方的无懈可击。"},
+  "诸葛连弩":{type:"gear",label:"装备 · 武器",count:3,slot:"weapon",
+    desc:"攻击范围2，解除每回合出杀次数限制，但仍需行动点。"},
+  "防具":{type:"gear",label:"装备 · 防御",count:4,slot:"armor",
+    desc:"每次受到杀时先判定，红色判定视为自动打出一张闪。"},
+  "距离马":{type:"gear",label:"装备 · 距离",count:4,slot:"horse",
+    desc:"使对手计算至你的距离增加1。"}
 };
+const SUITS=["♠","♥","♣","♦"];
+const SUIT_NAME=["黑桃","红桃","梅花","方块"];
+const RANK=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 
-function art(type){
+function cardArt(name){
+  const red="#b94c3f", ink="#274b49", gold="#b78743";
+  const art={
+    "杀":`
+      <path d="M12 78L76 12L91 8L87 24L25 87Z" fill="#465b60"/>
+      <path d="M15 76L78 15L83 17L22 83Z" fill="#e2b158"/>
+      <path d="M9 85L15 76L22 83L12 91Z" fill="#a48159"/>
+      <path d="M14 88L9 92L12 85Z" fill="#273739"/>
+      <path d="M70 20L80 30L86 24L76 14Z" fill="${red}"/>
+      <path d="M18 43Q48 40 71 5M25 92Q66 74 91 42M49 90L86 53"
+       fill="none" stroke="${red}" stroke-width="3"/>
+      <path d="M21 30L31 18L37 25L32 38Z" fill="${red}" opacity=".6"/>`,
+    "闪":`
+      <path d="M47 5L18 55L43 51L30 95L80 37L55 39L76 5Z"
+        fill="#cda048" stroke="#726338" stroke-width="2"/>
+      <path d="M57 13L31 47L49 44L41 78L66 45L49 48Z" fill="#fff0bd"/>
+      <path d="M10 34Q29 14 41 16M61 85Q79 82 93 59M7 65L25 63"
+        fill="none" stroke="#528881" stroke-width="3"/>`,
+    "桃":`
+      <path d="M49 31Q25 13 14 36Q1 59 30 79L51 94L73 76Q98 54 84 34Q73 18 49 31Z"
+        fill="#d87969" stroke="#a9483e" stroke-width="2"/>
+      <path d="M48 33Q31 48 46 82Q53 88 51 90" fill="none" stroke="#f3b491" stroke-width="5"/>
+      <path d="M52 29Q50 15 63 6" stroke="#6b6239" stroke-width="4" fill="none"/>
+      <path d="M53 24Q29 -2 15 10Q23 29 53 24Z" fill="#498469"/>
+      <path d="M58 23Q76 5 91 14Q80 31 58 23Z" fill="#759458"/>
+      <ellipse cx="29" cy="42" rx="7" ry="10" transform="rotate(25 29 42)" fill="#f7c5a6"/>`,
+    "酒":`
+      <path d="M35 8H65V21L61 27Q86 40 82 67L74 88H26L18 67Q15 40 39 27L35 21Z"
+        fill="#9e5c3d" stroke="#563d32" stroke-width="2"/>
+      <path d="M31 13H69V22H31Z" fill="${red}"/>
+      <path d="M25 45Q50 39 75 45V70Q50 77 25 70Z" fill="#e7d9ad"/>
+      <path d="M50 43L64 57L50 71L36 57Z" fill="#a74235"/>
+      <path d="M42 57L48 64L59 50" fill="none" stroke="#f3d7a7" stroke-width="3"/>
+      <path d="M34 33Q17 47 27 70" fill="none" stroke="#d79f67" stroke-width="4"/>`,
+    "顺手牵羊":`
+      <g fill="#e5e0c8" stroke="#64756c" stroke-width="2">
+        <circle cx="39" cy="46" r="19"/><circle cx="57" cy="42" r="19"/>
+        <circle cx="66" cy="57" r="16"/><circle cx="41" cy="62" r="19"/>
+      </g>
+      <path d="M23 72V87M55 75V89" stroke="#504634" stroke-width="6"/>
+      <path d="M67 34Q90 24 90 50Q89 67 74 66Q63 62 64 49Z" fill="#a78050"/>
+      <path d="M67 40Q48 29 61 20Q75 16 76 32" fill="none" stroke="#806341" stroke-width="5"/>
+      <circle cx="80" cy="45" r="3" fill="#263e3a"/>
+      <path d="M4 8Q35 13 38 41Q14 39 20 53Q34 67 54 45"
+        fill="none" stroke="${red}" stroke-width="3" stroke-dasharray="5 3"/>
+      <path d="M3 9L13 5L9 17Z" fill="${red}"/>`,
+    "过河拆桥":`
+      <path d="M2 66Q16 55 29 66T56 66T84 66T110 66V94H0Z" fill="#548b89" opacity=".75"/>
+      <path d="M1 80Q15 70 29 80T57 80T85 80T110 80" fill="none" stroke="#d9e0c9" stroke-width="3"/>
+      <path d="M5 50L40 32L48 42L13 63ZM59 34L93 50L85 63L53 46Z"
+        fill="#a97544" stroke="#644c35" stroke-width="2"/>
+      <path d="M12 49V77M28 40V65M72 42V68M87 52V78" stroke="#765234" stroke-width="5"/>
+      <path d="M45 10L35 26L50 30L47 47L65 25L53 21L61 7Z" fill="${red}"/>
+      <path d="M44 57L50 70L55 60" fill="#9e6f41"/>`,
+    "无中生有":`
+      <g transform="rotate(-20 37 50)">
+        <rect x="14" y="21" width="44" height="61" rx="4" fill="#749598" stroke="${ink}" stroke-width="2"/>
+        <path d="M20 28H52V75H20Z" fill="none" stroke="#e8d39b" stroke-width="2"/>
+      </g>
+      <g transform="rotate(18 63 50)">
+        <rect x="42" y="17" width="42" height="62" rx="4" fill="#e7ce8e" stroke="#896b3e" stroke-width="2"/>
+        <path d="M48 24H78V71H48Z" fill="none" stroke="#a1743e" stroke-width="2"/>
+        <path d="M63 31L67 43L77 48L67 52L63 65L59 52L49 48L59 43Z" fill="${red}"/>
+      </g>
+      <path d="M21 4L24 12L32 15L24 18L21 26L18 18L10 15L18 12Z" fill="${gold}"/>`,
+    "决斗":`
+      <path d="M12 11L82 79L73 88L4 19Z" fill="#b65c45" stroke="#6c4639" stroke-width="2"/>
+      <path d="M85 9L17 78L26 87L95 17Z" fill="#497e81" stroke="#294d4e" stroke-width="2"/>
+      <path d="M12 11L4 19L1 4ZM85 9L95 17L97 2Z" fill="#5e5842"/>
+      <path d="M49 27L54 41L71 37L60 50L72 64L55 59L49 75L44 60L28 65L38 50L28 36L44 41Z"
+        fill="#efd49a" stroke="${gold}" stroke-width="2"/>
+      <path d="M49 40L54 49L49 59L44 49Z" fill="${red}"/>`,
+    "乐不思蜀":`
+      <path d="M18 23H82V83H18Z" fill="#789486" stroke="${ink}" stroke-width="3"/>
+      <path d="M25 30H75V76H25Z" fill="#d3e0c4"/>
+      <path d="M29 69L47 50L58 61L68 48L75 57V76H25Z" fill="#5f927e"/>
+      <circle cx="41" cy="42" r="7" fill="#d4a04e"/>
+      <path d="M43 16L60 9L78 18L62 29Z" fill="${red}"/>
+      <path d="M69 5L85 1V26L69 33V15L56 20V41Q44 52 39 42Q36 34 51 32V10Z" fill="#4d6873"/>`,
+    "无懈可击":`
+      <path d="M50 8L86 22L81 60Q74 80 50 94Q26 80 19 60L14 22Z"
+         fill="#416d75" stroke="#28484e" stroke-width="3"/>
+      <path d="M50 17L77 28L73 57Q66 74 50 83Q34 74 27 57L23 28Z"
+         fill="none" stroke="#c9c9a3" stroke-width="3"/>
+      <path d="M33 48L45 62L69 34" fill="none" stroke="#ead59f" stroke-width="7" stroke-linecap="round"/>`,
+    "诸葛连弩":`
+      <g transform="rotate(-13 50 50)">
+        <rect x="21" y="14" width="59" height="76" rx="5" fill="#a97442" stroke="#564636" stroke-width="2"/>
+        <rect x="27" y="19" width="48" height="65" fill="#e9dfb8"/>
+        <path d="M28 18H77V85H28Z" fill="#c27d45" opacity=".77"/>
+        <rect x="32" y="28" width="38" height="18" fill="#e9d8aa"/>
+        <path d="M27 49H78M27 55H78M27 61H78M27 67H78" stroke="#f3d477" stroke-width="3"/>
+        <path d="M36 16V87M46 16V87M56 16V87M66 16V87" stroke="#825038" stroke-width="2"/>
+      </g>
+      <path d="M6 18L17 30M86 72L97 65M85 22L94 12" stroke="${red}" stroke-width="3"/>`,
+    "防具":`
+      <path d="M25 18L42 9L50 23L58 9L75 18L92 40L77 51L70 41L74 88H26L30 41L23 51L8 40Z"
+        fill="#4c7882" stroke="#25484f" stroke-width="2"/>
+      <path d="M42 10L50 23L58 10L66 22L55 39H45L34 22Z" fill="#e4e1c5"/>
+      <path d="M50 23V86M31 49H41V61H31M59 49H69V61H59" fill="none" stroke="#cfcea9" stroke-width="2"/>
+      <path d="M50 39L61 45L59 61L50 70L41 61L39 45Z" fill="${gold}"/>`,
+    "距离马":`
+      <g fill="none" stroke="#355957" stroke-width="3">
+        <circle cx="24" cy="70" r="19"/><circle cx="77" cy="70" r="19"/>
+        <path d="M24 70L42 37L54 70H24L67 39L77 70M42 37H67L61 20H77M42 37L37 25H26"/>
+      </g>
+      <path d="M24 23H43V29H24ZM65 17H81V23H65Z" fill="#b56545"/>
+      <circle cx="54" cy="70" r="6" fill="#b58a45"/>
+      <path d="M1 29H24M3 39H18M7 49H14" stroke="${red}" stroke-width="3"/>`
+  };
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M7 54L23 18 72 8 94 46 75 87 25 91Z" fill="#a58c6212"/>
-    ${illustrations[type]||""}
+    <g opacity=".13" fill="none" stroke="#6e795d" stroke-width="1.2">
+      <circle cx="50" cy="50" r="43"/>
+      <path d="M50 2L98 50L50 98L2 50Z"/>
+      <path d="M8 50H92M50 8V92"/>
+    </g>
+    <g stroke-linejoin="round" stroke-linecap="round">${art[name]||""}</g>
   </svg>`;
 }
 
-/* ---------- 牌库定义 ---------- */
-const C={
- call:{name:"点名",kind:"基本",css:"attack",n:20,
-  text:"对射程内的对手造成1点伤害。对手可以打出请假抵消。"},
- dodge:{name:"请假",kind:"基本",css:"defense",n:14,
-  text:"受到点名时打出，抵消这次点名。"},
- candy:{name:"奶糖",kind:"基本",css:"",n:7,
-  text:"恢复1点专注力。也能在濒危时用于抢救。"},
- deny:{name:"驳回",kind:"锦囊",css:"trick",n:8,
-  text:"响应锦囊或驳回，抵消其效果。"},
- steal:{name:"借用",kind:"锦囊",css:"trick",n:5,
-  text:"近桌限定。夺取对方一张随机手牌，或一件指定装备。"},
- remove:{name:"清柜",kind:"锦囊",css:"trick",n:5,
-  text:"无视距离，弃置对方一张随机手牌或指定装备。"},
- draw:{name:"补给",kind:"锦囊",css:"trick",n:5,
-  text:"从真实牌堆摸两张牌。"},
- extra:{name:"加时",kind:"锦囊",css:"trick",n:4,
-  text:"摸一张牌，本回合额外获得一次基础点名次数。"},
- horn:{name:"扩音器",kind:"装备",css:"equipCard",n:3,
-  text:"装备后，点名射程由1变为2。"},
- bag:{name:"硬壳包",kind:"装备",css:"equipCard",n:3,
-  text:"受到伤害时自动抵消1点伤害，随后弃置。"}
-};
-
-function cardHTML(c,cls=""){
-  let d=C[c.t];
-  return `<button class="card ${d.css} ${cls}" data-id="${c.id}"
-    aria-label="${d.name}，铃值${c.v}，${d.text}">
-    <span class="rank">${c.v}</span>
-    <span class="type">${d.kind}</span>
-    <span class="picture">${art(c.t)}</span>
-    <span class="cardName">${d.name}</span>
-  </button>`;
+function redCard(c){return c.suit===1||c.suit===3}
+function cardText(c){return `${SUITS[c.suit]}${RANK[c.rank]} ${c.name}`}
+function printed(c,name=c.name){
+  return {...c,name};
+}
+function cardFace(c,w,h){
+  const d=DATA[c.name];
+  const nameSize=Math.max(7,Math.min(w*.24,w*.67/c.name.length));
+  return `<div class="rank ${redCard(c)?"red":""}"
+    style="--rank:${Math.max(8,w*.16)}px">${RANK[c.rank]}<span>${SUITS[c.suit]}</span></div>
+    <div class="cardname" style="--name:${nameSize}px">${c.name}</div>
+    <div class="sideName" style="--side:${Math.max(8,Math.min(13,w*.13))}px">${c.name}</div>
+    <div class="art">${cardArt(c.name)}</div>
+    <div class="cardtype" style="--type:${Math.max(7,w*.098)}px">${d.label}</div>`;
 }
 
-/* ---------- 音效 ---------- */
-let sound=true,ctx=null;
-function audioInit(){
+function createCard(c,w,h,button=false){
+  const el=document.createElement(button?"button":"div");
+  el.className="card "+DATA[c.name].type;
+  el.style.setProperty("--cw",w+"px");
+  el.style.setProperty("--ch",h+"px");
+  el.innerHTML=cardFace(c,w,h);
+  el.setAttribute("aria-label",cardText(c));
+  el.title=cardText(c)+"："+DATA[c.name].desc;
+  return el;
+}
+
+/* =====================================================
+   音效、粒子、镜头与动态反馈
+   ===================================================== */
+
+let audio=null;
+let soundOn=true;
+
+function unlockSound(){
+  if(!soundOn)return;
   try{
-    if(!ctx){
-      const AC=window.AudioContext||window.webkitAudioContext;
-      if(AC)ctx=new AC();
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==="suspended")audio.resume().catch(()=>{});
+  }catch(e){}
+}
+
+function tone(from,to,time,type="sine",volume=.05,offset=0){
+  if(!audio||!soundOn)return;
+  try{
+    const t=audio.currentTime+offset;
+    const oscillator=audio.createOscillator();
+    const gain=audio.createGain();
+    oscillator.type=type;
+    oscillator.frequency.setValueAtTime(from,t);
+    oscillator.frequency.exponentialRampToValueAtTime(Math.max(10,to),t+time);
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime(volume,t+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+time);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(t);
+    oscillator.stop(t+time+.02);
+  }catch(e){}
+}
+
+function sfx(type){
+  if(type==="click")tone(650,850,.09,"sine",.025);
+  if(type==="draw")tone(330,660,.12,"triangle",.035);
+  if(type==="slam"){
+    tone(160,43,.26,"triangle",.13);
+    tone(460,110,.105,"sawtooth",.024);
+  }
+  if(type==="hurt"){
+    tone(180,45,.34,"sawtooth",.06);
+    tone(80,28,.4,"sine",.1);
+  }
+  if(type==="heal"){
+    tone(440,440,.32,"sine",.05);
+    tone(660,660,.35,"sine",.04,.1);
+  }
+  if(type==="skill"){
+    [392,523.25,659.25].forEach((n,i)=>tone(n,n,.32,"triangle",.04,i*.065));
+  }
+  if(type==="bell"){
+    tone(880,880,.7,"sine",.055);
+    tone(1320,1320,.68,"sine",.02,.03);
+  }
+  if(type==="win"){
+    [392,523.25,659.25,784,1046.5].forEach((n,i)=>tone(n,n,.65,"triangle",.055,i*.13));
+  }
+}
+
+const dustCanvas=$("dust"),fxCanvas=$("fx");
+const dustCtx=dustCanvas.getContext("2d"),fxCtx=fxCanvas.getContext("2d");
+let CW=0,CH=0,DPR=1;
+let particles=[],rings=[];
+const motes=Array.from({length:57},()=>({
+  x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,
+  speed:.000025+Math.random()*.00008,phase:Math.random()*6.28
+}));
+
+function sizeCanvas(){
+  CW=$("app").clientWidth;
+  CH=$("app").clientHeight;
+  DPR=Math.min(devicePixelRatio||1,2);
+  for(const c of [dustCanvas,fxCanvas]){
+    c.width=Math.floor(CW*DPR);
+    c.height=Math.floor(CH*DPR);
+    c.getContext("2d").setTransform(DPR,0,0,DPR,0,0);
+  }
+}
+
+function burst(x,y,color="#f3d285",count=22){
+  if(reduced)return;
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,s=1+Math.random()*5;
+    particles.push({
+      x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.7,
+      life:1,size:1+Math.random()*3,color
+    });
+  }
+  rings.push({x,y,r:8,life:1,color});
+}
+
+let lastFrame=0;
+function frame(t){
+  const dt=clamp((t-lastFrame)/16.67,.2,2.5);
+  lastFrame=t;
+  dustCtx.clearRect(0,0,CW,CH);
+  if(!reduced){
+    for(const m of motes){
+      m.y-=m.speed*dt;
+      if(m.y<0)m.y=1;
+      const alpha=.12+.11*Math.sin(t*.001+m.phase);
+      dustCtx.fillStyle=`rgba(245,224,160,${alpha})`;
+      dustCtx.beginPath();
+      dustCtx.arc(m.x*CW+Math.sin(t*.0005+m.phase)*9,m.y*CH,m.r,0,Math.PI*2);
+      dustCtx.fill();
     }
-    if(ctx&&ctx.state==="suspended")ctx.resume();
-  }catch(e){}
-}
-function tone(freq,dur=.12,vol=.06,to=0,type="sine"){
-  if(!sound||!ctx)return;
-  try{
-    const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
-    o.type=type;o.frequency.setValueAtTime(freq,t);
-    if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
-    g.gain.setValueAtTime(vol,t);
-    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g);g.connect(ctx.destination);
-    o.start();o.stop(t+dur);
-  }catch(e){}
-}
-function sfx(name){
-  if(name==="pick")tone(620,.07,.035,880);
-  if(name==="slam"){
-    tone(160,.18,.16,42,"triangle");
-    tone(420,.075,.04,110,"square");
   }
-  if(name==="hit")tone(130,.28,.13,31,"sawtooth");
-  if(name==="heal")tone(440,.3,.07,880);
-  if(name==="bell"){
-    tone(980,.55,.08,920);
-    tone(1470,.6,.035,1400);
+  fxCtx.clearRect(0,0,CW,CH);
+  for(const p of particles){
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    p.vy+=.08*dt;p.life-=.027*dt;
+    fxCtx.globalAlpha=Math.max(0,p.life);
+    fxCtx.fillStyle=p.color;
+    fxCtx.fillRect(p.x,p.y,p.size,p.size*1.5);
   }
-}
-function toggleSound(){
-  sound=!sound;audioInit();
-  $("audioBtn").textContent=sound?"音效开":"音效关";
-  if(sound)sfx("pick");
+  particles=particles.filter(p=>p.life>0);
+  for(const r of rings){
+    r.r+=4.7*dt;r.life-=.04*dt;
+    fxCtx.globalAlpha=Math.max(0,r.life*.8);
+    fxCtx.strokeStyle=r.color;
+    fxCtx.lineWidth=2;
+    fxCtx.beginPath();
+    fxCtx.ellipse(r.x,r.y,r.r,r.r*.55,0,0,Math.PI*2);
+    fxCtx.stroke();
+  }
+  rings=rings.filter(r=>r.life>0);
+  fxCtx.globalAlpha=1;
+  requestAnimationFrame(frame);
 }
 
-/* ---------- 状态与牌库 ---------- */
+function animate(el,keys,options){
+  if(!el||!el.animate||reduced)return null;
+  try{return el.animate(keys,options)}catch(e){return null}
+}
+
+let toastTimer=0;
+function toast(text){
+  clearTimeout(toastTimer);
+  $("toast").textContent=text;
+  $("toast").hidden=false;
+  toastTimer=setTimeout(()=>$("toast").hidden=true,1800);
+}
+
+let bannerAnimation=null;
+async function banner(title,sub="",duration=850){
+  const el=$("banner");
+  if(bannerAnimation)bannerAnimation.cancel();
+  el.innerHTML=title+(sub?`<small>${sub}</small>`:"");
+  if(reduced){
+    el.style.opacity="1";
+    await wait(220);
+    el.style.opacity="0";return;
+  }
+  bannerAnimation=animate(el,[
+    {opacity:0,transform:"translate(-50%,-40%) scale(.67)"},
+    {opacity:1,transform:"translate(-50%,-50%) scale(1.06)",offset:.2},
+    {opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.72},
+    {opacity:0,transform:"translate(-50%,-62%) scale(1.03)"}
+  ],{duration,easing:"ease-out"});
+  await wait(duration);
+}
+
+function popupNumber(p,amount,heal=false){
+  const el=document.createElement("div");
+  el.className="damage";
+  el.textContent=(heal?"+":"−")+amount;
+  if(heal){
+    el.style.color="#9df3bf";
+    el.style.webkitTextStroke="1px #286148";
+  }
+  const r=$(p.id===0?"player":"enemy").getBoundingClientRect();
+  el.style.left=(r.left+r.width*.48)+"px";
+  el.style.top=(r.top+r.height*.4)+"px";
+  $("app").appendChild(el);
+  const a=animate(el,[
+    {opacity:0,transform:"scale(.4)"},
+    {opacity:1,transform:"translateY(-12px) scale(1.35)",offset:.2},
+    {opacity:1,transform:"translateY(-28px) scale(1)",offset:.6},
+    {opacity:0,transform:"translateY(-65px) scale(.9)"}
+  ],{duration:950,easing:"ease-out"});
+  setTimeout(()=>el.remove(),a?960:400);
+  burst(r.left+r.width*.5,r.top+r.height*.5,heal?"#91edbe":"#f07b62",28);
+}
+
+let lastCard=null;
+
+function renderLand(){
+  const land=$("land");
+  land.innerHTML="";
+  if(lastCard){
+    const w=land.clientWidth,h=land.clientHeight;
+    if(w&&h)land.appendChild(createCard(lastCard,w,h));
+  }
+}
+
+async function playVisual(p,c,caption,src=null){
+  const land=$("land");
+  const end=land.getBoundingClientRect();
+  const start=src||$(p.id===0?"player":"enemy").getBoundingClientRect();
+  const w=land.clientWidth,h=land.clientHeight;
+  if(!w||!h)return;
+  const el=createCard(c,w,h);
+  el.classList.add("flight");
+  el.style.left=(end.left+end.width/2-w/2)+"px";
+  el.style.top=(end.top+end.height/2-h/2)+"px";
+  $("app").appendChild(el);
+
+  const dx=start.left+start.width/2-end.left-end.width/2;
+  const dy=start.top+start.height/2-end.top-end.height/2;
+
+  animate($("table"),[
+    {transform:"rotateX(26deg) translateZ(-55px)"},
+    {transform:`rotateX(${p.id===0?23:29}deg) translateZ(-20px)`,offset:.6},
+    {transform:"rotateX(26deg) translateZ(-55px)"}
+  ],{duration:560,easing:"ease-in-out"});
+
+  const flight=animate(el,[
+    {transform:`perspective(800px) translate3d(${dx}px,${dy}px,0) rotateY(${p.id===0?-27:35}deg) rotateZ(${p.id===0?-13:12}deg) scale(.8)`,opacity:.8},
+    {transform:`perspective(800px) translate3d(${dx*.36}px,${dy*.32}px,120px) rotateX(-8deg) rotateY(-12deg) rotateZ(7deg) scale(1.13)`,opacity:1,offset:.57},
+    {transform:"perspective(800px) translate3d(0,0,0) rotateX(0deg) rotateZ(-4deg) scale(1)",opacity:1}
+  ],{duration:390,easing:"cubic-bezier(.2,.65,.37,1)",fill:"forwards"});
+
+  await delay(flight?380:70);
+
+  lastCard=c;
+  renderLand();
+  $("lastAction").textContent=caption||`${p.name} · ${c.name}`;
+  el.remove();
+  sfx("slam");
+  burst(end.left+end.width/2,end.top+end.height/2,
+    DATA[c.name].type==="trick"?"#95e5d4":"#f1ca7e");
+
+  animate($("centerField"),[
+    {transform:"translateY(0)"},
+    {transform:"translateY(3px)"},
+    {transform:"translateY(-2px)"},
+    {transform:"translateY(0)"}
+  ],{duration:170});
+  await delay(145);
+}
+
+/* =====================================================
+   游戏数据与真实牌库
+   ===================================================== */
+
 let G=null;
-let decision=null;
-let selected=null;
-let modalPause=false;
-let running=false;
-let toastTimer;
+let chosenHero=0;
+let session=0;
+let promptResolve=null;
+let actionResolve=null;
+let currentMode="";
+let cardId=0;
+let transitionLocked=false;
 
 function shuffle(a){
   for(let i=a.length-1;i>0;i--){
-    let j=Math.floor(Math.random()*(i+1));
+    const j=rand(i+1);
     [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
 }
+
 function makeDeck(){
-  let deck=[],id=1;
-  for(const t in C){
-    for(let i=0;i<C[t].n;i++){
-      deck.push({id:id++,t,v:1+Math.floor(Math.random()*6)});
+  const deck=[];
+  let k=rand(52);
+  for(const [name,d] of Object.entries(DATA)){
+    for(let j=0;j<d.count;j++){
+      const pos=(k++*17)%52;
+      deck.push({
+        id:++cardId,
+        name,
+        suit:Math.floor(pos/13),
+        rank:pos%13+1
+      });
     }
   }
   return shuffle(deck);
 }
-function player(hero,human){
+
+function makePlayer(id,hero){
+  const h=HEROES[hero];
   return {
-    hero,human,name:hero==="you"?"右灏":"十年老哥",
-    hp:4,max:4,hand:[],horn:null,bag:null,
-    seals:0,bands:hero==="you"?1:0,
-    attacks:0,limit:1,skill:false,ignore:false,hurt:false
+    id,hero,name:h.name,hp:h.hp,max:h.hp,
+    hand:[],equip:{weapon:null,armor:null,horse:null},
+    delay:null,paper:null,torn:false,seals:0,
+    fish:0,changed:false,
+    turn:{
+      ap:0,kills:0,wine:false,drank:false,
+      theft:false,rapid:false,scribe:false
+    }
   };
 }
-function other(p){return p===G.me?G.ai:G.me}
-function has(p,t){return p.hand.some(c=>c.t===t)}
-function cardsOf(p,t){return p.hand.filter(c=>c.t===t)}
-function resources(p){return p.hand.length+Number(!!p.horn)+Number(!!p.bag)}
-function nameOf(c){return C[c.t].name}
-function take(a,c){
-  let i=a.indexOf(c);
-  if(i<0)throw new Error("牌不在指定区域");
-  return a.splice(i,1)[0];
+
+function other(p){return G.p[1-p.id]}
+function me(){return G.p[0]}
+function ai(){return G.p[1]}
+function discard(c){if(c)G.discard.push(c)}
+
+function removeCard(p,c){
+  const i=p.hand.findIndex(x=>x.id===c.id);
+  if(i===-1)return null;
+  return p.hand.splice(i,1)[0];
 }
-function bin(c){if(c)G.discard.push(c)}
-function pull(){
+
+function takeTop(){
   if(!G.deck.length&&G.discard.length){
     G.deck=shuffle(G.discard.splice(0));
     log("弃牌堆重新洗入牌库。");
   }
   return G.deck.pop()||null;
 }
-function draw(p,n,silent=false){
-  let actual=0;
+
+function draw(p,n,reason="摸牌"){
+  let count=0;
   for(let i=0;i<n;i++){
-    const c=pull();
-    if(c){p.hand.push(c);actual++}
+    const c=takeTop();
+    if(c){p.hand.push(c);count++}
   }
-  if(!silent)log(`${p.name}摸了${actual}张牌。`);
-  return actual;
-}
-function distance(p){return p.ignore?1:G.distance}
-function range(p){return p.horn?2:1}
-function canAttack(p){
-  return distance(p)<=range(p)&&
-    (p.attacks<p.limit||(p.hero==="you"&&p.bands>0));
-}
-function log(text){
-  G.logs.push(text);
-  $("feed").innerHTML=G.logs.slice(-6).map(x=>`<p>${x}</p>`).join("");
-}
-function toast(text){
-  const el=$("toast");
-  clearTimeout(toastTimer);
-  el.classList.remove("show");
-  void el.offsetWidth;
-  el.textContent=text;el.classList.add("show");
-  toastTimer=setTimeout(()=>el.classList.remove("show"),1500);
-}
-function phase(text){
-  G.phase=text;
-  $("phase").textContent=text;
-}
-function status(text,detail=""){
-  $("prompt").textContent=text;
-  $("detail").textContent=detail;
-}
-async function pause(ms=350){
-  await wait(reduced?Math.min(ms,65):ms);
-  while(modalPause)await wait(80);
+  if(count){
+    log(`${p.name} · ${reason}，获得${count}张牌。`);
+    sfx("draw");
+  }
+  return count;
 }
 
-/* ---------- 界面渲染 ---------- */
-function renderPlayer(p,where){
-  const active=G.active===p;
-  $(where).classList.toggle("active",active);
-  let hp="";
-  for(let i=0;i<p.max;i++)hp+=`<i class="hp ${i>=p.hp?"lost":""}"></i>`;
-  const equip=(key,label)=>
-    `<div class="equip ${p[key]?"":"empty"}">${art(key)}
-    ${p[key]?C[key].name:label}</div>`;
+function distance(p,q){
+  return 1+(q.equip.horse?1:0);
+}
+
+function range(p){return p.equip.weapon?2:1}
+
+function assets(p){
+  return p.hand.length+
+    Object.values(p.equip).filter(Boolean).length+(p.delay?1:0);
+}
+
+function log(t){
+  if(!G)return;
+  G.logs.push(t);
+  if(G.logs.length>250)G.logs.shift();
+}
+
+function currentRankBetter(a,b){
+  return G.round%2===1?a>b:a<b;
+}
+
+function getCardRect(c){
+  const el=$("hand").querySelector(`[data-card="${c.id}"]`);
+  return el?el.getBoundingClientRect():null;
+}
+
+/* =====================================================
+   UI 渲染
+   ===================================================== */
+
+function renderPerson(p){
+  const el=$(p.id===0?"player":"enemy");
+  el.className="person"+(G.active===p.id?" active":"");
+  const h=HEROES[p.hero];
+
+  const hearts=Array.from({length:p.max},(_,i)=>
+    `<i class="${i>=p.hp?"empty":p.hp===1?"danger":""}"></i>`).join("");
+
+  const equipment=Object.values(p.equip).filter(Boolean)
+    .map(c=>`<span class="equip">${c.name}</span>`).join("");
+
+  const statuses=[
+    p.delay?`<span class="equip delay">乐不思蜀</span>`:"",
+    p.turn.wine?`<span class="equip buff">酒劲</span>`:"",
+    p.turn.rapid?`<span class="equip buff">连射</span>`:"",
+    p.hero===3?`<span class="equip buff">鱼干 ${p.fish}</span>`:""
+  ].join("");
+
   const seals=Array.from({length:3},(_,i)=>
-    `<i class="seal ${i<p.seals?"on":""}"></i>`).join("");
-  const backs=p.human?"":
-    Array.from({length:Math.min(6,p.hand.length)},()=>`<i class="backMini"></i>`).join("");
-  let skill=p.hero==="you"
-    ?`橡筋 ${p.bands}/3`
-    :p.ignore?"百策命中":p.skill?"本回合已预测":"推演 · 百策";
-  let times=active?` · 点名 ${p.attacks}/${p.limit}`:"";
-  $(where).innerHTML=`
-    <div class="playerInner">
-      <div class="portrait">${portrait(p.hero)}</div>
-      <div class="person">
-        <h3>${p.name}</h3>
-        <small>${p.human?"你的角色":"对手"} · 射程 ${range(p)}</small>
-        <div class="health">${hp}<b>${Math.max(0,p.hp)}/${p.max}</b></div>
-      </div>
-      <div class="equipment">
-        ${equip("horn","未装扩音器")}
-        ${equip("bag","未装硬壳包")}
+    `<div class="seal ${i<p.seals?"got":""}">${sealSVG()}</div>`).join("");
+
+  const backs=p.id===1?
+    `<div class="hiddenHand">${
+      Array.from({length:Math.min(p.hand.length,8)},()=>`<div class="backMini"></div>`).join("")
+    }</div>`:"";
+
+  el.innerHTML=`
+    <div class="portrait">${portrait(p.hero)}</div>
+    <div class="pinfo">
+      <div class="nameRow">
+        <span class="pname">${p.name}</span>
+        <span class="sideTag">${p.id===0?"我方":"对手"}</span>
+        <div class="hp">${hearts}<b>${p.hp}/${p.max}</b></div>
       </div>
       <div class="stats">
-        <div class="seals" aria-label="${p.seals}枚值日章">${seals}</div>
-        <div class="backRack">${backs}<span>手牌 ${p.hand.length}</span></div>
-        <div class="skillLine">${skill}${times}</div>
+        <span>手牌 <strong>${p.hand.length}</strong></span>
+        <span>距离 <strong>${distance(p,other(p))}</strong></span>
+        <span>范围 <strong>${range(p)}</strong></span>
+        ${G.active===p.id?`<span>行动 <strong>${p.turn.ap}</strong></span>`:""}
       </div>
+      <div class="equips">
+        ${equipment}${statuses}
+        ${!equipment&&!statuses?`<span style="color:#8ba9a1;font-size:10px">暂无装备</span>`:""}
+      </div>
+    </div>
+    <div class="paside">
+      <div class="seals" title="毕业印章 ${p.seals}/3">${seals}</div>
+      ${backs}
+      <button class="skillInfo" data-hero="${p.hero}">${h.skills[0][0]} · 详情</button>
     </div>`;
+  el.querySelector(".skillInfo").onclick=()=>showHero(p);
 }
-function render(){
-  if(!G)return;
-  $("round").textContent=`第${G.round}/8轮`;
-  $("phase").textContent=G.phase;
-  renderPlayer(G.ai,"enemy");renderPlayer(G.me,"self");
-  $("bellInfo").textContent=
-    `${G.distance===1?"近桌":"后排"} · 距离 ${G.distance} ｜ `+
-    `${G.bell?G.bell.name+"执铃":"无人执铃"} ｜ 牌堆 ${G.deck.length}`;
-  renderHand();
+
+function renderPapers(){
+  $("papers").innerHTML=G.p.map((p,i)=>{
+    let text="空";
+    if(p.torn)text="撕毁";
+    else if(p.paper){
+      text=(i===0||G.revealed)?
+        `${SUITS[p.paper.suit]}${RANK[p.paper.rank]}`:"暗卷";
+    }
+    return `<div class="paperSlot ${p.torn?"torn":p.paper?"filled":""}">
+      ${text}<small>${i===0?"我方":"对手"}</small></div>`;
+  }).join("");
+  $("bellRule").textContent=G.round%2===1?"暗卷 · 高点获胜":"暗卷 · 低点获胜";
 }
+
 function renderHand(){
-  const p=G.me,h=$("hand");
-  h.classList.toggle("dense",p.hand.length>=6);
-  const allowed=decision?decision.cards:[];
-  h.innerHTML=p.hand.length?p.hand.map(c=>{
-    const ok=allowed.includes(c);
-    return cardHTML(c,
-      `${ok?"allowed":decision?"unavailable":""} ${selected===c?"selected":""}`);
-  }).join(""):`<div id="handEmpty">暂无手牌</div>`;
-  h.querySelectorAll(".card").forEach((el,i)=>{
-    const c=p.hand[i];
-    el.onclick=()=>selectCard(c);
-    el.onmouseenter=()=>{
-      if(decision&&!selected)$("detail").textContent=describe(c);
-    };
-    el.onmouseleave=()=>{
-      if(decision&&!selected)$("detail").textContent=decision.detail;
-    };
-  });
-}
-function describe(c){
-  return `${nameOf(c)} · 铃值${c.v}：${C[c.t].text}`;
-}
-function selectCard(c){
-  if(!decision||modalPause)return;
-  if(!decision.cards.includes(c)){
-    $("detail").textContent=describe(c)+"（当前不能使用）";
+  const zone=$("hand");
+  const p=me();
+  zone.innerHTML="";
+  if(!p.hand.length){
+    zone.innerHTML='<div id="emptyHand">手中暂无卡牌</div>';
     return;
   }
-  selected=selected===c?null:c;
-  sfx("pick");
-  $("detail").textContent=selected?describe(selected):decision.detail;
-  document.querySelectorAll("#hand .card,#offer .card").forEach(el=>{
-    el.classList.toggle("selected",!!selected&&Number(el.dataset.id)===selected.id);
+  const W=zone.clientWidth,H=zone.clientHeight;
+  if(!W||!H)return;
+  const n=p.hand.length;
+  const h=Math.max(37,Math.min(H*.84,225));
+  const w=h*.695;
+  const step=n===1?0:Math.max(1,Math.min(w*1.09,(W-w-12)/(n-1)));
+  const total=w+step*(n-1);
+  const left=(W-total)/2;
+  const center=(n-1)/2;
+
+  p.hand.forEach((c,i)=>{
+    const el=createCard(c,w,h,true);
+    el.dataset.card=c.id;
+    el.style.left=(left+i*step)+"px";
+    el.style.zIndex=String(i+1);
+    const ratio=center?(i-center)/center:0;
+    el.style.setProperty("--rot",`${ratio*Math.min(3,n*.36)}deg`);
+    el.style.setProperty("--fan",`${ratio*ratio*h*.027}px`);
+    if(step<w*.7&&n>1)el.classList.add("crowded");
+    if(G.selected===c.id)el.classList.add("selected");
+    el.onclick=()=>{
+      if(!G||G.ended||promptResolve)return;
+      sfx("click");
+      G.selected=G.selected===c.id?null:c.id;
+      renderHand();
+      renderControls();
+      showHint();
+    };
+    el.onpointermove=e=>{
+      if(e.pointerType!=="mouse")return;
+      const r=el.getBoundingClientRect();
+      el.style.setProperty("--tiltX",((e.clientX-r.left)/r.width*12-6)+"deg");
+      el.style.setProperty("--tiltY",(-((e.clientY-r.top)/r.height*10-5))+"deg");
+    };
+    el.oncontextmenu=e=>{
+      e.preventDefault();
+      showCard(c);
+    };
+    zone.appendChild(el);
   });
-  const confirm=$("confirmCard");
-  if(confirm)confirm.disabled=!selected;
 }
-function makeButton(text,handler,kind=""){
+
+function selectedCard(){
+  return me().hand.find(c=>c.id===G.selected)||null;
+}
+
+function showHint(){
+  const c=selectedCard();
+  $("hint").hidden=!c;
+  if(c)$("hint").textContent=cardText(c)+" · "+DATA[c.name].desc;
+}
+
+function render(){
+  if(!G||$("game").hidden)return;
+  renderPerson(ai());renderPerson(me());
+  renderHand();
+  renderPapers();
+  renderControls();
+  showHint();
+  $("roundInfo").textContent=`第 ${G.round} 轮 · ${G.phase}`;
+  $("pileCount").textContent=`牌堆 ${G.deck.length} / 弃牌 ${G.discard.length}`;
+}
+
+function controlBtn(text,fn,style="",disabled=false){
   const b=document.createElement("button");
-  b.className="btn "+kind;
+  b.className="action "+style;
   b.textContent=text;
-  b.onclick=handler;
+  b.disabled=disabled;
+  b.onclick=()=>{unlockSound();sfx("click");fn()};
+  $("controls").appendChild(b);
   return b;
 }
 
-/* 每次决策只允许结算一次，不做轮询式点击。 */
-function ask(title,options=[],cards=[],verb="确定",detail="",offer=false){
-  if(decision)throw new Error("存在未完成的操作");
+function controlStatus(text,sub=""){
+  const x=document.createElement("div");
+  x.id="statusLine";
+  x.innerHTML=text+(sub?`<small>${sub}</small>`:"");
+  $("controls").appendChild(x);
+}
+
+function renderControls(){
+  const bar=$("controls");
+  bar.innerHTML="";
+  if(!G)return;
+  const p=me();
+  const c=selectedCard();
+  if(G.ended){
+    controlStatus("本局结束");return;
+  }
+
+  if(currentMode==="play"&&actionResolve){
+    controlStatus(`行动 ${p.turn.ap}`,c?c.name:"选择手牌");
+
+    controlBtn("出牌",()=>{
+      const selected=selectedCard();
+      if(!selected)return toast("请先选择一张手牌");
+      const why=legal(p,selected,selected.name);
+      if(why)return toast(why);
+      submitAction({kind:"play",c:selected,name:selected.name});
+    },"primary",!c);
+
+    if(p.hero===0){
+      controlBtn("顺走",()=>{
+        const selected=selectedCard();
+        if(!selected)return toast("先选择一张黑色手牌");
+        const why=legal(p,selected,"顺手牵羊","theft");
+        if(why)return toast(why);
+        submitAction({kind:"play",c:selected,name:"顺手牵羊",skill:"theft"});
+      },"",!c||p.turn.theft);
+    }else if(p.hero===3){
+      controlBtn("转杀",()=>{
+        const selected=selectedCard();
+        if(!selected)return toast("先选择一张手牌");
+        const why=legal(p,selected,"杀","fish");
+        if(why)return toast(why);
+        submitAction({kind:"play",c:selected,name:"杀",skill:"fish"});
+      },"",!c||!p.fish);
+    }else{
+      controlBtn("牌意",()=>c?showCard(c):showHero(p));
+    }
+
+    controlBtn("结束",()=>submitAction({kind:"end"}),"danger");
+    return;
+  }
+
+  if(currentMode==="discard"&&actionResolve){
+    controlStatus(`须弃 ${Math.max(0,p.hand.length-p.hp)} 张`,"选择一张手牌");
+    controlBtn("弃置选中牌",()=>{
+      const selected=selectedCard();
+      if(selected)submitAction({kind:"discard",c:selected});
+    },"primary",!c);
+    controlBtn("自动弃牌",()=>submitAction({kind:"auto"}));
+    return;
+  }
+
+  if(currentMode==="paper"&&actionResolve){
+    controlStatus("桌底暗卷",G.round%2===1?"本轮比大":"本轮比小");
+    controlBtn("暗扣选中牌",()=>{
+      const selected=selectedCard();
+      if(selected)submitAction({kind:"paper",c:selected});
+    },"primary",!c);
+    controlBtn("查看规则",showRules);
+    return;
+  }
+
+  controlStatus(G.phase,
+    G.active===1?"对手正在思考":"正在结算");
+  if(c)controlBtn("查看牌意",()=>showCard(c));
+  controlBtn("查看战报",showLogs);
+}
+
+/* =====================================================
+   异步交互
+   ===================================================== */
+
+function ask(title,text,options){
   return new Promise(resolve=>{
-    selected=null;
-    const d={title,options,cards,detail,resolve};
-    decision=d;
-    status(title,detail);
-    render();
-    const area=$("actions");
-    area.innerHTML="";
-    function finish(value){
-      if(decision!==d||modalPause)return;
-      decision=null;selected=null;
-      area.innerHTML="";
-      $("offer").hidden=true;
-      $("offer").innerHTML="";
-      $("played").hidden=false;
-      renderHand();
-      resolve(value);
+    if(promptResolve)throw new Error("已有待处理的响应");
+    promptResolve=resolve;
+    $("promptTitle").textContent=title;
+    $("promptText").textContent=text;
+    $("choices").innerHTML="";
+    for(const option of options){
+      const b=document.createElement("button");
+      b.className="choice "+(option.style||"");
+      b.textContent=option.label;
+      if(option.sub){
+        const small=document.createElement("small");
+        small.textContent=option.sub;
+        b.appendChild(small);
+      }
+      b.onclick=()=>{
+        unlockSound();sfx("click");
+        if(!promptResolve)return;
+        const done=promptResolve;
+        promptResolve=null;
+        $("promptOverlay").hidden=true;
+        done(option.value);
+      };
+      $("choices").appendChild(b);
     }
-    if(offer){
-      $("played").hidden=true;
-      $("offer").hidden=false;
-      $("offer").innerHTML=cards.map(c=>cardHTML(c,"allowed")).join("");
-      [...$("offer").children].forEach((el,i)=>el.onclick=()=>selectCard(cards[i]));
-    }
-    if(cards.length){
-      const b=makeButton(verb,()=>{if(selected)finish(selected)},"primary");
-      b.id="confirmCard";b.disabled=true;area.append(b);
-    }
-    for(const [label,value,kind] of options){
-      area.append(makeButton(label,()=>finish(value),kind||""));
-    }
+    $("promptOverlay").hidden=false;
   });
 }
 
-/* ---------- 出牌动画 ---------- */
-async function slam(p,c){
-  const handCard=p.human?
-    document.querySelector(`#hand [data-id="${c.id}"]`):null;
-  const source=(handCard||$(p.human?"self":"enemy")).getBoundingClientRect();
-  const target=$("played");
-  target.hidden=false;
-  target.innerHTML=cardHTML(c);
-  const el=target.firstElementChild;
-  el.disabled=true;el.style.opacity="1";
-  const r=el.getBoundingClientRect();
-  let dx=source.left+source.width/2-r.left-r.width/2;
-  let dy=source.top+source.height/2-r.top-r.height/2;
-  if(!reduced&&el.animate){
-    const a=el.animate([
-      {transform:`translate(${dx}px,${dy}px) rotate(${p.human?-18:17}deg) scale(.66)`,
-       opacity:.4,offset:0},
-      {transform:`translate(${dx*.3}px,${dy*.34}px) rotate(5deg) scale(1.19)`,
-       opacity:1,offset:.62},
-      {transform:"translate(0,0) rotate(-7deg) scale(.94)",offset:.88},
-      {transform:"rotate(-7deg) scale(1)",offset:1}
-    ],{duration:390,easing:"cubic-bezier(.2,.75,.27,1)"});
-    await a.finished.catch(()=>{});
-  }
-  sfx("slam");
-  const wave=document.createElement("div");wave.className="shock";
-  $("stage").append(wave);
-  setTimeout(()=>wave.remove(),600);
-  await pause(120);
+function awaitAction(mode){
+  return new Promise(resolve=>{
+    actionResolve=resolve;
+    currentMode=mode;
+    render();
+  });
 }
-async function playCard(p,c){
-  await slam(p,c);
-  take(p.hand,c);
-  log(`${p.name}打出【${nameOf(c)}】。`);
+
+function submitAction(value){
+  if(!actionResolve)return;
+  const done=actionResolve;
+  actionResolve=null;
+  currentMode="";
+  renderControls();
+  done(value);
+}
+
+function info(title,body){
+  $("infoTitle").textContent=title;
+  $("infoBody").innerHTML=body;
+  $("infoBody").scrollTop=0;
+  $("infoOverlay").hidden=false;
+}
+
+function showCard(c){
+  info(cardText(c),`
+    <div style="width:120px;height:140px;margin:auto">${cardArt(c.name)}</div>
+    <h3>${DATA[c.name].label}</h3>
+    <p>${DATA[c.name].desc}</p>
+    <p>花色：${SUIT_NAME[c.suit]}　点数：${RANK[c.rank]}</p>`);
+}
+
+function showHero(p){
+  const h=HEROES[p.hero];
+  info(`${h.name} · ${h.title}`,`
+    <div style="width:130px;height:130px;margin:auto;border-radius:8px;overflow:hidden">
+      ${portrait(p.hero)}
+    </div>
+    ${h.skills.map(s=>`<h3>${s[0]}</h3><p>${s[1]}</p>`).join("")}
+    <p>“${h.quote}”</p>`);
+}
+
+function showLogs(){
+  if(!G)return;
+  info("课堂战报",G.logs.slice().reverse()
+    .map(t=>`<div class="logEntry">${t}</div>`).join("")||"暂无战报");
+}
+
+function showRules(){
+  info("毕业对战规则",`
+    <h3>胜利条件</h3>
+    <p>先获得三枚毕业印章，或令对方体力降至零且无法自救，立即获胜。</p>
+    <h3>桌底暗卷</h3>
+    <p>开局各摸5张。每轮双方额外摸1张，再各暗扣1张真实手牌。</p>
+    <p>奇数轮比大，偶数轮比小。A为1，K为13。点数相同，由本轮后手获胜。每轮先后手交替。</p>
+    <p>受到杀时可以撕毁暗卷代替闪。只有一方保留暗卷时，该方直接取得印章。双方都撕毁则无人得章。</p>
+    <h3>回合流程</h3>
+    <p>回合开始技能 → 延时判定 → 摸2张 → 出牌 → 弃至当前体力值。</p>
+    <p>每回合3行动点。主动使用基本牌或锦囊消耗1点，装备和回合外响应不消耗行动点。</p>
+    <p>通常每回合只能主动出1张杀。连射和诸葛连弩可解除次数限制。</p>
+    <h3>响应与距离</h3>
+    <p>两人基础距离为1。对手的距离马使你计算至他的距离加1。诸葛连弩使攻击范围变为2。</p>
+    <p>锦囊可被无懈可击抵消。双方能连续反制，直到下一位不再打出无懈为止。</p>
+    <p>决斗交替打出杀，不计入主动出杀次数。失去全部体力时可以连续使用桃或酒自救。</p>
+    <h3>角色说明</h3>
+    ${HEROES.map(h=>`<p><b style="color:#f1d198">${h.name}</b><br>
+      ${h.skills.map(s=>`${s[0]}：${s[1]}`).join("<br>")}</p>`).join("")}
+    <h3>完整卡牌表</h3>
+    ${Object.entries(DATA).map(([n,d])=>
+      `<p><b style="color:#e9c887">【${n}】×${d.count}</b> ${d.desc}</p>`).join("")}
+    <h3>操作说明</h3>
+    <p>点击手牌进行选择，再点击出牌。右灏和摸鱼王可选择专属转化按钮。点击人物下方技能名称查看技能。</p>
+    <p>右键卡牌可查看详情。手机和平板可选中卡牌后查看下方提示。战报与规则可随时查阅。</p>
+    <p>本作是原创非商业校园毕业纪念原型。</p>`);
+}
+
+$("closeInfo").onclick=()=>$("infoOverlay").hidden=true;
+$("logBtn").onclick=showLogs;
+$("rulesBtn").onclick=showRules;
+$("startRules").onclick=showRules;
+$("soundBtn").onclick=()=>{
+  soundOn=!soundOn;
+  $("soundBtn").textContent=soundOn?"声音开":"声音关";
+  if(soundOn){unlockSound();sfx("bell")}
+};
+
+/* =====================================================
+   AI 估值：仅基于自己的手牌与公开信息
+   ===================================================== */
+
+function cardValue(p,c){
+  const q=other(p);
+  let v={
+    "杀":5,"闪":7.5,"桃":9,"酒":5.7,
+    "顺手牵羊":8.3,"过河拆桥":6.8,
+    "无中生有":9.1,"决斗":6,
+    "乐不思蜀":8,"无懈可击":7,
+    "诸葛连弩":6.8,"防具":8,"距离马":7.5
+  }[c.name]||4;
+
+  if(c.name==="桃"&&p.hp<=2)v+=4;
+  if(c.name==="闪"&&p.hp<=2)v+=2;
+  if(c.name==="杀"&&q.hp===1)v+=2;
+  if(c.name==="杀"&&p.hand.filter(x=>x.name==="杀").length>2)v-=1.4;
+  if(c.name==="闪"&&p.hand.filter(x=>x.name==="闪").length>2)v-=2;
+  if(c.name==="乐不思蜀"&&q.delay)v-=4;
+  if(c.name==="顺手牵羊"&&distance(p,q)>1)v-=3;
+  if(DATA[c.name].slot&&p.equip[DATA[c.name].slot])v-=5;
+  return v;
+}
+
+function leastValuable(p,cards=p.hand){
+  return cards.slice().sort((a,b)=>cardValue(p,a)-cardValue(p,b))[0];
+}
+
+function aiPaper(p){
+  const scores=p.hand.map(c=>{
+    const rankPower=G.round%2===1?c.rank:14-c.rank;
+    const urgency=p.seals===2||other(p).seals===2?1.55:1;
+    return {
+      c,
+      score:rankPower*urgency-cardValue(p,c)*.64+Math.random()*1.2
+    };
+  });
+  scores.sort((a,b)=>b.score-a.score);
+  return scores[0]?.c||null;
+}
+
+function legal(p,c,name,skill=""){
+  const q=other(p);
+  if(!c||!p.hand.some(x=>x.id===c.id))return "这张牌已经不在手中";
+  if(skill==="theft"){
+    if(p.hero!==0||p.turn.theft)return "本回合已经顺走过了";
+    if(redCard(c))return "顺走了需要黑色手牌";
+  }
+  if(skill==="fish"){
+    if(p.hero!==3||p.fish<1)return "没有可用鱼干";
+  }
+  const d=DATA[name];
+  if(!d)return "未知卡牌";
+  if(d.type!=="gear"&&p.turn.ap<=0)return "行动点不足";
+  if(name==="闪"||name==="无懈可击")return "这是一张响应牌";
+  if(name==="杀"){
+    if(p.turn.kills>=1&&!p.turn.rapid&&!p.equip.weapon)return "本回合出杀次数已用完";
+    if(distance(p,q)>range(p))return "攻击距离不足";
+  }
+  if(name==="桃"&&p.hp>=p.max)return "体力已经满了";
+  if(name==="酒"&&p.turn.drank)return "本回合已经喝过酒";
+  if(name==="顺手牵羊"&&distance(p,q)>1)return "顺手牵羊距离不足";
+  if((name==="顺手牵羊"||name==="过河拆桥")&&!assets(q))return "对方没有可操作的牌";
+  if(name==="乐不思蜀"&&q.delay)return "对方已经有乐不思蜀";
+  return "";
+}
+
+function aiAction(p){
+  const q=other(p);
+  const options=[];
+  const kills=p.hand.filter(x=>x.name==="杀").length;
+  const canReach=distance(p,q)<=range(p);
+
+  for(const c of p.hand){
+    if(!legal(p,c,c.name)){
+      let score={
+        "杀":7.1,
+        "桃":p.hp<=2?13:7.2,
+        "酒":kills&&canReach?8:0,
+        "顺手牵羊":9.3,
+        "过河拆桥":7.7,
+        "无中生有":10,
+        "决斗":kills>=2?8.2:q.hand.length===0?8:4,
+        "乐不思蜀":8.1,
+        "诸葛连弩":9.4,
+        "防具":10,
+        "距离马":9.8
+      }[c.name]||0;
+      const slot=DATA[c.name].slot;
+      if(slot&&p.equip[slot])score=0;
+      if(c.name==="酒"&&p.turn.kills&&!p.turn.rapid&&!p.equip.weapon)score=0;
+      if(c.name==="酒"&&p.turn.ap<2)score=0;
+      if(c.name==="杀"&&q.hp<=2)score+=3;
+      if(c.name==="杀"&&p.turn.wine)score+=4;
+      if(c.name==="决斗"&&p.hp===1&&kills<2)score=0;
+      if(c.name==="过河拆桥"&&q.equip.horse)score+=3;
+      if(c.name==="顺手牵羊"&&p.hero===0&&!p.turn.rapid)score+=3;
+      if(c.name==="杀"&&p.hand.some(x=>x.name==="酒")&&!p.turn.drank&&p.turn.ap>=2)score-=1.4;
+      if(score>0)options.push({c,name:c.name,score:score+Math.random()*.4});
+    }
+    if(p.hero===0&&!legal(p,c,"顺手牵羊","theft")){
+      const score=11-cardValue(p,c)*.45+(p.turn.rapid?0:3);
+      options.push({c,name:"顺手牵羊",skill:"theft",score});
+    }
+    if(p.hero===3&&c.name!=="杀"&&!legal(p,c,"杀","fish")){
+      const score=7.3-cardValue(p,c)*.4+(q.hp===1?4:0);
+      options.push({c,name:"杀",skill:"fish",score});
+    }
+  }
+  options.sort((a,b)=>b.score-a.score);
+  return options[0]||null;
+}
+
+/* =====================================================
+   响应、无懈链与濒死处理
+   ===================================================== */
+
+async function respondCard(p,name,reason,{paper=false}={}){
+  const natural=p.hand.filter(c=>c.name===name);
+  const fishPossible=p.hero===3&&p.fish>0&&(name==="杀"||name==="闪");
+  const fishCards=fishPossible?p.hand.filter(c=>c.name!==name):[];
+  const canTear=paper&&p.paper&&!p.torn;
+
+  if(!natural.length&&!fishCards.length&&!canTear)return false;
+
+  let answer=null;
+  if(p.id===0){
+    const options=[
+      ...natural.map(c=>({
+        label:cardText(c),value:{c}
+      })),
+      ...fishCards.map(c=>({
+        label:`鱼干 · ${cardText(c)}`,sub:`转化为${name}`,value:{c,fish:true}
+      }))
+    ];
+    if(canTear)options.push({
+      label:"撕掉暗卷",
+      sub:`放弃 ${RANK[p.paper.rank]} 的争章资格`,
+      style:"special",
+      value:{tear:true}
+    });
+    options.push({label:"不响应",style:"negative",value:null});
+    answer=await ask(`请打出【${name}】`,reason,options);
+  }else{
+    await delay(310);
+    if(natural.length)answer={c:leastValuable(p,natural)};
+    else if(fishCards.length)answer={c:leastValuable(p,fishCards),fish:true};
+    else if(canTear){
+      const confidence=G.round%2===1?p.paper.rank:14-p.paper.rank;
+      if(p.hp<=2||confidence<8||
+         (other(p).seals<2&&Math.random()<.35))answer={tear:true};
+    }
+  }
+
+  if(!answer)return false;
+
+  if(answer.tear){
+    discard(p.paper);
+    p.paper=null;p.torn=true;
+    log(`${p.name}撕毁桌底暗卷，代替一次闪。`);
+    sfx("skill");
+    render();
+    await banner("当场撕卷","这张卷子，不交了。",680);
+    return true;
+  }
+
+  const c=answer.c;
+  const src=p.id===0?getCardRect(c):null;
+  removeCard(p,c);
+  if(answer.fish)p.fish--;
+  discard(c);
+  log(`${p.name}打出【${name}】${answer.fish?"（临时抱佛脚）":""}。`);
+  render();
+  await playVisual(p,printed(c,name),
+    answer.fish?`${p.name} · 临时抱佛脚`:`${p.name} · ${name}`,src);
+  return true;
+}
+
+async function nullify(source,name){
+  let next=other(source);
+  let canceled=false;
+  let depth=0;
+
+  while(true){
+    const cards=next.hand.filter(c=>c.name==="无懈可击");
+    if(!cards.length)break;
+    let c=null;
+    if(next.id===0){
+      const opts=cards.map(x=>({label:cardText(x),value:x}));
+      opts.push({label:"保留无懈",value:null,style:"negative"});
+      c=await ask("无懈可击",
+        depth===0?
+          `${source.name}使用了【${name}】，是否将其抵消？`:
+          `对方进行了反制。是否再次使用无懈，使【${name}】${canceled?"恢复生效":"失效"}？`,
+        opts);
+    }else{
+      await delay(300);
+      const worthwhile=
+        name==="乐不思蜀"||
+        name==="决斗"||
+        name==="无中生有"||
+        name==="顺手牵羊"||
+        name==="过河拆桥";
+      if(worthwhile||depth>0)c=cards[0];
+    }
+    if(!c)break;
+
+    const src=next.id===0?getCardRect(c):null;
+    removeCard(next,c);discard(c);
+    canceled=!canceled;
+    depth++;
+    log(`${next.name}使用无懈可击，第${depth}次反制。`);
+    render();
+    await playVisual(next,c,`${next.name} · 无懈可击`,src);
+    next=other(next);
+  }
+
+  if(canceled){
+    log(`【${name}】最终被抵消。`);
+    await banner("无懈可击",`【${name}】未能生效`,620);
+  }
+  return canceled;
+}
+
+async function heal(p,n){
+  const gain=Math.min(n,p.max-p.hp);
+  if(gain<=0)return;
+  p.hp+=gain;
+  popupNumber(p,gain,true);
+  sfx("heal");
+  log(`${p.name}回复${gain}点体力。`);
+  render();
+  await delay(350);
+}
+
+async function dying(p){
+  while(p.hp<=0&&!G.ended){
+    const rescues=p.hand.filter(c=>c.name==="桃"||c.name==="酒");
+    if(!rescues.length){
+      await finish(other(p),"对手体力耗尽");
+      return;
+    }
+
+    let c=null;
+    if(p.id===0){
+      c=await ask("濒死求救",
+        `当前体力为${p.hp}，还需回复${1-p.hp}点体力。`,
+        [
+          ...rescues.map(x=>({label:cardText(x),value:x})),
+          {label:"放弃自救",style:"negative",value:null}
+        ]);
+    }else{
+      await delay(450);
+      c=rescues.find(x=>x.name==="酒")||rescues[0];
+    }
+
+    if(!c){
+      await finish(other(p),"对手未能自救");
+      return;
+    }
+
+    const src=p.id===0?getCardRect(c):null;
+    removeCard(p,c);discard(c);
+    log(`${p.name}使用【${c.name}】自救。`);
+    render();
+    await playVisual(p,c,`${p.name} · 濒死自救`,src);
+    await heal(p,1);
+  }
+}
+
+async function damage(p,n,source,reason){
+  p.hp-=n;
+  log(`${source.name}通过【${reason}】对${p.name}造成${n}点伤害。`);
+  render();
+  popupNumber(p,n);
+  sfx("hurt");
+
+  animate($(p.id===0?"player":"enemy"),[
+    {transform:"translateX(0)",filter:"brightness(1)"},
+    {transform:"translateX(-6px)",filter:"brightness(1.8)"},
+    {transform:"translateX(5px)"},
+    {transform:"translateX(-3px)"},
+    {transform:"translateX(0)",filter:"brightness(1)"}
+  ],{duration:330});
+
+  await delay(520);
+  if(p.hp<=0)await dying(p);
+}
+
+/* =====================================================
+   判定与角色技能
+   ===================================================== */
+
+async function judgment(target,reason){
+  let c=takeTop();
+  if(!c)return false;
+
+  const success=x=>reason==="防具"?redCard(x):x.suit===1;
+
+  log(`${target.name}进行${reason}判定：${cardText(c)}。`);
+  render();
+  await playVisual(target,c,`${reason}判定 · ${SUITS[c.suit]}${RANK[c.rank]}`);
+
+  const scholar=G.p.find(p=>p.hero===2);
+  if(scholar&&!scholar.changed&&scholar.hand.length){
+    let replace=null;
+
+    if(scholar.id===0){
+      const opts=scholar.hand.map(x=>({
+        label:cardText(x),
+        sub:success(x)?"判定通过":"判定失败",
+        value:x
+      }));
+      opts.push({label:"不修改",value:null,style:"negative"});
+      replace=await ask("标准答案",
+        `${target.name}的【${reason}】判定为${cardText(c)}，当前${success(c)?"通过":"失败"}。是否替换？`,
+        opts);
+    }else{
+      const desired=target.id===scholar.id;
+      const candidates=scholar.hand.filter(x=>success(x)===desired);
+      if(success(c)!==desired&&candidates.length){
+        replace=leastValuable(scholar,candidates);
+        if(reason==="防具"&&cardValue(scholar,replace)>9&&scholar.hp>1)replace=null;
+      }
+      if(replace)await delay(380);
+    }
+
+    if(replace){
+      const src=scholar.id===0?getCardRect(replace):null;
+      removeCard(scholar,replace);
+      discard(c);
+      c=replace;
+      scholar.changed=true;
+      sfx("skill");
+      log(`${scholar.name}发动标准答案，判定改为${cardText(c)}。`);
+      render();
+      await banner("标准答案","原判定作废，重新评分。",620);
+      await playVisual(scholar,c,"改判 · "+cardText(c),src);
+    }
+  }
+
+  const ok=success(c);
+  discard(c);
+  log(`${reason}判定${ok?"通过":"失败"}。`);
+  render();
+  await delay(230);
+  return ok;
+}
+
+async function stargaze(p){
+  const cards=[];
+  for(let i=0;i<3;i++){
+    const c=takeTop();
+    if(c)cards.push(c);
+  }
+  if(cards.length<2){
+    G.deck.push(...cards.reverse());return;
+  }
+
+  sfx("skill");
+  log(`${p.name}发动观星，查看牌堆顶${cards.length}张。`);
+  await banner("观星",HEROES[p.hero].quote,650);
+
+  let first,second;
+  if(p.id===0){
+    first=await ask("观星 · 第一张",
+      p.delay?"你有乐不思蜀。第一张将用于判定。":"选择下一张要摸到的牌。",
+      cards.map(c=>({label:cardText(c),value:c})));
+    const remaining=cards.filter(c=>c.id!==first.id);
+    second=await ask("观星 · 第二张",
+      `第一张是${cardText(first)}。同花色可额外获得1行动点。`,
+      remaining.map(c=>({label:cardText(c),value:c})));
+  }else{
+    let best=-Infinity;
+    for(const a of cards){
+      for(const b of cards){
+        if(a.id===b.id)continue;
+        let v=cardValue(p,a)+cardValue(p,b);
+        if(a.suit===b.suit)v+=3.2;
+        if(p.delay)v+=(a.suit===1?15:-8);
+        if(v>best){best=v;first=a;second=b}
+      }
+    }
+    await delay(440);
+  }
+
+  const rest=cards.filter(c=>c.id!==first.id&&c.id!==second.id);
+  G.deck.unshift(...rest);
+  G.deck.push(second,first);
+
+  if(first.suit===second.suit){
+    p.turn.ap++;
+    log(`${p.name}触发百策百中，行动点增加1。`);
+    await banner("百策百中","同花色布局 · 行动点 +1",650);
+  }
   render();
 }
-async function respond(p,c){
-  await playCard(p,c);bin(c);render();
+
+async function storm(p){
+  if(p.hero!==0||p.turn.rapid)return;
+  p.turn.rapid=true;p.turn.ap+=2;
+  log(`${p.name}触发橡皮筋风暴，获得2行动点并解除出杀限制。`);
+  sfx("skill");render();
+  await banner("橡皮筋风暴","连射模式启动 · 行动点 +2",780);
 }
 
-/* ---------- AI 的资源评估 ---------- */
-function value(p,c){
-  const v={
-    call:5,dodge:7,candy:p.hp<=2?12:8,
-    deny:7,steal:7,remove:6,draw:10,extra:5,
-    bag:p.bag?2:8,horn:p.horn?2:5
-  }[c.t];
-  let duplicate=cardsOf(p,c.t).length;
-  return v+(c.t==="call"&&p.hero==="you"?1:0)
-    -(duplicate>2?2:0)+c.v*.15;
-}
-function cheapest(p,list=p.hand){
-  return [...list].sort((a,b)=>value(p,a)-value(p,b))[0];
-}
-function strongest(p,list){
-  return [...list].sort((a,b)=>value(p,b)-value(p,a))[0];
+async function scholarDraw(p,name){
+  if(p.hero!==2||p.turn.scribe||name==="乐不思蜀")return;
+  p.turn.scribe=true;
+  draw(p,1,"划重点");
+  render();sfx("skill");
+  await banner("划重点","这道题，下次还考。",550);
 }
 
-/* ---------- 抢铃 ---------- */
-function aiBid(p){
-  if(!p.hand.length)return null;
-  let best=null,bestScore=-Infinity;
-  for(const c of p.hand){
-    const pressure=other(p).seals>=2?2:1;
-    const score=c.v*pressure-value(p,c)*.48;
-    if(score>bestScore){best=c;bestScore=score}
+/* =====================================================
+   获取、拆牌、决斗与主动出牌
+   ===================================================== */
+
+async function manipulate(p,steal){
+  const q=other(p);
+  const options=[];
+  if(q.hand.length)options.push({
+    label:"随机手牌",
+    sub:`对方有${q.hand.length}张`,
+    value:{zone:"hand"}
+  });
+
+  for(const [slot,c] of Object.entries(q.equip)){
+    if(c)options.push({label:c.name,sub:"装备区",value:{zone:"equip",slot}});
   }
-  if(p.hand.length===1&&value(p,best)>8&&other(p).seals<2)return null;
-  return best;
-}
-async function bellRound(){
-  G.active=null;G.bell=null;
-  G.me.hurt=G.ai.hurt=false;
-  G.me.ignore=G.ai.ignore=false;
-  G.me.skill=G.ai.skill=false;
-  phase("抢铃阶段");render();
-  $("played").innerHTML="";
-  log(`—— 第${G.round}轮开始 ——`);
-  /* AI 先锁定选择，不读取玩家本轮投入的牌。 */
-  const a=aiBid(G.ai);
-  let m=null;
-  if(G.me.hand.length){
-    m=await ask("暗中投入一张牌抢铃",
-      [["不抢铃",null]],G.me.hand,"投入",
-      "比较牌面铃值。投入的牌会弃置，获胜者决定距离并取得先手。");
-  }
-  if(m){take(G.me.hand,m);bin(m)}
-  if(a){take(G.ai.hand,a);bin(a)}
-  const mv=m?m.v:0,av=a?a.v:0;
-  render();sfx("bell");
-  log(`抢铃揭晓：你${mv}点，对手${av}点。`);
-  if(m)log(`你投入【${nameOf(m)}】。`);
-  if(a)log(`对手投入【${nameOf(a)}】。`);
-  status(`抢铃揭晓：${mv} 对 ${av}`,
-    mv===av?"平局，本轮没有值日章。":"胜者获得先手，并选择座位距离。");
-  await pause(950);
-  if(mv===av){
-    G.distance=1;
-    G.first=G.round%2?G.me:G.ai;
-    log("抢铃平局，恢复近桌，先手按轮次交替。");
+  if(q.delay)options.push({
+    label:q.delay.name,sub:"判定区",value:{zone:"delay"}
+  });
+  if(!options.length)return false;
+
+  let choice;
+  if(p.id===0){
+    choice=await ask(steal?"顺手牵羊":"过河拆桥",
+      steal?"选择一张要拿走的牌。":"选择一张要弃置的牌。",
+      options);
   }else{
-    const winner=mv>av?G.me:G.ai;
-    G.bell=winner;G.first=winner;
-    if(winner.human){
-      G.distance=await ask("你抢到了铃，选择座位",
-        [["近桌 · 距离1",1,"primary"],["后排 · 距离2",2]],
-        [],"","近桌有利于夺牌；后排可以限制没有扩音器的点名。");
-    }else{
-      G.distance=winner.hero==="you"?1:
-        (winner.horn||!has(winner,"call")?2:1);
-    }
-    log(`${winner.name}抢铃成功，选择${G.distance===1?"近桌":"后排"}。`);
+    await delay(300);
+    const equipOptions=options.filter(o=>o.value.zone==="equip");
+    const horse=equipOptions.find(o=>o.value.slot==="horse");
+    const armor=equipOptions.find(o=>o.value.slot==="armor");
+    const weapon=equipOptions.find(o=>o.value.slot==="weapon");
+    choice=(horse||armor||weapon||
+      options.find(o=>o.value.zone==="hand")||options[0]).value;
   }
-  render();await pause(350);
-}
 
-/* ---------- 摸牌与推演 ---------- */
-async function drawPhase(p){
-  phase("摸牌阶段");render();
-  if(p.hero!=="old"){
-    draw(p,2);render();await pause();return;
-  }
-  let top=[];
-  for(let i=0;i<3;i++){
-    let c=pull();if(c)top.push(c);
-  }
-  if(top.length<3){
-    p.hand.push(...top);log(`${p.name}摸了${top.length}张牌。`);
-    render();return;
-  }
-  let returnCard;
-  if(p.human){
-    returnCard=await ask("推演：选择一张放回牌堆顶",
-      [],top,"放回牌顶","另外两张将直接收入手牌。",true);
-  }else{
-    status("十年老哥正在推演","“这一步，我在上课前就算到了。”");
-    await pause(650);
-    returnCard=cheapest(p,top);
-  }
-  take(top,returnCard);
-  G.deck.push(returnCard);
-  p.hand.push(...top);
-  log(`${p.name}发动推演，获得两张牌。`);
-  render();await pause(300);
-}
-
-/* ---------- 锦囊与反驳链 ---------- */
-async function counterChain(caster,card){
-  let answer=other(caster),cancelled=false,depth=0;
-  while(has(answer,"deny")){
-    const denyCards=cardsOf(answer,"deny");
-    let picked=null;
-    if(answer.human){
-      picked=await ask(
-        depth?"是否反驳对方的驳回？":`是否驳回【${nameOf(card)}】？`,
-        [["保留驳回",null]],denyCards,"打出驳回",
-        cancelled?"当前锦囊已被抵消。再次驳回可令它恢复生效。":
-        "打出驳回后，这张锦囊将被抵消。");
-    }else{
-      const important=["steal","remove","draw"].includes(card.t);
-      if(important||depth>0||answer.hand.length>3){
-        picked=cheapest(answer,denyCards);
-      }
-      if(picked)await pause(380);
-    }
-    if(!picked)break;
-    await respond(answer,picked);
-    cancelled=!cancelled;depth++;
-    answer=other(answer);
-  }
-  if(cancelled){
-    log(`【${nameOf(card)}】最终被驳回。`);
-    toast("锦囊被驳回");
-    await pause(400);
-  }
-  return !cancelled;
-}
-
-/* ---------- 真实的手牌与装备转移 ---------- */
-async function takeTargetCard(p,mode){
-  const target=other(p);
-  const opts=[];
-  if(target.hand.length)opts.push(["随机手牌","hand"]);
-  if(target.horn)opts.push(["扩音器","horn"]);
-  if(target.bag)opts.push(["硬壳包","bag"]);
-  if(!opts.length)return false;
-  let zone;
-  if(p.human){
-    zone=opts.length===1?opts[0][1]:
-      await ask(mode==="steal"?"选择要夺取的资源":"选择要清掉的资源",
-        opts,[],"","隐藏手牌将随机抽取；装备可以指定。");
-  }else{
-    zone=target.bag?"bag":
-      target.horn&&G.distance===2?"horn":
-      target.hand.length?"hand":opts[0][1];
-  }
   let c;
-  if(zone==="hand"){
-    c=random(target.hand);take(target.hand,c);
+  if(choice.zone==="hand"){
+    c=q.hand.splice(rand(q.hand.length),1)[0];
+  }else if(choice.zone==="equip"){
+    c=q.equip[choice.slot];q.equip[choice.slot]=null;
   }else{
-    c=target[zone];target[zone]=null;
+    c=q.delay;q.delay=null;
   }
-  if(mode==="steal"){
+  if(!c)return false;
+
+  if(steal){
     p.hand.push(c);
-    if(p.hero==="you")p.bands=Math.min(3,p.bands+1);
-    log(`${p.name}夺取了${zone==="hand"?"一张手牌":"【"+nameOf(c)+"】"}。`);
-    if(p.human)toast(`夺得【${nameOf(c)}】`);
-    else if(target.human)toast(`失去【${nameOf(c)}】`);
+    log(`${p.name}取得了${q.name}的${
+      choice.zone==="hand"&&p.id===1?"一张手牌":`【${c.name}】`
+    }。`);
+    if(p.id===0)toast(`拿到 ${cardText(c)}`);
   }else{
-    bin(c);log(`${p.name}清掉了【${nameOf(c)}】。`);
-    toast(`【${nameOf(c)}】被清掉`);
+    discard(c);
+    log(`${p.name}弃置了${q.name}的【${c.name}】。`);
+    toast(`拆除了【${c.name}】`);
   }
-  render();await pause(480);return true;
+
+  render();
+  await delay(350);
+  if(steal)await storm(p);
+  return true;
 }
 
-/* ---------- 专注力、抢救与伤害 ---------- */
-async function rescue(p){
-  phase("濒危抢救");
-  for(const helper of [p,other(p)]){
-    while(p.hp<=0&&has(helper,"candy")){
-      let c;
-      if(helper.human){
-        c=await ask(helper===p?"你即将失去专注力！":"对手濒危，是否帮助对方？",
-          [["不使用",null,"danger"]],cardsOf(helper,"candy"),"使用奶糖",
-          "每张奶糖恢复1点专注力。");
-      }else{
-        c=helper===p?cardsOf(helper,"candy")[0]:null;
-      }
-      if(!c)break;
-      await respond(helper,c);
-      p.hp=Math.min(p.max,p.hp+1);
-      log(`${helper.name}使用奶糖抢救${p.name}。`);
-      sfx("heal");render();
+async function duel(source){
+  let defender=other(source);
+  let attacker=source;
+
+  while(!G.ended){
+    const ok=await respondCard(defender,"杀",
+      `${attacker.name}发起决斗。打出一张杀，将压力交还给对方。`);
+    if(!ok){
+      await damage(defender,1,attacker,"决斗");
+      return;
     }
-    if(p.hp>0)break;
-  }
-  if(p.hp<=0){
-    G.winner=other(p);
-    G.reason=`${p.name}的专注力耗尽。`;
-  }else{
-    toast(`${p.name}恢复了专注力`);
-    phase("出牌阶段");
+    [defender,attacker]=[attacker,defender];
   }
 }
-async function damage(p){
-  if(p.bag){
-    const saved=p.bag;p.bag=null;bin(saved);
-    log(`${p.name}的硬壳包抵挡伤害，随后弃置。`);
-    toast("硬壳包抵挡了伤害");
-    render();await pause(480);return;
-  }
-  p.hp--;p.hurt=true;sfx("hit");
-  const el=$(p.human?"self":"enemy");
-  el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
-  log(`${p.name}失去1点专注力。`);
-  toast(`${p.name} · 专注力 −1`);
-  render();await pause(500);
-  if(p.hp<=0)await rescue(p);
-}
+
 async function attack(p){
-  const defender=other(p);
-  let dodge=null;
-  if(has(defender,"dodge")){
-    phase("点名响应");
-    if(defender.human){
-      dodge=await ask("对方正在点名！",
-        [["承受点名",null,"danger"]],cardsOf(defender,"dodge"),"打出请假",
-        defender.bag?"不请假时，硬壳包会自动抵挡本次伤害。":
-        "不请假将失去1点专注力。");
-    }else{
-      await pause(420);
-      if(!defender.bag||defender.hand.length>2){
-        dodge=cheapest(defender,cardsOf(defender,"dodge"));
-      }
-    }
-  }
-  if(dodge){
-    await respond(defender,dodge);
-    log(`${defender.name}成功避开点名。`);
-    toast("请假成功");
-  }else{
-    await damage(defender);
-  }
-  if(!G.winner)phase("出牌阶段");
-}
+  const q=other(p);
+  const amount=p.turn.wine?2:1;
+  p.turn.wine=false;
+  p.turn.kills++;
 
-/* ---------- 两个角色的主动技能 ---------- */
-function skillAvailable(p){
-  if(p.skill)return false;
-  if(p.hero==="old")return true;
-  return distance(p)===1&&p.hand.length>0&&resources(other(p))>0;
-}
-async function useSkill(p){
-  if(!skillAvailable(p))return;
-  const enemy=other(p);
-  if(p.hero==="you"){
-    let cost;
-    if(p.human){
-      cost=await ask("顺手牵羊：选择一张手牌作为代价",
-        [["取消",null]],p.hand,"弃牌发动",
-        "弃置后，从近桌对手夺取一张手牌或装备，并获得一根橡筋。");
-    }else{
-      cost=cheapest(p);
-    }
-    if(!cost)return;
-    p.skill=true;
-    take(p.hand,cost);bin(cost);
-    log(`${p.name}弃置【${nameOf(cost)}】，发动顺手牵羊。`);
-    status("顺手牵羊","“这东西……先借我用一下。”");
-    render();await pause(400);
-    await takeTargetCard(p,"steal");
-  }else{
-    let prediction;
-    if(p.human){
-      prediction=await ask("百策百中：预测对手手牌",
-        [["持有请假",true,"primary"],["没有请假",false],["取消",null]],
-        [],"","猜对：摸1张且本回合无视距离；猜错：对方摸1张。");
-      if(prediction===null)return;
-    }else{
-      /* 只根据公开手牌总数与公开弃牌估计概率。 */
-      const seen=G.discard.filter(c=>c.t==="dodge").length;
-      const left=Math.max(0,C.dodge.n-seen-cardsOf(p,"dodge").length);
-      const unknown=Math.max(1,G.deck.length+enemy.hand.length);
-      const chance=1-Math.pow(1-Math.min(1,left/unknown),enemy.hand.length);
-      prediction=chance>=.48;
-      await pause(450);
-    }
-    p.skill=true;
-    log(`${p.name}预测对方${prediction?"持有":"没有"}请假。`);
-    if(prediction===has(enemy,"dodge")){
-      p.ignore=true;
-      log("百策百中：预测正确，本回合无视距离。");
-      toast("百策百中 · 预测命中");
-      draw(p,1);sfx("bell");
-    }else{
-      log("预测失误，对方摸一张牌。");
-      toast("预测失误");
-      draw(enemy,1);
-    }
-    render();await pause(650);
-  }
-}
-
-/* ---------- 合法出牌与结算 ---------- */
-function legal(p,c){
-  const e=other(p);
-  switch(c.t){
-    case "call":return canAttack(p);
-    case "dodge":case "deny":return false;
-    case "candy":return p.hp<p.max;
-    case "steal":return distance(p)===1&&resources(e)>0;
-    case "remove":return resources(e)>0;
-    case "draw":case "extra":return true;
-    case "horn":return !p.horn;
-    case "bag":return !p.bag;
-  }
-  return false;
-}
-async function use(p,c){
-  if(!p.hand.includes(c)||!legal(p,c))return;
-  const t=c.t;
-  await playCard(p,c);
-  if(t==="horn"||t==="bag"){
-    p[t]=c;
-    log(`${p.name}装备【${nameOf(c)}】。`);
-    render();await pause(250);return;
-  }
-  if(t==="call"){
-    if(p.attacks>=p.limit){
-      p.bands--;
-      log("橡筋文件夹：消耗一根橡筋追加点名。");
-      toast("橡筋文件夹 · 追加点名");
-    }
-    p.attacks++;
-    render();
-    await attack(p);
-  }else if(t==="candy"){
-    p.hp=Math.min(p.max,p.hp+1);
-    log(`${p.name}恢复1点专注力。`);
-    toast("专注力 +1");sfx("heal");
-  }else{
-    phase("锦囊响应");
-    const works=await counterChain(p,c);
-    if(works){
-      switch(t){
-        case "steal":await takeTargetCard(p,"steal");break;
-        case "remove":await takeTargetCard(p,"remove");break;
-        case "draw":draw(p,2);break;
-        case "extra":
-          p.limit++;draw(p,1);
-          log(`${p.name}本回合基础点名次数增加1次。`);
-          break;
-      }
-    }
-  }
-  bin(c);
-  if(!G.winner)phase("出牌阶段");
-  render();await pause(220);
-}
-
-/* ---------- 玩家与 AI 出牌 ---------- */
-async function humanPhase(p){
-  while(!G.winner){
-    const playable=p.hand.filter(c=>legal(p,c));
-    const opts=[];
-    if(skillAvailable(p)){
-      opts.push([p.hero==="you"?"顺手牵羊":"百策百中","skill","skill"]);
-    }
-    opts.push(["结束出牌","end"]);
-    let advice=playable.length?
-      "选择手牌查看效果，再点击打出。":
-      "暂无可主动打出的手牌，可以发动可用技能或结束出牌。";
-    if(distance(p)>range(p)&&has(p,"call")){
-      advice="对手超出射程。可装备扩音器，或利用其他效果改变局面。";
-    }
-    let choice=await ask("你的出牌阶段",opts,playable,"打出",advice);
-    if(choice==="end")break;
-    if(choice==="skill")await useSkill(p);
-    else await use(p,choice);
-    render();
-  }
-}
-function aiChoice(p){
-  const e=other(p);
-  const find=t=>p.hand.find(c=>c.t===t&&legal(p,c));
-  let c;
-  if((c=find("candy"))&&p.hp<=2)return c;
-  if((c=find("bag")))return c;
-  if((c=find("horn"))&&G.distance===2)return c;
-  if(p.hero==="old"&&skillAvailable(p))return "skill";
-  if((c=find("draw")))return c;
-  if((c=find("steal")))return c;
-  if(p.hero==="you"&&skillAvailable(p)){
-    if(p.hand.length>=2||e.bag||value(p,cheapest(p))<6)return "skill";
-  }
-  if((c=find("remove"))&&(e.bag||e.hand.length>0))return c;
-  if((c=find("call")))return c;
-  if((c=find("extra"))&&
-     (has(p,"call")||p.hand.length<=3))return c;
-  if((c=find("candy")))return c;
-  if((c=find("horn")))return c;
-  return null;
-}
-async function aiPhase(p){
-  while(!G.winner){
-    status(`${p.name}正在思考`,
-      p.hero==="you"?"“你的文具盒里，应该还有好东西吧？”":
-      "“所谓十年经验，就是这一刻的判断。”");
-    render();await pause(520);
-    const choice=aiChoice(p);
-    if(!choice)break;
-    if(choice==="skill")await useSkill(p);
-    else await use(p,choice);
-  }
-}
-
-/* ---------- 弃牌与完整回合 ---------- */
-async function discardPhase(p){
-  phase("弃牌阶段");
-  while(p.hand.length>p.hp){
-    let c;
-    if(p.human){
-      c=await ask(`还需弃置${p.hand.length-p.hp}张牌`,
-        [],p.hand,"弃置",
-        `当前手牌上限为${p.hp}，等于你的专注力。`);
-    }else{
-      c=cheapest(p);
-      await pause(190);
-    }
-    take(p.hand,c);bin(c);
-    log(`${p.name}弃置【${nameOf(c)}】。`);
-    render();
-  }
-}
-async function turn(p){
-  G.active=p;
-  p.attacks=0;p.limit=1;p.skill=false;p.ignore=false;
-  phase("回合开始");
-  log(`${p.name}的回合开始。`);
-  status(`${p.name}的回合`,p.human?"轮到你行动了。":"观察对方的出牌与资源变化。");
-  render();await pause(480);
-  await drawPhase(p);
-  phase("出牌阶段");
-  if(p.human)await humanPhase(p);
-  else await aiPhase(p);
-  if(G.winner)return;
-  await discardPhase(p);
-  p.ignore=false;
-  G.active=null;render();
-  await pause(250);
-}
-async function settleRound(){
-  phase("课间结算");G.active=null;
-  if(G.bell){
-    const holder=G.bell;
-    const recipient=holder.hurt?other(holder):holder;
-    recipient.seals++;
-    const reason=holder.hurt?"执铃者受到伤害，值日章易主。":"执铃者守住了专注力。";
-    log(`${reason}${recipient.name}获得一枚值日章。`);
-    status(`${recipient.name}获得值日章`,reason);
-    toast(`值日章 +1 · ${recipient.name}`);
-    sfx("bell");render();await pause(1100);
-    if(recipient.seals>=3){
-      G.winner=recipient;G.reason="率先集齐三枚值日章。";
-    }
-  }else{
-    status("本轮抢铃平局","没有人获得值日章。");
-    await pause(550);
-  }
-}
-function finalCompare(){
-  const a=G.me,b=G.ai;
-  const metrics=[
-    [a.seals,b.seals,"值日章更多"],
-    [a.hp,b.hp,"专注力更高"],
-    [a.hand.length,b.hand.length,"剩余手牌更多"]
-  ];
-  for(const [x,y,why] of metrics){
-    if(x!==y){
-      G.winner=x>y?a:b;
-      G.reason=`八轮结束，${why}。`;
+  if(q.equip.armor){
+    const guarded=await judgment(q,"防具");
+    if(guarded){
+      log(`${q.name}的防具生效，自动闪避。`);
+      render();
+      await banner("防具生效","红色判定 · 自动闪避",600);
       return;
     }
   }
-  G.draw=true;G.reason="八轮结束，双方资源完全相同。";
-}
 
-/* ---------- 弹窗 ---------- */
-function openDialog(title,body,buttons){
-  modalPause=true;
-  $("dialogTitle").textContent=title;
-  $("dialogBody").innerHTML=body;
-  $("dialogBody").scrollTop=0;
-  $("dialogButtons").innerHTML="";
-  for(const [name,fn,cls] of buttons){
-    $("dialogButtons").append(makeButton(name,fn,cls||""));
+  const dodged=await respondCard(q,"闪",
+    `${p.name}使用了【杀】，若不响应将受到${amount}点伤害。`,
+    {paper:true});
+
+  if(!dodged){
+    await damage(q,amount,p,"杀");
+  }else{
+    log(`${q.name}闪避了攻击。`);
   }
-  $("overlay").hidden=false;
-}
-function closeDialog(){
-  $("overlay").hidden=true;
-  modalPause=false;
-}
-function help(){
-  const cardList=Object.entries(C).map(([t,d])=>
-    `<p><b class="gold">${d.name} × ${d.n}</b>　${d.text}</p>`).join("");
-  openDialog("校园对战手册",`
-    <h3>一、如何获胜</h3>
-    <p>让对手专注力耗尽，或获得三枚值日章。每局最多八轮。
-    八轮后依次比较值日章、专注力、手牌数量，仍相同则平局。</p>
-    <h3>二、抢铃与距离</h3>
-    <p>双方初始各有五张手牌。每轮开始，各自暗中投入一张牌，或者放弃抢铃。
-    左上角的数字是1至6之间的铃值。投入的牌进入弃牌堆。</p>
-    <p>铃值更高者取得先手，并选择近桌或后排。平局恢复近桌，
-    奇数轮玩家先手，偶数轮对手先手，不产生值日章。</p>
-    <p>双方各完成一个回合后，抢铃胜者若本轮没有受到实际伤害，获得值日章。
-    如果受到伤害，值日章改由对方获得。恢复专注力不会取消受伤记录。</p>
-    <h3>三、回合流程</h3>
-    <p>摸两张牌，接着自由出牌。基础点名每回合一次。
-    结束出牌后，弃牌至手牌数量不高于当前专注力。</p>
-    <p>基础射程为1，扩音器使射程变为2。借用和顺手牵羊需要有效距离为1。
-    装备区每种装备只能存在一件。</p>
-    <h3>四、响应与抢救</h3>
-    <p>点名可以用请假抵消。锦囊结算前，对方可以驳回，然后双方可以交替驳回。
-    一个玩家拒绝继续驳回后，立即按最终状态结算。</p>
-    <p>专注力降至零时，先由濒危者使用奶糖，再由对方决定是否救援。
-    AI不会主动救援对手。</p>
-    <h3>五、角色技能</h3>
-    <p><b>右灏：</b>初始一根橡筋，最多三根。每回合可以弃一张牌发动一次顺手牵羊。
-    成功夺取手牌或装备时获得一根橡筋。超过基础点名次数后，每次追加点名消耗一根橡筋。</p>
-    <p><b>十年老哥：</b>摸牌时查看牌堆顶三张，选一张放回顶端，其余收入手牌。
-    每回合可以预测一次对方是否持有请假。猜对摸一张且本回合将有效距离视为1，
-    猜错则对手摸一张。</p>
-    <h3>六、完整卡牌图鉴</h3>
-    ${cardList}
-    <h3>七、操作</h3>
-    <p>点击手牌选中，再点击打出或相应的确认按钮。再次点击选中的牌可以取消。
-    暗色手牌表示当前不能使用。牌堆耗尽后，弃牌堆会重新洗入。</p>
-    <p>对战记录可用于追踪已经打出的牌，以及双方公开的资源变化。</p>
-  `,[["明白了",closeDialog,"primary"]]);
-}
-function history(){
-  if(!G)return;
-  openDialog("本局对战记录",
-    G.logs.map((x,i)=>`<p><span class="muted">${i+1}.</span> ${x}</p>`).join(""),
-    [["返回战场",closeDialog,"primary"]]);
-  $("dialogBody").scrollTop=$("dialogBody").scrollHeight;
-}
-function result(){
-  const victory=G.winner===G.me;
-  const title=G.draw?"不分高下":victory?"你赢了":"对手获胜";
-  const selectedHero=G.me.hero;
-  const quote=G.draw?"“下节课再来。”":
-    G.winner.hero==="you"?"“别紧张，我只是借来赢一下。”":
-    "“十年推演，百策百中。”";
-  phase("对局结束");render();
-  openDialog(title,`
-    <div class="resultTitle">${G.draw?"势均力敌":G.winner.name+" · 胜利"}</div>
-    <p style="text-align:center">${quote}</p>
-    <p style="text-align:center;color:#e8c68b">${G.reason}</p>
-    <h3>结算记录</h3>
-    <p>对局轮数：${G.round}</p>
-    <p>${G.me.name}：${G.me.seals}枚值日章，${Math.max(G.me.hp,0)}点专注力，${G.me.hand.length}张手牌。</p>
-    <p>${G.ai.name}：${G.ai.seals}枚值日章，${Math.max(G.ai.hp,0)}点专注力，${G.ai.hand.length}张手牌。</p>
-  `,[
-    ["重新选人",()=>{closeDialog();toMenu()}],
-    ["再来一局",()=>{closeDialog();start(selectedHero)},"primary"]
-  ]);
 }
 
-/* ---------- 游戏生命周期 ---------- */
-function resetUI(){
-  clearTimeout(toastTimer);
-  $("toast").classList.remove("show");
-  $("offer").hidden=true;
-  $("offer").innerHTML="";
-  $("played").hidden=false;
-  $("played").innerHTML="";
-  $("actions").innerHTML="";
-  $("feed").innerHTML="";
-  $("hand").innerHTML="";
-  $("self").classList.remove("hit");
-  $("enemy").classList.remove("hit");
-  $("stage").querySelectorAll(".shock").forEach(el=>el.remove());
-  selected=null;decision=null;modalPause=false;
-}
-function toMenu(){
-  if(running)return;
-  resetUI();G=null;
-  $("game").hidden=true;
-  $("menu").hidden=false;
-}
-async function start(hero){
-  if(running)return;
-  running=true;
-  audioInit();resetUI();
-  $("menu").hidden=true;$("game").hidden=false;
-  G={
-    me:player(hero,true),
-    ai:player(hero==="you"?"old":"you",false),
-    deck:makeDeck(),discard:[],logs:[],
-    round:1,distance:1,bell:null,first:null,
-    active:null,winner:null,draw:false,reason:"",phase:"准备开局"
-  };
-  draw(G.me,5,true);draw(G.ai,5,true);
-  log(`你选择了${G.me.name}，对手是${G.ai.name}。`);
-  log("双方各获得五张初始手牌。");
-  status("上课铃即将响起","准备争夺第一轮的先手。");
+async function useCard(p,action){
+  const {c,name,skill}=action;
+  const why=legal(p,c,name,skill);
+  if(why){
+    if(p.id===0)toast(why);
+    return;
+  }
+  const q=other(p);
+  const src=p.id===0?getCardRect(c):null;
+  const physical=removeCard(p,c);
+  if(!physical)return;
+
+  G.selected=null;
+  if(skill==="fish"){
+    p.fish--;
+    log(`${p.name}消耗1条鱼干，将【${c.name}】转化为杀。`);
+  }
+  if(skill==="theft"){
+    p.turn.theft=true;
+    log(`${p.name}发动顺走了，将黑色手牌转化为顺手牵羊。`);
+  }
+
+  const type=DATA[name].type;
+  if(type!=="gear")p.turn.ap--;
+
+  log(`${p.name}使用【${name}】。`);
   render();
-  try{
-    await pause(500);
-    for(let r=1;r<=8;r++){
-      G.round=r;
-      await bellRound();
-      await turn(G.first);
-      if(G.winner)break;
-      await turn(other(G.first));
-      if(G.winner)break;
-      await settleRound();
-      if(G.winner)break;
+
+  if(skill){
+    sfx("skill");
+    await banner(skill==="fish"?"临时抱佛脚":"顺走了",
+      HEROES[p.hero].quote,510);
+  }
+
+  await playVisual(p,printed(c,name),`${p.name} · ${name}`,src);
+
+  if(type==="gear"){
+    const slot=DATA[name].slot;
+    const old=p.equip[slot];
+    if(old){
+      discard(old);
+      log(`${p.name}替换了原有装备【${old.name}】。`);
     }
-    if(!G.winner)finalCompare();
-    running=false;
-    result();
-  }catch(err){
-    running=false;
-    console.error(err);
-    openDialog("对局中断",
-      "<p>本局发生了状态错误。可以返回角色选择，重新建立完整的游戏状态。</p>",
-      [["重新选人",()=>{closeDialog();toMenu()},"primary"]]);
+    p.equip[slot]=physical;
+    render();
+    return;
+  }
+
+  if(type==="basic"){
+    discard(physical);
+    if(name==="杀")await attack(p);
+    if(name==="桃")await heal(p,1);
+    if(name==="酒"){
+      p.turn.wine=true;p.turn.drank=true;
+      log(`${p.name}下一张杀的伤害增加1。`);
+      await banner("酒劲上头","下一张杀 · 伤害 +1",480);
+    }
+    render();return;
+  }
+
+  if(type==="trick"){
+    const canceled=await nullify(p,name);
+    if(canceled){
+      discard(physical);render();return;
+    }
+    if(name==="乐不思蜀"){
+      q.delay=physical;
+      log(`${q.name}的判定区被放入乐不思蜀。`);
+      render();return;
+    }
+
+    discard(physical);
+
+    if(name==="顺手牵羊")await manipulate(p,true);
+    if(name==="过河拆桥")await manipulate(p,false);
+    if(name==="无中生有"){
+      draw(p,2,"无中生有");
+      render();
+      await delay(350);
+    }
+    if(name==="决斗")await duel(p);
+    if(!G.ended)await scholarDraw(p,name);
+    render();
   }
 }
-$("pickYou").onclick=()=>start("you");
-$("pickOld").onclick=()=>start("old");
+
+/* =====================================================
+   弃牌、摸鱼与阶段逻辑
+   ===================================================== */
+
+function autoDiscard(p){
+  const n=Math.max(0,p.hand.length-Math.max(p.hp,0));
+  for(let i=0;i<n;i++){
+    const c=leastValuable(p);
+    if(c){removeCard(p,c);discard(c)}
+  }
+  if(n)log(`${p.name}弃置${n}张手牌。`);
+}
+
+async function discardPhase(p){
+  G.phase="弃牌阶段";
+  G.selected=null;render();
+
+  if(p.hand.length<=p.hp)return;
+
+  if(p.id===1){
+    await delay(420);
+    autoDiscard(p);
+    render();return;
+  }
+
+  while(p.hand.length>p.hp){
+    const result=await awaitAction("discard");
+    if(result.kind==="auto"){
+      autoDiscard(p);break;
+    }
+    if(result.kind==="discard"){
+      const c=removeCard(p,result.c);
+      if(c){
+        discard(c);
+        log(`你弃置了【${c.name}】。`);
+        sfx("draw");
+      }
+    }
+    G.selected=null;render();
+  }
+  G.selected=null;render();
+}
+
+async function considerFishing(p){
+  if(p.hero!==3||p.fish>=4)return false;
+
+  let yes=false;
+  if(p.id===0){
+    yes=await ask("带薪摸鱼",
+      `当前鱼干${p.fish}/4。是否主动跳过本次出牌阶段，额外摸2张并获得2条鱼干？`,
+      [
+        {label:"正常出牌",value:false},
+        {label:"开始摸鱼",value:true,style:"special"}
+      ]);
+  }else{
+    const strong=aiAction(p);
+    const q=other(p);
+    yes=(!strong||strong.score<6.2||
+      (p.hand.length<=3&&p.fish===0&&p.hp>=3))&&q.seals<2;
+  }
+
+  if(!yes)return false;
+  p.fish=Math.min(4,p.fish+2);
+  draw(p,2,"带薪摸鱼");
+  log(`${p.name}跳过出牌阶段，鱼干增加至${p.fish}。`);
+  render();sfx("skill");
+  await banner("带薪摸鱼",HEROES[p.hero].quote,730);
+  return true;
+}
+
+async function turn(p){
+  G.active=p.id;
+  G.selected=null;
+  G.phase="回合开始";
+  p.turn={
+    ap:3,kills:0,wine:false,drank:false,
+    theft:false,rapid:false,scribe:false
+  };
+
+  log(`—— ${p.name}的回合 ——`);
+  render();
+  await banner(p.id===0?"你的回合":"对手回合",
+    `${p.name} · ${HEROES[p.hero].title}`,650);
+
+  if(p.hero===1)await stargaze(p);
+
+  let skipped=false;
+  if(p.delay){
+    G.phase="判定阶段";
+    render();
+    const ok=await judgment(p,"乐不思蜀");
+    discard(p.delay);p.delay=null;
+    skipped=!ok;
+    render();
+    if(skipped){
+      log(`${p.name}因乐不思蜀跳过出牌阶段。`);
+      await banner("乐不思蜀","出牌阶段已跳过",750);
+    }else{
+      await banner("判定通过","红桃 · 正常上课",570);
+    }
+  }
+
+  if(G.ended)return;
+
+  G.phase="摸牌阶段";
+  draw(p,2);
+  render();
+  await delay(420);
+
+  G.phase="出牌阶段";
+  render();
+
+  if(!skipped)skipped=await considerFishing(p);
+
+  if(!skipped&&p.id===0){
+    while(!G.ended){
+      const canAct=p.hand.some(c=>
+        !legal(p,c,c.name)||
+        (p.hero===0&&!legal(p,c,"顺手牵羊","theft"))||
+        (p.hero===3&&!legal(p,c,"杀","fish"))
+      );
+
+      if(!canAct){
+        toast(p.turn.ap===0?"行动点已用完":"暂无可主动使用的牌");
+        await delay(430);
+        break;
+      }
+
+      const action=await awaitAction("play");
+      if(action.kind==="end")break;
+      await useCard(p,action);
+      if(G.ended)return;
+      render();
+    }
+  }else if(!skipped){
+    let count=0;
+    while(!G.ended&&count++<35){
+      const a=aiAction(p);
+      if(!a)break;
+      await delay(480);
+      await useCard(p,a);
+      render();
+      if(G.ended)return;
+    }
+  }
+
+  if(G.ended)return;
+  p.turn.wine=false;
+  p.turn.rapid=false;
+  G.selected=null;
+  await discardPhase(p);
+
+  G.phase="回合结束";
+  p.turn.ap=0;
+  render();
+  await delay(270);
+}
+
+/* =====================================================
+   桌底暗卷与毕业印章
+   ===================================================== */
+
+async function paperPhase(){
+  G.phase="桌底暗卷";
+  G.active=-1;
+  G.selected=null;
+  G.revealed=false;
+
+  for(const p of G.p){
+    p.torn=false;
+    p.changed=false;
+    draw(p,1,"课间补给");
+  }
+  render();sfx("bell");
+
+  await banner(`第 ${G.round} 轮`,
+    `${G.round%2===1?"大点数":"小点数"}争章 · ${G.p[G.first].name}先手`,850);
+
+  const hidden=aiPaper(ai());
+  if(hidden){
+    removeCard(ai(),hidden);
+    ai().paper=hidden;
+  }
+  render();
+
+  if(me().hand.length){
+    const result=await awaitAction("paper");
+    if(result?.c){
+      me().paper=removeCard(me(),result.c);
+      log(`你将${cardText(result.c)}暗扣在桌底。`);
+      sfx("draw");
+    }
+  }
+  G.selected=null;
+  log("双方已完成桌底暗卷。");
+  render();
+  await delay(350);
+}
+
+async function gradePapers(){
+  G.phase="下课交卷";
+  G.active=-1;G.revealed=true;
+  render();sfx("bell");
+
+  const a=me(),b=ai();
+  const pa=a.paper,pb=b.paper;
+  let winner=null;
+
+  if(pa&&pb){
+    if(pa.rank===pb.rank)winner=G.p[1-G.first];
+    else winner=currentRankBetter(pa.rank,pb.rank)?a:b;
+  }else if(pa)winner=a;
+  else if(pb)winner=b;
+
+  const infoA=pa?`${SUITS[pa.suit]}${RANK[pa.rank]}`:"撕卷";
+  const infoB=pb?`${SUITS[pb.suit]}${RANK[pb.rank]}`:"撕卷";
+
+  log(`交卷：你${infoA}，对手${infoB}。`);
+  await banner("下课，交卷！",`你 ${infoA}　对手 ${infoB}`,1000);
+
+  if(winner){
+    winner.seals++;
+    log(`${winner.name}获得一枚毕业印章，当前${winner.seals}/3。`);
+    render();sfx("skill");
+    const el=$(winner.id===0?"player":"enemy");
+    const r=el.getBoundingClientRect();
+    burst(r.right-40,r.top+r.height/2,"#ffd084",40);
+    await banner(winner.id===0?"你获得毕业印章":"对手获得毕业印章",
+      `集章进度 ${winner.seals} / 3${pa&&pb&&pa.rank===pb.rank?" · 平局后手胜":""}`,1050);
+  }else{
+    log("双方均交白卷，本轮无人获得印章。");
+    await banner("全班交白卷","本轮无人获得印章",760);
+  }
+
+  discard(a.paper);discard(b.paper);
+  a.paper=null;b.paper=null;
+  a.torn=false;b.torn=false;
+  G.revealed=false;
+  render();
+
+  if(winner&&winner.seals>=3){
+    await finish(winner,"集齐三枚毕业印章");
+  }
+}
+
+/* =====================================================
+   对局生命周期与彻底重置
+   ===================================================== */
+
+async function finish(winner,reason){
+  if(G.ended)return;
+  G.ended=true;
+  G.phase="毕业时刻";
+  currentMode="";
+  G.selected=null;
+  G.active=-1;
+
+  const myHero=me().hero,oppHero=ai().hero;
+  const sid=G.sid;
+  const win=winner.id===0;
+
+  log(`${winner.name}获胜：${reason}。`);
+  render();
+  if(win)sfx("win");else sfx("hurt");
+
+  if(win){
+    for(let i=0;i<5;i++){
+      burst(CW*(.18+Math.random()*.64),CH*(.2+Math.random()*.4),
+        ["#f5d88e","#8ee2c6","#e98667"][i%3],35);
+    }
+  }
+
+  await banner(win?"顺利毕业！":"下次再战！",reason,1100);
+
+  const result=await ask(
+    win?"胜利 · 毕业快乐":"惜败 · 青春不散场",
+    `${winner.name}获胜。${reason}。本局共${G.round}轮，印章比分 ${me().seals} : ${ai().seals}。`,
+    [
+      {label:"再来一局",value:"again",style:"special"},
+      {label:"重新选人",value:"select"},
+      {label:"查看战报",value:"logs"}
+    ]
+  );
+
+  if(!G||sid!==G.sid)return;
+
+  if(result==="logs"){
+    showLogs();
+    $("closeInfo").onclick=()=>{
+      $("infoOverlay").hidden=true;
+      $("closeInfo").onclick=()=>$("infoOverlay").hidden=true;
+      endMenu(myHero,oppHero,sid);
+    };
+    return;
+  }
+
+  scheduleNext(result,myHero,oppHero);
+}
+
+async function endMenu(myHero,oppHero,sid){
+  if(!G||sid!==G.sid)return;
+  const result=await ask("毕业纪念",
+    "那些年，最后一节自习课还是太短了。",
+    [
+      {label:"再来一局",value:"again",style:"special"},
+      {label:"重新选人",value:"select"}
+    ]);
+  scheduleNext(result,myHero,oppHero);
+}
+
+function scheduleNext(result,myHero,oppHero){
+  setTimeout(()=>{
+    if(result==="again")startGame(myHero,oppHero);
+    else openSelection();
+  },0);
+}
+
+function cleanUI(){
+  clearTimeout(toastTimer);
+  $("toast").hidden=true;
+  $("promptOverlay").hidden=true;
+  $("infoOverlay").hidden=true;
+  $("choices").innerHTML="";
+  $("hint").hidden=true;
+  $("hand").innerHTML="";
+  $("land").innerHTML="";
+  $("lastAction").textContent="等待上课";
+  $("controls").innerHTML="";
+  $("closeInfo").onclick=()=>$("infoOverlay").hidden=true;
+  if(bannerAnimation)bannerAnimation.cancel();
+  $("banner").style.opacity="0";
+  $("banner").innerHTML="";
+  lastCard=null;
+  particles=[];rings=[];
+  document.querySelectorAll(".flight,.damage").forEach(el=>el.remove());
+  promptResolve=null;
+  actionResolve=null;
+  currentMode="";
+  transitionLocked=false;
+}
+
+async function startGame(hero,enemyHero){
+  if(transitionLocked)return;
+  transitionLocked=true;
+  unlockSound();
+  session++;
+  cleanUI();
+  cardId=0;
+
+  $("selection").hidden=true;
+  $("game").hidden=false;
+
+  G={
+    sid:session,
+    p:[makePlayer(0,hero),makePlayer(1,enemyHero)],
+    deck:makeDeck(),
+    discard:[],
+    first:rand(2),
+    round:1,
+    active:-1,
+    phase:"开局",
+    selected:null,
+    revealed:false,
+    ended:false,
+    logs:[]
+  };
+
+  const thisSession=G.sid;
+  log(`你选择了${me().name}，对手是${ai().name}。`);
+  draw(me(),5,"开局摸牌");
+  draw(ai(),5,"开局摸牌");
+  render();
+
+  try{
+    await delay(230);
+    while(G&&G.sid===thisSession&&!G.ended){
+      await paperPhase();
+      if(!G||G.sid!==thisSession||G.ended)break;
+
+      await turn(G.p[G.first]);
+      if(!G||G.sid!==thisSession||G.ended)break;
+
+      await turn(G.p[1-G.first]);
+      if(!G||G.sid!==thisSession||G.ended)break;
+
+      await gradePapers();
+      if(!G||G.sid!==thisSession||G.ended)break;
+
+      G.first=1-G.first;
+      G.round++;
+    }
+  }catch(err){
+    console.error(err);
+    if(G&&G.sid===thisSession){
+      G.ended=true;
+      promptResolve=null;
+      actionResolve=null;
+      $("promptOverlay").hidden=true;
+      await ask("对局已暂停",
+        "浏览器遇到异常，当前对局无法继续。可重新选人开启新局。",
+        [{label:"返回选人",value:true}]);
+      openSelection();
+    }
+  }
+}
+
+function populateEnemy(){
+  const select=$("enemySelect");
+  const prev=select.value;
+  select.innerHTML='<option value="-1">随机对手</option>'+
+    HEROES.map((h,i)=>i===chosenHero?"":`<option value="${i}">对战：${h.name}</option>`).join("");
+  if([...select.options].some(o=>o.value===prev))select.value=prev;
+}
+
+function renderSelection(){
+  $("fighters").innerHTML="";
+  HEROES.forEach((h,i)=>{
+    const b=document.createElement("button");
+    b.className="fighter"+(chosenHero===i?" picked":"");
+    b.innerHTML=`
+      <div class="heroArt">${portrait(i)}</div>
+      <div class="heroText">
+        <h2>${h.name}<small>体力 ${h.hp}</small></h2>
+        ${h.skills.map(s=>`<p><b>${s[0]}</b>　${s[1]}</p>`).join("")}
+      </div>`;
+    b.onclick=()=>{
+      unlockSound();
+      sfx("click");
+      chosenHero=i;
+      renderSelection();
+    };
+    $("fighters").appendChild(b);
+  });
+  populateEnemy();
+}
+
+function openSelection(){
+  session++;
+  cleanUI();
+  G=null;
+  $("game").hidden=true;
+  $("selection").hidden=false;
+  renderSelection();
+}
+
+$("startBtn").onclick=()=>{
+  unlockSound();
+  const v=Number($("enemySelect").value);
+  const candidates=[0,1,2,3].filter(i=>i!==chosenHero);
+  const opponent=v===-1?candidates[rand(candidates.length)]:v;
+  startGame(chosenHero,opponent);
+};
+
+/* =====================================================
+   视口适配与启动
+   ===================================================== */
+
+let resizeTimer=0;
+function resize(){
+  const h=window.visualViewport?
+    Math.min(window.innerHeight,window.visualViewport.height):
+    window.innerHeight;
+  document.documentElement.style.setProperty("--vh",Math.floor(h)+"px");
+  sizeCanvas();
+
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(G&&!$("game").hidden){
+      render();
+      renderLand();
+    }
+  },65);
+}
+
+window.addEventListener("resize",resize,{passive:true});
+window.addEventListener("orientationchange",()=>setTimeout(resize,200));
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",resize,{passive:true});
+}
+
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("infoOverlay").hidden){
+    $("closeInfo").click();
+    return;
+  }
+  if(!G||G.ended||promptResolve||!$("infoOverlay").hidden)return;
+
+  if(e.key==="Escape"){
+    G.selected=null;renderHand();renderControls();showHint();
+  }
+  if(e.key==="Enter"&&selectedCard()){
+    const primary=$("controls").querySelector(".primary");
+    if(primary&&!primary.disabled)primary.click();
+  }
+});
+
+document.addEventListener("pointerdown",()=>{
+  if(soundOn)unlockSound();
+},{once:true});
+
+resize();
+sizeCanvas();
+requestAnimationFrame(frame);
+openSelection();
+
+if(document.fonts){
+  document.fonts.load('24px Smiley').then(()=>{
+    if(G){render();renderLand()}
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>
