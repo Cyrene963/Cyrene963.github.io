@@ -1,2128 +1,1708 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
-/>
-<title>KYD 三国杀 · 校园策略卡牌原型</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>KYD · 铃响之前</title>
 <style>
-:root {
-  --bg: #070b16;
-  --panel: rgba(16, 24, 43, .86);
-  --panel2: rgba(26, 37, 65, .84);
-  --gold: #ffd875;
-  --gold2: #ffad44;
-  --cyan: #6ee9ff;
-  --blue: #6aa7ff;
-  --red: #ff647c;
-  --green: #6effae;
-  --text: #f6f8ff;
-  --muted: #9da9c7;
-  --shadow: 0 20px 70px rgba(0, 0, 0, .42);
+:root{
+  --gold:#e8c68b;--paper:#f5ebd6;--ink:#10151e;
+  --teal:#60dfd1;--red:#ff8178;--purple:#bca3ff;
+  --line:#e4c58b35;--glass:#101b26e8;
+  --fs:clamp(11px,1.48vmin,17px);
 }
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  background:#081018;color:#eee8db;
+  font:var(--fs)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+  touch-action:manipulation;user-select:none;
 }
-
-html,
-body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font-family:
-    "Noto Sans SC",
-    "Microsoft YaHei",
-    system-ui,
-    sans-serif;
-}
-
-button {
-  font: inherit;
-}
-
-#app {
-  position: relative;
-  width: 100vw;
-  height: 100dvh;
-  min-height: 560px;
-  overflow: hidden;
-  isolation: isolate;
+button{font:inherit;color:inherit;cursor:pointer;outline:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.34;cursor:default}
+button:not(:disabled):active{transform:translateY(2px) scale(.975)}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+#app{
+  position:relative;isolation:isolate;height:100%;height:100dvh;
+  width:100%;overflow:hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgba(52, 86, 155, .2), transparent 42%),
-    linear-gradient(135deg, #050813 0%, #0b1120 45%, #080b15 100%);
+  radial-gradient(ellipse at 48% 45%,#254e52 0%,#152e38 38%,#0b1723 70%,#080e17 100%);
 }
-
-#space {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -3;
-}
-
-#vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
+#app:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(circle at 50% 45%, transparent 35%, rgba(0, 0, 0, .25) 100%),
-    linear-gradient(90deg, rgba(0,0,0,.36), transparent 18%, transparent 82%, rgba(0,0,0,.36));
+  repeating-linear-gradient(102deg,transparent 0 3px,#ffffff02 4px 5px),
+  linear-gradient(120deg,#94e7eb0a,transparent 40%),
+  repeating-linear-gradient(0deg,transparent 0 89px,#020a1233 90px 92px);
 }
-
-.app-shell {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding:
-    clamp(8px, 1.4vw, 22px)
-    clamp(8px, 1.8vw, 32px)
-    clamp(8px, 1.4vw, 22px);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: clamp(7px, 1vw, 14px);
+#app:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  box-shadow:inset 0 0 13vmin #02071288;
 }
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  z-index: 10;
+.screen{position:absolute;inset:0;z-index:6}
+.gold{color:var(--gold)}
+.muted{color:#9aadb7}
+.btn{
+  background:linear-gradient(180deg,#243747,#142330);
+  border:1px solid #7ea8b852;
+  border-radius:7px;padding:.64em 1.25em;
+  box-shadow:0 4px 12px #0003,inset 0 1px #ffffff0c;
+  transition:background .2s,transform .18s,box-shadow .2s;
+  white-space:nowrap;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.btn:not(:disabled):hover{
+  border-color:var(--gold);box-shadow:0 0 18px #e8c68b22;
 }
-
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  font-weight: 950;
-  color: #111827;
+.btn.primary{
+  color:#33271d;font-weight:800;
+  border-color:#ffe8ae;
+  background:linear-gradient(170deg,#ffedbb,#c79b5b);
+}
+.btn.skill{color:#95ebe1;border-color:#58cbb27a}
+.btn.danger{color:#ffaaa3;border-color:#ff817866}
+.btn.small{padding:.4em .8em;font-size:.92em}
+.eyebrow{
+  color:var(--gold);font-size:.83em;letter-spacing:.28em;
+  font-weight:600;
+}
+#menu{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2.4dvh;
+  padding:3dvh max(3vw,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 30%,#35666844,transparent 68%);
+}
+#menu header{text-align:center}
+#menu h1{
+  font-family:"Songti SC",SimSun,serif;
+  font-size:clamp(28px,7vmin,80px);
+  letter-spacing:.13em;line-height:1.3;
+  color:var(--paper);text-shadow:0 4px 25px #0009;
+}
+#menu header p{letter-spacing:.2em;color:#a2b9be}
+.roster{display:flex;gap:2.5vw;width:min(960px,94vw);height:61dvh}
+.hero{
+  --accent:#58e2c8;
+  position:relative;flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  overflow:hidden;border:1px solid #9cb5b75c;
+  border-radius:15px;padding:0;background:#101c27;
+  text-align:left;
+  box-shadow:0 24px 60px #0007;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.hero.old{--accent:#c0a0ff}
+.hero:hover{
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 18px 60px #0009,0 0 35px #73e2dc20;
+}
+.heroArt{
+  position:relative;flex:1;min-height:0;
+  background:radial-gradient(ellipse at 55% 60%,#42656f,#11202e 75%);
+}
+.old .heroArt{background:radial-gradient(ellipse at 55% 60%,#584b79,#171a2d 75%)}
+.heroArt svg{width:100%;height:100%;display:block}
+.heroInfo{
+  position:relative;padding:1.4em;
+  background:linear-gradient(#152632,#0d1621);
+  border-top:1px solid var(--line);
+}
+.heroInfo h2{
+  font:700 clamp(18px,3.3vmin,38px)/1.3 "Songti SC",serif;
+  color:var(--accent);letter-spacing:.08em;
+}
+.heroInfo p{font-size:.96em;color:#b9cbd0;margin-top:.5em}
+.heroInfo b{color:var(--paper)}
+.chooseHero{
+  display:flex;justify-content:space-between;
+  margin-top:1em;color:var(--accent);font-weight:700;
+}
+.menuFoot{display:flex;gap:1em;align-items:center}
+#game{
+  display:grid;
+  grid-template-rows:7% 17% 28% 16% 22% 10%;
+  padding:max(4px,env(safe-area-inset-top))
+          max(10px,env(safe-area-inset-right))
+          max(5px,env(safe-area-inset-bottom))
+          max(10px,env(safe-area-inset-left));
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);gap:1em;
+}
+.brand{
+  font-family:serif;letter-spacing:.14em;color:var(--gold);
+  font-weight:800;font-size:1.25em;
+}
+.roundInfo{display:flex;align-items:center;gap:1.25em}
+#phase{color:#c2f0eb;font-weight:700}
+.topActions{display:flex;gap:.45em}
+.player{
+  display:flex;align-items:center;justify-content:center;
+  min-height:0;gap:1.2em;position:relative;
+}
+.playerInner{
+  position:relative;width:min(880px,86vw);height:89%;
+  display:flex;align-items:center;gap:1.2em;
+  padding:0 1.4em 0 0;
+  background:linear-gradient(100deg,#101a26ed,#11232dbb 65%,#12202be0);
+  border:1px solid #8ca7ad38;border-radius:10px;
+  box-shadow:0 8px 25px #0003;
+  transition:.3s;
+}
+.player.active .playerInner{
+  border-color:#e8c68b9c;
+  box-shadow:0 0 25px #efce8c15,inset 0 0 20px #efce8c0b;
+}
+.portrait{
+  height:100%;aspect-ratio:1.05;
+  flex:none;overflow:hidden;border-radius:9px 0 0 9px;
+  background:linear-gradient(140deg,#39525f,#152532);
+  border-right:1px solid #afc6d143;
+}
+.portrait svg{width:100%;height:100%;display:block}
+.person{min-width:0}
+.person h3{
+  font:700 clamp(16px,2.8vmin,31px)/1.2 "Songti SC",serif;
+  white-space:nowrap;
+}
+.person small{color:#9db2bc}
+.health{display:flex;gap:4px;margin-top:.4em;align-items:center}
+.hp{
+  width:1.04em;height:1.25em;
+  background:linear-gradient(135deg,#a0f1cb,#3ab997);
+  clip-path:polygon(50% 0,100% 23%,88% 80%,50% 100%,12% 80%,0 23%);
+}
+.hp.lost{background:#34434c}
+.health b{font-size:.92em;margin-left:.3em;color:#a8dcce}
+.equipment{
+  display:flex;flex-direction:column;
+  justify-content:center;gap:.28em;min-width:0;
+}
+.equip{
+  display:flex;align-items:center;gap:.4em;
+  color:#c6d7df;font-size:.89em;white-space:nowrap;
+}
+.equip.empty{color:#687d89}
+.equip svg{width:1.5em;height:1.5em}
+.stats{margin-left:auto;text-align:right;white-space:nowrap}
+.seals{display:flex;gap:.3em;justify-content:flex-end;margin-bottom:.3em}
+.seal{
+  width:1.35em;height:1.35em;transform:rotate(45deg) scale(.75);
+  border:2px solid #657784;border-radius:3px;
+}
+.seal.on{
+  background:linear-gradient(135deg,#ffebbc,#ca8e3f);
+  border-color:#ffde99;box-shadow:0 0 11px #f3cc7166;
+}
+.skillLine{font-size:.89em;color:var(--gold)}
+.backRack{display:flex;align-items:center;margin:.4em 0;justify-content:flex-end}
+.backMini{
+  width:1.2em;height:1.65em;margin-left:-.37em;
+  border-radius:3px;border:1px solid #ad976d;
   background:
-    linear-gradient(135deg, #fff4b0, #ffba5e 45%, #ff6c6c);
-  box-shadow:
-    0 0 24px rgba(255, 190, 93, .42),
-    inset 0 1px rgba(255,255,255,.8);
+  linear-gradient(45deg,transparent 40%,#c9a96b45 41% 46%,transparent 47%),
+  linear-gradient(-45deg,transparent 40%,#c9a96b45 41% 46%,transparent 47%),
+  #213b50;
+  background-size:8px 8px;
 }
-
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  width: 80px;
-  height: 10px;
-  transform: rotate(-35deg);
-  background: rgba(255,255,255,.48);
-  filter: blur(4px);
+.backRack span{margin-left:.6em}
+#table{
+  display:grid;grid-template-columns:1fr 1.1fr 1fr;
+  align-items:center;gap:1.4em;
+  min-height:0;position:relative;
+  width:min(1200px,96vw);margin:auto;height:100%;
 }
-
-.brand-title {
-  font-size: clamp(15px, 1.65vw, 24px);
-  font-weight: 950;
-  letter-spacing: .06em;
+#feed{
+  height:85%;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  gap:.38em;padding:0 .9em;
+  border-left:1px solid var(--line);
+  mask-image:linear-gradient(transparent,#000 18%);
 }
-
-.brand-subtitle {
-  color: var(--muted);
-  font-size: clamp(10px, .9vw, 13px);
-  margin-top: 2px;
+#feed p{font-size:.9em;color:#a8bdc3}
+#feed p:last-child{color:#f0e5cc}
+#stage{
+  height:100%;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  min-width:0;
 }
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+#stage:before{
+  content:"";position:absolute;width:90%;height:65%;
+  border:1px solid #cbe2db25;border-radius:50%;
+  transform:rotate(-8deg);
+  box-shadow:0 0 0 9px #e0f7ec04,inset 0 0 30px #9affe809;
 }
-
-.round-badge,
-.phase-badge {
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 999px;
-  padding: 7px 12px;
-  background: rgba(16, 24, 43, .7);
-  color: var(--muted);
-  font-size: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+#stageMark{
+  font:italic 800 clamp(28px,8vmin,90px)/1 Georgia,serif;
+  color:#c4e7df0e;letter-spacing:.06em;position:absolute;
 }
-
-.phase-badge {
-  color: var(--gold);
-  border-color: rgba(255,216,117,.32);
-  box-shadow: 0 0 22px rgba(255,216,117,.1);
+#played{height:84%;display:flex;align-items:center;justify-content:center}
+#played .card{height:100%;aspect-ratio:.69;transform:rotate(-7deg)}
+#offer{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;gap:5px;z-index:4;
 }
-
-.game-grid {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(210px, 24%) minmax(0, 1fr) minmax(210px, 24%);
-  gap: clamp(8px, 1.4vw, 22px);
+#offer .card{height:78%;width:30%;max-width:115px}
+#info{
+  padding:1.1em 1.25em;min-width:0;
+  border:1px solid #acc7cd2b;
+  background:linear-gradient(130deg,#101d29aa,#10243055);
+  border-radius:10px;
 }
-
-.side-panel {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+#prompt{font-weight:700;font-size:1.15em;color:var(--paper)}
+#detail{color:#a9c4cc;font-size:.93em;margin-top:.45em;line-height:1.6}
+#bellInfo{margin-top:.6em;color:var(--gold);font-size:.9em}
+#hand{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;min-height:0;
+  padding:1.4dvh 2vw .5dvh;
+  perspective:1000px;gap:clamp(3px,.7vw,11px);
 }
-
-.panel-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 18px;
+.card{
+  --suit:#24796c;
+  position:relative;height:100%;min-width:0;
+  flex:0 1 auto;aspect-ratio:.69;
+  border:1px solid #f4e4bd;border-radius:8px;
+  padding:0;overflow:hidden;
+  color:#222b31;text-align:left;
   background:
-    linear-gradient(145deg, rgba(29, 43, 76, .88), rgba(10, 17, 32, .84));
-  box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.08);
-  backdrop-filter: blur(18px);
-}
-
-.panel-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgba(255,255,255,.14), transparent 25%, transparent 75%, rgba(110,233,255,.08));
-  opacity: .6;
-}
-
-.character-card {
-  padding: 12px;
-  min-height: 172px;
-}
-
-.enemy-card {
-  border-color: rgba(255,100,124,.25);
-}
-
-.player-card {
-  border-color: rgba(110,233,255,.24);
-}
-
-.character-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 1;
-}
-
-.avatar {
-  position: relative;
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  overflow: hidden;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  color: #fff;
-  background:
-    radial-gradient(circle at 35% 24%, rgba(255,255,255,.5), transparent 12%),
-    linear-gradient(140deg, #793a95, #29295f 60%, #10182c);
-  border: 1px solid rgba(255,255,255,.25);
-  box-shadow:
-    0 10px 24px rgba(0,0,0,.32),
-    inset 0 0 24px rgba(255,255,255,.1);
-}
-
-.enemy-card .avatar {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255,255,255,.55), transparent 12%),
-    linear-gradient(140deg, #9a354e, #3c214d 56%, #121b31);
-}
-
-.avatar::before,
-.avatar::after {
-  content: "";
-  position: absolute;
-  width: 100px;
-  height: 12px;
-  transform: rotate(-32deg);
-  background: rgba(255,255,255,.18);
-  filter: blur(7px);
-}
-
-.avatar::after {
-  transform: rotate(32deg);
-  background: rgba(255, 180, 89, .16);
-}
-
-.character-name {
-  font-weight: 900;
-  font-size: 16px;
-}
-
-.character-role {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.health-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 13px;
-}
-
-.health-bar {
-  height: 8px;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(0,0,0,.38);
-  border: 1px solid rgba(255,255,255,.1);
-}
-
-.health-fill {
-  height: 100%;
-  width: 80%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #ff506b, #ffb36d);
-  box-shadow: 0 0 14px rgba(255,91,109,.6);
-  transition: width .35s ease;
-}
-
-.health-text {
-  color: #ffd3d9;
-  font-weight: 800;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 12px;
-}
-
-.skill {
-  border: 1px solid rgba(255,255,255,.13);
-  background: rgba(255,255,255,.07);
-  color: #cbd7f5;
-  border-radius: 7px;
-  padding: 4px 7px;
-  font-size: 10px;
-}
-
-.skill.ready {
-  color: var(--gold);
-  border-color: rgba(255,216,117,.33);
-  background: rgba(255,216,117,.08);
-}
-
-.enemy-intel {
-  padding: 10px 12px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.65;
-  flex: 1;
-}
-
-.enemy-intel b {
-  color: #ffd3da;
-}
-
-.log-panel {
-  min-height: 0;
-  flex: 1;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-}
-
-.panel-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #e9efff;
-  font-weight: 850;
-  font-size: 12px;
-  letter-spacing: .08em;
-}
-
-.panel-title span {
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 10px;
-  letter-spacing: 0;
-}
-
-.log-list {
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 8px;
-  margin-top: 11px;
-  font-size: 11px;
-  color: #afbbd8;
-}
-
-.log-entry {
-  line-height: 1.5;
-  padding-left: 9px;
-  border-left: 2px solid rgba(110,233,255,.42);
-  animation: logIn .35s ease both;
-}
-
-.log-entry.important {
-  color: var(--gold);
-  border-left-color: var(--gold);
-}
-
-@keyframes logIn {
-  from { opacity: 0; transform: translateX(-8px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.battlefield {
-  min-width: 0;
-  min-height: 0;
-  position: relative;
-  display: grid;
-  grid-template-rows: 1fr auto 1fr;
-  gap: 10px;
-  padding: clamp(10px, 1.3vw, 22px);
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 28px;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(51,102,161,.28), transparent 58%),
-    linear-gradient(145deg, rgba(19, 31, 56, .78), rgba(5, 12, 25, .92));
-  box-shadow:
-    0 25px 90px rgba(0,0,0,.46),
-    inset 0 1px rgba(255,255,255,.1);
-}
-
-.battlefield::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .42;
-  background:
-    linear-gradient(90deg, transparent 49.8%, rgba(110,233,255,.22) 50%, transparent 50.2%),
-    linear-gradient(0deg, transparent 49.8%, rgba(110,233,255,.12) 50%, transparent 50.2%);
-  background-size: 100% 100%, 100% 100%;
-  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
-}
-
-.battlefield::after {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  border: 1px solid rgba(110,233,255,.16);
-  box-shadow:
-    0 0 45px rgba(110,233,255,.08),
-    inset 0 0 45px rgba(110,233,255,.08);
-  pointer-events: none;
-}
-
-.opponent-zone,
-.player-zone {
-  min-height: 0;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.opponent-zone {
-  align-items: flex-start;
-}
-
-.player-zone {
-  align-items: flex-end;
-}
-
-.zone-caption {
-  position: absolute;
-  top: 4px;
-  left: 8px;
-  color: rgba(212,225,255,.55);
-  font-size: 10px;
-  letter-spacing: .16em;
-}
-
-.player-zone .zone-caption {
-  top: auto;
-  bottom: 2px;
-}
-
-.opponent-hand {
-  display: flex;
-  gap: 6px;
-  transform: translateY(11px);
-  opacity: .8;
-}
-
-.mini-back {
-  width: clamp(25px, 3vw, 42px);
-  aspect-ratio: .7;
-  border-radius: 7px;
-  border: 1px solid rgba(255,255,255,.18);
-  background:
-    radial-gradient(circle, rgba(110,233,255,.2) 1px, transparent 1.5px) 0 0 / 7px 7px,
-    linear-gradient(135deg, #1c3f67, #11152e);
-  box-shadow: 0 6px 14px rgba(0,0,0,.34);
-}
-
-.center-table {
-  min-height: 90px;
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.deck-stack,
-.discard-stack {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.card-pile {
-  position: relative;
-  width: clamp(58px, 7vw, 82px);
-  aspect-ratio: .71;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.2);
-  background:
-    linear-gradient(135deg, #1a3e68, #0e1730 55%, #12162a);
-  box-shadow:
-    8px 10px 0 rgba(4,7,17,.65),
-    0 18px 30px rgba(0,0,0,.3),
-    inset 0 0 0 5px rgba(110,233,255,.08);
-}
-
-.card-pile::before,
-.card-pile::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(110,233,255,.25);
-  border-radius: 8px;
-}
-
-.card-pile::after {
-  inset: 12px;
-  border-color: rgba(255,216,117,.21);
-  transform: rotate(45deg);
-}
-
-.pile-label {
-  position: absolute;
-  bottom: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.turn-core {
-  width: clamp(90px, 10vw, 130px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  position: relative;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(255,216,117,.26), rgba(110,233,255,.06) 45%, transparent 70%);
-  filter: drop-shadow(0 0 20px rgba(110,233,255,.28));
-}
-
-.turn-core::before,
-.turn-core::after {
-  content: "";
-  position: absolute;
-  inset: 8%;
-  border: 1px solid rgba(110,233,255,.35);
-  border-radius: 50%;
-  transform: rotate(20deg) scaleX(1.4);
-  animation: orbit 8s linear infinite;
-}
-
-.turn-core::after {
-  transform: rotate(-30deg) scaleX(1.4);
-  border-color: rgba(255,216,117,.38);
-  animation-duration: 11s;
-  animation-direction: reverse;
-}
-
-@keyframes orbit {
-  to { transform: rotate(380deg) scaleX(1.4); }
-}
-
-.turn-text {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-
-.turn-text strong {
-  display: block;
-  color: var(--gold);
-  font-size: 14px;
-}
-
-.turn-text small {
-  color: #c4d7f6;
-  font-size: 10px;
-}
-
-.action-ribbon {
-  position: absolute;
-  left: 50%;
-  bottom: 7px;
-  transform: translateX(-50%);
-  z-index: 8;
-  min-width: min(270px, 82%);
-  text-align: center;
-  padding: 7px 12px;
-  border: 1px solid rgba(255,216,117,.26);
-  border-radius: 999px;
-  background: rgba(15, 24, 45, .72);
-  color: #e8edff;
-  font-size: 11px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.25);
-}
-
-.action-ribbon b {
-  color: var(--gold);
-}
-
-.bottom-area {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(150px, 22%) minmax(0, 1fr) minmax(150px, 22%);
-  gap: clamp(8px, 1.4vw, 22px);
-  align-items: end;
-}
-
-.status-card,
-.action-card {
-  min-height: 90px;
-  padding: 10px 12px;
-}
-
-.status-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-}
-
-.stat-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat-row strong {
-  color: var(--text);
-  font-size: 14px;
-}
-
-.stat-row .energy {
-  color: var(--cyan);
-}
-
-.hand-zone {
-  min-width: 0;
-  min-height: 90px;
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 4px 3px;
-}
-
-.hand {
-  min-width: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(3px, .45vw, 8px);
-  perspective: 900px;
-}
-
-.card {
-  position: relative;
-  width: clamp(56px, 7.4vw, 96px);
-  aspect-ratio: .69;
-  flex: 0 1 auto;
-  border-radius: 12px;
-  cursor: pointer;
-  transform-origin: bottom center;
-  transition:
-    transform .24s cubic-bezier(.2,.8,.2,1),
-    filter .24s ease,
-    margin .24s ease;
-  box-shadow:
-    0 11px 22px rgba(0,0,0,.34),
-    inset 0 0 0 1px rgba(255,255,255,.24);
-  overflow: hidden;
-  user-select: none;
-}
-
-.card:hover,
-.card.selected {
-  z-index: 20;
-  transform: translateY(-20px) rotateX(4deg) scale(1.08);
-  filter: brightness(1.18) saturate(1.15);
-  box-shadow:
-    0 22px 42px rgba(0,0,0,.5),
-    0 0 28px var(--card-glow),
-    inset 0 0 0 1px rgba(255,255,255,.72);
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -30%;
-  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.32) 50%, transparent 60%);
-  transform: translateX(-80%) rotate(8deg);
-  transition: transform .7s ease;
-}
-
-.card:hover::before {
-  transform: translateX(80%) rotate(8deg);
-}
-
-.card-inner {
-  position: absolute;
-  inset: 0;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  z-index: 1;
-}
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.card-type {
-  border-radius: 999px;
-  padding: 3px 5px;
-  background: rgba(0,0,0,.26);
-  color: rgba(255,255,255,.82);
-}
-
-.card-suit {
-  font-size: 13px;
-}
-
-.card-art {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  font-size: clamp(25px, 3vw, 43px);
-  text-shadow: 0 8px 15px rgba(0,0,0,.32);
-}
-
-.card-name {
-  font-size: clamp(10px, 1vw, 13px);
-  font-weight: 950;
-  letter-spacing: .03em;
-}
-
-.card-desc {
-  margin-top: 3px;
-  color: rgba(255,255,255,.72);
-  font-size: 8px;
-  line-height: 1.25;
-}
-
-.card.kill {
-  --card-glow: rgba(255, 91, 113, .8);
-  background: linear-gradient(145deg, #9d2e51, #4c183b 55%, #1a1428);
-}
-
-.card.dodge {
-  --card-glow: rgba(110, 233, 255, .8);
-  background: linear-gradient(145deg, #267da4, #1c345d 55%, #11192f);
-}
-
-.card.peach {
-  --card-glow: rgba(110, 255, 174, .78);
-  background: linear-gradient(145deg, #25815d, #17483f 55%, #111d2b);
-}
-
-.card.tactic {
-  --card-glow: rgba(255, 216, 117, .8);
-  background: linear-gradient(145deg, #a96b35, #5d3c36 58%, #1b1b2b);
-}
-
-.card.equip {
-  --card-glow: rgba(175, 135, 255, .8);
-  background: linear-gradient(145deg, #6843a8, #332b6b 58%, #17172e);
-}
-
-.card.back {
-  background:
-    radial-gradient(circle, rgba(255,216,117,.15) 1px, transparent 1.5px) 0 0 / 7px 7px,
-    linear-gradient(135deg, #1a3e68, #0e1730 55%, #12162a);
-}
-
-.action-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  justify-content: center;
-}
-
-.action-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-
-.btn {
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 10px;
-  padding: 9px 8px;
-  color: #eaf1ff;
-  cursor: pointer;
-  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
-  box-shadow: inset 0 1px rgba(255,255,255,.1);
-  transition: .2s ease;
-  font-size: 11px;
-  font-weight: 850;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(110,233,255,.55);
-  color: white;
-  box-shadow: 0 8px 20px rgba(0,0,0,.25), 0 0 16px rgba(110,233,255,.13);
-}
-
-.btn.primary {
-  color: #101827;
-  border-color: rgba(255,216,117,.72);
-  background: linear-gradient(135deg, #fff2a8, #ffb657);
-}
-
-.btn.danger {
-  color: #fff4f6;
-  border-color: rgba(255,100,124,.45);
-  background: linear-gradient(135deg, rgba(255,100,124,.42), rgba(126,35,68,.65));
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: .4;
-  transform: none;
-}
-
-.equipment-strip {
-  display: flex;
-  gap: 5px;
-}
-
-.equip-chip {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  color: #e2d9ff;
-  background: rgba(115, 79, 190, .28);
-  border: 1px solid rgba(175,135,255,.42);
-  font-size: 15px;
-}
-
-#fx-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.flying-card {
-  position: absolute;
-  width: 76px;
-  aspect-ratio: .69;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 30px;
-  box-shadow: 0 0 32px rgba(255,216,117,.7);
-  animation: cardFly .78s cubic-bezier(.2,.8,.18,1) forwards;
-}
-
-@keyframes cardFly {
-  0% {
-    opacity: 0;
-    transform: translate(var(--sx), var(--sy)) rotate(-16deg) scale(.68);
+  repeating-linear-gradient(105deg,#4c392506 0 1px,transparent 1px 4px),
+  linear-gradient(145deg,#fff9e9,#e6d9bf);
+  box-shadow:0 5px 12px #0007,inset 0 0 0 3px #8e744d35;
+  transform-origin:50% 100%;
+  transition:transform .29s cubic-bezier(.2,.9,.2,1.32),
+             box-shadow .25s,border-color .25s,filter .25s;
+  isolation:isolate;
+}
+.card:before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid #715b402e;border-radius:4px;
+  pointer-events:none;z-index:2;
+}
+.card:after{
+  content:"";position:absolute;inset:-80% -90%;
+  transform:translateX(-70%) rotate(-28deg);
+  background:linear-gradient(90deg,transparent 42%,#fff9 50%,transparent 58%);
+  transition:transform .65s;pointer-events:none;z-index:3;
+}
+.card.trick{--suit:#774480}
+.card.equipCard{--suit:#9c612d}
+.card.defense{--suit:#2a658d}
+.card.attack{--suit:#a73832}
+.card .rank{
+  position:absolute;left:8%;top:4%;font:700 clamp(12px,2.1vmin,23px) Georgia;
+  color:var(--suit);z-index:2;
+}
+.card .type{
+  position:absolute;right:8%;top:6%;
+  color:var(--suit);font-weight:700;font-size:clamp(8px,1.1vmin,13px);
+}
+.card .picture{
+  position:absolute;inset:19% 5% 24%;
+  display:flex;align-items:center;justify-content:center;
+}
+.picture svg{width:100%;height:100%;overflow:visible}
+.card .cardName{
+  position:absolute;bottom:6%;left:0;right:0;
+  text-align:center;font-family:"Songti SC",SimSun,serif;
+  color:var(--suit);font-weight:900;
+  font-size:clamp(12px,2.05vmin,24px);white-space:nowrap;
+}
+.card.allowed{border-color:#ffe7ac}
+.card.unavailable{filter:brightness(.71) saturate(.65)}
+#hand .card.selected,#offer .card.selected{
+  transform:translateY(-1.6dvh) rotateX(5deg) scale(1.045);
+  border-color:#fff3be;
+  box-shadow:0 14px 24px #0009,0 0 24px #ffe29e78;
+  filter:brightness(1.08);z-index:7;
+}
+@media(hover:hover){
+  #hand .card:hover,#offer .card:hover{
+    transform:translateY(-1.5dvh) rotateX(6deg) scale(1.04);
+    filter:brightness(1.06);z-index:8;
+    box-shadow:0 16px 27px #0009,0 0 21px #ffe29e50;
   }
-  18% {
-    opacity: 1;
-  }
-  68% {
-    transform: translate(calc(var(--tx) - 10px), calc(var(--ty) - 20px)) rotate(7deg) scale(1.06);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--tx), var(--ty)) rotate(0) scale(.72);
-  }
+  .card:hover:after{transform:translateX(70%) rotate(-28deg)}
 }
-
-.impact {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: impact .65s ease-out forwards;
-  box-shadow:
-    0 0 8px currentColor,
-    0 0 25px currentColor,
-    0 0 65px currentColor;
+#actions{
+  display:flex;justify-content:center;align-items:center;
+  gap:.65em;min-height:0;
+  border-top:1px solid #d7c39624;
 }
-
-@keyframes impact {
-  0% { opacity: 1; transform: translate(-50%, -50%) scale(.2); }
-  80% { opacity: .75; }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(7); }
+#actions .btn{min-height:2.8em}
+#handEmpty{color:#9dafb9;letter-spacing:.17em}
+#toast{
+  position:absolute;z-index:30;left:50%;top:24%;
+  transform:translateX(-50%);
+  color:#ffedc6;white-space:nowrap;
+  background:#0c1824ec;border:1px solid #f5d09188;
+  padding:.65em 1.5em;border-radius:8px;
+  box-shadow:0 10px 30px #0005;
+  pointer-events:none;opacity:0;
 }
-
-.toast {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(.7);
-  z-index: 40;
-  padding: 16px 26px;
-  border-radius: 16px;
-  color: #fff9d2;
-  font-size: clamp(18px, 2.3vw, 32px);
-  font-weight: 950;
-  letter-spacing: .1em;
-  text-shadow: 0 2px 12px rgba(0,0,0,.8);
-  background:
-    linear-gradient(135deg, rgba(255,216,117,.22), rgba(104,52,139,.4)),
-    rgba(14, 18, 38, .86);
-  border: 1px solid rgba(255,216,117,.6);
-  box-shadow: 0 0 50px rgba(255,216,117,.38);
-  animation: toastIn .9s cubic-bezier(.2,.8,.2,1) forwards;
-  pointer-events: none;
+#toast.show{animation:toast 1.45s ease both}
+@keyframes toast{
+  0%{opacity:0;transform:translate(-50%,12px)}
+  18%,75%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,-12px)}
 }
-
-@keyframes toastIn {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.7) rotate(-4deg); }
-  22% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(1deg); }
-  70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -57%) scale(.95); }
+.hit{animation:hit .38s ease}
+@keyframes hit{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px);filter:brightness(1.8)}
+  45%{transform:translateX(6px)}
+  70%{transform:translateX(-3px)}
 }
-
-.targeting .card {
-  animation: targetPulse 1s infinite alternate;
+.shock{
+  position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;
+  border:2px solid #f9d99d;border-radius:50%;
+  pointer-events:none;
+  animation:shock .55s ease-out forwards;
 }
-
-@keyframes targetPulse {
-  from { box-shadow: 0 0 10px rgba(255,100,124,.25); }
-  to { box-shadow: 0 0 30px rgba(255,100,124,.9); }
+@keyframes shock{
+  from{opacity:.8;transform:translate(-50%,-50%) scale(.4)}
+  to{opacity:0;transform:translate(-50%,-50%) scale(3.4)}
 }
-
-.modal {
-  position: absolute;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  place-items: center;
-  background: rgba(3,6,15,.62);
-  backdrop-filter: blur(10px);
+#overlay{
+  position:absolute;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  background:#020811c9;backdrop-filter:blur(9px);
+  padding:5vmin;
 }
-
-.modal.show {
-  display: grid;
+.dialog{
+  width:min(620px,94vw);max-height:88dvh;
+  display:flex;flex-direction:column;
+  border:1px solid #dcb8797a;border-radius:15px;
+  background:linear-gradient(140deg,#1e3340,#101a27);
+  box-shadow:0 30px 100px #0009;padding:2em;
 }
-
-.modal-box {
-  width: min(420px, 88vw);
-  padding: 22px;
-  border-radius: 22px;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,.2);
-  background: linear-gradient(145deg, #26375f, #10172e);
-  box-shadow: 0 30px 100px rgba(0,0,0,.6);
+.dialog h2{color:var(--gold);font-family:serif;font-size:1.8em}
+#dialogBody{
+  overflow:auto;min-height:0;margin:1.2em 0;
+  color:#c4d4dc;line-height:1.8;user-select:text;
 }
-
-.modal-box h2 {
-  margin: 0 0 8px;
-  color: var(--gold);
+#dialogBody h3{color:#f6dfae;margin-top:1em}
+#dialogBody p{margin:.5em 0}
+#dialogButtons{display:flex;justify-content:center;gap:1em}
+.resultTitle{font-size:1.6em;color:#e8c68b;text-align:center}
+@media(max-width:750px) and (orientation:portrait){
+  :root{--fs:clamp(11px,3.1vw,15px)}
+  #menu{gap:2dvh}
+  .roster{gap:8px;height:66dvh}
+  .heroInfo{padding:.85em}
+  .heroInfo p{font-size:.91em}
+  .heroInfo h2{font-size:1.7em}
+  .chooseHero{font-size:.96em}
+  #game{grid-template-rows:7% 15% 28% 15% 22% 13%}
+  .brand{font-size:1.05em;letter-spacing:0}
+  .roundInfo{gap:.55em}
+  .topbar{gap:.45em}
+  .topActions{gap:4px}
+  .topActions .btn{padding:.4em .55em}
+  .playerInner{width:100%;gap:.55em;padding-right:.65em}
+  .portrait{height:82%;aspect-ratio:.78}
+  .person h3{font-size:1.35em}
+  .person small{font-size:.84em}
+  .health{gap:2px}.hp{width:.85em;height:1.1em}
+  .equipment{font-size:.88em}
+  .equip svg{display:none}
+  .skillLine{font-size:.8em}
+  .backMini{width:.85em;height:1.3em}
+  #table{grid-template-columns:40% 60%;gap:0;width:100%}
+  #feed{display:none}
+  #info{padding:.8em}
+  #prompt{font-size:1.05em}
+  #detail{font-size:.9em}
+  #played{height:65%}
+  #offer{flex-wrap:wrap;align-content:center}
+  #offer .card{width:44%;height:43%}
+  #hand{padding:1.5dvh 0 .5dvh;gap:3px}
+  #hand .card{max-height:15dvh}
+  .card .type{font-size:8px}
+  .card .cardName{font-size:clamp(10px,3.2vw,14px)}
+  .card .rank{font-size:14px}
+  #actions{gap:5px;flex-wrap:wrap;align-content:center}
+  #actions .btn{padding:.65em .8em;font-size:.96em}
+  #hand.dense .card .type{display:none}
+  #hand.dense .card .cardName{
+    writing-mode:vertical-rl;left:50%;right:auto;
+    transform:translateX(-50%);bottom:5%;
+  }
+  #hand.dense .card .picture{inset:18% 4% 47%}
 }
-
-.modal-box p {
-  color: #b8c6e4;
-  font-size: 13px;
-  line-height: 1.7;
+@media(max-height:500px) and (orientation:landscape){
+  :root{--fs:clamp(10px,2.6dvh,13px)}
+  #menu{gap:1.5dvh;padding:2dvh}
+  #menu h1{font-size:7dvh}
+  #menu header p{display:none}
+  .roster{height:67dvh;width:91vw}
+  .hero{flex-direction:row}
+  .heroArt{width:42%;height:100%;flex:auto}
+  .heroInfo{width:60%;padding:.8em;align-self:center}
+  .heroInfo h2{font-size:1.7em}
+  .heroInfo p{font-size:.9em}
+  #game{grid-template-rows:8% 16% 27% 15% 23% 11%}
+  .playerInner{width:85%;gap:.8em}
+  .person h3{font-size:1.4em}
+  .person small{display:none}
+  .health{margin-top:.15em}
+  .hp{height:1em;width:.85em}
+  .equipment{flex-direction:row;gap:1em}
+  .seals{margin:0}
+  .seal{width:1em;height:1em}
+  .backRack{margin:0}
+  .backMini{height:1.2em;width:.9em}
+  #info{padding:.5em .8em}
+  #detail{line-height:1.35;margin-top:.2em}
+  #bellInfo{margin-top:.2em}
+  #actions .btn,.btn{padding:.4em .9em;min-height:0}
+  .card .cardName{font-size:clamp(10px,3dvh,15px)}
+  .card .rank{font-size:12px}
+  .card .type{font-size:8px}
 }
-
-.modal-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 17px;
-}
-
-@media (max-width: 900px) {
-  .game-grid {
-    grid-template-columns: 185px minmax(0, 1fr);
-  }
-
-  .game-grid > .side-panel:last-child {
-    display: none;
-  }
-
-  .bottom-area {
-    grid-template-columns: 145px minmax(0, 1fr) 145px;
-  }
-
-  .brand-subtitle {
-    display: none;
-  }
-}
-
-@media (max-width: 650px) {
-  #app {
-    min-height: 520px;
-  }
-
-  .app-shell {
-    padding: 7px;
-    gap: 6px;
-  }
-
-  .topbar {
-    min-height: 35px;
-  }
-
-  .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 11px;
-  }
-
-  .brand-title {
-    font-size: 13px;
-  }
-
-  .round-badge {
-    display: none;
-  }
-
-  .game-grid {
-    display: block;
-  }
-
-  .game-grid > .side-panel {
-    display: none;
-  }
-
-  .battlefield {
-    height: 100%;
-    border-radius: 20px;
-    padding: 8px;
-  }
-
-  .bottom-area {
-    grid-template-columns: 105px minmax(0, 1fr) 105px;
-    gap: 5px;
-  }
-
-  .status-card,
-  .action-card {
-    min-height: 76px;
-    padding: 7px;
-    border-radius: 13px;
-  }
-
-  .status-card .stat-row {
-    font-size: 9px;
-  }
-
-  .stat-row strong {
-    font-size: 11px;
-  }
-
-  .btn {
-    padding: 7px 4px;
-    font-size: 9px;
-  }
-
-  .card {
-    width: clamp(42px, 14vw, 66px);
-    border-radius: 9px;
-  }
-
-  .card-inner {
-    padding: 5px;
-  }
-
-  .card-desc {
-    display: none;
-  }
-
-  .card-art {
-    font-size: clamp(21px, 7vw, 31px);
-  }
-
-  .card-name {
-    font-size: 8px;
-  }
-
-  .center-table {
-    min-height: 70px;
-  }
-
-  .card-pile {
-    width: 52px;
-  }
-
-  .turn-core {
-    width: 74px;
-  }
-
-  .turn-text strong {
-    font-size: 11px;
-  }
-
-  .turn-text small {
-    font-size: 8px;
-  }
-
-  .action-ribbon {
-    font-size: 9px;
-    bottom: 4px;
-  }
-}
-
-@media (orientation: portrait) and (max-width: 650px) {
-  .battlefield {
-    min-height: 0;
-  }
-
-  .battlefield::after {
-    inset: 10% 17%;
-  }
-
-  .opponent-zone {
-    align-items: center;
-  }
-
-  .player-zone {
-    align-items: center;
-  }
-
-  .opponent-hand {
-    transform: translateY(5px) scale(.82);
-  }
-
-  .bottom-area {
-    grid-template-columns: 92px minmax(0, 1fr) 92px;
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition-duration:.01ms!important;
+  animation-duration:.01ms!important}
 }
 </style>
 </head>
-
 <body>
 <div id="app">
-  <canvas id="space"></canvas>
-  <div id="vignette"></div>
-
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">KYD</div>
-        <div>
-          <div class="brand-title">KYD 三国杀 · 校园策略卡牌</div>
-          <div class="brand-subtitle">甲寅年总理中学 · 不是谁牌多，谁就一定赢</div>
-        </div>
-      </div>
-
-      <div class="top-actions">
-        <div class="round-badge">第 <b id="roundText">1</b> 回合</div>
-        <div class="phase-badge" id="phaseText">你的出牌阶段</div>
-      </div>
+  <section id="menu" class="screen">
+    <header>
+      <div class="eyebrow">甲寅年总理中学 · 校园对决</div>
+      <h1>铃响之前</h1>
+      <p>借走的是文具，算计的是人心。</p>
     </header>
-
-    <main class="game-grid">
-      <aside class="side-panel">
-        <section class="panel-card character-card enemy-card">
-          <div class="character-header">
-            <div class="avatar">🧑‍🏫</div>
-            <div>
-              <div class="character-name">班主任·老严</div>
-              <div class="character-role">敌方 · 纪律委员阵营</div>
-            </div>
-          </div>
-
-          <div class="health-line">
-            <div class="health-bar">
-              <div class="health-fill" id="enemyHealthFill" style="width:80%"></div>
-            </div>
-            <div class="health-text"><span id="enemyHp">4</span> / 5</div>
-          </div>
-
-          <div class="skill-list">
-            <div class="skill ready">巡堂：每回合首次受伤后摸牌</div>
-            <div class="skill">扣分：手牌超过体力值时压制</div>
-          </div>
-        </section>
-
-        <section class="panel-card enemy-intel">
-          <b>战场情报</b><br />
-          老严的手牌处于暗置状态。<br />
-          你可以通过“顺手牵羊”或“拆台”干扰他的资源。<br />
-          当前距离：<b>1</b> · 可直接使用“杀”。
-        </section>
-
-        <section class="panel-card log-panel">
-          <div class="panel-title">
-            行动记录
-            <span>LIVE</span>
-          </div>
-          <div class="log-list" id="logList"></div>
-        </section>
-      </aside>
-
-      <section class="battlefield" id="battlefield">
-        <div class="opponent-zone">
-          <div class="zone-caption">OPPONENT · 对手战区</div>
-          <div class="opponent-hand" id="opponentHand"></div>
+    <div class="roster">
+      <button class="hero" id="pickYou">
+        <div class="heroArt" id="artYou"></div>
+        <div class="heroInfo">
+          <h2>右灏</h2>
+          <div class="eyebrow">橡筋狂徒 · 资源掠夺</div>
+          <p><b>顺手牵羊</b>　弃一张牌，夺取近桌对手的手牌或装备。</p>
+          <p><b>橡筋文件夹</b>　夺牌积攒橡筋，消耗橡筋追加点名。</p>
+          <span class="chooseHero">选择右灏 <span>进入教室 →</span></span>
         </div>
-
-        <div class="center-table">
-          <div class="deck-stack">
-            <div class="card-pile"></div>
-            <div class="pile-label">校园牌堆</div>
-          </div>
-
-          <div class="turn-core">
-            <div class="turn-text">
-              <strong id="coreTitle">出牌阶段</strong>
-              <small id="coreSub">策划你的下一步</small>
-            </div>
-          </div>
-
-          <div class="discard-stack">
-            <div class="card-pile" style="background:linear-gradient(145deg,#52334f,#211b35 60%,#111525)">
-              <div class="pile-label">弃牌区</div>
-            </div>
-          </div>
+      </button>
+      <button class="hero old" id="pickOld">
+        <div class="heroArt" id="artOld"></div>
+        <div class="heroInfo">
+          <h2>十年老哥</h2>
+          <div class="eyebrow">百策军师 · 牌序控制</div>
+          <p><b>推演</b>　查看牌堆顶三张牌，留下两张，将一张放回顶端。</p>
+          <p><b>百策百中</b>　预测对方是否有请假，猜对摸牌并无视距离。</p>
+          <span class="chooseHero">选择老哥 <span>进入教室 →</span></span>
         </div>
+      </button>
+    </div>
+    <div class="menuFoot">
+      <button class="btn small" onclick="help()">查看规则</button>
+      <span class="muted">单人对战 · 离线可玩</span>
+    </div>
+  </section>
 
-        <div class="player-zone">
-          <div class="zone-caption">PLAYER · 右灏战区</div>
-        </div>
-
-        <div class="action-ribbon" id="actionRibbon">
-          当前轮到你：选择一张牌，或直接结束回合
-        </div>
-      </section>
-
-      <aside class="side-panel">
-        <section class="panel-card character-card player-card">
-          <div class="character-header">
-            <div class="avatar">🎯</div>
-            <div>
-              <div class="character-name">右灏</div>
-              <div class="character-role">玩家 · 橡皮筋战术大师</div>
-            </div>
-          </div>
-
-          <div class="health-line">
-            <div class="health-bar">
-              <div class="health-fill" id="playerHealthFill" style="width:100%; background:linear-gradient(90deg,#6effae,#6ee9ff); box-shadow:0 0 14px rgba(110,233,255,.6)"></div>
-            </div>
-            <div class="health-text"><span id="playerHp">4</span> / 4</div>
-          </div>
-
-          <div class="skill-list">
-            <div class="skill ready" id="skillSteal">顺走 · 本回合未使用</div>
-            <div class="skill ready" id="skillRubber">橡皮筋连发 · 可用</div>
-          </div>
-        </section>
-
-        <section class="panel-card enemy-intel">
-          <b>右灏技能</b><br />
-          <b>顺走：</b>使用“顺手牵羊”成功后，可额外看一张对手手牌并选择是否拿走。<br />
-          <b>橡皮筋连发：</b>装备“橡皮筋文件夹”后，本回合第一张“杀”无距离限制。
-        </section>
-
-        <section class="panel-card log-panel">
-          <div class="panel-title">
-            牌局提示
-            <span>HELP</span>
-          </div>
-          <div class="enemy-intel" style="padding:10px 0 0">
-            点击手牌即可选择。<br />
-            “杀”会自动锁定敌方。<br />
-            选择“顺手牵羊 / 拆台”后，再点击敌方区域。<br />
-            受到“杀”时，若手中有“闪”，会出现响应窗口。
-          </div>
-        </section>
-      </aside>
-    </main>
-
-    <footer class="bottom-area">
-      <section class="panel-card status-card">
-        <div class="stat-row">
-          <span>能量值</span>
-          <strong class="energy"><span id="playerEnergy">4</span> / 4</strong>
-        </div>
-        <div class="stat-row">
-          <span>手牌上限</span>
-          <strong id="handLimit">4</strong>
-        </div>
-        <div class="equipment-strip">
-          <div class="equip-chip" title="橡皮筋文件夹">🗂️</div>
-          <div class="equip-chip" title="运动鞋">👟</div>
-        </div>
-      </section>
-
-      <section class="hand-zone">
-        <div class="hand" id="hand"></div>
-      </section>
-
-      <section class="panel-card action-card">
-        <div class="action-buttons">
-          <button class="btn primary" id="drawBtn">摸牌</button>
-          <button class="btn" id="endBtn">结束回合</button>
-          <button class="btn danger" id="skillBtn">发动技能</button>
-          <button class="btn" id="resetBtn">重新开始</button>
-        </div>
-      </section>
-    </footer>
-  </div>
-
-  <div id="fx-layer"></div>
-
-  <div class="modal" id="responseModal">
-    <div class="modal-box">
-      <h2>⚡ 老严发动了“杀”</h2>
-      <p>
-        你可以打出“闪”规避这次攻击。<br />
-        如果没有“闪”，将失去 1 点能量值。
-      </p>
-      <div class="modal-buttons">
-        <button class="btn primary" id="dodgeBtn">打出闪</button>
-        <button class="btn danger" id="takeHitBtn">硬吃伤害</button>
+  <main id="game" class="screen" hidden>
+    <div class="topbar">
+      <div class="brand">KYD · 铃响之前</div>
+      <div class="roundInfo">
+        <span id="round"></span><span id="phase"></span>
       </div>
+      <div class="topActions">
+        <button class="btn small" id="audioBtn" onclick="toggleSound()">音效开</button>
+        <button class="btn small" onclick="history()">记录</button>
+        <button class="btn small" onclick="help()">规则</button>
+      </div>
+    </div>
+    <section id="enemy" class="player"></section>
+    <section id="table">
+      <div id="feed"></div>
+      <div id="stage">
+        <div id="stageMark">KYD</div>
+        <div id="played"></div>
+        <div id="offer" hidden></div>
+      </div>
+      <div id="info">
+        <div id="prompt"></div>
+        <div id="detail"></div>
+        <div id="bellInfo"></div>
+      </div>
+    </section>
+    <section id="self" class="player"></section>
+    <section id="hand"></section>
+    <nav id="actions"></nav>
+  </main>
+
+  <div id="toast"></div>
+  <div id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody"></div>
+      <div id="dialogButtons"></div>
     </div>
   </div>
 </div>
-
 <script>
-(() => {
-  const $ = (selector) => document.querySelector(selector);
+"use strict";
 
-  const battlefield = $("#battlefield");
-  const handEl = $("#hand");
-  const logList = $("#logList");
-  const phaseText = $("#phaseText");
-  const actionRibbon = $("#actionRibbon");
-  const coreTitle = $("#coreTitle");
-  const coreSub = $("#coreSub");
-  const responseModal = $("#responseModal");
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const random=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  const playerHpEl = $("#playerHp");
-  const enemyHpEl = $("#enemyHp");
-  const playerEnergyEl = $("#playerEnergy");
-  const enemyHealthFill = $("#enemyHealthFill");
-  const playerHealthFill = $("#playerHealthFill");
-  const handLimitEl = $("#handLimit");
-  const roundText = $("#roundText");
+/* ---------- 原创矢量人物 ---------- */
+function portrait(who){
+  const y=who==="you";
+  const ink="#101b2b";
+  const accent=y?"#6ce2ca":"#c7acff";
+  const coat=y?"#247b79":"#56437e";
+  const shade=y?"#15474e":"#302b51";
+  return `<svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="xMidYMid meet">
+    <g fill="none" stroke="${accent}" opacity=".23">
+      <path d="M15 260L115 20M130 302L270 30M16 195L290 87M45 290L290 182"/>
+      <path d="M18 46H280V284H18Z" stroke-dasharray="8 8"/>
+      <path d="M20 240L245 15M52 302L286 68" stroke-width="2"/>
+    </g>
+    <path fill="${shade}" d="M20 320L45 250 106 219 197 220 260 254 290 320Z"/>
+    <path fill="${coat}" d="M5 320L46 247 101 225 139 261 155 320Z"/>
+    <path fill="${coat}" d="M155 320L174 254 195 224 257 248 295 320Z"/>
+    <path fill="#ebdbc1" d="M105 177L111 229 145 257 189 221 191 168Z"/>
+    <path fill="#b88172" d="M106 173L110 210 142 233 185 212 191 168Z"/>
+    <path fill="#e9e5da" d="M96 214L145 247 128 280 79 230Z"/>
+    <path fill="#f7f3e8" d="M192 211L145 247 165 277 211 229Z"/>
+    <path fill="${ink}" d="M137 246L154 246 162 261 154 272 164 320H130L140 270 131 260Z"/>
+    <path fill="${accent}" opacity=".7" d="M142 247L150 248 154 258 143 263Z"/>
+    <path fill="${ink}" d="M79 74L105 37 174 24 224 66 231 130 211 181 175 209 114 196 72 139Z"/>
+    <path fill="#d89f88" d="M83 122Q58 109 64 140Q68 163 91 164L99 148Z"/>
+    <path fill="#f1c7a8" d="M89 80L139 55 201 71 215 111 204 168 178 200 146 215 116 200 91 165 82 114Z"/>
+    <path fill="#d29b85" d="M89 86L107 104 105 154 123 186 151 213 119 201 91 166 82 112Z"/>
+    <path fill="#ffd9b9" d="M118 110L149 97 197 102 199 143 169 181 131 170Z"/>
+    ${y?
+    `<path fill="#142839" d="M65 142L48 86 71 91 55 53 96 66 97 28 126 44 169 9 164 38 221 19 205 50 247 57 219 78 233 111 202 91 194 71 160 100 162 72 117 113 118 83 90 110 84 143Z"/>
+    <path fill="#285061" d="M58 64L101 84 100 48 120 60 160 24 142 68 186 39 167 70 118 95 118 72 87 98Z"/>
+    <path fill="${accent}" opacity=".55" d="M82 62L111 75 104 55 128 63 154 36 134 73 116 83Z"/>
+    <path fill="#142839" d="M71 93L91 129 85 161 74 143Z"/>`
+    :
+    `<path fill="#191f34" d="M69 149L57 98Q46 27 117 25L163 17 210 39Q245 62 224 121L208 142 204 99 174 71 140 62 107 91 87 133Z"/>
+    <path fill="#343454" d="M60 95Q48 48 105 30L162 22 201 42 165 40 124 57 95 85Z"/>
+    <path fill="#514b73" d="M72 77Q75 42 127 34L161 29 112 55Z"/>
+    <path fill="#171e31" d="M87 81L97 106 89 148 74 125Z"/>
+    <path fill="none" stroke="#bda5df" stroke-width="3" opacity=".5"
+      d="M86 65Q125 17 191 42"/>`}
+    <g fill="none" stroke="#473336" stroke-width="5" stroke-linecap="round">
+      <path d="${y?"M105 121L128 116":"M105 119L130 120"}"/>
+      <path d="${y?"M161 114L187 120":"M162 119L188 116"}"/>
+    </g>
+    <g fill="#fff0d9">
+      <path d="M106 131Q118 123 134 132Q119 142 106 131Z"/>
+      <path d="M160 130Q177 122 190 130Q176 140 160 130Z"/>
+    </g>
+    <g fill="#20343e">
+      <ellipse cx="122" cy="131" rx="5" ry="6"/>
+      <ellipse cx="174" cy="130" rx="5" ry="6"/>
+    </g>
+    <g fill="#fff"><circle cx="124" cy="129" r="1.8"/><circle cx="176" cy="128" r="1.8"/></g>
+    <path d="M149 133L144 153 153 154" fill="none" stroke="#bb8675" stroke-width="2"/>
+    ${y?
+    `<path d="M128 172Q153 186 177 164Q150 173 128 172Z" fill="#9a514b"/>
+     <path d="M136 173Q155 177 170 168" stroke="#fff0dc" stroke-width="3" fill="none"/>`
+    :
+    `<g stroke="#2e3145" stroke-width="3.5" fill="#94c8d61a">
+       <rect x="99" y="120" width="39" height="26" rx="8"/>
+       <rect x="157" y="118" width="39" height="26" rx="8"/>
+       <path d="M138 128Q148 123 157 128M99 126L84 119M196 125L210 116" fill="none"/>
+     </g>
+     <path d="M101 124L124 122 103 132ZM161 121L185 121 162 130Z" fill="#ffffff66"/>
+     <path d="M132 171Q152 175 171 169" fill="none" stroke="#984e4d" stroke-width="2.5"/>`}
+    ${y?
+    `<g transform="rotate(-15 224 262)">
+      <path d="M164 202H263L267 314H162Z" fill="#193e45" stroke="#83cdbb" stroke-width="3"/>
+      <path d="M173 213H254V300H173Z" fill="#d2ae64"/>
+      <path d="M180 221H246V286H180Z" fill="#e9daba"/>
+      <path d="M187 236H233M187 244H238M187 252H227" stroke="#a0947f" stroke-width="2"/>
+      <path d="M206 197H235V217H206Z" fill="#36494e" stroke="#b7c2bd" stroke-width="3"/>
+      <g fill="none" stroke="#d54c45" stroke-width="3.2">
+       <path d="M161 230L265 248M160 238L263 255M162 249L265 263M162 257L265 273"/>
+      </g>
+      <path d="M162 276L265 219M161 287L265 230" stroke="#4079a0" stroke-width="3"/>
+    </g>
+    <path d="M153 297Q144 274 158 267L186 273 197 291 184 311Z" fill="#edbda0"/>`
+    :
+    `<g transform="translate(197 290) rotate(12)">
+      <path d="M0 0Q-118 -43 -98 -106Q-56 -137 13 -138Q78 -122 100 -68Z"
+        fill="#e4ddbe" stroke="#9f865b" stroke-width="2"/>
+      <path d="M0 0L-98 -106M0 0L-72 -121M0 0L-43 -132M0 0L-16 -138M0 0L13 -138M0 0L40 -130M0 0L66 -113M0 0L86 -92M0 0L100 -68"
+        stroke="#ac946d" stroke-width="2" fill="none"/>
+      <path d="M-84 -97Q-39 -63 0 -95Q51 -112 81 -74" fill="none" stroke="#485b59" stroke-width="5"/>
+      <path d="M-47 -82L-64 -103 -35 -89M24 -101L41 -118 38 -96" fill="#596f69"/>
+      <path d="M-4 2L6 2 11 30 -7 30Z" fill="#865638"/>
+    </g>
+    <path d="M175 289Q179 274 191 278L213 286 219 310 177 316Z" fill="#e6b397"/>`}
+    <path d="M18 316H280" stroke="${accent}" opacity=".5" stroke-width="2"/>
+  </svg>`;
+}
 
-  let state = {
-    round: 1,
-    phase: "draw",
-    playerHp: 4,
-    playerMaxHp: 4,
-    playerEnergy: 4,
-    enemyHp: 4,
-    enemyMaxHp: 5,
-    enemyEnergy: 4,
-    hand: [],
-    selectedId: null,
-    targeting: false,
-    stealUsed: false,
-    rubberUsed: false,
-    alive: true,
-    enemyTurnBusy: false,
-    cardSeq: 0,
-    deck: []
+$("artYou").innerHTML=portrait("you");
+$("artOld").innerHTML=portrait("old");
+
+/* ---------- 卡牌图案 ---------- */
+const illustrations={
+  call:`<g transform="rotate(-20 50 50)">
+    <path d="M14 20H85V88H14Z" fill="#d1b994"/>
+    <path d="M10 14H81V82H10Z" fill="#fff7de" stroke="#594839" stroke-width="3"/>
+    <path d="M22 31H64M22 42H68M22 53H50M22 64H43" stroke="#9b8a72" stroke-width="3"/>
+    <path d="M51 72L67 53 79 60 64 80 48 84Z" fill="#bc4d3c"/>
+    <path d="M67 53L83 29 94 36 79 60Z" fill="#d85c42"/>
+    <path d="M48 84L51 72 64 80Z" fill="#d6b17a"/>
+    <path d="M47 85L50 78 55 83Z" fill="#343637"/>
+  </g>
+  <path d="M16 57L30 71 61 30" stroke="#b12e28" stroke-width="7" fill="none"/>`,
+  dodge:`<path d="M13 26L75 10 91 74 28 91Z" fill="#d8e1df" stroke="#3d637b" stroke-width="3"/>
+    <path d="M22 34L67 22M26 45L71 33M30 56L62 48" stroke="#7393a4" stroke-width="3"/>
+    <path d="M5 63L46 47 96 49 53 65 50 85 38 68Z" fill="#f6fbf8" stroke="#3d637b" stroke-width="2"/>
+    <path d="M38 68L96 49 50 85 53 65Z" fill="#80b5cb"/>
+    <path d="M5 84H27M2 74H17" stroke="#4187a6" stroke-width="4"/>`,
+  candy:`<g transform="rotate(-27 50 50)">
+    <path d="M30 39L4 22 10 48 3 73 31 61M69 39L94 24 88 48 96 75 69 60"
+      fill="#db8175" stroke="#9e4d4d" stroke-width="2"/>
+    <rect x="23" y="27" width="54" height="46" rx="19" fill="#f8e5bb" stroke="#b56d56" stroke-width="3"/>
+    <path d="M32 31L45 70M47 28L60 70M62 30L72 58" stroke="#da6b67" stroke-width="8"/>
+    <path d="M29 41Q41 27 63 35" stroke="#fff5da" stroke-width="5" fill="none"/>
+    </g>
+    <path d="M18 10V26M10 18H26M77 73V89M69 81H85" stroke="#cda146" stroke-width="3"/>`,
+  deny:`<path d="M22 11H74L85 24V86H22Z" fill="#ede0c6" stroke="#765582" stroke-width="3"/>
+    <path d="M74 11V25H85M32 36H75M32 46H67M32 56H70M32 66H57" stroke="#a889af" stroke-width="3" fill="none"/>
+    <g transform="rotate(-20 50 50)">
+    <rect x="8" y="34" width="84" height="35" rx="3" fill="#f4dbcb" stroke="#9f3b4c" stroke-width="4"/>
+    <path d="M20 43L36 60M36 43L20 60M42 43L58 60M58 43L42 60M64 43L80 60M80 43L64 60"
+      stroke="#b64b59" stroke-width="5"/></g>`,
+  steal:`<path d="M6 59L32 44 49 48 62 35 72 41 54 65 33 79 6 77Z" fill="#d39d78" stroke="#885d46" stroke-width="2"/>
+    <g transform="rotate(24 67 39)">
+    <rect x="48" y="10" width="36" height="56" rx="4" fill="#466e7f" stroke="#274251" stroke-width="3"/>
+    <path d="M54 18H78V59H54Z" fill="none" stroke="#c6a868" stroke-width="2"/>
+    <path d="M66 23L75 39 66 54 57 39Z" fill="#c6a868"/>
+    </g>
+    <path d="M26 63Q44 46 57 52Q64 57 56 63L40 72" fill="#e8bb96" stroke="#a96e4f" stroke-width="2"/>
+    <path d="M8 32H31M15 21H38" stroke="#8b659d" stroke-width="4"/>`,
+  remove:`<g transform="rotate(-12 50 50)">
+    <rect x="15" y="15" width="70" height="66" rx="5" fill="#aebac1" stroke="#495966" stroke-width="3"/>
+    <path d="M20 24H80V47H20ZM20 52H80V75H20Z" fill="#6b828f"/>
+    <path d="M39 33H61M39 61H61" stroke="#dce5e1" stroke-width="5"/>
+    </g>
+    <path d="M65 8L47 36 61 40 33 86 80 43 67 39 88 14Z" fill="#e6b44e" stroke="#9b6b32" stroke-width="2"/>`,
+  draw:`<path d="M8 35L48 19 92 36 50 55Z" fill="#d9b778" stroke="#8a673a" stroke-width="3"/>
+    <path d="M8 35V71L50 91 92 72V36L50 55Z" fill="#b88e55" stroke="#8a673a" stroke-width="3"/>
+    <path d="M50 55V91M8 35L2 49 42 69 50 55 60 68 98 48 92 36" fill="#e9ce96" stroke="#9b7443" stroke-width="2"/>
+    <g transform="rotate(-14 47 30)">
+    <rect x="23" y="8" width="33" height="39" fill="#e8eee3" stroke="#427174" stroke-width="2"/>
+    <path d="M30 19H50M30 26H46" stroke="#7f9e91" stroke-width="3"/>
+    </g>
+    <path d="M62 46L69 7 79 10 71 49Z" fill="#c76548"/>`,
+  extra:`<path d="M20 20H80V79H20Z" fill="#f1e2bd" stroke="#8a643b" stroke-width="3"/>
+    <path d="M13 13H87V25H13ZM13 75H87V87H13Z" fill="#a9753c"/>
+    <path d="M27 25Q29 43 50 50Q71 43 73 25M27 75Q29 57 50 50Q71 57 73 75"
+      fill="#cbe4dd" stroke="#486f73" stroke-width="3"/>
+    <path d="M33 32H67L50 47ZM34 70L50 57 66 70Z" fill="#d9a43a"/>
+    <path d="M78 3V24M67 13H89" stroke="#ab4d47" stroke-width="5"/>`,
+  horn:`<g transform="rotate(-20 50 50)">
+    <path d="M17 40H39L79 17V79L39 58H17Z" fill="#d6a345" stroke="#754c30" stroke-width="3"/>
+    <path d="M17 40H39V58H17Z" fill="#58768a"/>
+    <path d="M28 59L34 82 48 79 42 60Z" fill="#465663" stroke="#263f4a" stroke-width="3"/>
+    <ellipse cx="79" cy="48" rx="10" ry="31" fill="#774e35"/>
+    <ellipse cx="80" cy="48" rx="5" ry="20" fill="#b98543"/>
+    <path d="M94 28Q102 48 94 68" stroke="#bd8534" stroke-width="3" fill="none"/>
+    </g>`,
+  bag:`<path d="M34 29V20Q34 9 50 9Q66 9 66 20V29" fill="none" stroke="#364d5b" stroke-width="7"/>
+    <rect x="15" y="23" width="70" height="67" rx="17" fill="#456477" stroke="#233f50" stroke-width="3"/>
+    <path d="M21 42Q50 55 79 42V30H21Z" fill="#6494a2"/>
+    <rect x="25" y="56" width="50" height="25" rx="6" fill="#2f4e5c" stroke="#98b4ba" stroke-width="2"/>
+    <path d="M31 63H70" stroke="#d0aa67" stroke-width="3"/>
+    <path d="M45 30H55V45H45Z" fill="#d0aa67"/>
+    <path d="M17 34Q8 43 10 74M83 34Q92 43 90 74" stroke="#9e794b" stroke-width="4" fill="none"/>`
+};
+
+function art(type){
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7 54L23 18 72 8 94 46 75 87 25 91Z" fill="#a58c6212"/>
+    ${illustrations[type]||""}
+  </svg>`;
+}
+
+/* ---------- 牌库定义 ---------- */
+const C={
+ call:{name:"点名",kind:"基本",css:"attack",n:20,
+  text:"对射程内的对手造成1点伤害。对手可以打出请假抵消。"},
+ dodge:{name:"请假",kind:"基本",css:"defense",n:14,
+  text:"受到点名时打出，抵消这次点名。"},
+ candy:{name:"奶糖",kind:"基本",css:"",n:7,
+  text:"恢复1点专注力。也能在濒危时用于抢救。"},
+ deny:{name:"驳回",kind:"锦囊",css:"trick",n:8,
+  text:"响应锦囊或驳回，抵消其效果。"},
+ steal:{name:"借用",kind:"锦囊",css:"trick",n:5,
+  text:"近桌限定。夺取对方一张随机手牌，或一件指定装备。"},
+ remove:{name:"清柜",kind:"锦囊",css:"trick",n:5,
+  text:"无视距离，弃置对方一张随机手牌或指定装备。"},
+ draw:{name:"补给",kind:"锦囊",css:"trick",n:5,
+  text:"从真实牌堆摸两张牌。"},
+ extra:{name:"加时",kind:"锦囊",css:"trick",n:4,
+  text:"摸一张牌，本回合额外获得一次基础点名次数。"},
+ horn:{name:"扩音器",kind:"装备",css:"equipCard",n:3,
+  text:"装备后，点名射程由1变为2。"},
+ bag:{name:"硬壳包",kind:"装备",css:"equipCard",n:3,
+  text:"受到伤害时自动抵消1点伤害，随后弃置。"}
+};
+
+function cardHTML(c,cls=""){
+  let d=C[c.t];
+  return `<button class="card ${d.css} ${cls}" data-id="${c.id}"
+    aria-label="${d.name}，铃值${c.v}，${d.text}">
+    <span class="rank">${c.v}</span>
+    <span class="type">${d.kind}</span>
+    <span class="picture">${art(c.t)}</span>
+    <span class="cardName">${d.name}</span>
+  </button>`;
+}
+
+/* ---------- 音效 ---------- */
+let sound=true,ctx=null;
+function audioInit(){
+  try{
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC)ctx=new AC();
+    }
+    if(ctx&&ctx.state==="suspended")ctx.resume();
+  }catch(e){}
+}
+function tone(freq,dur=.12,vol=.06,to=0,type="sine"){
+  if(!sound||!ctx)return;
+  try{
+    const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(t+dur);
+  }catch(e){}
+}
+function sfx(name){
+  if(name==="pick")tone(620,.07,.035,880);
+  if(name==="slam"){
+    tone(160,.18,.16,42,"triangle");
+    tone(420,.075,.04,110,"square");
+  }
+  if(name==="hit")tone(130,.28,.13,31,"sawtooth");
+  if(name==="heal")tone(440,.3,.07,880);
+  if(name==="bell"){
+    tone(980,.55,.08,920);
+    tone(1470,.6,.035,1400);
+  }
+}
+function toggleSound(){
+  sound=!sound;audioInit();
+  $("audioBtn").textContent=sound?"音效开":"音效关";
+  if(sound)sfx("pick");
+}
+
+/* ---------- 状态与牌库 ---------- */
+let G=null;
+let decision=null;
+let selected=null;
+let modalPause=false;
+let running=false;
+let toastTimer;
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function makeDeck(){
+  let deck=[],id=1;
+  for(const t in C){
+    for(let i=0;i<C[t].n;i++){
+      deck.push({id:id++,t,v:1+Math.floor(Math.random()*6)});
+    }
+  }
+  return shuffle(deck);
+}
+function player(hero,human){
+  return {
+    hero,human,name:hero==="you"?"右灏":"十年老哥",
+    hp:4,max:4,hand:[],horn:null,bag:null,
+    seals:0,bands:hero==="you"?1:0,
+    attacks:0,limit:1,skill:false,ignore:false,hurt:false
   };
-
-  const cardTemplates = {
-    kill: {
-      type: "kill",
-      name: "杀",
-      suit: "♠",
-      icon: "🎯",
-      desc: "对目标造成 1 点能量伤害",
-      cls: "kill"
-    },
-    dodge: {
-      type: "dodge",
-      name: "闪",
-      suit: "♦",
-      icon: "💨",
-      desc: "响应“杀”，令其无效",
-      cls: "dodge"
-    },
-    peach: {
-      type: "peach",
-      name: "能量饮料",
-      suit: "♥",
-      icon: "🥤",
-      desc: "回复 1 点能量值",
-      cls: "peach"
-    },
-    steal: {
-      type: "tactic",
-      name: "顺手牵羊",
-      suit: "♦",
-      icon: "🧤",
-      desc: "从目标手牌中随机拿走 1 张",
-      cls: "tactic"
-    },
-    dismantle: {
-      type: "tactic",
-      name: "拆台",
-      suit: "♣",
-      icon: "🧨",
-      desc: "弃置目标一张装备或手牌",
-      cls: "tactic"
-    },
-    duel: {
-      type: "tactic",
-      name: "社团单挑",
-      suit: "♠",
-      icon: "⚔️",
-      desc: "双方轮流出“杀”，先接不上者受伤",
-      cls: "tactic"
-    },
-    nullify: {
-      type: "tactic",
-      name: "无懈作业",
-      suit: "♣",
-      icon: "📚",
-      desc: "抵消一张锦囊牌的效果",
-      cls: "tactic"
-    },
-    crossbow: {
-      type: "equip",
-      name: "橡皮筋文件夹",
-      suit: "♦",
-      icon: "🗂️",
-      desc: "装备后，本回合首张“杀”无距离限制",
-      cls: "equip"
-    },
-    shoes: {
-      type: "equip",
-      name: "运动鞋",
-      suit: "♣",
-      icon: "👟",
-      desc: "攻击距离 +1",
-      cls: "equip"
-    },
-    shield: {
-      type: "equip",
-      name: "防晒板",
-      suit: "♥",
-      icon: "🛡️",
-      desc: "受到首张“杀”时有概率减免",
-      cls: "equip"
-    }
-  };
-
-  const deckOrder = [
-    "kill","dodge","peach","kill","steal","dismantle","kill",
-    "dodge","peach","crossbow","kill","duel","nullify","shoes",
-    "kill","dodge","peach","shield","kill","steal","dismantle",
-    "kill","dodge","peach","kill","duel","nullify","kill"
-  ];
-
-  function makeCard(type) {
-    const template = cardTemplates[type];
-    return {
-      ...template,
-      id: `card_${++state.cardSeq}`
-    };
+}
+function other(p){return p===G.me?G.ai:G.me}
+function has(p,t){return p.hand.some(c=>c.t===t)}
+function cardsOf(p,t){return p.hand.filter(c=>c.t===t)}
+function resources(p){return p.hand.length+Number(!!p.horn)+Number(!!p.bag)}
+function nameOf(c){return C[c.t].name}
+function take(a,c){
+  let i=a.indexOf(c);
+  if(i<0)throw new Error("牌不在指定区域");
+  return a.splice(i,1)[0];
+}
+function bin(c){if(c)G.discard.push(c)}
+function pull(){
+  if(!G.deck.length&&G.discard.length){
+    G.deck=shuffle(G.discard.splice(0));
+    log("弃牌堆重新洗入牌库。");
   }
-
-  function log(text, important = false) {
-    const entry = document.createElement("div");
-    entry.className = `log-entry ${important ? "important" : ""}`;
-    entry.textContent = text;
-    logList.prepend(entry);
-
-    while (logList.children.length > 7) {
-      logList.lastElementChild.remove();
-    }
+  return G.deck.pop()||null;
+}
+function draw(p,n,silent=false){
+  let actual=0;
+  for(let i=0;i<n;i++){
+    const c=pull();
+    if(c){p.hand.push(c);actual++}
   }
-
-  function toast(text) {
-    const node = document.createElement("div");
-    node.className = "toast";
-    node.textContent = text;
-    $("#fx-layer").appendChild(node);
-    setTimeout(() => node.remove(), 950);
-  }
-
-  function impact(color = "#6ee9ff", x = 50, y = 50) {
-    const node = document.createElement("div");
-    node.className = "impact";
-    node.style.color = color;
-    node.style.left = `${x}%`;
-    node.style.top = `${y}%`;
-    $("#fx-layer").appendChild(node);
-    setTimeout(() => node.remove(), 700);
-  }
-
-  function animateCard(card, target = "enemy") {
-    const node = document.createElement("div");
-    node.className = "flying-card";
-    node.textContent = card.icon;
-    node.style.background = getComputedStyle(document.body).getPropertyValue("--panel2");
-
-    const rect = battlefield.getBoundingClientRect();
-    node.style.left = `${rect.width / 2 - 38}px`;
-    node.style.top = `${rect.height / 2 - 50}px`;
-
-    if (target === "enemy") {
-      node.style.setProperty("--sx", "0px");
-      node.style.setProperty("--sy", "20px");
-      node.style.setProperty("--tx", "0px");
-      node.style.setProperty("--ty", "-190px");
-    } else {
-      node.style.setProperty("--sx", "0px");
-      node.style.setProperty("--sy", "-100px");
-      node.style.setProperty("--tx", "0px");
-      node.style.setProperty("--ty", "180px");
-    }
-
-    $("#fx-layer").appendChild(node);
-    setTimeout(() => node.remove(), 850);
-  }
-
-  function refreshStats() {
-    playerHpEl.textContent = state.playerHp;
-    enemyHpEl.textContent = state.enemyHp;
-    playerEnergyEl.textContent = state.playerEnergy;
-    handLimitEl.textContent = state.playerHp;
-    roundText.textContent = state.round;
-
-    playerHealthFill.style.width =
-      `${Math.max(0, state.playerHp / state.playerMaxHp * 100)}%`;
-    enemyHealthFill.style.width =
-      `${Math.max(0, state.enemyHp / state.enemyMaxHp * 100)}%`;
-
-    phaseText.textContent =
-      state.phase === "draw"
-        ? "你的摸牌阶段"
-        : state.phase === "play"
-        ? "你的出牌阶段"
-        : "对手行动中";
-
-    coreTitle.textContent =
-      state.phase === "play" ? "出牌阶段" : state.phase === "enemy" ? "对手回合" : "摸牌阶段";
-
-    coreSub.textContent =
-      state.phase === "play" ? "策划你的下一步" : state.phase === "enemy" ? "警惕老严的巡堂" : "补充校园资源";
-
-    actionRibbon.innerHTML =
-      state.targeting
-        ? "<b>请选择目标：</b>点击中间的对手区域"
-        : state.phase === "play"
-        ? "当前轮到你：选择一张牌，或直接结束回合"
-        : "请稍候……";
-
-    $("#skillSteal").textContent =
-      `顺走 · ${state.stealUsed ? "本回合已使用" : "本回合未使用"}`;
-
-    $("#skillRubber").textContent =
-      `橡皮筋连发 · ${state.rubberUsed ? "已触发" : "可用"}`;
-
-    $("#skillSteal").classList.toggle("ready", !state.stealUsed);
-    $("#skillRubber").classList.toggle("ready", !state.rubberUsed);
-  }
-
-  function renderOpponentHand() {
-    const el = $("#opponentHand");
-    el.innerHTML = "";
-    const count = Math.max(3, Math.min(7, 3 + state.enemyHp));
-    for (let i = 0; i < count; i++) {
-      const back = document.createElement("div");
-      back.className = "mini-back";
-      el.appendChild(back);
-    }
-  }
-
-  function renderHand() {
-    handEl.innerHTML = "";
-
-    state.hand.forEach((card) => {
-      const el = document.createElement("div");
-      el.className = `card ${card.cls} ${state.selectedId === card.id ? "selected" : ""}`;
-      el.dataset.id = card.id;
-
-      el.innerHTML = `
-        <div class="card-inner">
-          <div class="card-top">
-            <span class="card-type">${card.type === "equip" ? "装备" : card.type === "tactic" ? "锦囊" : "基本"}</span>
-            <span class="card-suit">${card.suit}</span>
-          </div>
-          <div class="card-art">${card.icon}</div>
-          <div>
-            <div class="card-name">${card.name}</div>
-            <div class="card-desc">${card.desc}</div>
-          </div>
-        </div>
-      `;
-
-      el.addEventListener("click", () => selectCard(card.id));
-      handEl.appendChild(el);
-    });
-  }
-
-  function selectCard(id) {
-    if (state.phase !== "play" || !state.alive) return;
-
-    const card = state.hand.find(c => c.id === id);
-    if (!card) return;
-
-    state.selectedId = id;
-
-    if (card.type === "kill" || card.name === "顺手牵羊" || card.name === "拆台" || card.name === "社团单挑") {
-      state.targeting = true;
-      battlefield.classList.add("targeting");
-      log(`已选择【${card.name}】，点击对手区域确认目标。`);
-    } else {
-      state.targeting = false;
-      battlefield.classList.remove("targeting");
-      playCard(card);
-    }
-
-    renderHand();
-    refreshStats();
-  }
-
-  function removeCard(card) {
-    state.hand = state.hand.filter(c => c.id !== card.id);
-    state.selectedId = null;
-  }
-
-  function drawCards(amount = 2) {
-    for (let i = 0; i < amount; i++) {
-      const type = state.deck.length ? state.deck.shift() : "kill";
-      state.hand.push(makeCard(type));
-    }
-    renderHand();
-    renderOpponentHand();
-    log(`你摸了 ${amount} 张牌。`);
-  }
-
-  function beginTurn() {
-    state.phase = "draw";
-    state.targeting = false;
-    state.stealUsed = false;
-    state.rubberUsed = false;
-    battlefield.classList.remove("targeting");
-    refreshStats();
-
-    setTimeout(() => {
-      drawCards(2);
-      state.phase = "play";
-      refreshStats();
-      toast("你的回合");
-      log("进入出牌阶段。");
-    }, 450);
-  }
-
-  function playCard(card) {
-    if (!card || state.phase !== "play") return;
-
-    if (card.type === "kill") {
-      state.targeting = true;
-      battlefield.classList.add("targeting");
-      actionRibbon.innerHTML = "<b>杀：</b>点击对手区域发动橡皮筋攻击";
-      return;
-    }
-
-    if (card.type === "peach") {
-      if (state.playerHp >= state.playerMaxHp) {
-        toast("能量已经满了");
-        return;
-      }
-
-      removeCard(card);
-      state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 1);
-      animateCard(card, "player");
-      impact("#6effae", 50, 68);
-      toast("+1 能量");
-      log("你喝下【能量饮料】，回复 1 点能量。", true);
-      renderHand();
-      refreshStats();
-      return;
-    }
-
-    if (card.type === "equip") {
-      removeCard(card);
-      animateCard(card, "player");
-      impact("#b887ff", 50, 68);
-      toast(`装备：${card.name}`);
-
-      if (card.name === "橡皮筋文件夹") {
-        state.rubberUsed = false;
-        log("你装备了【橡皮筋文件夹】。下一张“杀”无距离限制。", true);
-      } else {
-        log(`你装备了【${card.name}】。`);
-      }
-
-      renderHand();
-      refreshStats();
-      return;
-    }
-
-    if (card.name === "无懈作业") {
-      removeCard(card);
-      animateCard(card, "player");
-      toast("无懈作业！");
-      log("你把【无懈作业】拍在桌上，但当前没有需要抵消的锦囊。");
-      renderHand();
-      return;
-    }
-
-    if (!state.targeting) {
-      state.targeting = true;
-      battlefield.classList.add("targeting");
-      refreshStats();
-    }
-  }
-
-  battlefield.addEventListener("click", (event) => {
-    if (!state.targeting || state.phase !== "play") return;
-
-    const card = state.hand.find(c => c.id === state.selectedId);
-    if (!card) return;
-
-    if (card.type === "kill") {
-      executeKill(card);
-    } else if (card.name === "顺手牵羊") {
-      executeSteal(card);
-    } else if (card.name === "拆台") {
-      executeDismantle(card);
-    } else if (card.name === "社团单挑") {
-      executeDuel(card);
-    }
-  });
-
-  function clearTargeting() {
-    state.targeting = false;
-    state.selectedId = null;
-    battlefield.classList.remove("targeting");
-    renderHand();
-    refreshStats();
-  }
-
-  function executeKill(card) {
-    removeCard(card);
-    clearTargeting();
-    animateCard(card, "enemy");
-
-    setTimeout(() => {
-      impact("#ff647c", 50, 29);
-
-      const blocked = Math.random() < .28;
-      if (blocked) {
-        toast("老严打出【闪】");
-        log("老严打出【闪】，你的【杀】被躲开了。");
-      } else {
-        state.enemyHp = Math.max(0, state.enemyHp - 1);
-        toast("命中！-1");
-        log(`你用【杀】命中老严，造成 1 点能量伤害。`, true);
-
-        if (state.enemyHp <= 0) {
-          finishGame(true);
-          return;
-        }
-      }
-
-      renderHand();
-      renderOpponentHand();
-      refreshStats();
-    }, 580);
-  }
-
-  function executeSteal(card) {
-    removeCard(card);
-    state.stealUsed = true;
-    clearTargeting();
-    animateCard(card, "enemy");
-
-    setTimeout(() => {
-      impact("#ffd875", 50, 29);
-      toast("顺走成功");
-
-      if (Math.random() < .72) {
-        const stolen = ["杀", "闪", "锦囊", "装备"][Math.floor(Math.random() * 4)];
-        log(`你发动【顺走】，从老严手里拿走 1 张${stolen}牌。`, true);
-        state.hand.push(makeCard(stolen === "杀" ? "kill" : stolen === "闪" ? "dodge" : stolen === "装备" ? "shoes" : "dismantle"));
-      } else {
-        log("你发动【顺走】，但老严没有多余手牌。");
-      }
-
-      renderHand();
-      refreshStats();
-    }, 580);
-  }
-
-  function executeDismantle(card) {
-    removeCard(card);
-    clearTargeting();
-    animateCard(card, "enemy");
-
-    setTimeout(() => {
-      impact("#ffad44", 50, 29);
-      toast("拆台成功");
-      log("你发动【拆台】，老严的一张资源牌被迫弃置。", true);
-      renderOpponentHand();
-      refreshStats();
-    }, 580);
-  }
-
-  function executeDuel(card) {
-    removeCard(card);
-    clearTargeting();
-    animateCard(card, "enemy");
-
-    setTimeout(() => {
-      impact("#ff647c", 50, 29);
-      const win = Math.random() > .36;
-
-      if (win) {
-        state.enemyHp = Math.max(0, state.enemyHp - 1);
-        toast("单挑压制！");
-        log("【社团单挑】中你先逼出老严的破绽，造成 1 点伤害。", true);
-      } else {
-        state.playerHp = Math.max(0, state.playerHp - 1);
-        toast("被反制！");
-        log("【社团单挑】中老严经验老到，你反而受到 1 点伤害。", true);
-      }
-
-      if (state.playerHp <= 0) {
-        finishGame(false);
-        return;
-      }
-
-      if (state.enemyHp <= 0) {
-        finishGame(true);
-        return;
-      }
-
-      refreshStats();
-    }, 580);
-  }
-
-  function endTurn() {
-    if (state.phase !== "play" || state.targeting) return;
-
-    state.phase = "enemy";
-    refreshStats();
-    log("你结束回合，老严开始巡堂。");
-
-    setTimeout(() => {
-      enemyTurn();
-    }, 700);
-  }
-
-  function enemyTurn() {
-    if (!state.alive) return;
-
-    const action = Math.random();
-
-    if (action < .32) {
-      log("老严摸了 2 张牌，并偷偷整理了讲义。");
-    } else if (action < .62) {
-      log("老严发动【巡堂】，检查你的手牌数量。");
-      if (state.hand.length > state.playerHp + 1) {
-        const lost = state.hand.pop();
-        log(`你的手牌过多，老严没收了【${lost.name}】。`, true);
-      }
-    } else {
-      log("老严对你使用了【杀】！");
-      responseModal.classList.add("show");
-    }
-
-    if (!responseModal.classList.contains("show")) {
-      setTimeout(() => {
-        state.round++;
-        beginTurn();
-      }, 950);
-    }
-  }
-
-  $("#dodgeBtn").addEventListener("click", () => {
-    const dodge = state.hand.find(c => c.type === "dodge");
-
-    if (!dodge) {
-      toast("你没有闪");
-      return;
-    }
-
-    removeCard(dodge);
-    responseModal.classList.remove("show");
-    toast("闪！");
-    log("你打出【闪】，成功避开老严的攻击。", true);
-    renderHand();
-
-    setTimeout(() => {
-      state.round++;
-      beginTurn();
-    }, 700);
-  });
-
-  $("#takeHitBtn").addEventListener("click", () => {
-    responseModal.classList.remove("show");
-    state.playerHp = Math.max(0, state.playerHp - 1);
-    impact("#ff647c", 50, 70);
-    toast("-1 能量");
-    log("你没有闪，硬吃了老严的【杀】。", true);
-
-    if (state.playerHp <= 0) {
-      finishGame(false);
-      return;
-    }
-
-    refreshStats();
-
-    setTimeout(() => {
-      state.round++;
-      beginTurn();
-    }, 700);
-  });
-
-  $("#drawBtn").addEventListener("click", () => {
-    if (state.phase !== "play") return;
-    drawCards(1);
-    toast("摸牌");
-    log("你额外摸了 1 张牌。");
-  });
-
-  $("#endBtn").addEventListener("click", endTurn);
-
-  $("#skillBtn").addEventListener("click", () => {
-    if (state.phase !== "play") return;
-
-    if (!state.stealUsed) {
-      const hasTactic = state.hand.find(c => c.name === "顺手牵羊");
-      if (hasTactic) {
-        state.selectedId = hasTactic.id;
-        state.targeting = true;
-        battlefield.classList.add("targeting");
-        toast("顺走！");
-        log("你准备发动技能【顺走】，请选择老严。");
-        renderHand();
-        refreshStats();
-        return;
-      }
-    }
-
-    if (!state.rubberUsed) {
-      state.rubberUsed = true;
-      toast("橡皮筋连发！");
-      impact("#ffd875", 50, 50);
-      log("你拉紧文件夹上的橡皮筋，下一张【杀】获得强化。", true);
-      refreshStats();
-      return;
-    }
-
-    toast("当前没有可用技能");
-  });
-
-  $("#resetBtn").addEventListener("click", resetGame);
-
-  function finishGame(win) {
-    state.alive = false;
-    state.phase = "end";
-    refreshStats();
-
-    const title = win ? "🏆 校园牌局胜利" : "📕 被班主任没收了牌";
-    const text = win
-      ? "右灏的橡皮筋战术成功突破纪律委员防线。"
-      : "这一次老严的巡堂太精准了。下次记得留一张闪。";
-
-    responseModal.innerHTML = `
-      <div class="modal-box">
-        <h2>${title}</h2>
-        <p>${text}</p>
-        <div class="modal-buttons">
-          <button class="btn primary" id="againBtn">再来一局</button>
-        </div>
+  if(!silent)log(`${p.name}摸了${actual}张牌。`);
+  return actual;
+}
+function distance(p){return p.ignore?1:G.distance}
+function range(p){return p.horn?2:1}
+function canAttack(p){
+  return distance(p)<=range(p)&&
+    (p.attacks<p.limit||(p.hero==="you"&&p.bands>0));
+}
+function log(text){
+  G.logs.push(text);
+  $("feed").innerHTML=G.logs.slice(-6).map(x=>`<p>${x}</p>`).join("");
+}
+function toast(text){
+  const el=$("toast");
+  clearTimeout(toastTimer);
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.textContent=text;el.classList.add("show");
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1500);
+}
+function phase(text){
+  G.phase=text;
+  $("phase").textContent=text;
+}
+function status(text,detail=""){
+  $("prompt").textContent=text;
+  $("detail").textContent=detail;
+}
+async function pause(ms=350){
+  await wait(reduced?Math.min(ms,65):ms);
+  while(modalPause)await wait(80);
+}
+
+/* ---------- 界面渲染 ---------- */
+function renderPlayer(p,where){
+  const active=G.active===p;
+  $(where).classList.toggle("active",active);
+  let hp="";
+  for(let i=0;i<p.max;i++)hp+=`<i class="hp ${i>=p.hp?"lost":""}"></i>`;
+  const equip=(key,label)=>
+    `<div class="equip ${p[key]?"":"empty"}">${art(key)}
+    ${p[key]?C[key].name:label}</div>`;
+  const seals=Array.from({length:3},(_,i)=>
+    `<i class="seal ${i<p.seals?"on":""}"></i>`).join("");
+  const backs=p.human?"":
+    Array.from({length:Math.min(6,p.hand.length)},()=>`<i class="backMini"></i>`).join("");
+  let skill=p.hero==="you"
+    ?`橡筋 ${p.bands}/3`
+    :p.ignore?"百策命中":p.skill?"本回合已预测":"推演 · 百策";
+  let times=active?` · 点名 ${p.attacks}/${p.limit}`:"";
+  $(where).innerHTML=`
+    <div class="playerInner">
+      <div class="portrait">${portrait(p.hero)}</div>
+      <div class="person">
+        <h3>${p.name}</h3>
+        <small>${p.human?"你的角色":"对手"} · 射程 ${range(p)}</small>
+        <div class="health">${hp}<b>${Math.max(0,p.hp)}/${p.max}</b></div>
       </div>
-    `;
-
-    responseModal.classList.add("show");
-    $("#againBtn").addEventListener("click", resetGame);
-  }
-
-  function resetGame() {
-    state = {
-      round: 1,
-      phase: "draw",
-      playerHp: 4,
-      playerMaxHp: 4,
-      playerEnergy: 4,
-      enemyHp: 4,
-      enemyMaxHp: 5,
-      enemyEnergy: 4,
-      hand: [],
-      selectedId: null,
-      targeting: false,
-      stealUsed: false,
-      rubberUsed: false,
-      alive: true,
-      enemyTurnBusy: false,
-      cardSeq: 0,
-      deck: [...deckOrder]
+      <div class="equipment">
+        ${equip("horn","未装扩音器")}
+        ${equip("bag","未装硬壳包")}
+      </div>
+      <div class="stats">
+        <div class="seals" aria-label="${p.seals}枚值日章">${seals}</div>
+        <div class="backRack">${backs}<span>手牌 ${p.hand.length}</span></div>
+        <div class="skillLine">${skill}${times}</div>
+      </div>
+    </div>`;
+}
+function render(){
+  if(!G)return;
+  $("round").textContent=`第${G.round}/8轮`;
+  $("phase").textContent=G.phase;
+  renderPlayer(G.ai,"enemy");renderPlayer(G.me,"self");
+  $("bellInfo").textContent=
+    `${G.distance===1?"近桌":"后排"} · 距离 ${G.distance} ｜ `+
+    `${G.bell?G.bell.name+"执铃":"无人执铃"} ｜ 牌堆 ${G.deck.length}`;
+  renderHand();
+}
+function renderHand(){
+  const p=G.me,h=$("hand");
+  h.classList.toggle("dense",p.hand.length>=6);
+  const allowed=decision?decision.cards:[];
+  h.innerHTML=p.hand.length?p.hand.map(c=>{
+    const ok=allowed.includes(c);
+    return cardHTML(c,
+      `${ok?"allowed":decision?"unavailable":""} ${selected===c?"selected":""}`);
+  }).join(""):`<div id="handEmpty">暂无手牌</div>`;
+  h.querySelectorAll(".card").forEach((el,i)=>{
+    const c=p.hand[i];
+    el.onclick=()=>selectCard(c);
+    el.onmouseenter=()=>{
+      if(decision&&!selected)$("detail").textContent=describe(c);
     };
-
-    responseModal.classList.remove("show");
-    logList.innerHTML = "";
-
-    log("欢迎来到 KYD 三国杀。");
-    log("你的目标：用校园牌组击败班主任·老严。", true);
-
-    renderOpponentHand();
-    renderHand();
-    refreshStats();
-
-    state.hand = [
-      makeCard("kill"),
-      makeCard("dodge"),
-      makeCard("peach"),
-      makeCard("steal"),
-      makeCard("crossbow"),
-      makeCard("dismantle")
-    ];
-
-    renderHand();
-    refreshStats();
-
-    setTimeout(() => {
-      state.phase = "play";
-      refreshStats();
-      toast("你的回合");
-      log("摸牌阶段结束，进入出牌阶段。");
-    }, 550);
+    el.onmouseleave=()=>{
+      if(decision&&!selected)$("detail").textContent=decision.detail;
+    };
+  });
+}
+function describe(c){
+  return `${nameOf(c)} · 铃值${c.v}：${C[c.t].text}`;
+}
+function selectCard(c){
+  if(!decision||modalPause)return;
+  if(!decision.cards.includes(c)){
+    $("detail").textContent=describe(c)+"（当前不能使用）";
+    return;
   }
+  selected=selected===c?null:c;
+  sfx("pick");
+  $("detail").textContent=selected?describe(selected):decision.detail;
+  document.querySelectorAll("#hand .card,#offer .card").forEach(el=>{
+    el.classList.toggle("selected",!!selected&&Number(el.dataset.id)===selected.id);
+  });
+  const confirm=$("confirmCard");
+  if(confirm)confirm.disabled=!selected;
+}
+function makeButton(text,handler,kind=""){
+  const b=document.createElement("button");
+  b.className="btn "+kind;
+  b.textContent=text;
+  b.onclick=handler;
+  return b;
+}
 
-  // 星空背景
-  const canvas = $("#space");
-  const ctx = canvas.getContext("2d");
-  let stars = [];
-
-  function resizeCanvas() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    canvas.style.width = `${innerWidth}px`;
-    canvas.style.height = `${innerHeight}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    stars = Array.from({ length: Math.min(150, Math.floor(innerWidth / 8)) }, () => ({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      r: Math.random() * 1.5 + .2,
-      a: Math.random() * .65 + .15,
-      s: Math.random() * .002 + .0005
-    }));
-  }
-
-  function animateSpace(time = 0) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-    const gradient = ctx.createRadialGradient(
-      innerWidth * .52,
-      innerHeight * .46,
-      0,
-      innerWidth * .52,
-      innerHeight * .46,
-      Math.max(innerWidth, innerHeight) * .75
-    );
-
-    gradient.addColorStop(0, "rgba(50,89,147,.16)");
-    gradient.addColorStop(.5, "rgba(11,20,43,.07)");
-    gradient.addColorStop(1, "rgba(0,0,0,0)");
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, innerWidth, innerHeight);
-
-    for (const star of stars) {
-      const alpha = star.a + Math.sin(time * star.s) * .16;
-      ctx.globalAlpha = Math.max(.05, alpha);
-      ctx.fillStyle = "#b6deff";
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      ctx.fill();
+/* 每次决策只允许结算一次，不做轮询式点击。 */
+function ask(title,options=[],cards=[],verb="确定",detail="",offer=false){
+  if(decision)throw new Error("存在未完成的操作");
+  return new Promise(resolve=>{
+    selected=null;
+    const d={title,options,cards,detail,resolve};
+    decision=d;
+    status(title,detail);
+    render();
+    const area=$("actions");
+    area.innerHTML="";
+    function finish(value){
+      if(decision!==d||modalPause)return;
+      decision=null;selected=null;
+      area.innerHTML="";
+      $("offer").hidden=true;
+      $("offer").innerHTML="";
+      $("played").hidden=false;
+      renderHand();
+      resolve(value);
     }
+    if(offer){
+      $("played").hidden=true;
+      $("offer").hidden=false;
+      $("offer").innerHTML=cards.map(c=>cardHTML(c,"allowed")).join("");
+      [...$("offer").children].forEach((el,i)=>el.onclick=()=>selectCard(cards[i]));
+    }
+    if(cards.length){
+      const b=makeButton(verb,()=>{if(selected)finish(selected)},"primary");
+      b.id="confirmCard";b.disabled=true;area.append(b);
+    }
+    for(const [label,value,kind] of options){
+      area.append(makeButton(label,()=>finish(value),kind||""));
+    }
+  });
+}
 
-    ctx.globalAlpha = 1;
-
-    requestAnimationFrame(animateSpace);
+/* ---------- 出牌动画 ---------- */
+async function slam(p,c){
+  const handCard=p.human?
+    document.querySelector(`#hand [data-id="${c.id}"]`):null;
+  const source=(handCard||$(p.human?"self":"enemy")).getBoundingClientRect();
+  const target=$("played");
+  target.hidden=false;
+  target.innerHTML=cardHTML(c);
+  const el=target.firstElementChild;
+  el.disabled=true;el.style.opacity="1";
+  const r=el.getBoundingClientRect();
+  let dx=source.left+source.width/2-r.left-r.width/2;
+  let dy=source.top+source.height/2-r.top-r.height/2;
+  if(!reduced&&el.animate){
+    const a=el.animate([
+      {transform:`translate(${dx}px,${dy}px) rotate(${p.human?-18:17}deg) scale(.66)`,
+       opacity:.4,offset:0},
+      {transform:`translate(${dx*.3}px,${dy*.34}px) rotate(5deg) scale(1.19)`,
+       opacity:1,offset:.62},
+      {transform:"translate(0,0) rotate(-7deg) scale(.94)",offset:.88},
+      {transform:"rotate(-7deg) scale(1)",offset:1}
+    ],{duration:390,easing:"cubic-bezier(.2,.75,.27,1)"});
+    await a.finished.catch(()=>{});
   }
+  sfx("slam");
+  const wave=document.createElement("div");wave.className="shock";
+  $("stage").append(wave);
+  setTimeout(()=>wave.remove(),600);
+  await pause(120);
+}
+async function playCard(p,c){
+  await slam(p,c);
+  take(p.hand,c);
+  log(`${p.name}打出【${nameOf(c)}】。`);
+  render();
+}
+async function respond(p,c){
+  await playCard(p,c);bin(c);render();
+}
 
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
-  requestAnimationFrame(animateSpace);
+/* ---------- AI 的资源评估 ---------- */
+function value(p,c){
+  const v={
+    call:5,dodge:7,candy:p.hp<=2?12:8,
+    deny:7,steal:7,remove:6,draw:10,extra:5,
+    bag:p.bag?2:8,horn:p.horn?2:5
+  }[c.t];
+  let duplicate=cardsOf(p,c.t).length;
+  return v+(c.t==="call"&&p.hero==="you"?1:0)
+    -(duplicate>2?2:0)+c.v*.15;
+}
+function cheapest(p,list=p.hand){
+  return [...list].sort((a,b)=>value(p,a)-value(p,b))[0];
+}
+function strongest(p,list){
+  return [...list].sort((a,b)=>value(p,b)-value(p,a))[0];
+}
 
-  resetGame();
-})();
+/* ---------- 抢铃 ---------- */
+function aiBid(p){
+  if(!p.hand.length)return null;
+  let best=null,bestScore=-Infinity;
+  for(const c of p.hand){
+    const pressure=other(p).seals>=2?2:1;
+    const score=c.v*pressure-value(p,c)*.48;
+    if(score>bestScore){best=c;bestScore=score}
+  }
+  if(p.hand.length===1&&value(p,best)>8&&other(p).seals<2)return null;
+  return best;
+}
+async function bellRound(){
+  G.active=null;G.bell=null;
+  G.me.hurt=G.ai.hurt=false;
+  G.me.ignore=G.ai.ignore=false;
+  G.me.skill=G.ai.skill=false;
+  phase("抢铃阶段");render();
+  $("played").innerHTML="";
+  log(`—— 第${G.round}轮开始 ——`);
+  /* AI 先锁定选择，不读取玩家本轮投入的牌。 */
+  const a=aiBid(G.ai);
+  let m=null;
+  if(G.me.hand.length){
+    m=await ask("暗中投入一张牌抢铃",
+      [["不抢铃",null]],G.me.hand,"投入",
+      "比较牌面铃值。投入的牌会弃置，获胜者决定距离并取得先手。");
+  }
+  if(m){take(G.me.hand,m);bin(m)}
+  if(a){take(G.ai.hand,a);bin(a)}
+  const mv=m?m.v:0,av=a?a.v:0;
+  render();sfx("bell");
+  log(`抢铃揭晓：你${mv}点，对手${av}点。`);
+  if(m)log(`你投入【${nameOf(m)}】。`);
+  if(a)log(`对手投入【${nameOf(a)}】。`);
+  status(`抢铃揭晓：${mv} 对 ${av}`,
+    mv===av?"平局，本轮没有值日章。":"胜者获得先手，并选择座位距离。");
+  await pause(950);
+  if(mv===av){
+    G.distance=1;
+    G.first=G.round%2?G.me:G.ai;
+    log("抢铃平局，恢复近桌，先手按轮次交替。");
+  }else{
+    const winner=mv>av?G.me:G.ai;
+    G.bell=winner;G.first=winner;
+    if(winner.human){
+      G.distance=await ask("你抢到了铃，选择座位",
+        [["近桌 · 距离1",1,"primary"],["后排 · 距离2",2]],
+        [],"","近桌有利于夺牌；后排可以限制没有扩音器的点名。");
+    }else{
+      G.distance=winner.hero==="you"?1:
+        (winner.horn||!has(winner,"call")?2:1);
+    }
+    log(`${winner.name}抢铃成功，选择${G.distance===1?"近桌":"后排"}。`);
+  }
+  render();await pause(350);
+}
+
+/* ---------- 摸牌与推演 ---------- */
+async function drawPhase(p){
+  phase("摸牌阶段");render();
+  if(p.hero!=="old"){
+    draw(p,2);render();await pause();return;
+  }
+  let top=[];
+  for(let i=0;i<3;i++){
+    let c=pull();if(c)top.push(c);
+  }
+  if(top.length<3){
+    p.hand.push(...top);log(`${p.name}摸了${top.length}张牌。`);
+    render();return;
+  }
+  let returnCard;
+  if(p.human){
+    returnCard=await ask("推演：选择一张放回牌堆顶",
+      [],top,"放回牌顶","另外两张将直接收入手牌。",true);
+  }else{
+    status("十年老哥正在推演","“这一步，我在上课前就算到了。”");
+    await pause(650);
+    returnCard=cheapest(p,top);
+  }
+  take(top,returnCard);
+  G.deck.push(returnCard);
+  p.hand.push(...top);
+  log(`${p.name}发动推演，获得两张牌。`);
+  render();await pause(300);
+}
+
+/* ---------- 锦囊与反驳链 ---------- */
+async function counterChain(caster,card){
+  let answer=other(caster),cancelled=false,depth=0;
+  while(has(answer,"deny")){
+    const denyCards=cardsOf(answer,"deny");
+    let picked=null;
+    if(answer.human){
+      picked=await ask(
+        depth?"是否反驳对方的驳回？":`是否驳回【${nameOf(card)}】？`,
+        [["保留驳回",null]],denyCards,"打出驳回",
+        cancelled?"当前锦囊已被抵消。再次驳回可令它恢复生效。":
+        "打出驳回后，这张锦囊将被抵消。");
+    }else{
+      const important=["steal","remove","draw"].includes(card.t);
+      if(important||depth>0||answer.hand.length>3){
+        picked=cheapest(answer,denyCards);
+      }
+      if(picked)await pause(380);
+    }
+    if(!picked)break;
+    await respond(answer,picked);
+    cancelled=!cancelled;depth++;
+    answer=other(answer);
+  }
+  if(cancelled){
+    log(`【${nameOf(card)}】最终被驳回。`);
+    toast("锦囊被驳回");
+    await pause(400);
+  }
+  return !cancelled;
+}
+
+/* ---------- 真实的手牌与装备转移 ---------- */
+async function takeTargetCard(p,mode){
+  const target=other(p);
+  const opts=[];
+  if(target.hand.length)opts.push(["随机手牌","hand"]);
+  if(target.horn)opts.push(["扩音器","horn"]);
+  if(target.bag)opts.push(["硬壳包","bag"]);
+  if(!opts.length)return false;
+  let zone;
+  if(p.human){
+    zone=opts.length===1?opts[0][1]:
+      await ask(mode==="steal"?"选择要夺取的资源":"选择要清掉的资源",
+        opts,[],"","隐藏手牌将随机抽取；装备可以指定。");
+  }else{
+    zone=target.bag?"bag":
+      target.horn&&G.distance===2?"horn":
+      target.hand.length?"hand":opts[0][1];
+  }
+  let c;
+  if(zone==="hand"){
+    c=random(target.hand);take(target.hand,c);
+  }else{
+    c=target[zone];target[zone]=null;
+  }
+  if(mode==="steal"){
+    p.hand.push(c);
+    if(p.hero==="you")p.bands=Math.min(3,p.bands+1);
+    log(`${p.name}夺取了${zone==="hand"?"一张手牌":"【"+nameOf(c)+"】"}。`);
+    if(p.human)toast(`夺得【${nameOf(c)}】`);
+    else if(target.human)toast(`失去【${nameOf(c)}】`);
+  }else{
+    bin(c);log(`${p.name}清掉了【${nameOf(c)}】。`);
+    toast(`【${nameOf(c)}】被清掉`);
+  }
+  render();await pause(480);return true;
+}
+
+/* ---------- 专注力、抢救与伤害 ---------- */
+async function rescue(p){
+  phase("濒危抢救");
+  for(const helper of [p,other(p)]){
+    while(p.hp<=0&&has(helper,"candy")){
+      let c;
+      if(helper.human){
+        c=await ask(helper===p?"你即将失去专注力！":"对手濒危，是否帮助对方？",
+          [["不使用",null,"danger"]],cardsOf(helper,"candy"),"使用奶糖",
+          "每张奶糖恢复1点专注力。");
+      }else{
+        c=helper===p?cardsOf(helper,"candy")[0]:null;
+      }
+      if(!c)break;
+      await respond(helper,c);
+      p.hp=Math.min(p.max,p.hp+1);
+      log(`${helper.name}使用奶糖抢救${p.name}。`);
+      sfx("heal");render();
+    }
+    if(p.hp>0)break;
+  }
+  if(p.hp<=0){
+    G.winner=other(p);
+    G.reason=`${p.name}的专注力耗尽。`;
+  }else{
+    toast(`${p.name}恢复了专注力`);
+    phase("出牌阶段");
+  }
+}
+async function damage(p){
+  if(p.bag){
+    const saved=p.bag;p.bag=null;bin(saved);
+    log(`${p.name}的硬壳包抵挡伤害，随后弃置。`);
+    toast("硬壳包抵挡了伤害");
+    render();await pause(480);return;
+  }
+  p.hp--;p.hurt=true;sfx("hit");
+  const el=$(p.human?"self":"enemy");
+  el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
+  log(`${p.name}失去1点专注力。`);
+  toast(`${p.name} · 专注力 −1`);
+  render();await pause(500);
+  if(p.hp<=0)await rescue(p);
+}
+async function attack(p){
+  const defender=other(p);
+  let dodge=null;
+  if(has(defender,"dodge")){
+    phase("点名响应");
+    if(defender.human){
+      dodge=await ask("对方正在点名！",
+        [["承受点名",null,"danger"]],cardsOf(defender,"dodge"),"打出请假",
+        defender.bag?"不请假时，硬壳包会自动抵挡本次伤害。":
+        "不请假将失去1点专注力。");
+    }else{
+      await pause(420);
+      if(!defender.bag||defender.hand.length>2){
+        dodge=cheapest(defender,cardsOf(defender,"dodge"));
+      }
+    }
+  }
+  if(dodge){
+    await respond(defender,dodge);
+    log(`${defender.name}成功避开点名。`);
+    toast("请假成功");
+  }else{
+    await damage(defender);
+  }
+  if(!G.winner)phase("出牌阶段");
+}
+
+/* ---------- 两个角色的主动技能 ---------- */
+function skillAvailable(p){
+  if(p.skill)return false;
+  if(p.hero==="old")return true;
+  return distance(p)===1&&p.hand.length>0&&resources(other(p))>0;
+}
+async function useSkill(p){
+  if(!skillAvailable(p))return;
+  const enemy=other(p);
+  if(p.hero==="you"){
+    let cost;
+    if(p.human){
+      cost=await ask("顺手牵羊：选择一张手牌作为代价",
+        [["取消",null]],p.hand,"弃牌发动",
+        "弃置后，从近桌对手夺取一张手牌或装备，并获得一根橡筋。");
+    }else{
+      cost=cheapest(p);
+    }
+    if(!cost)return;
+    p.skill=true;
+    take(p.hand,cost);bin(cost);
+    log(`${p.name}弃置【${nameOf(cost)}】，发动顺手牵羊。`);
+    status("顺手牵羊","“这东西……先借我用一下。”");
+    render();await pause(400);
+    await takeTargetCard(p,"steal");
+  }else{
+    let prediction;
+    if(p.human){
+      prediction=await ask("百策百中：预测对手手牌",
+        [["持有请假",true,"primary"],["没有请假",false],["取消",null]],
+        [],"","猜对：摸1张且本回合无视距离；猜错：对方摸1张。");
+      if(prediction===null)return;
+    }else{
+      /* 只根据公开手牌总数与公开弃牌估计概率。 */
+      const seen=G.discard.filter(c=>c.t==="dodge").length;
+      const left=Math.max(0,C.dodge.n-seen-cardsOf(p,"dodge").length);
+      const unknown=Math.max(1,G.deck.length+enemy.hand.length);
+      const chance=1-Math.pow(1-Math.min(1,left/unknown),enemy.hand.length);
+      prediction=chance>=.48;
+      await pause(450);
+    }
+    p.skill=true;
+    log(`${p.name}预测对方${prediction?"持有":"没有"}请假。`);
+    if(prediction===has(enemy,"dodge")){
+      p.ignore=true;
+      log("百策百中：预测正确，本回合无视距离。");
+      toast("百策百中 · 预测命中");
+      draw(p,1);sfx("bell");
+    }else{
+      log("预测失误，对方摸一张牌。");
+      toast("预测失误");
+      draw(enemy,1);
+    }
+    render();await pause(650);
+  }
+}
+
+/* ---------- 合法出牌与结算 ---------- */
+function legal(p,c){
+  const e=other(p);
+  switch(c.t){
+    case "call":return canAttack(p);
+    case "dodge":case "deny":return false;
+    case "candy":return p.hp<p.max;
+    case "steal":return distance(p)===1&&resources(e)>0;
+    case "remove":return resources(e)>0;
+    case "draw":case "extra":return true;
+    case "horn":return !p.horn;
+    case "bag":return !p.bag;
+  }
+  return false;
+}
+async function use(p,c){
+  if(!p.hand.includes(c)||!legal(p,c))return;
+  const t=c.t;
+  await playCard(p,c);
+  if(t==="horn"||t==="bag"){
+    p[t]=c;
+    log(`${p.name}装备【${nameOf(c)}】。`);
+    render();await pause(250);return;
+  }
+  if(t==="call"){
+    if(p.attacks>=p.limit){
+      p.bands--;
+      log("橡筋文件夹：消耗一根橡筋追加点名。");
+      toast("橡筋文件夹 · 追加点名");
+    }
+    p.attacks++;
+    render();
+    await attack(p);
+  }else if(t==="candy"){
+    p.hp=Math.min(p.max,p.hp+1);
+    log(`${p.name}恢复1点专注力。`);
+    toast("专注力 +1");sfx("heal");
+  }else{
+    phase("锦囊响应");
+    const works=await counterChain(p,c);
+    if(works){
+      switch(t){
+        case "steal":await takeTargetCard(p,"steal");break;
+        case "remove":await takeTargetCard(p,"remove");break;
+        case "draw":draw(p,2);break;
+        case "extra":
+          p.limit++;draw(p,1);
+          log(`${p.name}本回合基础点名次数增加1次。`);
+          break;
+      }
+    }
+  }
+  bin(c);
+  if(!G.winner)phase("出牌阶段");
+  render();await pause(220);
+}
+
+/* ---------- 玩家与 AI 出牌 ---------- */
+async function humanPhase(p){
+  while(!G.winner){
+    const playable=p.hand.filter(c=>legal(p,c));
+    const opts=[];
+    if(skillAvailable(p)){
+      opts.push([p.hero==="you"?"顺手牵羊":"百策百中","skill","skill"]);
+    }
+    opts.push(["结束出牌","end"]);
+    let advice=playable.length?
+      "选择手牌查看效果，再点击打出。":
+      "暂无可主动打出的手牌，可以发动可用技能或结束出牌。";
+    if(distance(p)>range(p)&&has(p,"call")){
+      advice="对手超出射程。可装备扩音器，或利用其他效果改变局面。";
+    }
+    let choice=await ask("你的出牌阶段",opts,playable,"打出",advice);
+    if(choice==="end")break;
+    if(choice==="skill")await useSkill(p);
+    else await use(p,choice);
+    render();
+  }
+}
+function aiChoice(p){
+  const e=other(p);
+  const find=t=>p.hand.find(c=>c.t===t&&legal(p,c));
+  let c;
+  if((c=find("candy"))&&p.hp<=2)return c;
+  if((c=find("bag")))return c;
+  if((c=find("horn"))&&G.distance===2)return c;
+  if(p.hero==="old"&&skillAvailable(p))return "skill";
+  if((c=find("draw")))return c;
+  if((c=find("steal")))return c;
+  if(p.hero==="you"&&skillAvailable(p)){
+    if(p.hand.length>=2||e.bag||value(p,cheapest(p))<6)return "skill";
+  }
+  if((c=find("remove"))&&(e.bag||e.hand.length>0))return c;
+  if((c=find("call")))return c;
+  if((c=find("extra"))&&
+     (has(p,"call")||p.hand.length<=3))return c;
+  if((c=find("candy")))return c;
+  if((c=find("horn")))return c;
+  return null;
+}
+async function aiPhase(p){
+  while(!G.winner){
+    status(`${p.name}正在思考`,
+      p.hero==="you"?"“你的文具盒里，应该还有好东西吧？”":
+      "“所谓十年经验，就是这一刻的判断。”");
+    render();await pause(520);
+    const choice=aiChoice(p);
+    if(!choice)break;
+    if(choice==="skill")await useSkill(p);
+    else await use(p,choice);
+  }
+}
+
+/* ---------- 弃牌与完整回合 ---------- */
+async function discardPhase(p){
+  phase("弃牌阶段");
+  while(p.hand.length>p.hp){
+    let c;
+    if(p.human){
+      c=await ask(`还需弃置${p.hand.length-p.hp}张牌`,
+        [],p.hand,"弃置",
+        `当前手牌上限为${p.hp}，等于你的专注力。`);
+    }else{
+      c=cheapest(p);
+      await pause(190);
+    }
+    take(p.hand,c);bin(c);
+    log(`${p.name}弃置【${nameOf(c)}】。`);
+    render();
+  }
+}
+async function turn(p){
+  G.active=p;
+  p.attacks=0;p.limit=1;p.skill=false;p.ignore=false;
+  phase("回合开始");
+  log(`${p.name}的回合开始。`);
+  status(`${p.name}的回合`,p.human?"轮到你行动了。":"观察对方的出牌与资源变化。");
+  render();await pause(480);
+  await drawPhase(p);
+  phase("出牌阶段");
+  if(p.human)await humanPhase(p);
+  else await aiPhase(p);
+  if(G.winner)return;
+  await discardPhase(p);
+  p.ignore=false;
+  G.active=null;render();
+  await pause(250);
+}
+async function settleRound(){
+  phase("课间结算");G.active=null;
+  if(G.bell){
+    const holder=G.bell;
+    const recipient=holder.hurt?other(holder):holder;
+    recipient.seals++;
+    const reason=holder.hurt?"执铃者受到伤害，值日章易主。":"执铃者守住了专注力。";
+    log(`${reason}${recipient.name}获得一枚值日章。`);
+    status(`${recipient.name}获得值日章`,reason);
+    toast(`值日章 +1 · ${recipient.name}`);
+    sfx("bell");render();await pause(1100);
+    if(recipient.seals>=3){
+      G.winner=recipient;G.reason="率先集齐三枚值日章。";
+    }
+  }else{
+    status("本轮抢铃平局","没有人获得值日章。");
+    await pause(550);
+  }
+}
+function finalCompare(){
+  const a=G.me,b=G.ai;
+  const metrics=[
+    [a.seals,b.seals,"值日章更多"],
+    [a.hp,b.hp,"专注力更高"],
+    [a.hand.length,b.hand.length,"剩余手牌更多"]
+  ];
+  for(const [x,y,why] of metrics){
+    if(x!==y){
+      G.winner=x>y?a:b;
+      G.reason=`八轮结束，${why}。`;
+      return;
+    }
+  }
+  G.draw=true;G.reason="八轮结束，双方资源完全相同。";
+}
+
+/* ---------- 弹窗 ---------- */
+function openDialog(title,body,buttons){
+  modalPause=true;
+  $("dialogTitle").textContent=title;
+  $("dialogBody").innerHTML=body;
+  $("dialogBody").scrollTop=0;
+  $("dialogButtons").innerHTML="";
+  for(const [name,fn,cls] of buttons){
+    $("dialogButtons").append(makeButton(name,fn,cls||""));
+  }
+  $("overlay").hidden=false;
+}
+function closeDialog(){
+  $("overlay").hidden=true;
+  modalPause=false;
+}
+function help(){
+  const cardList=Object.entries(C).map(([t,d])=>
+    `<p><b class="gold">${d.name} × ${d.n}</b>　${d.text}</p>`).join("");
+  openDialog("校园对战手册",`
+    <h3>一、如何获胜</h3>
+    <p>让对手专注力耗尽，或获得三枚值日章。每局最多八轮。
+    八轮后依次比较值日章、专注力、手牌数量，仍相同则平局。</p>
+    <h3>二、抢铃与距离</h3>
+    <p>双方初始各有五张手牌。每轮开始，各自暗中投入一张牌，或者放弃抢铃。
+    左上角的数字是1至6之间的铃值。投入的牌进入弃牌堆。</p>
+    <p>铃值更高者取得先手，并选择近桌或后排。平局恢复近桌，
+    奇数轮玩家先手，偶数轮对手先手，不产生值日章。</p>
+    <p>双方各完成一个回合后，抢铃胜者若本轮没有受到实际伤害，获得值日章。
+    如果受到伤害，值日章改由对方获得。恢复专注力不会取消受伤记录。</p>
+    <h3>三、回合流程</h3>
+    <p>摸两张牌，接着自由出牌。基础点名每回合一次。
+    结束出牌后，弃牌至手牌数量不高于当前专注力。</p>
+    <p>基础射程为1，扩音器使射程变为2。借用和顺手牵羊需要有效距离为1。
+    装备区每种装备只能存在一件。</p>
+    <h3>四、响应与抢救</h3>
+    <p>点名可以用请假抵消。锦囊结算前，对方可以驳回，然后双方可以交替驳回。
+    一个玩家拒绝继续驳回后，立即按最终状态结算。</p>
+    <p>专注力降至零时，先由濒危者使用奶糖，再由对方决定是否救援。
+    AI不会主动救援对手。</p>
+    <h3>五、角色技能</h3>
+    <p><b>右灏：</b>初始一根橡筋，最多三根。每回合可以弃一张牌发动一次顺手牵羊。
+    成功夺取手牌或装备时获得一根橡筋。超过基础点名次数后，每次追加点名消耗一根橡筋。</p>
+    <p><b>十年老哥：</b>摸牌时查看牌堆顶三张，选一张放回顶端，其余收入手牌。
+    每回合可以预测一次对方是否持有请假。猜对摸一张且本回合将有效距离视为1，
+    猜错则对手摸一张。</p>
+    <h3>六、完整卡牌图鉴</h3>
+    ${cardList}
+    <h3>七、操作</h3>
+    <p>点击手牌选中，再点击打出或相应的确认按钮。再次点击选中的牌可以取消。
+    暗色手牌表示当前不能使用。牌堆耗尽后，弃牌堆会重新洗入。</p>
+    <p>对战记录可用于追踪已经打出的牌，以及双方公开的资源变化。</p>
+  `,[["明白了",closeDialog,"primary"]]);
+}
+function history(){
+  if(!G)return;
+  openDialog("本局对战记录",
+    G.logs.map((x,i)=>`<p><span class="muted">${i+1}.</span> ${x}</p>`).join(""),
+    [["返回战场",closeDialog,"primary"]]);
+  $("dialogBody").scrollTop=$("dialogBody").scrollHeight;
+}
+function result(){
+  const victory=G.winner===G.me;
+  const title=G.draw?"不分高下":victory?"你赢了":"对手获胜";
+  const selectedHero=G.me.hero;
+  const quote=G.draw?"“下节课再来。”":
+    G.winner.hero==="you"?"“别紧张，我只是借来赢一下。”":
+    "“十年推演，百策百中。”";
+  phase("对局结束");render();
+  openDialog(title,`
+    <div class="resultTitle">${G.draw?"势均力敌":G.winner.name+" · 胜利"}</div>
+    <p style="text-align:center">${quote}</p>
+    <p style="text-align:center;color:#e8c68b">${G.reason}</p>
+    <h3>结算记录</h3>
+    <p>对局轮数：${G.round}</p>
+    <p>${G.me.name}：${G.me.seals}枚值日章，${Math.max(G.me.hp,0)}点专注力，${G.me.hand.length}张手牌。</p>
+    <p>${G.ai.name}：${G.ai.seals}枚值日章，${Math.max(G.ai.hp,0)}点专注力，${G.ai.hand.length}张手牌。</p>
+  `,[
+    ["重新选人",()=>{closeDialog();toMenu()}],
+    ["再来一局",()=>{closeDialog();start(selectedHero)},"primary"]
+  ]);
+}
+
+/* ---------- 游戏生命周期 ---------- */
+function resetUI(){
+  clearTimeout(toastTimer);
+  $("toast").classList.remove("show");
+  $("offer").hidden=true;
+  $("offer").innerHTML="";
+  $("played").hidden=false;
+  $("played").innerHTML="";
+  $("actions").innerHTML="";
+  $("feed").innerHTML="";
+  $("hand").innerHTML="";
+  $("self").classList.remove("hit");
+  $("enemy").classList.remove("hit");
+  $("stage").querySelectorAll(".shock").forEach(el=>el.remove());
+  selected=null;decision=null;modalPause=false;
+}
+function toMenu(){
+  if(running)return;
+  resetUI();G=null;
+  $("game").hidden=true;
+  $("menu").hidden=false;
+}
+async function start(hero){
+  if(running)return;
+  running=true;
+  audioInit();resetUI();
+  $("menu").hidden=true;$("game").hidden=false;
+  G={
+    me:player(hero,true),
+    ai:player(hero==="you"?"old":"you",false),
+    deck:makeDeck(),discard:[],logs:[],
+    round:1,distance:1,bell:null,first:null,
+    active:null,winner:null,draw:false,reason:"",phase:"准备开局"
+  };
+  draw(G.me,5,true);draw(G.ai,5,true);
+  log(`你选择了${G.me.name}，对手是${G.ai.name}。`);
+  log("双方各获得五张初始手牌。");
+  status("上课铃即将响起","准备争夺第一轮的先手。");
+  render();
+  try{
+    await pause(500);
+    for(let r=1;r<=8;r++){
+      G.round=r;
+      await bellRound();
+      await turn(G.first);
+      if(G.winner)break;
+      await turn(other(G.first));
+      if(G.winner)break;
+      await settleRound();
+      if(G.winner)break;
+    }
+    if(!G.winner)finalCompare();
+    running=false;
+    result();
+  }catch(err){
+    running=false;
+    console.error(err);
+    openDialog("对局中断",
+      "<p>本局发生了状态错误。可以返回角色选择，重新建立完整的游戏状态。</p>",
+      [["重新选人",()=>{closeDialog();toMenu()},"primary"]]);
+  }
+}
+$("pickYou").onclick=()=>start("you");
+$("pickOld").onclick=()=>start("old");
 </script>
 </body>
 </html>
