@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#07151d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<title>KYD · 铃响之前 — 流金序章 V3.2</title>
+<title>KYD · 铃响之前 — 弦月流光 V3.3</title>
 
 <style>
 @font-face{
@@ -958,6 +958,442 @@ footer{
  }
 }
 </script>
+
+<style id="KYD_STYLE_33">
+
+
+/* ============================================================
+   KYD V3.3 · CRESCENT AFTERGLOW
+============================================================ */
+
+#app{
+ --kyd33-gold:#f1d198;
+ --kyd33-mint:#a4e4ce;
+}
+
+#shade{
+ background:
+  linear-gradient(180deg,#030b1785,transparent 16%),
+  radial-gradient(
+   ellipse at 48% 40%,
+   transparent 43%,
+   #06132225 73%,
+   #020c1789
+  ),
+  linear-gradient(
+   0deg,
+   #06111dd0,
+   transparent 31%
+  );
+}
+
+#ui header{
+ background:
+  linear-gradient(
+   180deg,
+   #06121b80,
+   #06121b15,
+   transparent
+  );
+}
+
+#ui header:after{
+ content:"";
+ position:absolute;
+ left:3%;
+ right:3%;
+ top:var(--top);
+ height:1px;
+ opacity:.55;
+ background:linear-gradient(
+  90deg,
+  transparent,
+  #d4b7774d 28%,
+  #97c8bd29 67%,
+  transparent
+ );
+}
+
+#brand{
+ text-shadow:
+  0 1px 2px #020c13,
+  0 0 13px #e7b56531;
+}
+
+#numbers b{
+ font-variant-numeric:tabular-nums;
+ text-shadow:0 0 9px #eabf771d;
+}
+
+.actor{
+ border-radius:5px 15px;
+ transition:
+  transform .23s,
+  background-color .28s;
+}
+
+.actor.active{
+ background:
+  linear-gradient(
+   90deg,
+   #dab56e0d,
+   transparent
+  );
+}
+
+.actorName strong{
+ text-shadow:
+  0 2px 4px #06111b,
+  0 0 16px #f9d38e20;
+}
+
+.actor.active strong{
+ text-shadow:
+  0 1px 3px #06111b,
+  0 0 13px #ffd18c48;
+}
+
+.hp i,.seals i{
+ transition:
+  background-color .32s,
+  filter .25s,
+  box-shadow .32s;
+}
+
+.hp i.live{
+ box-shadow:
+  inset 0 1px #e3ffe947,
+  0 0 7px #70e6b836;
+}
+
+.seals i.on{
+ box-shadow:
+  inset 0 1px #fff6cc85,
+  0 0 9px #e9ba6773;
+}
+
+.badge{
+ background:
+  linear-gradient(
+   90deg,
+   #5b421784,
+   #182c3590
+  );
+}
+
+#phase{
+ border-left:1px solid #e4ce934a;
+ padding-left:10px;
+}
+
+#phase small{
+ opacity:.88;
+}
+
+#hint strong{
+ letter-spacing:.04em;
+ text-shadow:
+  0 2px 4px #04111c,
+  0 0 14px #f5d19121;
+}
+
+#hint small{
+ color:#bdd5d2;
+}
+
+#actions .action{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ transition:
+  filter .19s,
+  transform .18s,
+  box-shadow .24s;
+}
+
+#actions .action:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ pointer-events:none;
+ background:
+  linear-gradient(
+   115deg,
+   transparent 25%,
+   #ffffff1d 46%,
+   transparent 66%
+  );
+ transform:translateX(-130%);
+}
+
+@media(hover:hover){
+ #actions .action:hover:before{
+  transition:transform .58s;
+  transform:translateX(130%);
+ }
+}
+
+#actions .action.gold{
+ background:
+  linear-gradient(
+   155deg,
+   #ffebbd,
+   #e5b675 58%,
+   #c98e51
+  );
+ box-shadow:
+  inset 0 1px #fff8d299,
+  0 3px 12px #d99b4c22;
+}
+
+#actions .action.skill32.active{
+ background:
+  linear-gradient(
+   145deg,
+   #c3f4d7,
+   #76c9af
+  );
+ box-shadow:
+  inset 0 1px #ffffff7a,
+  0 0 12px #7ce1b72b;
+}
+
+#actions .action:active{
+ transform:scale(.955) translateY(1px);
+}
+
+#ability canvas{
+ transition:
+  filter .25s,
+  transform .25s;
+}
+
+#ability:active canvas{
+ transform:scale(.96) rotate(-3deg);
+}
+
+#page{
+ color:#c6d9d3;
+ font-variant-numeric:tabular-nums;
+}
+
+#overlay:not(.screen32){
+ background:#02101da5;
+ backdrop-filter:blur(9px) saturate(.85);
+ -webkit-backdrop-filter:blur(9px) saturate(.85);
+}
+
+#overlay:not(.screen32) .panel{
+ animation:kyd33-panel-in .34s
+ cubic-bezier(.18,.74,.22,1) both;
+}
+
+.panel{
+ background:
+  radial-gradient(
+   ellipse at 90% 0,
+   #35606b45,
+   transparent 60%
+  ),
+  linear-gradient(
+   145deg,
+   #152d3d,
+   #0a1b29 75%
+  );
+}
+
+.panel .choices>*{
+ animation:kyd33-choice-in .37s
+ cubic-bezier(.17,.74,.2,1) both;
+}
+
+.panel .choices>*:nth-child(2){
+ animation-delay:.045s;
+}
+
+.panel .choices>*:nth-child(3){
+ animation-delay:.09s;
+}
+
+.panel .choices>*:nth-child(4){
+ animation-delay:.135s;
+}
+
+@keyframes kyd33-panel-in{
+ from{
+  opacity:0;
+  transform:translateY(13px) scale(.973);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0) scale(1);
+ }
+}
+
+@keyframes kyd33-choice-in{
+ from{
+  opacity:0;
+  transform:translateY(8px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+#kyd33Phase{
+ position:absolute;
+ left:50%;
+ top:18%;
+ transform:translate(-50%,-50%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:15px;
+ min-width:min(320px,85vw);
+ font-size:clamp(16px,2vw,29px);
+ letter-spacing:.18em;
+ color:#f2deb3;
+ text-shadow:0 3px 8px #0008;
+ opacity:0;
+ pointer-events:none;
+ white-space:nowrap;
+}
+
+#kyd33Phase:before,
+#kyd33Phase:after{
+ content:"";
+ width:clamp(36px,6vw,90px);
+ height:1px;
+ background:
+  linear-gradient(
+   90deg,
+   transparent,
+   #e4c78a8c
+  );
+}
+
+#kyd33Phase:after{
+ transform:rotate(180deg);
+}
+
+#kyd33Judge{
+ position:absolute;
+ top:20%;
+ left:50%;
+ width:max-content;
+ max-width:92%;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+ text-align:center;
+ opacity:0;
+ padding:13px 30px;
+ color:#f4d9a4;
+ background:
+  linear-gradient(
+   90deg,
+   transparent,
+   #081922d6 24%,
+   #081922d6 76%,
+   transparent
+  );
+ text-shadow:0 2px 6px #0009;
+}
+
+#kyd33Judge strong{
+ display:block;
+ font-size:clamp(23px,3vw,42px);
+ font-weight:normal;
+ letter-spacing:.13em;
+}
+
+#kyd33Judge span{
+ display:block;
+ margin-top:7px;
+ font-size:clamp(13px,1.35vw,19px);
+ color:#c8ded8;
+ letter-spacing:.07em;
+}
+
+#kyd33Atmosphere{
+ position:absolute;
+ inset:0;
+ z-index:2;
+ pointer-events:none;
+ opacity:.54;
+ background:
+  radial-gradient(
+   ellipse at 31% 12%,
+   #ffd8980a,
+   transparent 51%
+  ),
+  radial-gradient(
+   ellipse at 80% 65%,
+   #88ddce08,
+   transparent 53%
+  );
+}
+
+#app.cinema32 #kyd33Phase,
+#app.cinema32 #kyd33Judge{
+ display:none;
+}
+
+.heading32 h1{
+ text-shadow:
+  0 2px 2px #68492b,
+  0 5px 23px #09121a,
+  0 0 25px #ffcf7033;
+}
+
+.heroButtons32 button{
+ transition:
+  transform .31s,
+  filter .31s;
+}
+
+.heroButtons32 button:active{
+ transform:scale(.97);
+}
+
+.result32 .summary32{
+ font-variant-numeric:tabular-nums;
+}
+
+@media(max-height:520px) and (orientation:landscape){
+ #kyd33Phase{
+  top:19%;
+  font-size:17px;
+ }
+
+ #kyd33Judge{
+  top:22%;
+  padding:7px 20px;
+ }
+
+ #kyd33Judge strong{
+  font-size:23px;
+ }
+
+ #kyd33Judge span{
+  font-size:12px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #overlay:not(.screen32) .panel,
+ .panel .choices>*{
+  animation:none!important;
+ }
+
+ #actions .action:before{
+  display:none;
+ }
+}
+
+
+</style>
 </head>
 
 <body>
@@ -3162,6 +3598,10 @@ function classroomTexture(){
 
 const KYD_BUILD_32=true;
 
+const KYD_BUILD_33=true;
+const KYD_RELEASE_33="3.3.0";
+
+
 function material32(mesh){
  const mat=mesh.userData.face;
  if(mat.userData.fx32)return mat.userData.fx32;
@@ -4061,7 +4501,7 @@ class Director32{
    }
   }
 
-  return Math.min(maxDuration,1.18);
+  return Math.min(maxDuration,1.75);
  }
 
  onPlay(e){
@@ -4108,18 +4548,7 @@ class Director32{
   }
 
   const k=1-Math.exp(-dt*13);
-  for(const [c,mesh] of this.enemy){
-   const index=mesh.userData.targetIndex||0;
-   const count=mesh.userData.count||1;
-   const target=this.enemyPoint(index,count);
-   if(!reduced())target.y+=Math.sin(s.now*1.65+index*.37)*.016;
-   mesh.position.lerp(target,k);
-   const norm=count<=1?0:(index-(count-1)/2)/((count-1)/2);
-   mesh.rotation.x=mix(mesh.rotation.x,-.36,k);
-   mesh.rotation.z=mix(mesh.rotation.z,-norm*.125,k);
-   mesh.rotation.y=mix(mesh.rotation.y,-.16+norm*.07,k);
-   mesh.visible=!this.hidden.has(c);
-  }
+  /* V3.3 enemy formation handled by Director32.frame wrapper */
 
   for(const f of this.actorFX){
    if(f.wine.visible){
@@ -6026,7 +6455,7 @@ async function effect(e,version){
    break;
 
   case "turn":
-   UI.page=0;
+   (UI.page=0);
    announce(e.i===0?"你的回合":"对手回合",e.i===0?"#ffe0a0":"#a1e8da",650);
    await sceneDelay(530,version);
    break;
@@ -6158,6 +6587,17 @@ const step=UI.generator.next(value);
    if(version!==UI.version)return;
 
    UI.match.audit();
+
+   /* V3.3: settle without transient response lighting */
+   if(
+    !step.done&&
+    step.value?.kind==="effect"
+   ){
+    UI.current=null;
+    UI.selected=null;
+    stage.selected=null;
+    stage.hovered=null;
+   }
 const motionWait32=stage.fx32.afterStep(UI.match,step.done?null:step.value);
    if(motionWait32>0&&!step.done){
     render();
@@ -6372,6 +6812,3138 @@ function home(){
 /* =========================================================
    设备适配
 ========================================================= */
+
+
+
+/* KYD33_PRESENTATION_BEGIN */
+(function installKYD33(){
+
+/* ============================================================
+   KYD V3.3 · 弦月流光
+   PRESENTATION LAYER ONLY
+============================================================ */
+
+const K33={
+ version:"3.3.0",
+ incoming:new Map(),
+ stable:new WeakMap(),
+ lastPhase:"",
+ lastTurn:-1,
+ judgment:null,
+ camera:null,
+ materialInjected:false,
+ activeSession:0,
+ shadowTexture:null,
+ transientAudio:[],
+ soundSeed:0
+};
+
+const easeOut33=t=>1-Math.pow(1-clamp(t,0,1),3);
+
+function smooth33(t){
+ t=clamp(t,0,1);
+ return t*t*(3-2*t);
+}
+
+function smoother33(t){
+ t=clamp(t,0,1);
+ return t*t*t*(t*(t*6-15)+10);
+}
+
+function inv33(a,b,t){
+ return clamp((t-a)/(b-a),0,1);
+}
+
+function createLayer33(id,parent){
+ let e=$(id);
+
+ if(!e){
+  e=document.createElement("div");
+  e.id=id;
+  parent.appendChild(e);
+ }
+
+ return e;
+}
+
+const phase33=createLayer33(
+ "kyd33Phase",
+ $("visualFX")
+);
+
+const judge33=createLayer33(
+ "kyd33Judge",
+ $("visualFX")
+);
+
+createLayer33("kyd33Atmosphere",$("app"));
+
+/* ============================================================
+   一、声音设计
+============================================================ */
+
+const Sound33={
+
+ paper(duration=.12,volume=.035,pitch=1){
+  const ctx=AudioFX.context;
+
+  if(
+   !ctx||
+   !AudioFX.enabled||
+   ctx.state!=="running"
+  )return;
+
+  try{
+   const length=Math.max(
+    1,
+    Math.floor(ctx.sampleRate*duration)
+   );
+
+   const buffer=ctx.createBuffer(
+    1,length,ctx.sampleRate
+   );
+
+   const data=buffer.getChannelData(0);
+
+   let last=0;
+
+   for(let i=0;i<length;i++){
+    const t=i/length;
+    const noise=Math.random()*2-1;
+
+    last=last*.48+noise*.52;
+
+    const shape=
+     Math.sin(Math.PI*t)*
+     Math.pow(1-t,.54);
+
+    const grain=
+     .66+.34*Math.sin(
+      t*29+Math.sin(t*11)
+     );
+
+    data[i]=last*shape*grain;
+   }
+
+   const source=ctx.createBufferSource();
+   const filter=ctx.createBiquadFilter();
+   const high=ctx.createBiquadFilter();
+   const gain=ctx.createGain();
+
+   source.buffer=buffer;
+   source.playbackRate.value=pitch;
+
+   filter.type="lowpass";
+   filter.frequency.value=4100;
+
+   high.type="highpass";
+   high.frequency.value=620;
+
+   gain.gain.value=volume;
+
+   source.connect(high);
+   high.connect(filter);
+   filter.connect(gain);
+   gain.connect(ctx.destination);
+
+   source.start();
+
+   source.onended=()=>{
+    source.disconnect();
+    filter.disconnect();
+    high.disconnect();
+    gain.disconnect();
+   };
+  }catch(error){}
+ },
+
+ note(
+  hz,
+  duration=.28,
+  volume=.025,
+  delay=0,
+  type="sine"
+ ){
+  const ctx=AudioFX.context;
+
+  if(
+   !ctx||
+   !AudioFX.enabled||
+   ctx.state!=="running"
+  )return;
+
+  try{
+   const start=ctx.currentTime+delay;
+
+   const o=ctx.createOscillator();
+   const g=ctx.createGain();
+
+   o.type=type;
+
+   o.frequency.setValueAtTime(hz,start);
+
+   o.frequency.exponentialRampToValueAtTime(
+    Math.max(20,hz*.997),
+    start+duration
+   );
+
+   g.gain.setValueAtTime(.0001,start);
+
+   g.gain.exponentialRampToValueAtTime(
+    Math.max(.0002,volume),
+    start+.012
+   );
+
+   g.gain.exponentialRampToValueAtTime(
+    .0001,
+    start+duration
+   );
+
+   o.connect(g);
+   g.connect(ctx.destination);
+
+   const ref={o,g};
+
+   K33.transientAudio.push(ref);
+
+   o.onended=()=>{
+    const index=K33.transientAudio.indexOf(ref);
+
+    if(index>=0){
+     K33.transientAudio.splice(index,1);
+    }
+
+    o.disconnect();
+    g.disconnect();
+   };
+
+   o.start(start);
+   o.stop(start+duration+.035);
+  }catch(error){}
+ },
+
+ clear(){
+  for(const item of K33.transientAudio){
+   try{
+    item.o.stop();
+   }catch(error){}
+  }
+
+  K33.transientAudio.length=0;
+ },
+
+ lift(){
+  this.paper(.095,.032,1.15);
+  this.note(659.255,.22,.017);
+  this.note(987.767,.19,.009,.036);
+ },
+
+ draw(index){
+  this.paper(
+   .17,
+   .047,
+   .93+(index%4)*.048
+  );
+
+  this.note(
+   392*Math.pow(2,(index%3)/12),
+   .15,
+   .011
+  );
+ },
+
+ land(){
+  this.paper(.085,.025,.85);
+  this.note(196,.135,.016,0,"triangle");
+ },
+
+ judgment(){
+  this.note(293.665,.64,.028);
+  this.note(440,.61,.019,.15);
+  this.note(587.33,.43,.013,.32);
+ },
+
+ judgmentResult(pass){
+  if(pass){
+   this.note(523.25,.45,.028);
+   this.note(659.25,.55,.023,.09);
+   this.note(783.99,.68,.017,.19);
+  }else{
+   this.note(293.66,.53,.028);
+   this.note(246.94,.61,.018,.09);
+   this.note(196,.72,.014,.20,"triangle");
+  }
+ },
+
+ impact(name){
+  if(name==="杀"){
+   this.note(98,.24,.034,0,"triangle");
+   this.note(196,.16,.015,.035,"triangle");
+   this.paper(.09,.031,.76);
+  }
+
+  else if(name==="闪"){
+   this.note(1174.66,.20,.015);
+   this.note(1567.98,.17,.009,.04);
+  }
+
+  else if(name==="桃"){
+   this.note(523.25,.48,.021);
+   this.note(659.25,.55,.016,.08);
+  }
+
+  else if(name==="酒"){
+   this.note(329.63,.24,.021);
+   this.note(493.88,.37,.015,.05);
+  }
+
+  else if(name==="无懈可击"){
+   this.note(783.99,.46,.017);
+   this.note(1174.66,.56,.011,.05);
+  }
+
+  else if(name==="决斗"){
+   this.note(146.83,.25,.023,0,"triangle");
+   this.note(440,.22,.018,.05);
+  }
+
+  else if(slot(name)){
+   this.note(293.66,.24,.024,0,"triangle");
+   this.note(587.33,.33,.012,.045);
+  }
+
+  else{
+   this.note(493.88,.23,.014);
+   this.note(739.99,.22,.009,.06);
+  }
+ },
+
+ finish(win){
+  const notes=win?
+   [392,493.88,587.33,783.99,987.77]:
+   [392,329.63,293.66,246.94];
+
+  notes.forEach((n,i)=>{
+   this.note(
+    n,
+    win?.96:1.12,
+    .023-i*.002,
+    .18+i*.13
+   );
+  });
+
+  if(win){
+   this.note(196,1.4,.018,.22,"triangle");
+   this.note(1174.66,.82,.011,.76);
+  }else{
+   this.note(146.83,1.2,.017,.25,"triangle");
+  }
+ }
+};
+
+/* ============================================================
+   二、稳定的手牌可用性
+============================================================ */
+
+function state33(c){
+ const w=UI.current;
+ const m=UI.match;
+
+ if(!m){
+  return{
+   dim:false,
+   lit:false,
+   skill:false
+  };
+ }
+
+ const interactive=
+  !!w?.valid&&
+  !UI.busy&&
+  !UI.stopped;
+
+ if(interactive){
+  const valid=playable32(c);
+
+  const result={
+   dim:!valid,
+   lit:valid&&(
+    w.kind==="response"||
+    !!UI.skill32
+   ),
+   skill:!!UI.skill32
+  };
+
+  K33.stable.set(c,{
+   dim:result.dim,
+   lit:false,
+   skill:false
+  });
+
+  return result;
+ }
+
+ const previous=K33.stable.get(c);
+
+ if(previous){
+  return{
+   dim:previous.dim,
+   lit:false,
+   skill:false
+  };
+ }
+
+ let dim=false;
+
+ if(c.name==="闪"||c.name==="无懈可击"){
+  dim=true;
+ }else if(c.name==="桃"){
+  dim=m.p[0].hp>=m.p[0].max;
+ }else if(c.name==="酒"){
+  dim=m.p[0].drank;
+ }else if(c.name==="杀"){
+  dim=!m.canAttack(0);
+ }else if(c.name==="顺手牵羊"){
+  dim=m.distance(0)>1||!m.zones(1).length;
+ }else if(c.name==="过河拆桥"){
+  dim=!m.zones(1).length;
+ }else if(c.name==="乐不思蜀"){
+  dim=!!m.p[1].delay;
+ }
+
+ const result={
+  dim,
+  lit:false,
+  skill:false
+ };
+
+ K33.stable.set(c,result);
+
+ return result;
+}
+
+/* ============================================================
+   三、真实微笑弧线手牌布局
+============================================================ */
+
+handLayout=function handLayout33(){
+ if(!UI.match||!stage)return;
+
+ const area=$("handZone").getBoundingClientRect();
+ const app=$("app").getBoundingClientRect();
+
+ const width=area.width;
+ const height=area.height;
+
+ if(width<=0||height<=0)return;
+
+ const compact=stage.width<550;
+
+ const h=Math.min(
+  height*.79,
+  compact?150:222
+ );
+
+ const w=h/1.45;
+
+ const minGap=Math.max(
+  compact?37:43,
+  w*(compact?.52:.55)
+ );
+
+ const size=Math.max(
+  1,
+  Math.floor(
+   Math.max(0,width-w)/minGap
+  )+1
+ );
+
+ UI.pageSize32=size;
+
+ const hand=UI.match.p[0].hand;
+
+ const pages=Math.max(
+  1,
+  Math.ceil(hand.length/size)
+ );
+
+ UI.page=clamp(UI.page,0,pages-1);
+
+ const cards=hand.slice(
+  UI.page*size,
+  (UI.page+1)*size
+ );
+
+ const n=cards.length;
+
+ const gap=n<=1?
+  0:
+  Math.min(
+   w*1.035,
+   (width-w)/(n-1)
+  );
+
+ const arcStrength=
+  n<=1?0:
+  Math.min(
+   h*.145,
+   height*.123
+  )*
+  Math.min(1,(n-1)/4);
+
+ const radius=
+  n<=1||arcStrength<.001?
+  1:
+  (
+   Math.pow(gap*(n-1)/2,2)+
+   arcStrength*arcStrength
+  )/(2*arcStrength);
+
+ UI.slots=cards.map((c,index)=>{
+  const relative=index-(n-1)/2;
+
+  const norm=n<=1?
+   0:
+   relative/((n-1)/2);
+
+  const dx=relative*gap;
+
+  const rise=n<=1?
+   0:
+   radius-Math.sqrt(
+    Math.max(0,radius*radius-dx*dx)
+   );
+
+  const localX=width*.5+dx;
+
+  const localY=
+   height*.552-rise;
+
+  const angle=
+   n<=1?
+    0:
+    clamp(
+     Math.atan2(
+      dx,
+      Math.max(1,radius-rise)
+     )*.79,
+     -.155,
+     .155
+    );
+
+  const brightness=state33(c);
+
+  return{
+   c,index,
+   w,h,
+   norm,
+   count:n,
+   gap,
+   x:area.left-app.left+localX,
+   y:area.top-app.top+localY,
+   localX,
+   localY,
+   angle,
+   dim:brightness.dim,
+   lit:brightness.lit,
+   skill:brightness.skill
+  };
+ });
+
+ stage.setHands(UI.slots);
+
+ stage.selected=UI.selected;
+
+ $("prev").hidden=UI.page===0;
+ $("next").hidden=UI.page>=pages-1;
+
+ $("page").textContent=pages>1?
+  (UI.page+1)+" / "+pages:
+  "";
+
+ buildHitTargets();
+
+ updateHit33();
+};
+
+/* ============================================================
+   四、手牌实体材质
+============================================================ */
+
+function shadowTexture33(){
+ if(K33.shadowTexture){
+  return K33.shadowTexture;
+ }
+
+ const c=surface(256,356);
+ const g=c.getContext("2d");
+
+ g.clearRect(0,0,c.width,c.height);
+
+ g.save();
+
+ g.shadowColor="#000000";
+ g.shadowBlur=19;
+ g.shadowOffsetY=7;
+
+ rect(g,28,26,200,300,"#000000",13);
+
+ g.restore();
+
+ const tex=texture(c);
+
+ tex.generateMipmaps=false;
+ tex.minFilter=T.LinearFilter;
+ tex.magFilter=T.LinearFilter;
+
+ K33.shadowTexture=tex;
+
+ return tex;
+}
+
+function prepareCard33(mesh){
+ if(mesh.userData.ready33)return;
+
+ mesh.userData.ready33=true;
+
+ const face=mesh.userData.face;
+
+ face.roughness=.46;
+ face.metalness=.075;
+
+ const edge=mesh.material[0];
+
+ edge.roughness=.49;
+ edge.metalness=.21;
+
+ const back=mesh.material[5];
+
+ back.roughness=.49;
+ back.metalness=.105;
+
+ const oldU=material32(mesh);
+
+ const originalCompile=face.onBeforeCompile;
+
+ const u={
+  lift:{value:0},
+  tilt:{value:0},
+  overlap:{value:0},
+  reveal:{value:1}
+ };
+
+ mesh.userData.surface33=u;
+ mesh.userData.u32=oldU;
+
+ face.customProgramCacheKey=()=>
+  "KYD33-ivory-card-v1";
+
+ face.onBeforeCompile=function(shader,renderer){
+  originalCompile.call(
+   this,
+   shader,
+   renderer
+  );
+
+  Object.assign(shader.uniforms,{
+   uLift33:u.lift,
+   uTilt33:u.tilt,
+   uOverlap33:u.overlap,
+   uReveal33:u.reveal
+  });
+
+  shader.fragmentShader=
+   "uniform float uLift33;\n"+
+   "uniform float uTilt33;\n"+
+   "uniform float uOverlap33;\n"+
+   "uniform float uReveal33;\n"+
+   shader.fragmentShader;
+
+  const token="#include <opaque_fragment>";
+
+  if(!shader.fragmentShader.includes(token)){
+   return;
+  }
+
+  shader.fragmentShader=
+   shader.fragmentShader.replace(
+    token,
+    `
+    #ifdef USE_MAP
+
+      vec2 paperUV33 = vMapUv;
+
+      float edgeX33 = min(
+        paperUV33.x,
+        1.0 - paperUV33.x
+      );
+
+      float edgeY33 = min(
+        paperUV33.y,
+        1.0 - paperUV33.y
+      );
+
+      float edge33 = min(edgeX33, edgeY33);
+
+      float bevel33 =
+        1.0 - smoothstep(.002,.019,edge33);
+
+      float corner33 =
+        smoothstep(.0,.12,edgeX33) *
+        smoothstep(.0,.10,edgeY33);
+
+      float sweepPos33 =
+        paperUV33.x * .78 +
+        paperUV33.y * .44 -
+        .62 -
+        .22 * sin(
+          uTime32 * .83 +
+          uTilt33 * 3.5
+        );
+
+      float satin33 = exp(
+        -sweepPos33 * sweepPos33 * 27.0
+      );
+
+      float film33 =
+        .5 + .5 * sin(
+          paperUV33.x * 12.0 +
+          paperUV33.y * 5.0 +
+          uTime32 * .47
+        );
+
+      float ambientOcclusion33 =
+        1.0 -
+        uOverlap33 *
+        .15 *
+        smoothstep(.62,.995,paperUV33.x);
+
+      float paperDepth33 =
+        .962 + .038 * corner33;
+
+      outgoingLight *=
+        ambientOcclusion33 *
+        paperDepth33;
+
+      vec3 champagne33 =
+        vec3(1.0,.805,.54);
+
+      float reflection33 =
+        satin33 *
+        (.021 + .058 * uLift33) *
+        (.77 + .23 * film33);
+
+      outgoingLight +=
+        champagne33 *
+        reflection33 *
+        (1.0-uLock32*.84);
+
+      outgoingLight +=
+        champagne33 *
+        bevel33 *
+        (.038 + .145*uLift33) *
+        (1.0-uLock32*.71);
+
+      outgoingLight +=
+        vec3(.035,.048,.041) *
+        uLift33 *
+        (1.0-uLock32*.65);
+
+      outgoingLight *=
+        .90 + .10 * uReveal33;
+
+    #endif
+
+    #include <opaque_fragment>
+    `
+   );
+ };
+
+ face.needsUpdate=true;
+
+ const geometry=new T.PlaneGeometry(
+  1.42,
+  1.97
+ );
+
+ const shadowMaterial=new T.MeshBasicMaterial({
+  map:shadowTexture33(),
+  color:0x03101a,
+  transparent:true,
+  opacity:.21,
+  depthWrite:false,
+  depthTest:true,
+  toneMapped:false
+ });
+
+ const shadow=new T.Mesh(
+  geometry,
+  shadowMaterial
+ );
+
+ shadow.position.set(
+  .016,
+  -.045,
+  -.038
+ );
+
+ shadow.renderOrder=-2;
+
+ shadow.frustumCulled=false;
+
+ mesh.add(shadow);
+
+ mesh.userData.shadow33=shadow;
+
+ mesh.renderOrder=1;
+
+ mesh.frustumCulled=false;
+}
+
+const disposeCard32=Stage.prototype.disposeCard;
+
+Stage.prototype.disposeCard=function(mesh){
+ if(mesh?.userData?.shadow33){
+  const shadow=mesh.userData.shadow33;
+
+  shadow.removeFromParent();
+  shadow.geometry.dispose();
+  shadow.material.dispose();
+
+  delete mesh.userData.shadow33;
+ }
+
+ return disposeCard32.call(this,mesh);
+};
+
+/* ============================================================
+   五、立体手牌目标姿态
+============================================================ */
+
+function pose33(s,slot,time){
+ const selected=s.selected===slot.c;
+
+ const hover=
+  s.hovered===slot.c&&
+  !s.drag&&
+  !selected;
+
+ const drag=
+  s.drag?.c===slot.c?
+  s.drag:null;
+
+ const norm=slot.norm||0;
+
+ const lock=!!slot.dim;
+ const lit=!!slot.lit&&!lock;
+
+ let x=slot.x;
+ let y=slot.y;
+
+ let z=
+  slot.index*.029+
+  norm*norm*.018;
+
+ let rx=-.105;
+ let ry=-norm*.104;
+ let rz=slot.angle;
+
+ let factor=1;
+
+ if(lock){
+  y+=slot.h*.027;
+ }
+
+ if(lit){
+  y-=slot.h*.047;
+
+  z+=.055;
+
+  if(!reduced()){
+   y+=Math.sin(
+    time*2.25+slot.index*.21
+   )*.77;
+  }
+ }
+
+ if(hover){
+  y-=slot.h*.135;
+  z=.59;
+
+  rx=-.17;
+  ry=-norm*.085;
+
+  rz*=.37;
+  factor=1.052;
+ }
+
+ if(selected){
+  y-=slot.h*.284;
+
+  z=.89;
+
+  rx=-.215;
+  ry=-.075-norm*.035;
+  rz=slot.angle*.16;
+
+  factor=1.116;
+
+  if(!reduced()){
+   y+=Math.sin(time*2.15)*1.08;
+  }
+ }
+
+ if(drag){
+  x=drag.x;
+  y=drag.y;
+
+  z=1.15;
+  factor=1.105;
+
+  rx=clamp(
+   -.16+drag.vy*.002,
+   -.39,
+   .13
+  );
+
+  ry=clamp(
+   drag.dx*.0022+drag.vx*.003,
+   -.32,
+   .32
+  );
+
+  rz=clamp(
+   -drag.dx*.0014,
+   -.20,
+   .20
+  );
+ }
+
+ const height=
+  2*Math.tan(
+   17*Math.PI/180
+  )*(10-z);
+
+ const size=
+  slot.h/s.height*
+  height/1.711*
+  factor;
+
+ return{
+  x,y,z,
+  rx,ry,rz,
+  factor,
+  size,
+  selected,
+  hover,
+  drag,
+  lock,
+  lit,
+  target:s.handPoint(x,y,z)
+ };
+}
+
+/* ============================================================
+   六、真实手牌无缝入场
+============================================================ */
+
+function project33(s,world){
+ s.camera.updateMatrixWorld();
+
+ const p=world.clone().project(s.camera);
+
+ if(
+  !Number.isFinite(p.x)||
+  !Number.isFinite(p.y)
+ ){
+  return{
+   x:s.width*.5,
+   y:s.height*.38
+  };
+ }
+
+ return{
+  x:(p.x*.5+.5)*s.width,
+  y:(.5-p.y*.5)*s.height
+ };
+}
+
+function sourceHeight33(s,world,scale){
+ const p1=world.clone();
+ const p2=world.clone();
+
+ const up=V(
+  0,
+  1.711*scale*.5,
+  0
+ ).applyQuaternion(s.camera.quaternion);
+
+ p1.add(up);
+ p2.sub(up);
+
+ const a=project33(s,p1);
+ const b=project33(s,p2);
+
+ return clamp(
+  Math.hypot(a.x-b.x,a.y-b.y),
+  25,
+  s.height*.26
+ );
+}
+
+function registerArrival33(
+ s,c,from,kind,options
+){
+ const slot=UI.slots.find(
+  item=>item.c===c
+ );
+
+ if(!slot)return false;
+
+ const mesh=s.handMeshes.get(c.id);
+
+ if(!mesh)return false;
+
+ prepareCard33(mesh);
+
+ const initial=project33(s,from);
+
+ const index=K33.incoming.size;
+
+ const duration=reduced()?
+  .095:
+  kind==="steal"?.895:
+  kind==="return"?.66:
+  .738;
+
+ const delay=reduced()?
+  0:
+  Math.min(
+   .63,
+   options.delay||0
+  );
+
+ const entry={
+  card:c,
+  mesh,
+  world:from.clone(),
+  initial,
+  start:s.now+delay,
+  duration,
+  index,
+  kind,
+  back:options.back!==false,
+  sourceHeight:sourceHeight33(
+   s,
+   from,
+   options.scale0||1
+  ),
+  sound:false,
+  session:K33.activeSession
+ };
+
+ K33.incoming.set(c,entry);
+
+ mesh.visible=false;
+
+ mesh.userData.fresh=false;
+
+ return duration+delay;
+}
+
+function updateArrival33(
+ s,mesh,slot,pose,entry
+){
+ if(
+  entry.session!==K33.activeSession||
+  mesh!==entry.mesh
+ ){
+  K33.incoming.delete(slot.c);
+  return false;
+ }
+
+ const elapsed=s.now-entry.start;
+
+ if(elapsed<0){
+  mesh.visible=false;
+  return true;
+ }
+
+ const u=clamp(
+  elapsed/entry.duration,
+  0,
+  1
+ );
+
+ if(!entry.sound){
+  entry.sound=true;
+
+  Sound33.draw(entry.index);
+
+  if(entry.kind==="steal"){
+   Sound33.note(440,.28,.019);
+   Sound33.note(659.25,.29,.013,.105);
+  }
+ }
+
+ mesh.visible=true;
+
+ const k=smoother33(u);
+
+ const arc=Math.sin(Math.PI*u);
+
+ const flip=smoother33(
+  inv33(.28,.865,u)
+ );
+
+ const drift=entry.kind==="steal"?
+  21:11;
+
+ const sourceX=entry.initial.x;
+ const sourceY=entry.initial.y;
+
+ const x=
+  mix(sourceX,pose.x,k)+
+  arc*drift*
+  Math.sin(
+   entry.index*.81+.83
+  );
+
+ const y=
+  mix(sourceY,pose.y,k)-
+  arc*Math.min(
+   s.height*.118,
+   entry.kind==="steal"?118:92
+  );
+
+ const z=
+  mix(1.27,pose.z,k)+
+  arc*.19;
+
+ const position=s.handPoint(x,y,z);
+
+ const sourceSize=
+  entry.sourceHeight/s.height*
+  (
+   2*Math.tan(
+    17*Math.PI/180
+   )*(10-1.27)
+  )/1.711;
+
+ const scale=
+  mix(sourceSize,pose.size,k)+
+  arc*pose.size*.062;
+
+ mesh.position.copy(position);
+
+ mesh.scale.set(
+  scale,
+  scale,
+  scale*1.34
+ );
+
+ const initialTurn=entry.back?
+  Math.PI:0;
+
+ const q=new T.Quaternion().setFromEuler(
+  new T.Euler(
+   mix(-.29,pose.rx,k)-arc*.105,
+   mix(0,pose.ry,k)+
+    initialTurn*(1-flip),
+   mix(.045,pose.rz,k)-
+    arc*.118,
+   "XYZ"
+  )
+ );
+
+ mesh.quaternion.copy(q);
+
+ const surfaceU=mesh.userData.surface33;
+
+ if(surfaceU){
+  surfaceU.reveal.value=flip;
+ }
+
+ const shadow=mesh.userData.shadow33;
+
+ if(shadow){
+  shadow.visible=!entry.back||flip>.55;
+
+  shadow.material.opacity=
+   .155*smoother33(
+    inv33(.52,1,u)
+   );
+ }
+
+ if(u>=1){
+  mesh.position.copy(pose.target);
+
+  mesh.rotation.set(
+   pose.rx,
+   pose.ry,
+   pose.rz
+  );
+
+  mesh.scale.set(
+   pose.size,
+   pose.size,
+   pose.size*1.34
+  );
+
+  mesh.visible=true;
+
+  if(surfaceU){
+   surfaceU.reveal.value=1;
+  }
+
+  K33.incoming.delete(slot.c);
+
+  Sound33.land();
+
+  return false;
+ }
+
+ return true;
+}
+
+/* ============================================================
+   七、每帧手牌更新
+============================================================ */
+
+Stage.prototype.updateHands=function(
+ dt,time
+){
+ const s=this;
+
+ for(const mesh of s.handMeshes.values()){
+  const slot=mesh.userData.slot;
+
+  if(!slot)continue;
+
+  prepareCard33(mesh);
+
+  const pose=pose33(s,slot,time);
+
+  const entry=K33.incoming.get(slot.c);
+
+  const u=mesh.userData.u32;
+  const surfaceU=mesh.userData.surface33;
+
+  const transition=
+   reduced()?1:
+   1-Math.exp(-dt*11.5);
+
+  const lockGoal=pose.lock?1:0;
+
+  if(mesh.userData.first33!==true){
+   mesh.userData.first33=true;
+
+   u.lock.value=lockGoal;
+   u.ready.value=pose.lit?1:0;
+  }
+
+  u.lock.value=mix(
+   u.lock.value,
+   lockGoal,
+   transition
+  );
+
+  u.ready.value=mix(
+   u.ready.value,
+   pose.lit?.78:0,
+   transition
+  );
+
+  u.selected.value=mix(
+   u.selected.value,
+   (
+    pose.selected||
+    pose.drag
+   )&&!pose.lock?.79:0,
+   transition
+  );
+
+  u.skill.value=slot.skill?1:0;
+  u.time.value=reduced()?0:time;
+
+  surfaceU.lift.value=mix(
+   surfaceU.lift.value,
+   pose.drag?1:
+   pose.selected?1:
+   pose.hover?.53:
+   pose.lit?.23:0,
+   transition
+  );
+
+  surfaceU.tilt.value=pose.ry;
+
+  surfaceU.overlap.value=
+   slot.index<slot.count-1&&
+   slot.gap<slot.w*.99&&
+   !pose.selected?
+    1:0;
+
+  const face=mesh.userData.face;
+
+  face.color.setScalar(1);
+
+  face.emissive.setHex(
+   pose.lock?
+    0x000000:
+   pose.selected?
+    0x443219:
+   pose.lit?
+    0x173a31:
+    0x000000
+  );
+
+  face.emissiveIntensity=
+   pose.lock?0:
+   pose.selected?.16:
+   pose.lit?.12:0;
+
+  mesh.material[0].color.setHex(
+   pose.lock?
+    0x655f53:
+   pose.selected?
+    0xf3d18a:
+   pose.lit?
+    0xa1dabb:
+    0xe1c995
+  );
+
+  if(entry){
+   if(updateArrival33(
+    s,mesh,slot,pose,entry
+   )){
+    continue;
+   }
+  }
+
+  if(mesh.userData.bounce!==undefined){
+   const t=(
+    time-mesh.userData.bounce
+   )/.42;
+
+   if(t<1){
+    const offset=
+     Math.sin(t*Math.PI*3)*
+     slot.h*.056*(1-t);
+
+    pose.y+=offset;
+
+    pose.target=s.handPoint(
+     pose.x,pose.y,pose.z
+    );
+   }else{
+    delete mesh.userData.bounce;
+   }
+  }
+
+  const fresh=!!mesh.userData.fresh;
+
+  const speed=pose.drag?
+   45:
+   pose.selected?15.8:
+   13.5;
+
+  const k=
+   fresh||reduced()?
+    1:
+    1-Math.exp(-speed*dt);
+
+  mesh.position.lerp(
+   pose.target,
+   k
+  );
+
+  const targetQuaternion=
+   new T.Quaternion().setFromEuler(
+    new T.Euler(
+     pose.rx,
+     pose.ry,
+     pose.rz
+    )
+   );
+
+  mesh.quaternion.slerp(
+   targetQuaternion,
+   k
+  );
+
+  const size=mix(
+   mesh.scale.x,
+   pose.size,
+   k
+  );
+
+  mesh.scale.set(
+   size,size,size*1.34
+  );
+
+  mesh.userData.fresh=false;
+
+  const shadow=mesh.userData.shadow33;
+
+  if(shadow){
+   shadow.visible=true;
+
+   const strength=
+    pose.drag?.31:
+    pose.selected?.315:
+    pose.hover?.24:
+    .155;
+
+   shadow.material.opacity=mix(
+    shadow.material.opacity,
+    strength,
+    transition
+   );
+
+   shadow.position.y=mix(
+    shadow.position.y,
+    pose.selected?-.115:-.044,
+    transition
+   );
+
+   shadow.position.x=mix(
+    shadow.position.x,
+    pose.selected?.037:.014,
+    transition
+   );
+  }
+
+  mesh.visible=
+   !s.fx32?.hidden.has(slot.c);
+ }
+};
+
+/* ============================================================
+   八、点击区域与悬空牌同步
+============================================================ */
+
+function updateHit33(){
+ if(UI.drag||!stage)return;
+
+ const children=$("hitLayer").children;
+
+ for(let i=0;i<UI.slots.length;i++){
+  const s=UI.slots[i];
+  const e=children[i];
+
+  if(!e)continue;
+
+  const selected=UI.selected===s.c;
+
+  e.style.top=(
+   s.localY-
+   s.h*.56-
+   (selected?s.h*.27:0)
+  )+"px";
+
+  e.style.height=(
+   s.h*(selected?1.37:1.105)
+  )+"px";
+
+  e.style.zIndex=selected?
+   "4":"1";
+
+  e.setAttribute(
+   "aria-pressed",
+   selected?"true":"false"
+  );
+ }
+}
+
+const oldSelect33=selectCard;
+
+selectCard=function(c){
+ if(!canInput())return;
+
+ const before=UI.selected;
+
+ oldSelect33(c);
+
+ if(
+  before!==UI.selected&&
+  UI.selected
+ ){
+  Sound33.lift();
+ }
+
+ updateHit33();
+};
+
+const oldControls33=renderControls;
+
+renderControls=function(){
+ oldControls33();
+ updateHit33();
+};
+
+/* ============================================================
+   九、后场空间重新分区
+============================================================ */
+
+function arrangeTable33(s){
+ if(
+  !s||
+  !s.portraits||
+  s.fx32?.sceneMode
+ )return;
+
+ const portrait=s.aspect<1;
+
+ const lateral=portrait?
+  3.72:4.95;
+
+ s.portraits[0].group.position.set(
+  -lateral,
+  0,
+  2.17
+ );
+
+ s.portraits[1].group.position.set(
+  lateral,
+  0,
+  -2.32
+ );
+
+ s.deckGroup.position.set(
+  portrait?-3.02:-3.66,
+  0,
+  .02
+ );
+
+ s.discardGroup.position.set(
+  portrait?3.02:3.66,
+  0,
+  .02
+ );
+
+ s.reserveMeshes[0].position.set(
+  1.67,
+  .071,
+  2.37
+ );
+
+ s.reserveMeshes[1].position.set(
+  -1.72,
+  .071,
+  -2.05
+ );
+
+ s.reserveMeshes[0].rotation.set(
+  -Math.PI/2,0,-.115
+ );
+
+ s.reserveMeshes[1].rotation.set(
+  -Math.PI/2,0,.115
+ );
+}
+
+const oldResize33=Stage.prototype.resize;
+
+Stage.prototype.resize=function(){
+ oldResize33.call(this);
+
+ arrangeTable33(this);
+
+ if(this.fx32?.sceneMode){
+  this.fx32.showcaseFrame(.016);
+ }
+};
+
+const oldSync33=Stage.prototype.sync;
+
+Stage.prototype.sync=function(m){
+ arrangeTable33(this);
+
+ oldSync33.call(this,m);
+
+ const h=Math.min(
+  .73,
+  .06+m.discard.length*.006
+ );
+
+ this.discardBody.scale.y=h/.4;
+ this.discardBody.position.y=h*.5;
+ this.discardTop.position.y=h+.026;
+};
+
+function enemyScale33(n){
+ return clamp(
+  .57-Math.max(0,n-8)*.008,
+  .365,
+  .57
+ );
+}
+
+Director32.prototype.enemyPoint=function(k,n){
+ const s=this.s;
+
+ const count=Math.max(1,n);
+
+ const relative=k-(count-1)/2;
+
+ const norm=count<=1?
+  0:
+  relative/((count-1)/2);
+
+ const scale=enemyScale33(count);
+
+ const usable=s.aspect<1?
+  4.28:5.12;
+
+ const gap=Math.min(
+  scale*.76,
+  usable/Math.max(1,count-1)
+ );
+
+ const thickness=scale*.036+.009;
+
+ return V(
+  relative*gap,
+  .185+k*thickness,
+  -3.91+norm*norm*.135
+ );
+};
+
+const oldDirectorFrame33=
+ Director32.prototype.frame;
+
+Director32.prototype.frame=function(dt){
+ oldDirectorFrame33.call(this,dt);
+
+ if(this.sceneMode)return;
+
+ const k=1-Math.exp(-dt*18);
+
+ for(const [c,mesh] of this.enemy){
+  const index=mesh.userData.targetIndex||0;
+
+  const n=mesh.userData.count||1;
+
+  const target=this.enemyPoint(index,n);
+
+  const norm=n<=1?
+   0:
+   (index-(n-1)/2)/((n-1)/2);
+
+  const scale=enemyScale33(n);
+
+  mesh.position.lerp(target,k);
+
+  mesh.rotation.set(
+   -Math.PI/2,
+   0,
+   norm*.093
+  );
+
+  mesh.scale.setScalar(scale);
+
+  mesh.visible=!this.hidden.has(c);
+ }
+};
+
+/* ============================================================
+   十、摸牌与偷牌的精确接管
+============================================================ */
+
+const oldFly33=Director32.prototype.fly;
+
+Director32.prototype.fly=function(
+ c,from,to,kind,options={}
+){
+ if(
+  options.receivePlayer&&
+  !options.mesh&&
+  this.s.m&&
+  this.s.m.p[0].hand.includes(c)
+ ){
+  const duration=registerArrival33(
+   this.s,
+   c,
+   from,
+   kind,
+   options
+  );
+
+  if(duration!==false){
+   return duration;
+  }
+ }
+
+ if(options.receiveEnemy){
+  const p=this.s.m?.p[1];
+
+  if(p){
+   const index=p.hand.indexOf(c);
+
+   if(index>=0){
+    return flyEnemy33(
+     this,
+     c,
+     from,
+     index,
+     p.hand.length,
+     kind,
+     options
+    );
+   }
+  }
+ }
+
+ const config={...options};
+
+ if(kind==="reserve"){
+  config.duration=reduced()?
+   .085:.705;
+ }
+
+ if(kind==="return"){
+  config.duration=reduced()?
+   .085:.66;
+ }
+
+ if(kind==="exit"){
+  config.duration=reduced()?
+   .085:.635;
+ }
+
+ if(kind==="break"){
+  config.duration=reduced()?
+   .085:.895;
+ }
+
+ return oldFly33.call(
+  this,
+  c,
+  from,
+  to,
+  kind,
+  config
+ );
+};
+
+function flyEnemy33(
+ director,
+ c,
+ from,
+ index,
+ n,
+ kind,
+ options
+){
+ const s=director.s;
+
+ const mesh=s.cardMesh(
+  null,null,true
+ );
+
+ const start=from.clone();
+
+ const duration=reduced()?
+  .085:
+  kind==="steal"?.77:.58;
+
+ const delay=reduced()?
+  0:
+  Math.min(.6,options.delay||0);
+
+ const initialScale=options.scale0||1;
+
+ const targetScale=enemyScale33(n);
+
+ const norm=n<=1?
+  0:
+  (index-(n-1)/2)/((n-1)/2);
+
+ mesh.position.copy(start);
+
+ mesh.rotation.set(
+  -Math.PI/2,
+  0,
+  0
+ );
+
+ mesh.scale.setScalar(initialScale);
+ mesh.visible=false;
+
+ s.scene.add(mesh);
+
+ director.hidden.add(c);
+
+ let played=false;
+
+ director.addJob(
+  duration,
+  u=>{
+   mesh.visible=true;
+
+   if(!played){
+    played=true;
+    Sound33.draw(index);
+   }
+
+   const t=smoother33(u);
+
+   const arc=Math.sin(Math.PI*u);
+
+   const target=director.enemyPoint(
+    index,n
+   );
+
+   mesh.position.lerpVectors(
+    start,
+    target,
+    t
+   );
+
+   mesh.position.y+=arc*1.08;
+   mesh.position.x+=arc*.135;
+
+   mesh.rotation.set(
+    -Math.PI/2+arc*.215,
+    arc*.085,
+    mix(0,norm*.093,t)
+   );
+
+   mesh.scale.setScalar(
+    mix(initialScale,targetScale,t)
+   );
+  },
+  ()=>{
+   s.disposeCard(mesh);
+
+   director.hidden.delete(c);
+
+   const real=director.enemy.get(c);
+
+   if(real){
+    real.position.copy(
+     director.enemyPoint(index,n)
+    );
+
+    real.scale.setScalar(targetScale);
+
+    real.rotation.set(
+     -Math.PI/2,
+     0,
+     norm*.093
+    );
+
+    real.visible=true;
+   }
+  },
+  delay
+ );
+
+ return duration+delay;
+}
+
+/* ------------------------------------------------------------
+   在 afterStep 开始时，先为新增卡牌计算真实槽位。
+   同时记录变化前的旧手牌位置，避免偷牌起点丢失。
+------------------------------------------------------------ */
+
+const oldAfter33=
+ Director32.prototype.afterStep;
+
+Director32.prototype.afterStep=function(m,event){
+ const old=this.previous;
+
+ if(!old){
+  return oldAfter33.call(this,m,event);
+ }
+
+ const oldPositions=new Map();
+
+ for(const slot of UI.slots||[]){
+  const mesh=this.s.handMeshes.get(slot.c.id);
+
+  if(mesh){
+   const pose=pose33(
+    this.s,
+    slot,
+    this.s.now
+   );
+
+   oldPositions.set(
+    slot.c,
+    this.s.worldFromScreen(
+     pose.x,
+     pose.y,
+     7.35
+    )
+   );
+  }
+ }
+
+ const arrivals=m.p[0].hand.filter(c=>{
+  const a=old.zones.get(c);
+
+  return !a||
+   a.type!=="hand"||
+   a.i!==0;
+ });
+
+ if(arrivals.length){
+  const first=m.p[0].hand.indexOf(
+   arrivals[0]
+  );
+
+  if(first>=0){
+   UI.page=Math.floor(
+    first/Math.max(
+     1,
+     UI.pageSize32||1
+    )
+   );
+  }
+ }
+
+ if(UI.match===m){
+  handLayout();
+ }
+
+ const originalPoint=this.playerPoint;
+
+ this.playerPoint=function(c){
+  if(
+   oldPositions.has(c)&&
+   !m.p[0].hand.includes(c)
+  ){
+   return oldPositions.get(c).clone();
+  }
+
+  return originalPoint.call(this,c);
+ };
+
+ let duration=0;
+
+ try{
+  duration=oldAfter33.call(
+   this,
+   m,
+   event
+  );
+ }finally{
+  this.playerPoint=originalPoint;
+ }
+
+ for(const entry of K33.incoming.values()){
+  if(entry.session!==K33.activeSession){
+   continue;
+  }
+
+  duration=Math.max(
+   duration,
+   entry.start+
+   entry.duration-
+   this.s.now
+  );
+ }
+
+ if(m.phase!==K33.lastPhase){
+  const previous=K33.lastPhase;
+
+  K33.lastPhase=m.phase;
+
+  if(
+   previous&&
+   !this.sceneMode&&
+   !UI.stopped
+  ){
+   if(
+    m.phase==="伏笔"||
+    m.phase==="弃牌"
+   ){
+    showPhase33(m.phase+"阶段");
+
+    duration=Math.max(
+     duration,
+     reduced()?.03:.28
+    );
+   }
+
+   if(
+    m.phase==="出牌"&&
+    m.active===0
+   ){
+    showPhase33("出牌阶段");
+   }
+  }
+ }
+
+ return Math.max(0,duration);
+};
+
+/* ============================================================
+   十一、阶段过渡
+============================================================ */
+
+function showPhase33(text){
+ if(!text)return;
+
+ phase33.textContent=text;
+
+ animate(
+  phase33,
+  [
+   {
+    opacity:0,
+    transform:
+     "translate(-50%,-40%) scale(.96)"
+   },
+   {
+    opacity:.91,
+    offset:.25,
+    transform:
+     "translate(-50%,-50%) scale(1)"
+   },
+   {
+    opacity:.91,
+    offset:.66,
+    transform:
+     "translate(-50%,-50%) scale(1)"
+   },
+   {
+    opacity:0,
+    transform:
+     "translate(-50%,-66%) scale(1.015)"
+   }
+  ],
+  920
+ );
+}
+
+function judgmentLabel33(title,subtitle,pass){
+ judge33.replaceChildren();
+
+ const heading=document.createElement("strong");
+ const text=document.createElement("span");
+
+ heading.textContent=title;
+ text.textContent=subtitle;
+
+ heading.style.color=pass===undefined?
+  "#f4d9a4":
+  pass?"#aae8cd":"#efb39b";
+
+ judge33.append(
+  heading,
+  text
+ );
+
+ judge33.getAnimations?.().forEach(
+  a=>a.cancel()
+ );
+
+ judge33.style.opacity="1";
+
+ animate(
+  judge33,
+  [
+   {
+    opacity:0,
+    transform:
+     "translate(-50%,-42%) scale(.96)"
+   },
+   {
+    opacity:1,
+    transform:
+     "translate(-50%,-50%) scale(1)"
+   }
+  ],
+  310
+ );
+}
+
+function clearJudgment33(){
+ judge33.getAnimations?.().forEach(
+  a=>a.cancel()
+ );
+
+ judge33.style.opacity="0";
+
+ judge33.replaceChildren();
+
+ K33.judgment=null;
+}
+
+/* ============================================================
+   十二、独立判定演出
+============================================================ */
+
+const oldFlight33=
+ Stage.prototype.startFlight;
+
+const oldUpdateFlight33=
+ Stage.prototype.updateFlight;
+
+Stage.prototype.startFlight=function(e){
+ if(!e.judgment){
+  const ms=oldFlight33.call(this,e);
+
+  K33.camera={
+   name:e.as,
+   i:e.i,
+   response:!!e.response,
+   start:this.now,
+   duration:this.cinematic?.duration||.92
+  };
+
+  return ms;
+ }
+
+ if(this.played){
+  this.fx32.depart(this.played);
+  this.played=null;
+ }
+
+ if(this.flight){
+  this.disposeCard(this.flight.mesh);
+  this.flight=null;
+ }
+
+ const mesh=this.cardMesh(e.c,e.as);
+
+ mesh.userData.entity32=e.c;
+
+ this.scene.add(mesh);
+
+ const source=this.fx32.deck();
+
+ const end=V(0,.065,0);
+
+ const duration=reduced()?
+  .105:2.18;
+
+ const flight={
+  judgment33:true,
+  mesh,
+  source,
+  end,
+  start:this.now,
+  duration,
+  event32:e,
+  revealSound:false,
+  revealFX:false
+ };
+
+ this.flight=flight;
+
+ K33.judgment={
+  c:e.c,
+  pass:e.c.suit==="♥"
+ };
+
+ K33.camera={
+  name:"判定",
+  i:e.i,
+  start:this.now,
+  duration
+ };
+
+ this.cinematic=null;
+
+ mesh.position.copy(source);
+
+ mesh.rotation.set(
+  -Math.PI/2,
+  Math.PI,
+  0
+ );
+
+ judgmentLabel33(
+  "乐不思蜀",
+  "判定中 · 红桃通过"
+ );
+
+ Sound33.judgment();
+
+ return duration*1000+80;
+};
+
+Stage.prototype.updateFlight=function(){
+ const f=this.flight;
+
+ if(!f?.judgment33){
+  return oldUpdateFlight33.call(this);
+ }
+
+ const t=clamp(
+  (this.now-f.start)/f.duration,
+  0,1
+ );
+
+ const lift=smoother33(
+  inv33(0,.31,t)
+ );
+
+ const flip=smoother33(
+  inv33(.32,.66,t)
+ );
+
+ const drop=smoother33(
+  inv33(.79,1,t)
+ );
+
+ const focus=V(
+  0,
+  2.04,
+  .14
+ );
+
+ f.mesh.position.lerpVectors(
+  f.source,
+  focus,
+  lift
+ );
+
+ if(t>.79){
+  f.mesh.position.lerpVectors(
+   focus,
+   f.end,
+   drop
+  );
+ }
+
+ if(!reduced()){
+  f.mesh.position.y+=
+   Math.sin(t*Math.PI)*.107;
+ }
+
+ const faceQ=this.camera.quaternion.clone();
+
+ const tableQ=
+  new T.Quaternion().setFromEuler(
+   new T.Euler(
+    -Math.PI/2,
+    0,
+    -.07
+   )
+  );
+
+ const q=new T.Quaternion();
+
+ q.slerpQuaternions(
+  tableQ,
+  faceQ,
+  lift
+ );
+
+ if(drop>0){
+  q.slerp(tableQ,drop);
+ }
+
+ f.mesh.quaternion.copy(q);
+
+ f.mesh.rotateY(
+  Math.PI*(1-flip)
+ );
+
+ f.mesh.rotateZ(
+  (1-drop)*
+  Math.sin(Math.PI*t)*.045
+ );
+
+ f.mesh.scale.setScalar(
+  1+.39*lift*(1-drop)
+ );
+
+ if(t>.36&&!f.revealSound){
+  f.revealSound=true;
+
+  Sound33.paper(.31,.053,.84);
+
+  Sound33.note(
+   587.33,.36,.016
+  );
+ }
+
+ if(t>.66&&!f.revealFX){
+  f.revealFX=true;
+
+  const pass=f.event32.c.suit==="♥";
+
+  this.fx32.halo(
+   f.mesh.position.clone(),
+   pass?0x9adebe:0xe5b680,
+   .84,
+   true
+  );
+
+  this.burst(
+   f.mesh.position.clone(),
+   16,
+   pass?0xa7e5c5:0xeac18c,
+   .33
+  );
+
+  judgmentLabel33(
+   f.event32.c.suit+
+   f.event32.c.rank+
+   " · "+
+   f.event32.c.name,
+   pass?
+    "红桃 · 判定通过":
+    "非红桃 · 乐不思蜀生效",
+   pass
+  );
+ }
+
+ if(t>=1){
+  f.mesh.position.copy(f.end);
+  f.mesh.quaternion.copy(tableQ);
+  f.mesh.scale.setScalar(1);
+
+  this.played=f.mesh;
+  this.flight=null;
+
+  K33.camera=null;
+
+  Sound33.land();
+ }
+};
+
+/* ============================================================
+   十三、差异化焦段及镜头语言
+============================================================ */
+
+const oldCamera33=
+ Stage.prototype.updateCamera;
+
+Stage.prototype.updateCamera=function(dt,time){
+ const descriptor=K33.camera;
+
+ if(
+  !descriptor||
+  reduced()||
+  this.fx32?.sceneMode
+ ){
+  return oldCamera33.call(this,dt,time);
+ }
+
+ const elapsed=this.now-descriptor.start;
+
+ const u=clamp(
+  elapsed/descriptor.duration,
+  0,
+  1
+ );
+
+ const name=descriptor.name;
+
+ if(u>=1){
+  K33.camera=null;
+
+  return oldCamera33.call(
+   this,dt,time
+  );
+ }
+
+ const saved=this.cinematic;
+
+ if(saved?.mode==="play"){
+  this.cinematic=null;
+ }
+
+ oldCamera33.call(this,dt,time);
+
+ if(saved?.mode==="play"){
+  this.cinematic=saved;
+ }
+
+ const pulse=Math.sin(Math.PI*u);
+ const soft=pulse*pulse;
+
+ const side=descriptor.i===0?
+  1:-1;
+
+ let push=1.34;
+ let lateral=.48;
+ let rise=.2;
+ let roll=.009;
+ let fov=2.25;
+
+ if(name==="杀"){
+  push=2.06;
+  lateral=1.06*side;
+  rise=.31;
+  roll=-.022*side;
+  fov=3.68;
+ }
+
+ else if(name==="闪"){
+  push=.82;
+  lateral=-1.07*side;
+  rise=.18;
+  roll=.015*side;
+  fov=1.45;
+ }
+
+ else if(name==="桃"){
+  push=1.08;
+  lateral=-.32*side;
+  rise=.45;
+  roll=.003;
+  fov=1.72;
+ }
+
+ else if(name==="酒"){
+  push=1.21;
+  lateral=.39*side;
+  rise=.28;
+  roll=.008;
+  fov=2.15;
+ }
+
+ else if(name==="决斗"){
+  push=1.82;
+  lateral=1.36*side;
+  rise=.22;
+  roll=.017*side;
+  fov=3.2;
+ }
+
+ else if(name==="无懈可击"){
+  push=.96;
+  lateral=-.56*side;
+  rise=.38;
+  roll=-.01;
+  fov=1.68;
+ }
+
+ else if(name==="过河拆桥"){
+  push=1.68;
+  lateral=-.91*side;
+  rise=.13;
+  roll=-.022*side;
+  fov=2.93;
+ }
+
+ else if(name==="顺手牵羊"){
+  push=1.27;
+  lateral=1.14*side;
+  rise=.23;
+  roll=.014*side;
+  fov=2.07;
+ }
+
+ else if(name==="无中生有"){
+  push=1.16;
+  lateral=-.88;
+  rise=.41;
+  roll=.006;
+  fov=1.92;
+ }
+
+ else if(name==="判定"){
+  push=2.18;
+  lateral=.28;
+  rise=.55;
+  roll=.004;
+  fov=4.1;
+ }
+
+ else if(slot(name)){
+  push=.89;
+  lateral=.35*side;
+  rise=.14;
+  roll=.005;
+  fov=1.32;
+ }
+
+ if(descriptor.response){
+  push*=.79;
+  lateral*=.8;
+  fov*=.78;
+ }
+
+ const scale=this.aspect<1?
+  .72:1;
+
+ const camera=this.camera;
+
+ camera.position.x+=
+  lateral*pulse*scale;
+
+ camera.position.y-=
+  push*soft*.67*scale;
+
+ camera.position.z-=
+  push*soft*.71*scale;
+
+ const target=this.target.clone();
+
+ target.y+=rise*soft;
+ target.z-=push*.16*soft;
+ target.x+=lateral*.16*soft;
+
+ camera.lookAt(target);
+
+ camera.rotateZ(
+  roll*pulse
+ );
+
+ camera.fov-=fov*soft*scale;
+
+ camera.updateProjectionMatrix();
+ camera.updateMatrixWorld();
+};
+
+/* ============================================================
+   十四、卡牌落点专属微演出
+============================================================ */
+
+const oldOnPlay33=
+ Director32.prototype.onPlay;
+
+Director32.prototype.onPlay=function(e){
+ oldOnPlay33.call(this,e);
+
+ if(!e||e.judgment)return;
+
+ Sound33.impact(e.as);
+
+ if(reduced())return;
+
+ if(e.as==="杀"){
+  const center=V(0,.19,0);
+
+  this.line(
+   center.clone().add(
+    V(-.69,.05,.54)
+   ),
+   center.clone().add(
+    V(.69,.14,-.54)
+   ),
+   0xeac286,
+   .013,
+   .24
+  );
+ }
+
+ if(e.as==="酒"){
+  this.halo(
+   this.point(e.i),
+   0xe0ad70,
+   .69,
+   true
+  );
+ }
+
+ if(e.as==="乐不思蜀"){
+  this.halo(
+   this.point(1-e.i),
+   0xaaa7c2,
+   .77,
+   true
+  );
+ }
+
+ if(e.as==="诸葛连弩"){
+  const pos=this.point(e.i);
+
+  this.s.burst(
+   pos,
+   16,
+   0xeac37f,
+   .39
+  );
+ }
+};
+
+/* ============================================================
+   十五、阶段节奏控制
+============================================================ */
+
+const oldEffect33=effect;
+
+effect=async function(e,version){
+ if(version!==UI.version)return;
+
+ if(
+  e.name==="skill"&&
+  K33.judgment&&
+  (
+   e.text==="乐不思蜀"||
+   String(e.text).includes("红桃判定")
+  )
+ ){
+  const state=K33.judgment;
+
+  const pass=state.pass;
+
+  judgmentLabel33(
+   pass?
+    "判定通过":
+    "乐不思蜀",
+   state.c.suit+
+   state.c.rank+
+   " · "+
+   (
+    pass?
+     "照常进入出牌阶段":
+     "跳过本回合出牌阶段"
+   ),
+   pass
+  );
+
+  Sound33.judgmentResult(pass);
+
+  const judgePos=V(0,.17,0);
+
+  stage.fx32.halo(
+   judgePos,
+   pass?0x9de2c3:0xe6ba85,
+   1.11
+  );
+
+  await sceneDelay(
+   reduced()?90:1290,
+   version
+  );
+
+  if(version!==UI.version)return;
+
+  judge33.style.opacity="0";
+
+  animate(
+   judge33,
+   [
+    {
+     opacity:1,
+     transform:
+      "translate(-50%,-50%)"
+    },
+    {
+     opacity:0,
+     transform:
+      "translate(-50%,-64%)"
+    }
+   ],
+   285
+  );
+
+  await sceneDelay(
+   reduced()?25:285,
+   version
+  );
+
+  if(version!==UI.version)return;
+
+  clearJudgment33();
+
+  return;
+ }
+
+ if(e.name==="turn"){
+  if(
+   K33.lastTurn>=1&&
+   K33.lastTurn!==UI.match.turn
+  ){
+   await sceneDelay(
+    reduced()?20:215,
+    version
+   );
+
+   if(version!==UI.version)return;
+  }
+
+  K33.lastTurn=UI.match.turn;
+
+  Sound33.note(
+   e.i===0?523.25:392,
+   .36,
+   .016
+  );
+
+  await oldEffect33(e,version);
+
+  if(version!==UI.version)return;
+
+  await sceneDelay(
+   reduced()?15:145,
+   version
+  );
+
+  return;
+ }
+
+ if(e.name==="reserve"){
+  Sound33.paper(.22,.037,.82);
+
+  await oldEffect33(e,version);
+
+  if(version!==UI.version)return;
+
+  await sceneDelay(
+   reduced()?15:175,
+   version
+  );
+
+  return;
+ }
+
+ if(e.name==="heal"){
+  Sound33.note(659.25,.45,.015);
+
+  Sound33.note(
+   987.77,.51,.011,.11
+  );
+ }
+
+ if(e.name==="seal"){
+  Sound33.note(
+   587.33*
+   Math.pow(2,(e.count-1)/12),
+   .61,
+   .017,
+   .08
+  );
+ }
+
+ if(e.name==="prophecy"){
+  Sound33.note(
+   329.63,.74,.021
+  );
+
+  Sound33.note(
+   493.88,.66,.017,.115
+  );
+ }
+
+ if(e.name==="shot"&&e.combo>=2){
+  Sound33.note(
+   392*Math.pow(
+    2,
+    Math.min(12,e.combo)/12
+   ),
+   .22,
+   .015
+  );
+ }
+
+ await oldEffect33(e,version);
+
+ if(version!==UI.version)return;
+
+ if(e.name==="break"){
+  await sceneDelay(
+   reduced()?10:120,
+   version
+  );
+ }
+};
+
+/* ============================================================
+   十六、人物立牌交互
+============================================================ */
+
+function actorInteraction33(i,entered){
+ if(
+  !UI.match||
+  UI.stopped||
+  UI.modal||
+  !stage
+ )return;
+
+ const actor=stage.portraits[i];
+
+ if(!actor)return;
+
+ const material=actor.face.material;
+
+ const from=material.emissiveIntensity;
+
+ const to=entered?.165:0;
+
+ material.emissive.setHex(
+  i===0?
+   0x60431e:
+   0x224b47
+ );
+
+ stage.fx32.addJob(
+  .25,
+  u=>{
+   material.emissiveIntensity=mix(
+    from,
+    to,
+    smooth33(u)
+   );
+  }
+ );
+}
+
+for(const [id,i] of [
+ ["player",0],
+ ["opponent",1]
+]){
+ const e=$(id);
+
+ e.addEventListener(
+  "pointerenter",
+  event=>{
+   if(event.pointerType==="mouse"){
+    actorInteraction33(i,true);
+   }
+  }
+ );
+
+ e.addEventListener(
+  "pointerleave",
+  ()=>{
+   actorInteraction33(i,false);
+  }
+ );
+}
+
+/* ============================================================
+   十七、结束与首页
+============================================================ */
+
+const oldResult33=showResult;
+
+showResult=function(result){
+ clearJudgment33();
+
+ K33.incoming.clear();
+ K33.camera=null;
+
+ oldResult33(result);
+
+ Sound33.finish(
+  result.winner===0
+ );
+
+ const label=$("overlay").querySelector(
+  ".label32"
+ );
+
+ if(label){
+  label.textContent=
+   "KYD · 弦月流光";
+ }
+};
+
+const oldHome33=home;
+
+home=function(){
+ oldHome33();
+
+ const h=$("overlay").querySelector(
+  ".heading32 em"
+ );
+
+ if(h){
+  h.textContent="弦月流光";
+ }
+
+ const heading=$("overlay").querySelector(
+  ".heading32 small"
+ );
+
+ if(heading){
+  heading.textContent=
+   "KYD · 甲寅校园纪念对战";
+ }
+};
+
+const oldStart33=start;
+
+start=function(hero){
+ oldStart33(hero);
+
+ if(stage){
+  arrangeTable33(stage);
+ }
+};
+
+/* ============================================================
+   十八、重置与资源清理
+============================================================ */
+
+const oldClear33=clearMatch;
+
+clearMatch=function(){
+ K33.activeSession++;
+
+ Sound33.clear();
+
+ K33.incoming.clear();
+ K33.stable=new WeakMap();
+
+ K33.lastPhase="";
+ K33.lastTurn=-1;
+
+ K33.camera=null;
+
+ clearJudgment33();
+
+ phase33.getAnimations?.().forEach(
+  a=>a.cancel()
+ );
+
+ phase33.style.opacity="0";
+
+ oldClear33();
+
+ if(stage){
+  stage.m=null;
+ }
+};
+
+/* ------------------------------------------------------------
+   抵御旋转屏幕、重新分页导致的过期飞行引用。
+------------------------------------------------------------ */
+
+const oldSetHands33=
+ Stage.prototype.setHands;
+
+Stage.prototype.setHands=function(slots){
+ oldSetHands33.call(this,slots);
+
+ for(const [c,entry] of K33.incoming){
+  const real=this.handMeshes.get(c.id);
+
+  if(
+   !real||
+   real!==entry.mesh||
+   real.userData.slot?.c!==c
+  ){
+   K33.incoming.delete(c);
+  }
+ }
+};
+
+/* ============================================================
+   十九、初始化视觉配置
+============================================================ */
+
+function initializeStage33(s){
+ if(!s||s.ready33)return;
+
+ s.ready33=true;
+
+ const ratio=Math.min(
+  window.devicePixelRatio||1,
+  s.width>1650?1.45:1.65
+ );
+
+ s.renderer.setPixelRatio(ratio);
+
+ s.renderer.toneMappingExposure=1.085;
+
+ s.key.shadow.bias=-.00031;
+
+ s.key.shadow.normalBias=.017;
+
+ s.key.shadow.radius=2;
+
+ const light=new T.DirectionalLight(
+  0xffefd1,
+  .41
+ );
+
+ light.position.set(
+  4.5,
+  1.8,
+  5
+ );
+
+ s.handScene.add(light);
+
+ const cool=new T.DirectionalLight(
+  0x91c7c6,
+  .245
+ );
+
+ cool.position.set(
+  -4,
+  -2,
+  3
+ );
+
+ s.handScene.add(cool);
+
+ s.light33={light,cool};
+
+ arrangeTable33(s);
+
+ const old=s.updateHands;
+
+ s.updateHands=function(dt,time){
+  if(
+   !reduced()&&
+   this.light33&&
+   !this.fx32?.sceneMode
+  ){
+   this.light33.light.position.x=
+    4.5+
+    Math.sin(time*.37)*1.3;
+
+   this.light33.light.intensity=
+    .405+
+    Math.sin(time*.48)*.028;
+
+   this.light33.cool.intensity=
+    .24+
+    Math.sin(time*.31)*.012;
+  }
+
+  old.call(this,dt,time);
+ };
+}
+
+const oldStageSyncLate33=
+ Stage.prototype.sync;
+
+Stage.prototype.sync=function(m){
+ initializeStage33(this);
+
+ oldStageSyncLate33.call(this,m);
+};
+
+const oldStartHome33=
+ Director32.prototype.startHome;
+
+Director32.prototype.startHome=function(){
+ initializeStage33(this.s);
+
+ oldStartHome33.call(this);
+
+ const heading=document.querySelector(
+  ".heading32 em"
+ );
+
+ if(heading){
+  heading.textContent="弦月流光";
+ }
+};
+
+/* ============================================================
+   二十、选牌与输入保护
+============================================================ */
+
+const oldPlayable33=playable32;
+
+playable32=function(c){
+ if(!UI.match||!c)return false;
+
+ if(!UI.match.p[0].hand.includes(c)){
+  return false;
+ }
+
+ return oldPlayable33(c);
+};
+
+document.addEventListener(
+ "keydown",
+ event=>{
+  if(
+   event.key==="Escape"&&
+   UI.skill32&&
+   !UI.modal&&
+   !UI.selected&&
+   canInput()
+  ){
+   toggle32(UI.skill32);
+  }
+ }
+);
+
+window.addEventListener(
+ "blur",
+ ()=>{
+  if(stage){
+   stage.hovered=null;
+  }
+ }
+);
+
+document.addEventListener(
+ "visibilitychange",
+ ()=>{
+  if(document.hidden){
+   Sound33.clear();
+
+   if(stage){
+    stage.hovered=null;
+   }
+  }
+ }
+);
+
+/* ============================================================
+   二十一、诊断信息
+============================================================ */
+
+Object.defineProperty(
+ window,
+ "KYD33Diagnostics",
+ {
+  configurable:true,
+
+  value:Object.freeze({
+   version:"3.3.0",
+
+   inspect(){
+    return{
+     version:"3.3.0",
+
+     match:!!UI.match,
+
+     turn:UI.match?.turn??0,
+
+     phase:UI.match?.phase??"首页",
+
+     hand:UI.match?.p[0].hand.length??0,
+
+     visibleCards:
+      stage?.handMeshes.size??0,
+
+     incoming:
+      K33.incoming.size,
+
+     animations:
+      stage?.fx32?.jobs.length??0,
+
+     particles:
+      stage?.particles.length??0,
+
+     busy:UI.busy,
+
+     paused:UI.paused,
+
+     modal:UI.modal,
+
+     geometries:
+      stage?.renderer.info.memory.geometries??0,
+
+     textures:
+      stage?.renderer.info.memory.textures??0
+    };
+   },
+
+   audit(){
+    return UI.match?
+     UI.match.audit():
+     null;
+   }
+  })
+ }
+);
+
+console.info(
+ "[KYD] V3.3 弦月流光 · 表现层已安装"
+ );
+
+})();
+/* KYD33_PRESENTATION_END */
 
 let resizeFrame=0;
 
